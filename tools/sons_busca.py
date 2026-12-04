@@ -1,7 +1,8 @@
 # procura no bigsoundbank.com (sons em CC0) e grava uma lista de candidatos para cada tipo de som do jogo
 import re,urllib.request,urllib.parse,html
 UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36","Accept-Language":"en"}
-Q=["campfire","fireplace","countryside","meadow","birds morning","wind","crickets","night countryside","crow","gunshot","rifle shot","musket","flintlock","pistol","door","door slam","wood break","knock","footsteps grass","march","punch","stab","sword","scream","groan","growl","monster","zombie","drum","church bell","eating","bite","body fall","impact","axe","snare"]
+Q=["campfire","fireplace","countryside","meadow","birds morning","wind","crickets","night countryside","crow","gunshot","rifle shot","musket","flintlock","pistol","door","door slam","wood break","knock","footsteps grass","march","punch","stab","sword","scream","groan","growl","monster","zombie","drum","church bell","eating","bite","body fall","impact","axe","snare",
+   "storm","thunder","rain","strong wind","wind howling","gust","flies","raven","owl","wolf","dog howling","dog barking","horse","creak","wood creaking","bell toll","breath","whisper","heartbeat","chain","mud","footsteps gravel","footsteps","crowd","moan","pain","cough","flesh","bone","crunch","squelch","burning","clock","rooster","cow","sheep","cart","anvil","flag","cannon","explosion","reload","metal","knife","gate","fence","dripping","cave","horror","ghost","wind door","shutter","rustle","vulture","magpie","jackdaw"]
 out=[]
 def get(u):
     try:return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read().decode('utf-8','replace')
