@@ -853,3 +853,196 @@
 2764 | Crow #1 | 00:01 | A single corvid calling out in the middle of the night. Probably a magpie or a jackdaw. 
 2765 | Crow #2 | 00:01 | A single corvid calling out in the middle of the night. Probably a magpie or a jackdaw. 
 2767 | Crow #4 | 00:01 | A single corvid calling out in the middle of the night. Probably a magpie or a jackdaw. 
+== english
+1144 | Countdown, talkie, in english | 00:12 | Countdown from 10 to 0, in english (with french accent), in a walkie-talkie. 
+1618 | Tone, ringback tone #4 | 00:30 | Telephone tone when the phone rings, in the UK, Ireland, New Zealand and many other countr
+2945 | Countdown, in english | 00:21 | Countdown, by female vocal synthesis, from 20 to 0, in english. 
+== man shouting
+== shout
+0477 | Wilhelm Scream | 00:02 | The “Wilhelm scream” is a stock sound effect that has become one of the most famous noises
+1662 | Howling of a Girl #1 | 00:03 | Howling of a girl of 4 years and a half. 
+0237 | Shouts and Applauses of Teens #2 | 00:06 | Teens who shout "Yeah" and applauding. 
+0236 | Shouts and Applauses of Teens #1 | 00:05 | Teens who shout "Yeah" and applauding. 
+1664 | Howling of a Boy #1 | 00:03 | Howling of a boy of 2 years and a half. 
+1148 | Kids Screaming #1 | 00:11 | My two childrens, Nina (4 years old) and Noé (2 years old), scream while playing to scare 
+1681 | Howling Two Children #3 | 00:04 | Howling two children. This is a boy of 2 years and a half and a girl of 4 years and a half
+1679 | howling of a boy #2 | 00:03 | Howling of a boy of 2 years and a half. 
+1663 | howling of a girl #2 | 00:03 | Howling of a girl of 4 years and a half. 
+1149 | Kids screaming #2 | 00:13 | My two childrens, Nina (4 years old) and Noé (2 years old), scream while playing to scare 
+1680 | Howling two children #2 | 00:04 | Howling two children. This is a boy of 2 years and a half and a girl of 4 years and a half
+1661 | Howling two children #1 | 00:03 | Howling two children. This is a boy of 2 years and a half and a girl of 4 years and a half
+1150 | Kids screaming #3 | 00:13 | My two childrens, Nina (4 years old) and Noé (2 years old), scream while playing to scare 
+1678 | howling of a girl #4 | 00:04 | Howling of a girl of 4 years and a half. 
+== order
+== command
+== soldier
+0477 | Wilhelm Scream | 00:02 | The “Wilhelm scream” is a stock sound effect that has become one of the most famous noises
+3263 | Bugle Awake for Morning Call | 00:19 | Bugle sounding the troops' awakening. 
+== army
+2848 | WW2 trucks, passage #1 | 00:46 | Passage of several American military trucks dating from the Second World War. 
+2850 | WW2 trucks, passage #3 | 00:32 | Passage of several American military trucks dating from the Second World War. 
+2849 | WW2 trucks, passage #2 | 00:29 | Passage of several American military trucks dating from the Second World War. 
+== military
+3263 | Bugle Awake for Morning Call | 00:19 | Bugle sounding the troops' awakening. 
+1920 | Sonar #2 | 00:21 | Several beeps of an active sonar. This is a low frequency sonar (long range but low defini
+1416 | Sonar #1 | 00:32 | Several beeps of an active sonar. This is a low frequency sonar (long range but low defini
+3024 | Marching in #2 | 00:11 | Sound effect of 12 pairs of boots, for a military-style march. Noise with the “marching ma
+1921 | Sonar #3 | 00:21 | Several beeps of an active sonar. This is a low frequency sonar (long range but low defini
+3023 | Marching in #1 | 00:12 | Sound effect of 12 pairs of boots, for a military-style march. Noise with the “marching ma
+2848 | WW2 trucks, passage #1 | 00:46 | Passage of several American military trucks dating from the Second World War. 
+2850 | WW2 trucks, passage #3 | 00:32 | Passage of several American military trucks dating from the Second World War. 
+2849 | WW2 trucks, passage #2 | 00:29 | Passage of several American military trucks dating from the Second World War. 
+== hurrah
+== cheer
+2363 | Applause #1 | 00:08 | Several people applauding indoors. 
+2479 | Applause Concert Bar #1 | 00:07 | A small audience applauds after a piece played by a small band in a bar. Thanks to the mus
+0237 | Shouts and Applauses of Teens #2 | 00:06 | Teens who shout "Yeah" and applauding. 
+0236 | Shouts and Applauses of Teens #1 | 00:05 | Teens who shout "Yeah" and applauding. 
+0019 | Applause: 150 People | 00:25 | Applause: A crowd of 150 people. No hissing or shouting: the sound is pure. 
+3523 | Applause from 40 People #7 | 00:16 | A small audience of about 40 people applauded. I let a little background noise circulate b
+0021 | Applause: 600 People | 00:28 | Applause: A crowd of 600 people. No hissing or shouting: the sound is pure. 
+0812 | Applause about 25-50 people #1 | 00:09 | Applause from about 25 to 50 people at a little show outdoors. 
+0020 | Applause: 300 people | 00:27 | A crowd of 150 people. No hissing or shouting: the sound is pure. 
+2482 | Applause Concert Bar #4 | 00:03 | A small audience applauds after a piece played by a small band in a bar. Thanks to the mus
+3518 | Applause from 40 People #2 | 00:09 | A small audience of about 40 people applauded. I let a little background noise circulate b
+0814 | Applause Bbout 25-50 People #3 | 00:10 | Applause from about 25 to 50 people at a little show outdoors. 
+3522 | Applause from 40 People #6 | 00:16 | A small audience of about 40 people applauded. I let a little background noise circulate b
+1765 | Applause #1 | 00:20 | Several people applauding indoors. 
+== crowd shouting
+== battle
+1796 | Whoosh #4 | 00:02 | Whoosh made with a long rope. 
+1795 | Whoosh #3 | 00:01 | Whoosh made with a long rope. 
+1801 | Whoosh #8 | 00:01 | Whoosh made with a metal tube. 
+0129 | Sword | 00:01 | Sound of a sword that slides over the blade of a sword or other metal object. Learn to mak
+0573 | Whoosh #2 | 00:13 | Whoosh of a sword or an arrow through the air. Learn how to make this sound effects: https
+1797 | Whoosh #5 | 00:01 | Whoosh made with a long wooden stick. 
+1800 | Whoosh #7 | 00:01 | Whoosh made with a metal tube. 
+0128 | Sword Through the Air | 00:01 | Sound of a sword that cuts through the air. Learn to make your own sound effects of swords
+1798 | Whoosh #10 | 00:01 | Whoosh made with a large bamboo stick. 
+1799 | Whoosh #6 | 00:01 | Whoosh made with a wooden sheet. 
+0572 | Whoosh #1 | 00:11 | Whoosh of a sword that cuts through the air. Learn how to make this sound effects: https:/
+1802 | Whoosh #9 | 00:01 | Whoosh made with a wooden sheet. 
+0127 | Sword That Cuts | 00:01 | Sound of a sword cutting something soft. Learn to make your own sound effects of swords ht
+== war
+0477 | Wilhelm Scream | 00:02 | The “Wilhelm scream” is a stock sound effect that has become one of the most famous noises
+3259 | National Alert Signal | 05:11 | Civil siren of the French "Système d'Alerte et d'Information aux Populations" (SAIP), in c
+3257 | National Alert Signal, Rémalard (61) | 01:33 | Civil siren of the "national alert signal", recorded in Rémalard, in France, on the first 
+1758 | Star Wars Blaster #2 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
+3260 | National alert signal, end | 01:19 | Civil siren of the "national alert signal" if the alert is over. 1 cycle of 30 seconds. Th
+3258 | National alert signal, test | 01:47 | Civil siren of the "national alert signal", during tests on the first Wednesday of the mon
+2848 | WW2 trucks, passage #1 | 00:46 | Passage of several American military trucks dating from the Second World War. 
+0614 | Star Wars Blaster #1 | 00:14 | Sound of Blaster shots in the Star Wars movie (x14). Learn how to make this sound effects:
+1759 | Star Wars Blaster #3 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
+1760 | Star Wars Blaster #4 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
+1761 | Star Wars Blaster #5 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
+2850 | WW2 trucks, passage #3 | 00:32 | Passage of several American military trucks dating from the Second World War. 
+2849 | WW2 trucks, passage #2 | 00:29 | Passage of several American military trucks dating from the Second World War. 
+== sergeant
+== hey
+== attention
+== fire !
+0437 | Shot Beretta M12 9mm | 00:04 | One shot from a Beretta M12 9mm. 
+0438 | Shot in .357 Magnum 9mm | 00:04 | A single shot of .357 Magnum. https://fr.wikipedia.org/wiki/.357_Magnum . 
+0987 | Big Branching Fire #1 | 00:39 | A big branching fire. 
+2857 | Fireplace #5 | 00:46 | Fireplace. To learn how to make the sound effects of a fire https://www.libertivi.com/lela
+2249 | Fire Alarm: Communities #3 | 00:40 | Alarme d'incendie que l'on retrouve généralement dans les collectivités (Lycées, collèges,
+2855 | Fireplace #3 | 03:02 | Fireplace. To learn how to make the sound effects of a fire https://www.libertivi.com/lela
+0397 | Shot of Winchester Magnum XTR | 00:04 | One shot of Winchester Magnum XTR model. 
+3411 | Evacuation Alarm #1 | 00:06 | Sound of the evacuation siren in a concert hall, triggered by an electrical issue. Each su
+2856 | Fireplace #4 | 01:20 | Fireplace. To learn how to make the sound effects of a fire https://www.libertivi.com/lela
+0031 | Fireplace #2 | 01:00 | Fireplace, hearth open. To learn how to make the sound effects of a fire https://www.liber
+2672 | Fireworks #2 | 01:27 | Sound of the fireworks fired in Cauterets (in France), on 14-7-2019; final bouquet then di
+2854 | Rifle: Shot #2 | 00:02 | A shotgun shot, recorded during a clay pigeon shoot. Echo of the shot in the plain. 
+1341 | Gasoline Fire #2 | 00:29 | 700 ml of gasoline catches fire. 
+2853 | Rifle: Shot #1 | 00:02 | A shotgun shot, recorded during a clay pigeon shoot. Echo of the shot in the plain. 
+== march
+1318 | Fast Steps on Concrete | 01:02 | Many quick steps of shoes on concrete. 
+0137 | Feet in Leaves #1 | 01:04 | Footsteps in dry leaves. 
+0165 | Man Footsteps on the Wooden Floor | 00:09 | Man footsteps on the wooden floor (x13). 
+0606 | Step, Shoe on Stone Staircase | 00:27 | Steps of shoes on a stone staircase. 
+0376 | Footsteps, Shoe on Parquet | 00:34 | 39 no shoes on old parquet but in very good condition. 
+3216 | Footsteps on Gravels #4 | 00:24 | A large number of steps on a mountain path. Recorded in first person. 
+1515 | Steps on a Wooden Floor #1 | 00:38 | Many steps, in shoes, on a wooden floor. A few rustling clothes. 
+3363 | Steps in the snow #3 | 00:31 | Several quick steps in the snow. Learn how to make the sound of footsteps in the snow: htt
+2728 | Outdoor Market #1 | 03:20 | Market place of Nogent-le-Rotrou in France. 
+0166 | Heels #1 | 00:06 | Footsteps in heels (x9). 
+0495 | Steps in the Mud | 00:10 | The sound of human footsteps in the very liquid mud. 
+0510 | Footsteps on gravels #1 | 00:10 | Several steps on gravel ground. 
+0518 | Floating Floor Squeaks | 00:18 | Squeaks from a floating wood floor. 
+1253 | Steps in the Grass, Slow | 00:24 | Many slow steps in the grass. Easy to loop. 
+== men
+0241 | Flatulence #3 | 00:01 | Flatulence. 
+1031 | Flatulence #4 | 00:02 | A discreet fart. 
+2361 | Cry of Pain | 00:01 | Argh of a man, like cry of pain. 
+0240 | Flatulence #2 | 00:01 | An unconvincing fart sound. 
+1143 | Countdown, Talkie, in French | 00:13 | Countdown from 10 to 0, in french, in a walkie-talkie. 
+0178 | Kisses #1 | 00:08 | Small dry kisses of woman (x7). 
+0111 | Flatulence #1 | 00:02 | Flatulence. 
+0488 | Man cough #1 | 00:07 | A man coughs. 
+1144 | Countdown, talkie, in english | 00:12 | Countdown from 10 to 0, in english (with french accent), in a walkie-talkie. 
+2183 | Man cough #5 | 00:02 | A man cough. 
+1603 | Blow Hard #2 | 00:02 | A man is blowing hard. A candle for example. 
+1602 | Blow hard #1 | 00:01 | A man is blowing hard. A candle for example. 
+1640 | Strangled man #2 | 00:10 | Noise of a man being strangled . 
+2201 | Kiss #3 | 00:01 | One kiss. 
+== voice man
+2077 | Santa Claus, Oh Oh Oh #4 | 00:03 | The famous "Oh Oh Oh" of Santa Claus. 
+2074 | Santa Claus, Oh Oh Oh #1 | 00:02 | The famous "Oh Oh Oh" of Santa Claus. 
+2194 | Happy Birthday | 00:15 | A man sings happy birthday. 
+2112 | Zombie #7 | 00:03 | Horrible zombie growl. This sound has no effect. 
+3094 | Outside Talks #4 | 00:58 | A hundred people chat outside, in french. 
+1143 | Countdown, Talkie, in French | 00:13 | Countdown from 10 to 0, in french, in a walkie-talkie. 
+2107 | Zombie #2 | 00:12 | Horrible zombie growls. This sound has no effect. 
+0681 | Evening with Friends: Sofia Coppola | 01:20 | Evening with friends. The discussion focuses on the films of Sofia Coppola. In French. 
+2106 | Zombie #1 | 00:19 | Horrible zombie growls. This sound has no effect. 
+2093 | Delirious Laughter #3 | 00:04 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
+2108 | Zombie #3 | 00:13 | Horrible zombie growls. This sound has no effect. 
+2103 | Delirious laughter #13 | 00:08 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
+2110 | Zombie #5 | 00:04 | Horrible zombie growls. This sound has no effect. 
+2078 | Santa Claus, Oh Oh Oh #5 | 00:03 | The famous "Oh Oh Oh" of Santa Claus. 
+== man talking
+2969 | Outside Talks #2 | 02:15 | A hundred people chat outside, in french. 
+3515 | Crowd of 50-60 People #1 | 01:49 | Discussions among a small crowd of about 50 to 60 people, after a choir performance. 
+0480 | Atmosphere Bar #2 | 01:35 | Atmosphere of a small coffee I made while filming a short film. 
+0684 | Walla Group: Averages Discussions | 02:01 | About 25 people. They discuss the medium level. No music or other sounds. Walla group. Fre
+2561 | Coffee Shop at the Capucins | 04:03 | Atmosphere on the interior terrace of the café "Brûlerie du Léon" at Capucins (Brest, in F
+3094 | Outside Talks #4 | 00:58 | A hundred people chat outside, in french. 
+1143 | Countdown, Talkie, in French | 00:13 | Countdown from 10 to 0, in french, in a walkie-talkie. 
+0481 | Atmosphere Bar #2 | 00:30 | Atmosphere of a small coffee I made while filming a short film. Miking performed with a Fo
+3516 | Crowd of 50-60 People #2 | 03:21 | Discussions among a small crowd of about 50 to 60 people, after a choir performance. 
+0681 | Evening with Friends: Sofia Coppola | 01:20 | Evening with friends. The discussion focuses on the films of Sofia Coppola. In French. 
+0685 | Walla Group: Strong Discussions | 01:55 | About 25 people. They discuss the strong level, as if there was music. No music or other s
+2968 | Outside Talks #1 | 03:55 | A hundred people chat outside, in french. 
+1144 | Countdown, talkie, in english | 00:12 | Countdown from 10 to 0, in english (with french accent), in a walkie-talkie. 
+3096 | Outside Talks #6 | 01:38 | Around fifty people are chatting outside, in French. 
+== yes sir
+== laugh man
+0480 | Atmosphere Bar #2 | 01:35 | Atmosphere of a small coffee I made while filming a short film. 
+0475 | Horrible Laugh #1 | 00:05 | Laugh of a man. 
+2561 | Coffee Shop at the Capucins | 04:03 | Atmosphere on the interior terrace of the café "Brûlerie du Léon" at Capucins (Brest, in F
+0481 | Atmosphere Bar #2 | 00:30 | Atmosphere of a small coffee I made while filming a short film. Miking performed with a Fo
+2093 | Delirious Laughter #3 | 00:04 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
+2103 | Delirious laughter #13 | 00:08 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
+2094 | Delirious Laughter #4 | 00:04 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
+2092 | Delirious laughter #2 | 00:04 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
+2097 | Delirious laughter #7 | 00:03 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
+2096 | Delirious laughter #6 | 00:04 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
+2095 | Delirious laughter #5 | 00:04 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
+2098 | Delirious laughter #8 | 00:04 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
+2104 | Delirious laughter #14 | 00:08 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
+2102 | Delirious laughter #12 | 00:04 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
+== cough man
+0488 | Man cough #1 | 00:07 | A man coughs. 
+2183 | Man cough #5 | 00:02 | A man cough. 
+1657 | Man cough #2 | 00:02 | A man coughs. 
+0207 | Cough average | 00:35 | Cough average of man (x14). 
+2184 | Man cough #6 | 00:02 | A man cough. 
+2189 | Man cough #11 | 00:02 | A man cough. 
+2187 | Man cough #9 | 00:01 | A man cough. 
+2181 | Man cough #3 | 00:01 | A man cough. 
+2188 | Man cough #10 | 00:02 | A man cough. 
+2185 | Man cough #7 | 00:02 | A man cough. 
+2182 | Man cough #4 | 00:02 | A man cough. 
+2186 | Man cough #8 | 00:01 | A man cough. 
+== groan man
+== hooray

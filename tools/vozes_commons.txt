@@ -1,0 +1,32 @@
+== British Army drill command
+ERRO Expecting value: line 1 column 1 (char 0)
+== drill sergeant command English
+ERRO Expecting value: line 1 column 1 (char 0)
+== present arms command
+ERRO Expecting value: line 1 column 1 (char 0)
+== fix bayonets
+ERRO Expecting value: line 1 column 1 (char 0)
+== make ready present fire
+ERRO Expecting value: line 1 column 1 (char 0)
+== Napoleonic reenactment musket drill
+ERRO Expecting value: line 1 column 1 (char 0)
+== redcoat reenactment
+ERRO Expecting value: line 1 column 1 (char 0)
+== huzzah
+ERRO Expecting value: line 1 column 1 (char 0)
+== three cheers hip hip
+ERRO Expecting value: line 1 column 1 (char 0)
+== soldiers shouting
+ERRO Expecting value: line 1 column 1 (char 0)
+== parade ground commands
+ERRO Expecting value: line 1 column 1 (char 0)
+== quick march halt command
+ERRO Expecting value: line 1 column 1 (char 0)
+== battle reenactment shouting
+ERRO Expecting value: line 1 column 1 (char 0)
+== military command voice English
+ERRO Expecting value: line 1 column 1 (char 0)
+== sergeant major shouting
+ERRO Expecting value: line 1 column 1 (char 0)
+== Waterloo reenactment
+ERRO Expecting value: line 1 column 1 (char 0)
