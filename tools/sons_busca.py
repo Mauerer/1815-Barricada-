@@ -17,13 +17,13 @@ open('tools/sons_busca.txt','w').write('\n'.join(out));print(len(out),'linhas')
 
 # ---- vozes: procura no Wikimedia Commons gravações de ordens e gritos em inglês (cada arquivo traz a sua licença)
 import json
-VQ=["British Army drill command","drill sergeant command English","present arms command","fix bayonets","make ready present fire","Napoleonic reenactment musket drill","redcoat reenactment","huzzah","three cheers hip hip","soldiers shouting","parade ground commands","quick march halt command","battle reenactment shouting","military command voice English","sergeant major shouting","Waterloo reenactment"]
+VQ=["British Army drill command","God Save the King","Rule Britannia","The British Grenadiers","fife and drum","bagpipes Scotland the Brave","Scottish accent","English accent speech","hip hip hooray","English shout","drill sergeant command English","present arms command","fix bayonets","make ready present fire","Napoleonic reenactment musket drill","redcoat reenactment","huzzah","three cheers hip hip","soldiers shouting","parade ground commands","quick march halt command","battle reenactment shouting","military command voice English","sergeant major shouting","Waterloo reenactment"]
 vo=[]
 for q in VQ:
     u="https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch="+urllib.parse.quote(q+" filetype:audio")+"&prop=imageinfo&iiprop=url|size|mime|extmetadata"
     vo.append("== "+q)
     try:
-        j=json.loads(get(u));
+        raw=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Barricada1815/0.1 (https://github.com/Mauerer/1815-Barricada-; projeto de jogo) python-urllib','Accept':'application/json'}),timeout=40).read().decode('utf-8','replace');j=json.loads(raw);
         for pg in (j.get("query",{}).get("pages",{}) or {}).values():
             ii=(pg.get("imageinfo") or [{}])[0];em=ii.get("extmetadata") or {};lic=(em.get("LicenseShortName") or {}).get("value","?");art=cl((em.get("Artist") or {}).get("value",""))[:40];ds=cl((em.get("ImageDescription") or {}).get("value",""))[:110]
             vo.append("%s | %s | %s KB | %s | %s | %s"%(pg.get("title","")[5:80],lic,(ii.get("size") or 0)//1024,art,ds,ii.get("url","")))
