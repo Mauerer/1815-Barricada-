@@ -192,6 +192,114 @@
    "som": "1633",
    "titulo": "Flag in the Wind #2",
    "bytes": 160595
+  },
+  {
+   "nome": "amb_vendaval",
+   "som": "1450",
+   "titulo": "Strong wind and trees #1",
+   "bytes": 400712
+  },
+  {
+   "nome": "amb_assobio",
+   "som": "0147",
+   "titulo": "Whistling of the Wind #1",
+   "bytes": 400967
+  },
+  {
+   "nome": "amb_coracao",
+   "som": "1929",
+   "titulo": "Heart Beat #4",
+   "bytes": 240634
+  },
+  {
+   "nome": "moscas",
+   "som": "0759",
+   "titulo": "Fly and Glass",
+   "bytes": 240595
+  },
+  {
+   "nome": "sussurro",
+   "som": "3255",
+   "titulo": "Whisper #1",
+   "bytes": 192629
+  },
+  {
+   "nome": "trovao1",
+   "som": "3115",
+   "titulo": "Thunder #4",
+   "bytes": 155811
+  },
+  {
+   "nome": "trovao2",
+   "som": "2718",
+   "titulo": "Thunder #1",
+   "bytes": 197062
+  },
+  {
+   "nome": "trovao3",
+   "som": "3114",
+   "titulo": "Thunder #3",
+   "bytes": 106178
+  },
+  {
+   "nome": "coruja",
+   "som": "0429",
+   "titulo": "Tawny Owls",
+   "bytes": 278526
+  },
+  {
+   "nome": "corvo1",
+   "som": "2764",
+   "titulo": "Crow #1",
+   "bytes": 3756
+  },
+  {
+   "nome": "corvo2",
+   "som": "2765",
+   "titulo": "Crow #2",
+   "bytes": 4279
+  },
+  {
+   "nome": "corvo3",
+   "som": "2766",
+   "titulo": "Crow #3",
+   "bytes": 5324
+  },
+  {
+   "nome": "ossos1",
+   "som": "1409",
+   "titulo": "Bones cracking #3",
+   "bytes": 8982
+  },
+  {
+   "nome": "ossos2",
+   "som": "1408",
+   "titulo": "Bones cracking #2",
+   "bytes": 8459
+  },
+  {
+   "nome": "lama",
+   "som": "0495",
+   "titulo": "Steps in the Mud",
+   "bytes": 89922
+  },
+  {
+   "nome": "rangido",
+   "som": "0539",
+   "titulo": "Creaking barn door",
+   "bytes": 120486
+  },
+  {
+   "nome": "canhao",
+   "som": "1023",
+   "titulo": "Explosion far Away #1",
+   "bytes": 46076
+  },
+  {
+   "nome": "dor",
+   "som": "2361",
+   "titulo": "Cry of Pain",
+   "bytes": 6630
   }
  ],
  "falhas": []
