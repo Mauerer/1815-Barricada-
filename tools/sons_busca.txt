@@ -1,43 +1,345 @@
-== campfire (45702 bytes)
- 3 Free Campfire Sound Effects — Download WAV & MP3 // Lazy-load FundingChoices : uniquement à la 1re interaction (ou fallback 6 s) (function() { var loaded = false; function loadFC() { if (loaded) return; loaded = true; var s = document.createElement('script'); s.src = 'https://fundingchoicesmessages.google.com/i/pub-0956937040179491?ers=1'; s.async = true; document.head.appendChild(s); (function() { function signalGooglefcPresent() { if (!window.frames['googlefcPresent']) { if (document.body) { var iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; 
-== página 0100
-/UPLOAD/mp3/0100.mp3?v=d
-/UPLOAD/mp3/0100.mp3?v=m
-/UPLOAD/ogg/0100.ogg?v=d
-/UPLOAD/ogg/0100.ogg?v=m
-== hrefs campfire
-/account/?mode=inscription
-/account/?mode=inscription&amp;from=favoris
-/css/style.css?v=655
-/donation.html
-/shop/
-https://bigsoundbank.com/search?q=campfire
-== trecho
-<main><div class="cadre">
-<h1>3 Free Campfire Sound Effects - Most Popular</h1><aside id='publicite-haut' role='complementary'><div class='publicite d'>
-    <ins class='adsbygoogle responsive_1'
-    style='display:block;'
-    data-ad-client='ca-pub-0956937040179491'
-    data-ad-slot='7782550006'
-    data-ad-format='horizontal'
-    data-full-width-responsive='true'
-    data-custom-channel='7878361766'>
-    </ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div><div class='publicite m'>
-    <ins class='adsbygoogle responsive_1'
-    style='display:block;'
-    data-ad-client='ca-pub-0956937040179491'
-    data-ad-slot='4384137146'
-    data-ad-format='horizontal'
-    data-full-width-responsive='true'
-    data-custom-channel='7878361766'>
-    </ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    </div></aside><div class='resultats'><div class='resultat_0'><h2 style='padding: 0; margin: 15px 0;'><a href='/big-branching-fire-1-s0987.html'>Big Branching Fire<span class="numero">&nbsp;#1</span></a><a href="/account/?mode=inscription&amp;from=favoris" class="favori-btn favori-btn-login" title="Log in to add to favorites" aria-label="Log in to add to favorites">
-  <svg class="coeur" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C11.2 3.6 9.6 2 7.4 2C4.4 2 2.2 4.6 2.2 8C2.2 13.5 8 18.5 11.2 22.6Q12 23.4 12.8 22.6C16 18.5 21.8 13.5 21.8 8C21.8 4.6 19.6 2 16.6 2C14.4 2 12.8 3.6 12 6.2Z"/></svg></a>
-</h2><div style='float:left; width:50px; padding:0px 10px 0px 0px;'><div class="lecteur lecteur-petit lecteur-sans-onde"><audio id="MyAudio0987" class="audio son0987" preload="none"><source src="/UPLOAD/mp3/0987.mp3" type="audio/mpeg"><source src="/UPLOAD/ogg/0987.ogg" type="audio/ogg"></audio><button type="button" class="lecteur-bouton" aria-label="Listen to this sound : Big Branching Fire #1"><svg class="lecteur-icone-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="lecteur-icone-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button></div></div><div>A big branching fire. <a href='/categories.html'>UCS Category</a>: <a href='/search?CatID=FIREBurn'>FIREBurn</a>. Length: 00:39.</div><div style='margin-top:5px; text-align:right;'> <a href='/big-branching-fire-1-s0987.html'>more & <span class='telecharger'>Downloads</span><span class='sr-only'> for Big Branching Fire #1</span></a></div></div></div><div class='resultats'><div class='resultat_0'><h2 style='padding: 0; margin: 15px 0;'><a href='/big-branching-fire-2-s0988.html'>Big branching fire<span class="numero">&nbsp;#2</span></a><a href="/account/?mode=inscription&amp;from=favoris" class="favori-btn favori-btn-login" title="Log in to add to favorites" aria-label="Log in to add to favorites">
-  <svg class="coeur" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C11.2 3.6 9.6 2 7.4 2C4.4 2 2.2 4.6 2.2 8C2.2 13.5 8 18.5 11.2 22.6Q12 23.4 12.8 22.6C16 18.5 21.8 13.5 21.8 8C21.8 4.6 19.6 2 16.6 2C14.4 2 12.8 3.6 12 6.2Z"/></svg></a>
-</h2><div style='float:left; width:50px; padding:0px 10px 0px 0px;'><div class="lecteur lecteur-petit lecteur-sans-onde"><audio id="MyAudio0988" class="audio son0988" preload="none"><source src="/UPLOAD/mp3/0988.mp3" type="audio/mpeg"><source src="/UPLOAD/ogg/0988.ogg" type="audio/ogg"></audio><button type="button" class="lecteur-bouton" aria-label="Listen to this sound : Big branching fire #2"><svg class="lecteur-icone-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="lecteur-icone-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button></div></div><div>A big branching fire. <a href='/categories.html'>UCS Category</a>: <a href='/search?CatID=FIREBurn'>FIREBurn</a>. Length: 01:17.</div><div style='margin-top:5px; text-align:right;'> <a href='/big-branching-fire-2-s0988.html'>more & <span class='telecharger'>Downloads</span><span class='sr-only'> for Big branching fire #2</span></a></div></div></div><div class='resultats'><div class='resultat_0'><h2 style='padding: 0; margin: 15px 0;'><a href='/big-branching-fire-3-s0989.html'>Big branching fire<span class="numero">&nbsp;#3</span></a><a href="/account/?mode=inscription&amp;from=favoris" class="favori-btn favori-btn-login" title="Log in to add to favorites" aria-label="Log in to add to favorites">
-  <svg class="coeur" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C11.2 3.6 9.6 2 7.4 2C4.4 2 2.2 4.6 2.2 8C2.2 13.5 8 18.5 11.2 22.6Q12 23.4 12.8 22.6C16 18.5 21.8 13.5 21.8 8C21.8 4.6 19.6 2 16.6 2C14.4 2 12.8 3.6 12 6.2Z"/></svg></a>
-</h2><div style='float:left; width:50px; padding:0px 10px 0px 0px;'><div class="lecteur lecteur-petit lecteur-sans-onde"><audio id="MyAudio0989" class="audio son0989" preload="no
+== campfire
+0987 | Big Branching Fire #1 | 00:39 | A big branching fire. 
+0988 | Big branching fire #2 | 01:17 | A big branching fire. 
+0989 | Big branching fire #3 | 02:09 | A big branching fire. 
+== fireplace
+2857 | Fireplace #5 | 00:46 | Fireplace. To learn how to make the sound effects of a fire https://www.libertivi.com/lela
+2855 | Fireplace #3 | 03:02 | Fireplace. To learn how to make the sound effects of a fire https://www.libertivi.com/lela
+2856 | Fireplace #4 | 01:20 | Fireplace. To learn how to make the sound effects of a fire https://www.libertivi.com/lela
+0031 | Fireplace #2 | 01:00 | Fireplace, hearth open. To learn how to make the sound effects of a fire https://www.liber
+3322 | Fire, Foley | 00:37 | Sound of fire that I created using a broom, a cloth, bubble wrap, and an umbrella. Easy to
+0030 | Fireplace #1 | 01:03 | Fireplace, hearth closed. To learn how to make the sound effects of a fire https://www.lib
+== countryside
+0999 | Birds Waking #3 | 04:06 | Campaign atmosphere at 6:30 am April 23, 2018 in France. 
+0097 | Countryside | 01:52 | Countryside ambience Wind in the trees, insects, birds. Some wind noise in mic. 
+1020 | Field cricket | 00:37 | Singing a field cricket. Present in France, the field cricket digs a hole in the sunny pla
+0546 | Cow Moos #1 | 00:15 | 5 mooing of a cow . It seemed to call goats with which I walked. Slight background noise. 
+1880 | Campaign at Night #4 | 05:00 | Country soundscape in the evening, in a meadow. Field crickets, rare frogs. Recorded on Ma
+1906 | Birds Waking #4 | 06:18 | Sound ambience of countryside at dawn, the moment when the birds begin to sing spring: we 
+1859 | Evening Birds | 03:57 | The last birds to sing. A few minutes before night in the countryside. Recorded on May 2, 
+1470 | Nocturnal Insects #4 | 02:32 | Nocturnal insects. Wind in a hedge. Harvesters and roads in the distance. At 1 am on July 
+2383 | Cow moos #3 | 00:03 | Mooing of a cow . It seemed to call goats with which I walked. 
+0222 | Birds Waking #1 | 02:55 | Awakening of the birds in the morning of 1 March (winter) at 7:30 in the country (France, 
+1347 | Village, City Center #2 | 03:36 | Town center of a small country village, Manou, in Perche, France. Half April. 
+0110 | Campaign at night #1 | 01:16 | Road in the distance, insects, no wind, bat passage from time to time. 
+0315 | Birds at Night | 02:07 | Bird songs recorded at 1 am. It is essentially the "Philomene Nightingale". Thanks to Luc 
+0935 | Birds waking #2 | 01:13 | Campaign atmosphere at 6:45 am April 6, 2016 in France. 
+== meadow
+== birds morning
+0999 | Birds Waking #3 | 04:06 | Campaign atmosphere at 6:30 am April 23, 2018 in France. 
+1906 | Birds Waking #4 | 06:18 | Sound ambience of countryside at dawn, the moment when the birds begin to sing spring: we 
+1859 | Evening Birds | 03:57 | The last birds to sing. A few minutes before night in the countryside. Recorded on May 2, 
+0222 | Birds Waking #1 | 02:55 | Awakening of the birds in the morning of 1 March (winter) at 7:30 in the country (France, 
+0935 | Birds waking #2 | 01:13 | Campaign atmosphere at 6:45 am April 6, 2016 in France. 
+0136 | Rambouillet forest | 02:33 | Atmosphere of the forest of Rambouillet to 7 hours. Bird songs, drive away, passing plane,
+== wind
+0595 | Wind | 01:30 | Wind noise, made with a technique Foley: https://www.libertivi.com/lelabodubruiteur_122 . 
+0097 | Countryside | 01:52 | Countryside ambience Wind in the trees, insects, birds. Some wind noise in mic. 
+0908 | Wind in Tall Grass | 01:26 | Sound of wind in the tall grass of a field. 
+0904 | Wind in the Trees | 03:39 | The microphones are directed to the sky, to the trees in the forest of Rambouiller (France
+1880 | Campaign at Night #4 | 05:00 | Country soundscape in the evening, in a meadow. Field crickets, rare frogs. Recorded on Ma
+0155 | Whistling of the Wind #2 | 00:44 | Whistling of the wind in the chimney off. Learn to imitate the sound of the wind: https://
+0659 | Wind in a Tree | 01:56 | Wind noise in a tree. Some birdsong. 
+0146 | Strong Wind #1 | 01:19 | Strong wind in a tree and a patch of jail. Noise needles of a pine tree, a bird cries, win
+0147 | Whistling of the Wind #1 | 01:46 | Slight hiss of the wind. Inside a house through a window is not closed. Wind outside. Lear
+0905 | Forest: On the Edge | 06:01 | Forest atmosphere recorded near woods. Birds, wind, noise, etc. 
+1714 | Wind from inside #1 | 01:53 | Storm Ciara is raging outside. I take the sound from inside a house. 
+1633 | Flag in the Wind #2 | 01:04 | Sound of a flag flying in the wind. Noise in the hands, with a fabric. 
+0907 | Wind in shrub | 03:01 | Sound of wind in a shrub in the countryside. 
+0154 | Strong wind #4 | 00:52 | Strong wind outside. Small crackling, tree leaves and shocks. Learn to imitate the sound o
+== crickets
+1020 | Field cricket | 00:37 | Singing a field cricket. Present in France, the field cricket digs a hole in the sunny pla
+1779 | Sun and Heat #1 | 00:45 | Omnipresent sun or overwhelming heat, this is a sound effect that is widely used in films.
+0425 | Nocturnal insect #2 | 00:15 | Song of a field cricket. Same insect as sound 426. Recorded very close, about 10 cm. The h
+3089 | Singing insect #1 | 00:28 | An insect, such as a cricket or locust, sings. 
+3187 | Insect song #4 | 00:26 | This is probably a large green grasshopper. Recorded at night, between 2 and 3 meters high
+0426 | Nocturnal insect #3 | 00:23 | Song of unidentified nocturnal insect. 
+1781 | Sun and heat #3 | 00:45 | Omnipresent sun or overwhelming heat, this is a sound effect that is widely used in films.
+1052 | Insect song #1 | 00:23 | Song of an insect. A locust or grasshopper. It must be identified and photographed. 
+1782 | Sun and heat #4 | 00:45 | Omnipresent sun or overwhelming heat, this is a sound effect that is widely used in films.
+1780 | Sun and heat #2 | 00:45 | Omnipresent sun or overwhelming heat, this is a sound effect that is widely used in films.
+== night countryside
+0110 | Campaign at night #1 | 01:16 | Road in the distance, insects, no wind, bat passage from time to time. 
+1469 | Campaign at night #3 | 02:31 | Nocturnal insects. Wind in a hedge. Harvesters and roads in the distance. At 1 am on July 
+0114 | Campaign at night #2 | 00:47 | Road in the distance, insects, no wind, bat passage from time to time. 
+== crow
+0956 | Crows #2 | 00:05 | Two crows give the reply. 
+3464 | Carrion Crow #4 | 00:08 | Calls of carrion crows. 
+3463 | Carrion Crow #3 | 00:03 | Calls of carrion crows. 
+0754 | Crows #1 | 00:33 | Cries of crows in a sub urban wood. Rumor of a road. 
+3462 | Carrion Crow #2 | 00:03 | Calls of carrion crows. 
+3461 | Carrion crow #1 | 00:01 | Calls of carrion crows. 
+3465 | Carrion Crow #5 | 00:05 | Calls of carrion crows. 
+2766 | Crow #3 | 00:01 | A single corvid calling out in the middle of the night. Probably a magpie or a jackdaw. 
+2764 | Crow #1 | 00:01 | A single corvid calling out in the middle of the night. Probably a magpie or a jackdaw. 
+2765 | Crow #2 | 00:01 | A single corvid calling out in the middle of the night. Probably a magpie or a jackdaw. 
+2767 | Crow #4 | 00:01 | A single corvid calling out in the middle of the night. Probably a magpie or a jackdaw. 
+== gunshot
+0437 | Shot Beretta M12 9mm | 00:04 | One shot from a Beretta M12 9mm. 
+0438 | Shot in .357 Magnum 9mm | 00:04 | A single shot of .357 Magnum. https://fr.wikipedia.org/wiki/.357_Magnum . 
+0397 | Shot of Winchester Magnum XTR | 00:04 | One shot of Winchester Magnum XTR model. 
+2854 | Rifle: Shot #2 | 00:02 | A shotgun shot, recorded during a clay pigeon shoot. Echo of the shot in the plain. 
+2853 | Rifle: Shot #1 | 00:02 | A shotgun shot, recorded during a clay pigeon shoot. Echo of the shot in the plain. 
+0532 | Shotgun: Shots | 00:06 | 5 shots, recorded during a skeet shooting. Echo of the shot in the plain. 
+1758 | Star Wars Blaster #2 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
+0528 | Paintball: Shots | 00:02 | Paintball shots, very slight impact sound on wood. 
+0614 | Star Wars Blaster #1 | 00:14 | Sound of Blaster shots in the Star Wars movie (x14). Learn how to make this sound effects:
+1759 | Star Wars Blaster #3 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
+0530 | Paintball: shots, impacts drums metal | 00:17 | Paintball shots and impact sound on metal drums. 
+0529 | Paintball: Shots, wood impacts | 00:12 | Shots of paintball and sound of impact on wood. 
+1760 | Star Wars Blaster #4 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
+0324 | Water gun #1 | 00:17 | 6 long shots water pistol. 
+== rifle shot
+0397 | Shot of Winchester Magnum XTR | 00:04 | One shot of Winchester Magnum XTR model. 
+2854 | Rifle: Shot #2 | 00:02 | A shotgun shot, recorded during a clay pigeon shoot. Echo of the shot in the plain. 
+2853 | Rifle: Shot #1 | 00:02 | A shotgun shot, recorded during a clay pigeon shoot. Echo of the shot in the plain. 
+0532 | Shotgun: Shots | 00:06 | 5 shots, recorded during a skeet shooting. Echo of the shot in the plain. 
+1758 | Star Wars Blaster #2 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
+0614 | Star Wars Blaster #1 | 00:14 | Sound of Blaster shots in the Star Wars movie (x14). Learn how to make this sound effects:
+1759 | Star Wars Blaster #3 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
+1760 | Star Wars Blaster #4 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
+1761 | Star Wars Blaster #5 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
+== musket
+== flintlock
+== pistol
+0437 | Shot Beretta M12 9mm | 00:04 | One shot from a Beretta M12 9mm. 
+0438 | Shot in .357 Magnum 9mm | 00:04 | A single shot of .357 Magnum. https://fr.wikipedia.org/wiki/.357_Magnum . 
+1987 | Pistol, Cocking #4 | 00:01 | Manual cocking of a semi-automatic pistol by retracting the breech. 
+1355 | Cartridge case 9 mm on concrete #1 | 00:01 | A 9mm bullet metal case that falls on a concrete floor. 
+1758 | Star Wars Blaster #2 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
+1988 | Gun, loading #1 | 00:01 | Loading of a semi-automatic pistol magazine. 
+1985 | Pistol, cocking #2 | 00:01 | Manual cocking of a semi-automatic pistol by retracting the breech. 
+1984 | Pistol, cocking #1 | 00:02 | Manual cocking of a semi-automatic pistol by retracting the breech. 
+1367 | Cartridge case 7.62mm on concrete #1 | 00:01 | A 7.62mm or 7.65mm bullet metal case that falls on a concrete floor. 
+1989 | Gun, loading #2 | 00:01 | Loading of a semi-automatic pistol magazine. 
+1986 | Pistol, cocking #3 | 00:01 | Manual cocking of a semi-automatic pistol by retracting the breech. 
+1356 | Cartridge case 9 mm on concrete #2 | 00:01 | A 9mm bullet metal case that falls on a concrete floor. 
+1357 | Cartridge case 9 mm on concrete #3 | 00:01 | A 9mm bullet metal case that falls on a concrete floor. 
+1362 | Cartridge case 5.56mm on concrete #2 | 00:01 | A 5.56mm bullet metal case that falls on a concrete floor. The ammunition of the FA-MAS. 
+== door
+3211 | Creaking Door #8 | 00:03 | Creaking of a door being closed. 
+1501 | Door Slamming #4 | 00:01 | Interior door slamming with a draft. 
+1703 | Apartment Door, Opening #2 | 00:05 | Opening of a Parisian apartment door. Grinding. 
+1526 | Car Door #4 | 00:04 | Opening and closing a Peugeot 107 door. Sound outside the car. 
+3205 | Creaking Door #2 | 00:04 | Creaking sound of a door being opened. 
+0320 | Knock on a Glass Door #2 | 00:02 | 5 knocks on the glass door. 
+1704 | Apartment Door, Closing #1 | 00:04 | Closing of a Parisian apartment door. Grinding. 
+0616 | Creaking metallic door | 01:23 | Much gnashing of metal door. 
+0303 | Grinding Metal Gate #1 | 00:02 | Sound of a metal door creaking (type gate). Learn how to make a squeaking sound effects me
+0015 | Door | 00:05 | Light door: knock (x5), knock knock knock (x1). 
+1320 | Open a Entrance Door with a Key | 00:06 | Unlock then open an entrance door with a key. 
+0103 | Door Slamming #1 | 00:05 | Door slamming. 
+1702 | Apartment Door, Opening #1 | 00:05 | Opening of a Parisian apartment door. Grinding. 
+3207 | Creaking Door #4 | 00:07 | Creaking of a door being closed. 
+== door slam
+1501 | Door Slamming #4 | 00:01 | Interior door slamming with a draft. 
+0103 | Door Slamming #1 | 00:05 | Door slamming. 
+1524 | Car door #3 | 00:03 | Opening and closing a Peugeot 107 door. Sound outside the car. 
+0223 | Door Slamming #2 | 00:04 | Door slamming. 
+1339 | Door Slamming #3 | 00:01 | Interior door slamming with a draft. 
+0655 | Car door | 00:22 | Slamming of a car door. Recording of sound inside the car. 
+== wood break
+1299 | Broken twigs #1 | 00:05 | Several twigs broken by hand. A record in the forest. 
+1301 | Steps on the Twigs | 00:16 | Ten steps on the twigs. A record in the forest. 
+1300 | Broken twigs #2 | 00:02 | Several twigs broken by hand. A record in the forest. 
+== knock
+0320 | Knock on a Glass Door #2 | 00:02 | 5 knocks on the glass door. 
+0015 | Door | 00:05 | Light door: knock (x5), knock knock knock (x1). 
+2460 | Punch #5 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+1044 | Ball Kicked | 00:12 | Five foot kicks in a soccer ball. 
+0597 | Slaps | 00:12 | Slapping noise. 
+0095 | Door Knock | 00:11 | Door Knock entry home (metal Vs metal). 
+1084 | Shot of shovel | 00:25 | Noise of a shovel that knocks on a hard object. A head for example :). 
+0374 | Knock on a light door | 00:07 | “Three, two, one,” then three knocks on a lightweight door using a door knocker. 
+2461 | Punch #6 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+0198 | Striking at a Glass Door | 00:11 | Someone knocking on a French door. Knock knock knock. 
+0319 | Knock on a Glass Door #1 | 00:02 | Five knocks on a glass door. 
+2468 | Punch #13 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+0806 | Punch #3 | 00:06 | 6 punches made with a technique of sound effects used in the film: https://www.libertivi.c
+2459 | Punch #4 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+== footsteps grass
+1843 | Running in the Tall Grass | 00:20 | A human is running in the tall grass. 
+1253 | Steps in the Grass, Slow | 00:24 | Many slow steps in the grass. Easy to loop. 
+0854 | Steps in the short grass | 00:31 | Several steps in the short grass. 
+1254 | Steps in the grass, quick | 00:27 | Many fast steps in the grass. Easy to loop. 
+1024 | Steps in the tall grass | 00:45 | Footsteps of boots in the tall grass. 
+0882 | Steps in the frozen grass | 00:29 | Several steps in the frozen grass. 
+1844 | Running in the tall grass | 00:19 | A human is walking in the tall grass. 
+0855 | Steps in the long grass | 00:26 | Several steps in the long grass. 
+== march
+1318 | Fast Steps on Concrete | 01:02 | Many quick steps of shoes on concrete. 
+0137 | Feet in Leaves #1 | 01:04 | Footsteps in dry leaves. 
+0165 | Man Footsteps on the Wooden Floor | 00:09 | Man footsteps on the wooden floor (x13). 
+0606 | Step, Shoe on Stone Staircase | 00:27 | Steps of shoes on a stone staircase. 
+0376 | Footsteps, Shoe on Parquet | 00:34 | 39 no shoes on old parquet but in very good condition. 
+3216 | Footsteps on Gravels #4 | 00:24 | A large number of steps on a mountain path. Recorded in first person. 
+1515 | Steps on a Wooden Floor #1 | 00:38 | Many steps, in shoes, on a wooden floor. A few rustling clothes. 
+3363 | Steps in the snow #3 | 00:31 | Several quick steps in the snow. Learn how to make the sound of footsteps in the snow: htt
+2728 | Outdoor Market #1 | 03:20 | Market place of Nogent-le-Rotrou in France. 
+0166 | Heels #1 | 00:06 | Footsteps in heels (x9). 
+0495 | Steps in the Mud | 00:10 | The sound of human footsteps in the very liquid mud. 
+0510 | Footsteps on gravels #1 | 00:10 | Several steps on gravel ground. 
+0518 | Floating Floor Squeaks | 00:18 | Squeaks from a floating wood floor. 
+1253 | Steps in the Grass, Slow | 00:24 | Many slow steps in the grass. Easy to loop. 
+== punch
+2460 | Punch #5 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+1084 | Shot of shovel | 00:25 | Noise of a shovel that knocks on a hard object. A head for example :). 
+2461 | Punch #6 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+0105 | Punch #1 | 00:03 | A punch followed by a "tiens". 
+0806 | Punch #3 | 00:06 | 6 punches made with a technique of sound effects used in the film: https://www.libertivi.c
+2459 | Punch #4 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+2468 | Punch #13 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+2463 | Punch #8 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+0444 | Punch #2 | 00:09 | 9 sounds of punches. 
+2464 | Punch #9 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+2462 | Punch #7 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+2465 | Punch #10 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+2466 | Punch #11 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+2467 | Punch #12 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+== stab
+== sword
+1796 | Whoosh #4 | 00:02 | Whoosh made with a long rope. 
+1795 | Whoosh #3 | 00:01 | Whoosh made with a long rope. 
+1801 | Whoosh #8 | 00:01 | Whoosh made with a metal tube. 
+0129 | Sword | 00:01 | Sound of a sword that slides over the blade of a sword or other metal object. Learn to mak
+0573 | Whoosh #2 | 00:13 | Whoosh of a sword or an arrow through the air. Learn how to make this sound effects: https
+1797 | Whoosh #5 | 00:01 | Whoosh made with a long wooden stick. 
+1800 | Whoosh #7 | 00:01 | Whoosh made with a metal tube. 
+0128 | Sword Through the Air | 00:01 | Sound of a sword that cuts through the air. Learn to make your own sound effects of swords
+1798 | Whoosh #10 | 00:01 | Whoosh made with a large bamboo stick. 
+1799 | Whoosh #6 | 00:01 | Whoosh made with a wooden sheet. 
+0572 | Whoosh #1 | 00:11 | Whoosh of a sword that cuts through the air. Learn how to make this sound effects: https:/
+1802 | Whoosh #9 | 00:01 | Whoosh made with a wooden sheet. 
+0127 | Sword That Cuts | 00:01 | Sound of a sword cutting something soft. Learn to make your own sound effects of swords ht
+2580 | Knife blade #7 | 00:02 | A knife blade vibrates when scraped. 
+== scream
+0477 | Wilhelm Scream | 00:02 | The “Wilhelm scream” is a stock sound effect that has become one of the most famous noises
+1662 | Howling of a Girl #1 | 00:03 | Howling of a girl of 4 years and a half. 
+0475 | Horrible Laugh #1 | 00:05 | Laugh of a man. 
+0233 | Crying Baby | 02:12 | Crying baby. 
+0237 | Shouts and Applauses of Teens #2 | 00:06 | Teens who shout "Yeah" and applauding. 
+0236 | Shouts and Applauses of Teens #1 | 00:05 | Teens who shout "Yeah" and applauding. 
+0936 | Long-Eared Owl #1 | 00:45 | Song of the Long-eared owl ( Asio otus ). To learn more, go to Wiki: https://en.wikipedia.
+3391 | Manifestation #14 | 02:50 | Demonstration in Paris. 
+1664 | Howling of a Boy #1 | 00:03 | Howling of a boy of 2 years and a half. 
+3617 | Sika deer rut call #1 | 00:13 | Rut call of a sika deer (Cervus nippon). Not to be confused with red deer: the sika call i
+1762 | Screaming Piha | 00:02 | The Screaming piha is the noisiest bird on the planet. He lives in the Amazon forests of S
+1148 | Kids Screaming #1 | 00:11 | My two childrens, Nina (4 years old) and Noé (2 years old), scream while playing to scare 
+3616 | Forest ambience, sika deer rut calls | 02:02 | Forest ambience during the rut, with calls of several sika deer (Cervus nippon) in the dis
+2093 | Delirious Laughter #3 | 00:04 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
+== groan
+== growl
+2112 | Zombie #7 | 00:03 | Horrible zombie growl. This sound has no effect. 
+0486 | Grunts | 00:13 | Low growls of an imaginary animal. Made by mouth, then abused on computer. 
+0682 | Barking of a Spitz | 00:02 | Growling and barking of a small dog. 
+2107 | Zombie #2 | 00:12 | Horrible zombie growls. This sound has no effect. 
+2106 | Zombie #1 | 00:19 | Horrible zombie growls. This sound has no effect. 
+1881 | Cat roar #1 | 00:02 | A cat that roars. 
+2108 | Zombie #3 | 00:13 | Horrible zombie growls. This sound has no effect. 
+3177 | Stomach gurgling #4 | 00:05 | A little gurgling of belly. 
+1060 | 2 small dogs bark and growl | 00:30 | Behind a fence, two small dogs bark and grunt at 1 meter from the microphone. 
+2110 | Zombie #5 | 00:04 | Horrible zombie growls. This sound has no effect. 
+2111 | Zombie #6 | 00:02 | Horrible zombie growl. This sound has no effect. 
+2109 | Zombie #4 | 00:05 | Horrible zombie growls. This sound has no effect. 
+1061 | 2 small dogs bark and growl #2 | 01:25 | Behind a fence, two small dogs bark and grunt at 5 meters from the microphone. Rumor of th
+0658 | Cat complaining | 00:55 | Rattle of a cat. Cat growls. 
+== monster
+2047 | Ghost #2 | 00:10 | Cry of a ghost. Hooouuuu!. 
+0490 | Laughter | 00:08 | Laughter of a man or an ogre for example. 3 times. 
+2112 | Zombie #7 | 00:03 | Horrible zombie growl. This sound has no effect. 
+0486 | Grunts | 00:13 | Low growls of an imaginary animal. Made by mouth, then abused on computer. 
+2107 | Zombie #2 | 00:12 | Horrible zombie growls. This sound has no effect. 
+2106 | Zombie #1 | 00:19 | Horrible zombie growls. This sound has no effect. 
+2054 | Ghost on the Flute #1 | 00:07 | Cry of a ghost made with a slide (or piston) flute. Hooouuuu!. 
+2108 | Zombie #3 | 00:13 | Horrible zombie growls. This sound has no effect. 
+2051 | Ghost #6 | 00:11 | Cry of a ghost. Hooouuuu!. 
+2110 | Zombie #5 | 00:04 | Horrible zombie growls. This sound has no effect. 
+2111 | Zombie #6 | 00:02 | Horrible zombie growl. This sound has no effect. 
+2109 | Zombie #4 | 00:05 | Horrible zombie growls. This sound has no effect. 
+2046 | Ghost #1 | 00:07 | Cry of a ghost. Hooouuuu!. 
+2055 | Ghost on the flute #2 | 00:08 | Cry of a ghost made with a slide (or piston) flute. Hooouuuu!. 
+== zombie
+0580 | Tombstone: Opening | 00:24 | Tombstone that opens by sliding. Learn to make this sound effects: https://www.libertivi.c
+2112 | Zombie #7 | 00:03 | Horrible zombie growl. This sound has no effect. 
+2107 | Zombie #2 | 00:12 | Horrible zombie growls. This sound has no effect. 
+2106 | Zombie #1 | 00:19 | Horrible zombie growls. This sound has no effect. 
+2108 | Zombie #3 | 00:13 | Horrible zombie growls. This sound has no effect. 
+2110 | Zombie #5 | 00:04 | Horrible zombie growls. This sound has no effect. 
+2111 | Zombie #6 | 00:02 | Horrible zombie growl. This sound has no effect. 
+2109 | Zombie #4 | 00:05 | Horrible zombie growls. This sound has no effect. 
+== drum
+2402 | Drum Roll 1 L | 00:05 | A snare drum roll. Made with HALion Sonic SE, on Cubase. 
+0433 | Battery Joke #1 | 00:05 | The drum fill for when somebody tells a joke in a stand-up comic or a show. 
+2338 | Bass Tom, #1 | 00:03 | Sound of a bass drum Tom. 
+2314 | Cymbale 16" #4 | 00:15 | Sound of a 40cm (16") cymbal, struck with a wooden drumstick. This is a Medium Thin Crash 
+1970 | Drumsticks #4 | 00:04 | Two + four shocks between two wooden drumsticks . Like before a piece of rock music. Tempo
+2406 | Drum roll 3 S | 00:03 | A snare drum roll. Made with HALion Sonic SE, on Cubase. 
+2310 | Snare drum #7 | 00:01 | Sound of snare drum struck with a wooden drumstick. 
+3384 | Batucada | 06:25 | Batucada during a manifestation in Paris. 
+1489 | Drumsticks #2 | 00:02 | Four shocks between two wooden drumsticks. Like before a piece of rock music. Tempo of 120
+2410 | Battery joke #3 | 00:04 | The drum fill for when somebody tells a joke in a stand-up comic or a show. 
+2333 | Medium tom, #1 | 00:05 | Sound of a medium drum Tom. 
+2304 | Snare drum #1 | 00:01 | Sound of snare drum struck with a wooden drumstick. 
+2313 | Cymbale 16" #3 | 00:23 | Sound of a 40cm (16") cymbal, struck with a wooden drumstick. This is a Medium Thin Crash 
+0561 | Djembe: hand on the edge | 00:15 | Hand hitting the edge of a djembe. x11. 
+== church bell
+0135 | Church Bell | 00:18 | Church bell. Some birdsong very low. 6 hours. 
+3446 | Bell 1 O'clock | 00:08 | The bell tower of the church of La Loupe (Eure et Loir, France) tells the time: It is 1 o'
+0830 | 1 church bell | 01:28 | One church bell ringing. 
+3445 | Bell 5 O'clock | 00:13 | The bell tower of the church of La Loupe (Eure et Loir, France) tells the time: It is 5 o'
+0829 | 4 church bells | 00:52 | Four church bells ringing at the same time. 
+0994 | Church Bells 10 Hours | 00:44 | 10 hours by the bells of the church of Illiers Combray (France). Slight rumor. 
+0107 | Church Square | 00:10 | A church bell and ambient noise. 
+== eating
+1193 | Cutlery, Manipulations on Plate | 01:02 | A fork and a knife handled several times on a plate. 
+0407 | Eat a Rusk | 00:14 | Sound of someone eating a rusk (3 times). The person crunches once then chews several time
+1114 | Apple crunched #2 | 00:08 | I eat a green apple in front of the microphone, indoors. 
+0352 | Mouth Noises #1 | 00:05 | Mouth sounds. 
+0185 | Rat nibbling | 00:35 | A rat nibbling a cereal. This is the recording of a real pet rat and not a sound effect. 
+1432 | Eating potato chips #2 | 00:18 | Several chips eaten a little open mouth. 
+1594 | Raw carrot crunched #1 | 00:13 | A raw carrot, crunched and chewed. 
+0354 | Mouth noises #3 | 00:05 | Mouth sounds. 
+0986 | Horse eating grass #1 | 00:54 | A horse pulls out and chews grass. This is Thorgal. 
+0720 | Mouth open | 00:52 | A man who eats with his mouth open. 
+1113 | Apple crunched #1 | 00:14 | I eat a green apple in front of the microphone, indoors. 
+0497 | Horse chewing hay | 00:10 | A horse that chews hay in his box. Light background noise of hay he pushes with his nose. 
+1430 | Eating potato chips #1 | 00:46 | Several chips taken in a package and eaten closed mouth. 
+0990 | Horse eating grass #2 | 00:22 | A horse pulls out and chews grass. This is Thorgal. 
+== bite
+== body fall
+2452 | Body Fall #1 | 00:02 | A man falling on a tiled floor, indoors. Thanks to Kellian F. and Yoann B. 
+2453 | Body Fall #2 | 00:02 | A human falling on a tiled floor, indoors. Thanks to Kellian F. and Yoann B. 
+2454 | Body fall #3 | 00:02 | A human falling on a tiled floor, indoors. Thanks to Kellian F. and Yoann B. 
+2456 | Body fall #5 | 00:03 | A human falling on a tiled floor, indoors. Thanks to Kellian F. and Yoann B. 
+2455 | Body fall #4 | 00:02 | A human falling on a tiled floor, indoors. Thanks to Kellian F. and Yoann B. 
+== impact
+1084 | Shot of shovel | 00:25 | Noise of a shovel that knocks on a hard object. A head for example :). 
+2436 | Wood vibrations | 00:14 | A large wooden door vibrates from large ventilation. 
+0964 | Impact wrench #1 | 00:10 | Several impact wrench noises. 
+3607 | Lord of the Rings pinball flipper without glass, 6 hits | 00:06 | Five to six flipper hits from a “Lord of the Rings” pinball machine (Stern, 2003), recorde
+0965 | Impact wrench #2 | 00:14 | Several impact wrench noises. 
+3614 | Theater of Magic pinball, without glass, gameplay sounds #1 | 00:23 | Sounds of a “Theater of Magic” pinball machine (Bally, 1995), recorded close up with the g
+3611 | Theater of Magic pinball, gameplay sounds #1 | 00:28 | Sounds of a “Theater of Magic” pinball machine (Bally, 1995), recorded close up with the g
+3609 | Lord of the Rings pinball without glass, gameplay sounds #1 | 00:51 | Sounds of a “Lord of the Rings” pinball machine (Stern, 2003), recorded close up with the 
+3612 | Theater of Magic pinball, gameplay sounds #2 | 00:15 | Sounds of a “Theater of Magic” pinball machine (Bally, 1995), recorded close up with the g
+3605 | Lord of the Rings pinball, gameplay sounds #2 | 00:34 | Sounds of a “Lord of the Rings” pinball machine (Stern, 2003), recorded close up with the 
+3604 | Lord of the Rings pinball, gameplay sounds #1 | 00:55 | Sounds of a “Lord of the Rings” pinball machine (Stern, 2003), recorded close up with the 
+3606 | Lord of the Rings pinball, gameplay sounds #3 | 01:48 | Sounds of a “Lord of the Rings” pinball machine (Stern, 2003), recorded close up with the 
+3608 | Lord of the Rings pinball, gameplay sounds #4 | 01:00 | Sounds of a “Lord of the Rings” pinball machine (Stern, 2003), recorded close up with the 
+3613 | Theater of Magic pinball, gameplay sounds #3 | 03:57 | Sounds of a “Theater of Magic” pinball machine (Bally, 1995), recorded close up with the g
+== axe
+== snare
+2402 | Drum Roll 1 L | 00:05 | A snare drum roll. Made with HALion Sonic SE, on Cubase. 
+0433 | Battery Joke #1 | 00:05 | The drum fill for when somebody tells a joke in a stand-up comic or a show. 
+2406 | Drum roll 3 S | 00:03 | A snare drum roll. Made with HALion Sonic SE, on Cubase. 
+2310 | Snare drum #7 | 00:01 | Sound of snare drum struck with a wooden drumstick. 
+2410 | Battery joke #3 | 00:04 | The drum fill for when somebody tells a joke in a stand-up comic or a show. 
+2304 | Snare drum #1 | 00:01 | Sound of snare drum struck with a wooden drumstick. 
+2400 | Drum roll 1 S | 00:03 | A snare drum roll. Made with HALion Sonic SE, on Cubase. 
+2412 | Battery joke #5 | 00:04 | The drum fill for when somebody tells a joke in a stand-up comic or a show. 
+1234 | Trap | 00:03 | Guillotine door of an animal trap that closes. 
+2309 | Snare drum #6 | 00:01 | Sound of snare drum struck with a wooden drumstick. 
+2408 | Drum roll 3 L | 00:05 | A snare drum roll. Made with HALion Sonic SE, on Cubase. 
+2307 | Snare drum #4 | 00:01 | Sound of snare drum struck with a wooden drumstick. 
+2413 | Battery joke #6 | 00:04 | The drum fill for when somebody tells a joke in a stand-up comic or a show. 
+2411 | Battery joke #4 | 00:04 | The drum fill for when somebody tells a joke in a stand-up comic or a show. 
