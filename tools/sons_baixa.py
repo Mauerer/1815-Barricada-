@@ -8,7 +8,11 @@ S=[("amb_dia","0097",8,56,"amb","Countryside"),("amb_vento","0908",5,40,"amb","W
  ("corte","0127",0,1,"sfx","Sword That Cuts"),("zunido","0128",0,1,"sfx","Sword Through the Air"),("soco1","2460",0,1,"sfx","Punch #5"),("soco2","2461",0,1,"sfx","Punch #6"),("soco3","2468",0,1,"sfx","Punch #13"),
  ("zumbi1","2111",0,2.5,"sfx","Zombie #6"),("zumbi2","2112",0,3,"sfx","Zombie #7"),("zumbi3","2110",0,4,"sfx","Zombie #5"),("zumbi4","2109",0,5,"sfx","Zombie #4"),("zumbi5","2107",0,6,"sfx","Zombie #2"),
  ("porta","0103",0,2.5,"sfx","Door Slamming #1"),("ranger","3205",0,3.5,"sfx","Creaking Door #2"),("madeira","1299",0,3,"sfx","Broken twigs #1"),("queda","2452",0,2,"sfx","Body Fall #1"),
- ("caixa1","2304",0,1,"sfx","Snare drum #1"),("caixa2","2307",0,1,"sfx","Snare drum #4"),("rufo","2400",0,3,"sfx","Drum roll 1 S"),("grito","0477",0,2,"sfx","Wilhelm Scream"),("saque","1988",0,1.2,"sfx","Gun, loading #1"),("bandeira","1633",2,20,"amb","Flag in the Wind #2")]
+ ("caixa1","2304",0,1,"sfx","Snare drum #1"),("caixa2","2307",0,1,"sfx","Snare drum #4"),("rufo","2400",0,3,"sfx","Drum roll 1 S"),("grito","0477",0,2,"sfx","Wilhelm Scream"),("saque","1988",0,1.2,"sfx","Gun, loading #1"),("bandeira","1633",2,20,"amb","Flag in the Wind #2"),
+ # v54: ambiente mais sombrio — vendaval, assobio do vento, trovoada ao longe, moscas, coruja, corvos soltos, ossos, lama, rangidos, canhão distante
+ ("amb_vendaval","1450",10,50,"amb","Strong wind and trees #1"),("amb_assobio","0147",8,50,"amb","Whistling of the Wind #1"),("amb_coracao","1929",2,30,"amb","Heart Beat #4"),("moscas","0759",2,30,"amb","Fly and Glass"),("sussurro","3255",2,24,"amb","Whisper #1"),
+ ("trovao1","3115",0,16,"sfx","Thunder #4"),("trovao2","2718",0,20,"sfx","Thunder #1"),("trovao3","3114",0,11,"sfx","Thunder #3"),("coruja","0429",0,28,"sfx","Tawny Owls"),("corvo1","2764",0,1.5,"sfx","Crow #1"),("corvo2","2765",0,1.5,"sfx","Crow #2"),("corvo3","2766",0,1.5,"sfx","Crow #3"),
+ ("ossos1","1409",0,1.2,"sfx","Bones cracking #3"),("ossos2","1408",0,1.2,"sfx","Bones cracking #2"),("lama","0495",0,9,"sfx","Steps in the Mud"),("rangido","0539",0,12,"sfx","Creaking barn door"),("canhao","1023",0,5,"sfx","Explosion far Away #1"),("dor","2361",0,1.2,"sfx","Cry of Pain")]
 os.makedirs('game/sons',exist_ok=True);os.makedirs('/tmp/sons',exist_ok=True);cred=[];falhas=[]
 for nome,i,ini,dur,tipo,tit in S:
     src='/tmp/sons/%s.mp3'%i
