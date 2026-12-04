@@ -104,8 +104,8 @@ function kStart(){if(!kMap){kMap=Cenario.mapaCampanha();kWorld=grp(kScene);kGrou
   kMap.hordes.forEach(function(h){CampSim.horde(kS,h[0],h[1],h[2],h[3],K_ZT.length,h[4])});kMap.feasts.forEach(function(f){CampSim.feast(kS,f[0],f[1],f[2],f[3],K_ZT.length,[0])});
   kDeadN=0;kDead.n=0;kDead.g.instanceCount=0;kDeadAz=99;kTx=kMap.start[0];kTz=kMap.start[1]-6;kAz=kAzT=0;kHalf=kHalfT=15;kSlow=false;kPause=false;kArm=null;kReady=true;kUi()}
 function kUi(){if(!kS)return;const S=kS,man=S.man;press(document.getElementById('kform'),document.querySelector('#kform button[data-f="'+S.form+'"]'));document.querySelectorAll('#ksel button').forEach(function(b){b.setAttribute('aria-pressed',(man<0&&+b.dataset.s===S.sel)?'true':'false')});
-  document.getElementById('k-fogo').setAttribute('aria-pressed',S.fire);document.getElementById('k-correr').setAttribute('aria-pressed',S.run);document.getElementById('k-lento').setAttribute('aria-pressed',kSlow);const p=document.getElementById('k-pausa');p.setAttribute('aria-pressed',kPause);p.textContent=kPause?'Continuar':'Pausar';
-  const km=document.getElementById('kman');km.hidden=man<0;if(man>=0){const K=S.kind[man],pio=K===CampSim.K.PIO;document.getElementById('kman-t').textContent=CampSim.NAMES[K];document.getElementById('k-barr').hidden=!pio;document.getElementById('k-trin').hidden=!pio;
+  document.getElementById('k-fogo').setAttribute('aria-pressed',S.fire);document.getElementById('k-correr').setAttribute('aria-pressed',S.run);document.getElementById('k-lento').setAttribute('aria-pressed',kSlow);const p=document.getElementById('k-pausa');p.setAttribute('aria-pressed',kPause);kLabel(p,kPause?'Continuar':'Pausar');
+  const km=document.getElementById('kman');km.hidden=man<0;if(man>=0){const K=S.kind[man],pio=K===CampSim.K.PIO;document.getElementById('kman-t').textContent=CampSim.NAMES[K]+' · vida '+Math.max(0,S.shp[man])+'/'+CampSim.CLS[K].hp;document.getElementById('k-barr').hidden=!pio;document.getElementById('k-trin').hidden=!pio;
     document.getElementById('k-barr').setAttribute('aria-pressed',kArm==='barricada');document.getElementById('k-trin').setAttribute('aria-pressed',kArm==='trincheira')}
   document.querySelectorAll('#kesp button').forEach(function(b){b.setAttribute('aria-pressed',(man>=0&&S.kind[man]===+b.dataset.k)?'true':'false')})}
 // o ponto do plano de altura h (o chão, se não vier) debaixo de um ponto da tela
@@ -120,6 +120,7 @@ function kPointer(kind,e){if(!kS)return;if(kind==='down'){kDrag={x:e.clientX,y:e
     if(kArm&&S.man>=0){const zi=S.nearestZ(p[0],p[1],45,0,9),f=zi>=0?Math.atan2(S.zx[zi]-p[0],S.zz[zi]-p[1]):S.gf;S.build(S.man,p[0],p[1],f,kArm==='barricada'?0:1);kArm=null;kMarkAt(p[0],p[1]);kUi()}
     else{const q=kRay(e.clientX,e.clientY,.9),i=S.pick(q[0],q[1],Math.max(.55,kHalf*.05)),hi=i<0?S.houseAt(p[0],p[1]):-1;if(i>=0){S.man=i;kArm=null;kUi()}
       else if(hi>=0&&!S.H[hi].looted){const n=S.search(hi);kToast(n?'Revistar a casa: '+n+(n>1?' homens':' homem'):'Ninguém livre para revistar a casa');kMarkAt(S.H[hi].x,S.H[hi].z)}else if(hi>=0){kToast('Casa já revistada')}else{S.order(p[0],p[1]);kMarkAt(p[0],p[1])}}}kDrag=null}
+const K_HV={};function kHudSet(id,v,box){if(K_HV[id]===v)return;K_HV[id]=v;document.getElementById(id).textContent=v;if(box)document.getElementById(box).hidden=!v}
 function kToast(t){phaseEl.textContent=t;phaseEl.hidden=false;kToastT=3.2}
 // uma obra pronta: a peça entra no cenário
 function kWork(x,z,f,t){const g=Cenario.Geo();g.at(x,0,z,f,function(){if(t===0)Cenario.barricadaP(g,Math.round(x*7+z*3));else Cenario.trincheira(g,Math.round(x*5+z*7))});const o=g.out();cenMesh(kWorks,o.P,o.C,CEN_MAT,false)}
@@ -158,13 +159,33 @@ function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
   if(kGoal)kGoal.rotation.y=Math.sin(performance.now()*.002)*.2;kFx.step(dt);if(man!==hadMan||(man>=0&&S.ss[man]>=ST.S_DOWN)){if(man>=0&&S.ss[man]>=ST.S_DOWN)S.man=-1;kUi()}
   // onde a companhia está (o lugar do mapa mais perto do capitão)
   let lug='';if(S.cap>=0){let bd=45*45;kMap.lugares.forEach(function(q){const dx=q[1]-S.sx[S.cap],dz=q[2]-S.sz[S.cap],d2=dx*dx+dz*dz;if(d2<bd){bd=d2;lug=q[0]+' · '}})}
+  kHudSet('kh-place',S.won?'Vitória: Hougoumont':S.over?'A companhia caiu':lug.replace(' · ',''));kHudSet('kh-men',S.alive+'/'+S.nS);kHudSet('kh-wound',S.down,'kh-c-wound');kHudSet('kh-ammo',S.ammo);kHudSet('kh-food',S.food,'kh-c-food');kHudSet('kh-z',S.zAlive);kHudSet('kh-fps',kFps+' qps');
   hud.textContent=(S.won?'Vitória: a companhia chegou a Hougoumont. ':S.over?'A companhia caiu. ':'')+lug+'Homens '+S.alive+'/'+S.nS+(S.down?' · Feridos '+S.down:'')+' · Cartuchos '+S.ammo+(S.food?' · Rações '+S.food:'')+' · Infectados '+S.zAlive+' · '+kFps+' qps'}
+// ---------- ícones (traço de gravura) e os rótulos dos botões
+const K_SV=function(d,f){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'},K_DOT=function(P){return P.map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="1.5" fill="currentColor" stroke="none"/>'}).join('')};
+const K_IC={linha:K_DOT([[4,9],[8,9],[12,9],[16,9],[20,9],[4,15],[8,15],[12,15],[16,15],[20,15]]),coluna:K_DOT([[9,4],[15,4],[9,9],[15,9],[9,14],[15,14],[9,19],[15,19]]),quadrado:K_DOT([[5,5],[10,5],[14,5],[19,5],[5,10],[19,10],[5,14],[19,14],[5,19],[10,19],[14,19],[19,19]]),
+  cia:K_DOT([[5,7],[9,7],[13,7],[17,7],[5,12],[9,12],[13,12],[17,12]])+'<path d="M11 17v4M9 21h4M11 17l5 1.5-5 1.5" />',
+  fogo:'<path d="M3 20L15 8M5 20l-2-2M14 9l2-2"/><path d="M18 7l3-3M19 10l3 .5M16 5l.5-3"/>',correr:'<path d="M5 6l6 6-6 6M12 6l6 6-6 6"/>',ve:'<path d="M9 5L5 9l4 4M5 9h8a6 6 0 016 6v4"/>',vd:'<path d="M15 5l4 4-4 4M19 9h-8a6 6 0 00-6 6v4"/>',
+  reunir:'<path d="M4 4l5 5M9 5v4H5M20 4l-5 5M15 5v4h4M4 20l5-5M9 19v-4H5M20 20l-5-5M15 19v-4h4"/>',lento:'<path d="M7 4h10M7 20h10M8 4c0 5 8 6 8 16M16 4c0 5-8 6-8 16"/>',pausa:'<path d="M9 5v14M15 5v14" stroke-width="2.6"/>',
+  ce:'<path d="M5 12a7 7 0 102.5-5.4M7 3v4h4"/>',cd:'<path d="M19 12a7 7 0 11-2.5-5.4M17 3v4h-4"/>',cap:'<path d="M2.5 15c3-8 16-8 19 0-3 2.2-16 2.2-19 0z"/><circle cx="12" cy="11.5" r="1.3" fill="currentColor"/>',novo:'<path d="M5 12a7 7 0 107-7H8M10 2L7 5l3 3"/>',menu:'<path d="M5 7h14M5 12h14M5 17h14"/>',
+  k1:'<path d="M2.5 15c3-8 16-8 19 0-3 2.2-16 2.2-19 0z"/><circle cx="12" cy="11.5" r="1.3" fill="currentColor"/>',k3:'<path d="M6 21L15 7"/><path d="M13 4c3-.5 6 2 6.5 6l-4 .5-3.5-3z" fill="currentColor"/>',k5:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8" stroke-width="2.4"/>',
+  k4:'<path d="M6 10v6.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V10"/><ellipse cx="12" cy="10" rx="6" ry="2.4"/><path d="M8 3l3 5M16 3l-3 5"/>',k2:'<path d="M6 7l6 4 6-4M6 12l6 4 6-4M6 17l6 4 6-4"/>',k6:'<path d="M6 21V4M6 5c4-2 6 2 12 0v8c-6 2-8-2-12 0"/>',
+  ver:'<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.4"/>',fila:'<path d="M3 12h10M9 8l4 4-4 4"/><path d="M18 5v14" stroke-width="2.4"/>',barricada:'<path d="M3 19h18M4 19L8 7M9 19l4-12M14 19l4-12M3 13h18"/>',trincheira:'<path d="M2 9h5l2 9h6l2-9h5"/><path d="M10 14l1-3M14 14l-1-3"/>',
+  cheia:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',ordens:'<path d="M5 7h14M5 12h14M5 17h14"/>',
+  men:'<path d="M8 17V8.6c0-1 1.8-1.8 4-1.8s4 .8 4 1.8V17z"/><path d="M6.5 17h11.5l2 2H6.5z" fill="currentColor"/><path d="M12 6.6V3"/>',wound:'<path d="M12 5v14M5 12h14" stroke-width="3.2"/>',ammo:'<path d="M6 18l8-8a2.3 2.3 0 013.2 3.2l-8 8z"/><circle cx="18.2" cy="5.8" r="2" fill="currentColor"/>',
+  food:'<path d="M3.5 15c0-4.2 3.8-6.5 8.5-6.5s8.500 2.3 8.500 6.500v2h-17z"/><path d="M9 9.500l1 3M13 9l1 3"/>',z:'<path d="M6 11a6 6 0 1112 0v3.200l-2 1v2.800H8v-2.800l-2-1z"/><circle cx="9.600" cy="11.500" r="1.300" fill="currentColor"/><circle cx="14.400" cy="11.500" r="1.300" fill="currentColor"/><path d="M11 18v-1.500M13 18v-1.500"/>'};
+const K_ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+function kLabel(b,t){const l=b.querySelector('.lb');if(l)l.textContent=t;else b.textContent=t}
+function kDeco(b,key){const t=b.textContent;b.setAttribute('aria-label',b.getAttribute('aria-label')||t);b.innerHTML=(K_IC[key]?K_SV(K_IC[key]):'')+'<span class="lb">'+t+'</span>'}
 // ---------- botões
+(function(){document.querySelectorAll('#kform button').forEach(function(b){kDeco(b,b.dataset.f)});document.querySelectorAll('#kord button,#ktempo button,#kman button').forEach(function(b){kDeco(b,b.dataset.o)});document.querySelectorAll('#kesp button').forEach(function(b){kDeco(b,'k'+b.dataset.k)});
+  kDeco(document.querySelector('#ksel button[data-s="-1"]'),'cia');kDeco(document.getElementById('k-full'),'cheia');kDeco(document.getElementById('k-menu'),'ordens');
+  ['men','wound','ammo','food','z'].forEach(function(k){document.getElementById('kh-c-'+k).insertAdjacentHTML('afterbegin',K_SV(K_IC[k]))})})();
 (function(){const fs=document.getElementById('kfs'),bf=document.getElementById('k-full'),bm=document.getElementById('k-menu'),bar=document.getElementById('bar-campanha');
   ['pointerdown','pointerup','pointermove'].forEach(function(n){fs.addEventListener(n,function(e){e.stopPropagation()})});
-  bf.addEventListener('click',function(){const on=document.body.classList.toggle('kfull');bf.setAttribute('aria-pressed',on);bf.textContent=on?'Sair':'Tela cheia';bm.hidden=!on;bar.classList.remove('min');resize()});
+  bf.addEventListener('click',function(){const on=document.body.classList.toggle('kfull');bf.setAttribute('aria-pressed',on);kLabel(bf,on?'Sair':'Tela cheia');bm.hidden=!on;bar.classList.remove('min');resize()});
   bm.addEventListener('click',function(){bar.classList.toggle('min')})})();
-(function(){const sel=document.getElementById('ksel');for(let s=0;s<K_NSEC;s++){const b=document.createElement('button');b.dataset.s=s;b.textContent=(s+1);b.setAttribute('aria-pressed','false');sel.appendChild(b)}
+(function(){const sel=document.getElementById('ksel');for(let s=0;s<K_NSEC;s++){const b=document.createElement('button');b.dataset.s=s;b.textContent=K_ROM[s];b.setAttribute('aria-label','Seção '+(s+1));b.setAttribute('aria-pressed','false');sel.appendChild(b)}
   sel.addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS)return;kS.sel=+b.dataset.s;kS.man=-1;kArm=null;kUi()});
   document.getElementById('kform').addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS)return;kS.setForm(b.dataset.f);kUi()});
   document.getElementById('kord').addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS)return;const o=b.dataset.o;

@@ -3,7 +3,7 @@ name: Gerar APK
 on:
   push:
     branches: [main]
-    paths: ['game/**', 'vendor/**', 'capacitor.config.json', 'package.json', '.github/workflows/apk.yml']
+    paths: ['game/**', 'vendor/**', 'tools/**', 'capacitor.config.json', 'package.json', '.github/workflows/apk.yml']
   workflow_dispatch:
 
 permissions:
@@ -36,6 +36,9 @@ jobs:
           sed -i '1i <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>' www/index.html
           head -c 300 www/index.html
           grep -c 'three.min.js' www/index.html
+
+      - name: Fontes dentro do aplicativo (se falhar, o jogo usa as do aparelho)
+        run: python3 tools/fontes.py || echo "sem fontes embutidas"
 
       - name: Criar projeto Android
         run: |
