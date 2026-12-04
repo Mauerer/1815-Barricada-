@@ -750,6 +750,17 @@ function miudezas(g,area,n,seed,avoid){const R=rng(seed||5),FL=[HEX(0xb8322a),HE
     if(R()<.78){const hgt=.18+R()*.2,c=K(FL[Math.floor(R()*5)],GK*(1.2+R()*.25)),a=R()*3,s=.045+R()*.02,dx=Math.cos(a)*s,dz=Math.sin(a)*s;g.tri([x,0,z],[x+.012,0,z],[x+dx*.2,hgt,z+dz*.2],K(HEX(0x4d5934),GK*1.4));
       g.quad([x-dx,hgt,z-dz],[x-dz,hgt+.012,z+dx],[x+dx,hgt,z+dz],[x+dz,hgt+.012,z-dx],c)}
     else{const r=.05+R()*.09;box(g,[x,r*.4,z],[r,r*.5,r*(.7+R()*.5)],K(PEDRA[Math.floor(R()*3)],.85+R()*.25),R()*3)}}}
+// sombras do sol no chão pintado: projeta cada triângulo das peças (o que estiver acima de meio metro) no plano do chão, na
+// direção contrária à do sol, preenche uma máscara, amacia-a e escurece a pintura. L = direção para o sol
+function sombraChao(D,N,EXT,pecas,L,forca){const S=2*EXT/N,M=new Uint8Array(N*N),kx=-L[0]/L[1],kz=-L[2]/L[1];
+  for(const pc of pecas){const P=pc.P;for(let i=0;i<P.length;i+=9){const y0=P[i+1],y1=P[i+4],y2=P[i+7];if(Math.max(y0,y1,y2)<.55)continue;
+      const ax=(P[i]+kx*y0+EXT)/S,az=(P[i+2]+kz*y0+EXT)/S,bx=(P[i+3]+kx*y1+EXT)/S,bz=(P[i+5]+kz*y1+EXT)/S,cx=(P[i+6]+kx*y2+EXT)/S,cz=(P[i+8]+kz*y2+EXT)/S;
+      const x0=Math.max(0,Math.floor(Math.min(ax,bx,cx))),x1=Math.min(N-1,Math.ceil(Math.max(ax,bx,cx))),z0=Math.max(0,Math.floor(Math.min(az,bz,cz))),z1=Math.min(N-1,Math.ceil(Math.max(az,bz,cz)));if(x1<x0||z1<z0||(x1-x0)*(z1-z0)>90000)continue;
+      const ar=(bx-ax)*(cz-az)-(cx-ax)*(bz-az);if(Math.abs(ar)<1e-6)continue;const sg=ar>0?1:-1;
+      for(let z=z0;z<=z1;z++){const pz=z+.5;for(let x=x0;x<=x1;x++){const px=x+.5;if(((bx-ax)*(pz-az)-(px-ax)*(bz-az))*sg<-.35||((cx-bx)*(pz-bz)-(px-bx)*(cz-bz))*sg<-.35||((ax-cx)*(pz-cz)-(px-cx)*(az-cz))*sg<-.35)continue;M[z*N+x]=255}}}}
+  // amacia (média de 3 x 3) e aplica
+  const B=new Uint8Array(N*N);for(let z=1;z<N-1;z++)for(let x=1;x<N-1;x++){const o=z*N+x;B[o]=(M[o-N-1]+M[o-N]+M[o-N+1]+M[o-1]+M[o]*2+M[o+1]+M[o+N-1]+M[o+N]+M[o+N+1])/10}
+  const f=forca||.4;for(let o=0;o<N*N;o++){const m=B[o];if(!m)continue;const k=1-f*m/255,q=o*4;D[q]=D[q]*k*.97;D[q+1]=D[q+1]*k;D[q+2]=D[q+2]*(k*.94+.06)}}
 // ---------- o mapa da campanha: 300 m de campo do Brabante, do acampamento do batalhão (sul) ao portão de Hougoumont (norte).
 // O chão é uma textura pintada (pintaChao); as peças vão em pedaços de 50 m (a placa só desenha os que estão à vista).
 // Nada fica em cima da estrada: cada construção é posta ao lado dela, de frente para ela, e conferida (as falhas vêm em 'erros').
@@ -881,10 +892,8 @@ function mapaCampanha(o){o=o||{};const HALF=o.half||150,EXT=HALF+50,TEXT=HALF+22
   for(let cz=0;cz<NC;cz++)for(let cx=0;cx<NC;cx++){const x0=-EXT+cx*CH,z0=-EXT+cz*CH;if(Math.abs(x0+CH/2)>HALF+20||Math.abs(z0+CH/2)>HALF+20)continue;capim(G[cz*NC+cx],{mat:()=>'grass',h:()=>0},[x0,x0+CH,z0,z0+CH],o.capim||420,cz*7+cx,{avoid:(x,z)=>chao(x,z)!=='grass'});miudezas(G[cz*NC+cx],[x0,x0+CH,z0,z0+CH],o.flores||190,cz*11+cx+3,(x,z)=>chao(x,z)!=='grass')}
   // bandos soltos nos pastos
   for(let i=0;i<34;i++){const x=(R()-.5)*270,z=-130+R()*225;if(Math.abs(x-rx(z))<10&&z>100)continue;hordes.push([x,z,6+Math.floor(R()*16),4+R()*7,R()<.25?1:0])}
-  occ.forEach(f=>{const n=f.nome;if(!n)return;const r=n==='choupo'?1.5:n==='árvore'?2.4:n==='árvore grande'||n==='olmo da praça'?3.4:n==='macieira'?1.6:n==='arbusto'?.9:n==='sebe'?0:0;if(r)stains.push({x:f.x+r*.75,z:f.z-r*.32,r:r*1.15,c:HEX(0x27331f),a:.42,g:1})});
-  casas.forEach(h=>{for(let k=0;k<3;k++)stains.push({x:h.x+2.6+Math.cos(h.ry)*(k-1)*h.L*.3,z:h.z-1.1-Math.sin(h.ry)*(k-1)*h.L*.3,r:3.2,c:HEX(0x27301f),a:.4,g:.6})});
   const MP={text:TEXT,roadX,fields,yards,paths,stains};
-  return {chunks:G.map(g=>g.out()).filter(c=>c.n>0),obst,half:HALF,start:[rx(126),126],goal:[rx(-140),-140,7],hordes,feasts,roadX,erros,lugares,casas,text:TEXT,fundo:K(mix(PAL.grass[0],PAL.grass[2],.5),GK),chao,pinta:N=>pintaChao(MP,N||2048),fields,yards}}
+  return {chunks:G.map(g=>g.out()).filter(c=>c.n>0),obst,half:HALF,start:[rx(126),126],goal:[rx(-140),-140,7],hordes,feasts,roadX,erros,lugares,casas,text:TEXT,fundo:K(mix(PAL.grass[0],PAL.grass[2],.5),GK),chao,pinta:function(N){N=N||2048;const D=pintaChao(MP,N);sombraChao(D,N,TEXT,this.chunks.concat(casas.map(h=>h.roof)),nrm([-7,11,3]),.42);return D},fields,yards}}
 // vitrines: cada peça sozinha num pedaço de chão redondo
 function vitrine(nome,op){const g=Geo(),gr=Geo(),M=Mapa({road:nome==='terreno',mud:nome==='terreno'?[-3,3]:null,flat:99});
   const chao=(r,cf)=>{const n=Math.round(2*r/cf);for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=-r+i*cf,z=-r+j*cf,cx=x+cf/2,cz=z+cf/2;if(cx*cx+cz*cz>r*r)continue;
@@ -912,7 +921,7 @@ const VIT=[['terreno','Chão',6.5,0,9],['casa','Casa de fazenda',5,1.8,8],['case
   ['carroca','Carroça flamenga',3.4,.9,5],['pilha','Depósito de munição',2.8,.7,3.5],['destrocos','Destroços',3.6,.7,5],['obras','Obras do pioneiro',3.2,.6,4.5],['acampamento','Acampamento e miudezas',3.6,.8,5],['mata','Árvores de mata',6.5,4,5.5],
   ['carvalho','Carvalho',5,3,6],['olmo','Olmo',6,4,6],['choupo','Choupo',6,4.4,4],['salgueiro','Salgueiro podado',3.6,2,4.5],['macieira','Macieira',3,1.6,4],['centeio','Centeio alto',3.4,.9,4.5],
   ['morta','Árvore partida',4,1.8,5],['arbusto','Arbustos',3,.8,4],['meda','Meda e lenha',3.2,1.4,4.5]];
-const api={mapaCampanha,pintaChao,moinho,capelaF,celeiroF2:celeiroF,folhaPorta,caldeirao,banquinho,tronco,cadeira,tapete,prateleira,mesaPosta,ensarilhadas,miudezas,barricadaP,trincheira,barraca,fogueira,cruz,poste,arvoreLeve,Geo,Mapa,terreno,calcada,sulcos,pocas,barricada,capim,carvalho,choupo,arvoreMorta,arbusto,sebe,casa,celeiro,capela,muro,portao,poco,cerca,meda,carroca,pedra,campo,vitrine,HEX,noise,fbm,
+const api={mapaCampanha,pintaChao,sombraChao,calcada:calcada,moinho,capelaF,celeiroF2:celeiroF,folhaPorta,caldeirao,banquinho,tronco,cadeira,tapete,prateleira,mesaPosta,ensarilhadas,miudezas,barricadaP,trincheira,barraca,fogueira,cruz,poste,arvoreLeve,Geo,Mapa,terreno,calcada,sulcos,pocas,barricada,capim,carvalho,choupo,arvoreMorta,arbusto,sebe,casa,celeiro,capela,muro,portao,poco,cerca,meda,carroca,pedra,campo,vitrine,HEX,noise,fbm,
   casaF,casaV,CASAS,celeiroF,capelaF,cercaVime,cercaTabuas,muroPedra,cancela,lenha,bebedouro,olmo,copa,carrocaF,carrocao,carroMunicao,canhao,pilhaMunicao,destrocos,salgueiro,macieira,centeio,rodaF,telhadoF,paredeF,VITRINES:VIT};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Cenario=api;
 })(typeof window!=='undefined'?window:this);
