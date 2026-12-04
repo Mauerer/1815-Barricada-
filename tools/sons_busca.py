@@ -1,7 +1,8 @@
 # procura no bigsoundbank.com (sons em CC0) e grava uma lista de candidatos para cada tipo de som do jogo
 import re,urllib.request,urllib.parse,html,sys
 UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36","Accept-Language":"en"}
-Q=["campfire","fireplace","crackling","countryside","meadow","birds","wind","crickets","night","crow","gunshot","rifle","musket","flintlock","pistol","cannon","door","wood break","crash","knock","footsteps","march","punch","stab","sword","scream","groan","growl","monster","zombie","drum","horse","church bell","eating","bite","body fall","reload"]
+Q=["campfire"]
+Q0=["campfire","fireplace","crackling","countryside","meadow","birds","wind","crickets","night","crow","gunshot","rifle","musket","flintlock","pistol","cannon","door","wood break","crash","knock","footsteps","march","punch","stab","sword","scream","groan","growl","monster","zombie","drum","horse","church bell","eating","bite","body fall","reload"]
 out=[]
 def get(u):
     try:return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read().decode('utf-8','replace')
@@ -17,4 +18,5 @@ for q in Q:
     if not seen:out.append(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',h))[:600])
 # a página de um som, para ver como são os endereços de download
 p=get("https://bigsoundbank.com/foret-s0100.html");out.append("== página 0100");out+=sorted(set(re.findall(r'(?:href|src)="([^"]*(?:mp3|ogg|wav|flac|UPLOAD|download)[^"]*)"',p)))[:40]
+h=get('https://bigsoundbank.com/search?q=campfire');out.append('== hrefs campfire');out+=sorted(set(re.findall(r'href="([^"]+)"',h)))[:120];k=h.find('<main');out.append('== trecho');out.append(h[k:k+5000] if k>=0 else h[20000:25000])
 open('tools/sons_busca.txt','w').write('\n'.join(out));print('\n'.join(out)[:3000])
