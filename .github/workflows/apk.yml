@@ -3,6 +3,7 @@ name: Gerar APK
 on:
   push:
     branches: [main]
+    paths: ['game/**', 'vendor/**', 'capacitor.config.json', 'package.json', '.github/workflows/apk.yml']
   workflow_dispatch:
 
 permissions:
@@ -30,7 +31,7 @@ jobs:
         run: |
           mkdir -p www
           cp game/index.html www/index.html
-          cp node_modules/three/build/three.min.js www/three.min.js
+          cp vendor/three.min.js www/three.min.js
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' www/index.html
           grep -c 'three.min.js' www/index.html
 
