@@ -1,0 +1,24 @@
+# baixa do bigsoundbank.com (CC0, gravações de Joseph Sardin) os sons escolhidos para o jogo e converte para mp3 pequeno
+# cada linha: nome no jogo, número do som, início (s), duração (s), tipo ('amb' = ambiente em laço, 'sfx' = efeito curto)
+import os,subprocess,urllib.request,json
+UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"}
+S=[("amb_dia","0097",8,56,"amb","Countryside"),("amb_vento","0908",5,40,"amb","Wind in Tall Grass"),("amb_noite","1880",20,58,"amb","Campaign at Night #4"),("amb_fogo","0988",6,40,"amb","Big branching fire #2"),
+ ("corvos","0754",0,30,"amb","Crows #1"),("sino","0135",0,17,"sfx","Church Bell"),("passos","1253",1,22,"amb","Steps in the Grass, Slow"),("comer","0720",4,14,"amb","Mouth open"),
+ ("tiro1","2853",0,2.2,"sfx","Rifle: Shot #1"),("tiro2","2854",0,2.2,"sfx","Rifle: Shot #2"),("tiro3","0397",0,3,"sfx","Shot of Winchester Magnum XTR"),("pistola","0438",0,2.5,"sfx","Shot in .357 Magnum"),
+ ("corte","0127",0,1,"sfx","Sword That Cuts"),("zunido","0128",0,1,"sfx","Sword Through the Air"),("soco1","2460",0,1,"sfx","Punch #5"),("soco2","2461",0,1,"sfx","Punch #6"),("soco3","2468",0,1,"sfx","Punch #13"),
+ ("zumbi1","2111",0,2.5,"sfx","Zombie #6"),("zumbi2","2112",0,3,"sfx","Zombie #7"),("zumbi3","2110",0,4,"sfx","Zombie #5"),("zumbi4","2109",0,5,"sfx","Zombie #4"),("zumbi5","2107",0,6,"sfx","Zombie #2"),
+ ("porta","0103",0,2.5,"sfx","Door Slamming #1"),("ranger","3205",0,3.5,"sfx","Creaking Door #2"),("madeira","1299",0,3,"sfx","Broken twigs #1"),("queda","2452",0,2,"sfx","Body Fall #1"),
+ ("caixa1","2304",0,1,"sfx","Snare drum #1"),("caixa2","2307",0,1,"sfx","Snare drum #4"),("rufo","2400",0,3,"sfx","Drum roll 1 S"),("grito","0477",0,2,"sfx","Wilhelm Scream"),("saque","1988",0,1.2,"sfx","Gun, loading #1"),("bandeira","1633",2,20,"amb","Flag in the Wind #2")]
+os.makedirs('game/sons',exist_ok=True);os.makedirs('/tmp/sons',exist_ok=True);cred=[];falhas=[]
+for nome,i,ini,dur,tipo,tit in S:
+    src='/tmp/sons/%s.mp3'%i
+    try:
+        if not os.path.exists(src):open(src,'wb').write(urllib.request.urlopen(urllib.request.Request('https://bigsoundbank.com/UPLOAD/mp3/%s.mp3'%i,headers=UA),timeout=60).read())
+        if tipo=='amb':af='afade=t=in:st=0:d=1.5,afade=t=out:st=%.2f:d=1.5,loudnorm=I=-20:TP=-2'%(dur-1.5);br='72k'
+        else:af='silenceremove=start_periods=1:start_threshold=-40dB,afade=t=out:st=%.2f:d=0.25,loudnorm=I=-15:TP=-1.5'%max(.1,dur-.3);br='80k'
+        r=subprocess.run(['ffmpeg','-y','-v','error','-ss',str(ini),'-t',str(dur),'-i',src,'-ac','1','-ar','44100','-af',af,'-b:a',br,'game/sons/%s.mp3'%nome],capture_output=True,text=True)
+        if r.returncode:raise Exception(r.stderr[-200:])
+        cred.append({"nome":nome,"som":i,"titulo":tit,"bytes":os.path.getsize('game/sons/%s.mp3'%nome)})
+    except Exception as e:falhas.append(nome+': '+str(e)[:160])
+json.dump({"fonte":"BigSoundBank.com (Joseph Sardin), licença CC0","sons":cred,"falhas":falhas},open('game/sons/creditos.json','w'),ensure_ascii=False,indent=1)
+print(len(cred),'sons,',sum(c['bytes'] for c in cred)//1024,'KB; falhas:',falhas)
