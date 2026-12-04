@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Barricada 1815</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Inter:wght@400;600&display=swap">
@@ -22,7 +23,19 @@ header p{margin:0;color:var(--muted);font-size:14px}
 canvas{width:100%;height:100%;display:block}
 .kfs{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:5}
 .kfs button{padding:7px 11px;background:#191d1bcc}
-body.kfull{overflow:hidden}
+body.kfull,body.menu{overflow:hidden}
+body.menu .stage{position:fixed;inset:0;z-index:50;border-radius:0;aspect-ratio:auto;width:100vw;height:100vh;height:100dvh}
+#menu{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;justify-content:space-between;padding:max(22px,env(safe-area-inset-top,0px)) 22px max(18px,env(safe-area-inset-bottom,0px));pointer-events:none;background:linear-gradient(180deg,#0e1216b0 0%,#0e121600 30%,#0e121600 55%,#0e1216c0 100%)}
+#menu>*{pointer-events:auto}
+#menu h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,9vw,64px);margin:0;color:#f1eadb;text-shadow:0 2px 0 #000a,0 0 18px #000a;letter-spacing:.02em}
+#menu .mn-sub{margin:4px 0 0;font:600 13px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#d8cfb8;text-shadow:0 1px 0 #000}
+.mn-col{display:flex;flex-direction:column;gap:10px;align-items:flex-start;max-width:420px}
+.mn-col>button{font:400 22px var(--display);letter-spacing:.04em;padding:10px 22px;min-width:230px;text-align:left;background:#151918d9;border:1px solid #6b5a3a;color:#f1eadb}
+.mn-col>button:hover,.mn-col>button:focus-visible{border-color:var(--gold);color:#fff}
+#mn-cfg{background:#151918e6;border:1px solid #6b5a3a;border-radius:6px;padding:14px;gap:12px;max-width:min(460px,100%)}
+#mn-cfg .grp>span{min-width:92px;color:#d8cfb8}
+@media (orientation:landscape){#menu>div:last-child{display:flex;flex-direction:column;align-items:center}#mn-main{flex-direction:row;max-width:none}#mn-main>button{min-width:0;text-align:center;font-size:20px}}
+.mn-foot{margin:10px 0 0;font:400 12px var(--body);color:#cfc6b0;text-shadow:0 1px 0 #000}
 body.kfull .stage{position:fixed;inset:0;z-index:50;border-radius:0;aspect-ratio:auto;width:100vw;height:100vh;height:100dvh}
 body.kfull #bar-campanha{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:44vh;overflow-y:auto;background:#151918e6;padding:8px 10px 10px;gap:6px 12px;border-top:1px solid var(--line)}
 body.kfull #bar-campanha.min{display:none}
@@ -47,12 +60,27 @@ button.sw[aria-pressed="true"]{background:var(--c);border-color:var(--fg);box-sh
 .note{font-size:13px;line-height:1.55;color:var(--muted);margin:0;max-width:70ch}
 </style>
 
+<div id="menu" hidden>
+  <div><h1>Barricada, 1815</h1><p class="mn-sub">3º Batalhão dos Royal Scots · Flandres</p></div>
+  <div>
+    <div class="mn-col" id="mn-main"><button data-a="campanha">Campanha</button><button data-a="oficina">Oficina de modelos</button><button data-a="config">Configurações</button></div>
+    <div class="mn-col" id="mn-cfg" hidden>
+      <div class="grp" data-k="musica"><span>Música</span><button data-v="0">Desligada</button><button data-v="0.3">Baixa</button><button data-v="0.6">Média</button><button data-v="1">Alta</button></div>
+      <div class="grp" data-k="efeitos"><span>Efeitos</span><button data-v="0">Desligados</button><button data-v="0.35">Baixos</button><button data-v="0.7">Médios</button><button data-v="1">Altos</button></div>
+      <div class="grp" data-k="res"><span>Resolução</span><button data-v="240">240</button><button data-v="360">360</button><button data-v="480">480</button><button data-v="720">720</button><button data-v="1080">1080</button></div>
+      <div class="grp" data-k="figs"><span>Figuras</span><button data-v="64">Leves</button><button data-v="96">Nítidas</button><button data-v="128">Muito nítidas</button></div>
+      <button data-a="voltar">Voltar</button>
+    </div>
+    <p class="mn-foot" id="mn-foot">Toque na tela para ligar o som</p>
+  </div>
+</div>
 <div class="wrap">
   <header>
     <h1>Barricada, 1815</h1>
     <p>Royal Scots contra os infectados · 3D renderizado em pixel art</p>
   </header>
   <nav class="tabs">
+    <a href="#menu" id="t-menu">Menu</a>
     <a href="#modelos" id="t-modelos">Modelos</a>
     <a href="#gameplay" id="t-gameplay">Gameplay</a>
     <a href="#cenario" id="t-cenario">Cenário</a>
@@ -123,7 +151,7 @@ button.sw[aria-pressed="true"]{background:var(--c);border-color:var(--fg);box-sh
     <div class="grp" id="kman" hidden><span id="kman-t">Soldado</span><button data-o="ver">Ver</button><button data-o="fila">Voltar à fila</button><button data-o="barricada" id="k-barr">Barricada</button><button data-o="trincheira" id="k-trin">Trincheira</button></div>
     <div class="grp" id="kform"><span>Formação</span><button data-f="linha" aria-pressed="true">Linha</button><button data-f="coluna">Coluna</button><button data-f="quadrado">Quadrado</button></div>
     <div class="grp" id="kord"><span>Ordens</span><button id="k-fogo" data-o="fogo" aria-pressed="true">Fogo à vontade</button><button id="k-correr" data-o="correr">Correr</button><button data-o="ve">⟲ Virar</button><button data-o="vd">Virar ⟳</button><button data-o="reunir">Reunir</button></div>
-    <div class="grp" id="ktempo"><span>Tempo e câmera</span><button id="k-lento" data-o="lento">Câmera lenta</button><button id="k-pausa" data-o="pausa">Pausar</button><button data-o="ce">⟲</button><button data-o="cd">⟳</button><button data-o="cap">Ir ao capitão</button><button data-o="novo">Recomeçar</button></div>
+    <div class="grp" id="ktempo"><span>Tempo e câmera</span><button id="k-lento" data-o="lento">Câmera lenta</button><button id="k-pausa" data-o="pausa">Pausar</button><button data-o="ce">⟲</button><button data-o="cd">⟳</button><button data-o="cap">Ir ao capitão</button><button data-o="novo">Recomeçar</button><button data-o="menu">Menu</button></div>
   </div>
   <p class="note" id="note"></p>
 </div>
@@ -5123,6 +5151,24 @@ function saco(g,c,seed){blob(g,[c[0],c[1]+.2,c[2]],[.24,.22,.2],HEX(0xb5a27a),se
 function banco(g,c,ry,w){w=w||.8;g.at(c[0],c[1],c[2],ry||0,()=>{box(g,[0,.42,0],[w,.025,.14],MADF[0]);for(const x of [-w+.1,w-.1])box(g,[x,.2,0],[.03,.2,.11],MADF[1])})}
 function pisoG(g,x0,x1,z0,z1,cores,s){s=s||.5;for(let x=x0;x<x1-1e-6;x+=s)for(let z=z0;z<z1-1e-6;z+=s){const xa=Math.min(x+s,x1),za=Math.min(z+s,z1);
     g.quad([x,.03,z],[xa,.03,z],[xa,.03,za],[x,.03,za],K(cores[(Math.round(x/s)+Math.round(z/s))&1],.95+.08*hash2(Math.round(x*4),Math.round(z*4))))}}
+function cadeira(g,c,ry){g.at(c[0],c[1],c[2],ry||0,()=>{box(g,[0,.44,0],[.2,.02,.2],MADF[2]);for(const x of [-.17,.17])for(const z of [-.17,.17])box(g,[x,.21,z],[.022,.21,.022],MADF[1]);for(const x of [-.17,.17])box(g,[x,.7,-.18],[.022,.26,.02],MADF[1]);box(g,[0,.82,-.18],[.19,.07,.015],MADF[0]);box(g,[0,.62,-.18],[.19,.03,.015],MADF[0])})}
+function tapete(g,c,w,d,cor){const k=cor||HEX(0x6a2f2a),y=c[1]+.012;g.quad([c[0]-w,y,c[2]-d],[c[0]+w,y,c[2]-d],[c[0]+w,y,c[2]+d],[c[0]-w,y,c[2]+d],k);g.quad([c[0]-w*.78,y+.004,c[2]-d*.7],[c[0]+w*.78,y+.004,c[2]-d*.7],[c[0]+w*.78,y+.004,c[2]+d*.7],[c[0]-w*.78,y+.004,c[2]+d*.7],mix(k,HEX(0xb9a070),.45));
+  g.quad([c[0]-w*.45,y+.008,c[2]-d*.4],[c[0]+w*.45,y+.008,c[2]-d*.4],[c[0]+w*.45,y+.008,c[2]+d*.4],[c[0]-w*.45,y+.008,c[2]+d*.4],K(k,.8))}
+// prateleira de parede com potes e pratos; a mesa posta (pratos, pão e caneca)
+function prateleira(g,c,ry){g.at(c[0],c[1],c[2],ry||0,()=>{for(const y of [1.15,1.6]){box(g,[0,y,.1],[.6,.02,.12],MADF[0]);for(let i=0;i<4;i++){const x=-.45+i*.3,t=(i+Math.round(y*10))%3;if(t===0)prism(g,[x,y+.02,.1],[x,y+.2,.1],.06,.045,6,HEX(0x8a5a3c));else if(t===1)box(g,[x,y+.1,.1],[.07,.08,.06],HEX(0xb9b2a2));else prism(g,[x,y+.02,.1],[x,y+.035,.1],.085,.085,7,HEX(0xc9c2ae))}}for(const x of [-.55,.55])box(g,[x,1.38,.02],[.02,.3,.02],MADF[1])})}
+function mesaPosta(g,c,ry){g.at(c[0],c[1],c[2],ry||0,()=>{for(const q of [[-.4,.15],[.35,-.12]])prism(g,[q[0],.775,q[1]],[q[0],.785,q[1]],.1,.1,7,HEX(0xc9c2ae));blob(g,[0,.82,.05],[.13,.06,.09],HEX(0xa9793f),7,.2);prism(g,[.5,.775,.2],[.5,.88,.2],.04,.045,6,HEX(0x7a7468));box(g,[-.1,.78,-.25],[.14,.008,.02],HEX(0x8a8a8a))})}
+// do acampamento: o caldeirão pendurado num tripé sobre a fogueira, o banquinho de três pés e o tronco de sentar
+function caldeirao(g){const F2=HEX(0x1e1c1b),top=[0,1.55,0];for(let i=0;i<3;i++){const a=i*2.094+.4;prism(g,[Math.cos(a)*.75,0,Math.sin(a)*.75],top,.035,.028,5,MADF[1],false)}
+  prism(g,top,[0,.92,0],.008,.008,3,FER,false);const n=9,L=[[.5,.14],[.56,.2],[.7,.235],[.84,.23],[.9,.2]];for(let r=0;r<L.length-1;r++)for(let i=0;i<n;i++){const a0=2*Math.PI*i/n,a1=2*Math.PI*(i+1)/n,y0=L[r][0],y1=L[r+1][0],r0=L[r][1],r1=L[r+1][1];
+      g.quad([Math.cos(a0)*r0,y0,Math.sin(a0)*r0],[Math.cos(a1)*r0,y0,Math.sin(a1)*r0],[Math.cos(a1)*r1,y1,Math.sin(a1)*r1],[Math.cos(a0)*r1,y1,Math.sin(a0)*r1],K(F2,.9+.25*((i+r)%2)),[0,y0+.1,0])}
+  for(let i=1;i<n-1;i++){g.tri([.14,.5,0],[Math.cos(2*Math.PI*i/n)*.14,.5,Math.sin(2*Math.PI*i/n)*.14],[Math.cos(2*Math.PI*(i+1)/n)*.14,.5,Math.sin(2*Math.PI*(i+1)/n)*.14],F2,[0,.7,0]);
+    g.tri([.19,.86,0],[Math.cos(2*Math.PI*i/n)*.19,.86,Math.sin(2*Math.PI*i/n)*.19],[Math.cos(2*Math.PI*(i+1)/n)*.19,.86,Math.sin(2*Math.PI*(i+1)/n)*.19],HEX(0x6a5a3a),[0,0,0])}
+  for(const s of [-1,1])prism(g,[s*.2,.9,0],[0,.98,0],.008,.008,3,FER,false)}
+function banquinho(g){prism(g,[0,.4,0],[0,.45,0],.19,.19,8,MADF[2]);for(let i=0;i<3;i++){const a=i*2.094;prism(g,[Math.cos(a)*.17,0,Math.sin(a)*.17],[Math.cos(a)*.1,.4,Math.sin(a)*.1],.025,.022,5,MADF[1],false)}}
+function tronco(g,len,seed){const R=rng(seed||3);prism(g,[-len/2,.17,0],[len/2,.17,0],.17,.16,8,BARK2,true,j=>K(BARK,.85+.12*(j%3)));for(const s of [-1,1])g.tri([s*len/2*1.001,.17,.1],[s*len/2*1.001,.27,-.05],[s*len/2*1.001,.08,-.06],HEX(0xa98d62),[0,.17,0])}
+// a folha de uma porta, à parte (para abrir e fechar no jogo): a dobradiça fica na origem e a folha vai para +x
+function folhaPorta(g,w,h,cor){const k=Math.max(3,Math.round(w/.18)),c0=cor||HEX(0x3f5a3f);for(let i=0;i<k;i++){const a=i/k*w,b=(i+1)/k*w,c=K(c0,i%2?.9:1.04);for(const z of [-.025,.025])g.quad([a,0,z],[b,0,z],[b,h,z],[a,h,z],c,[a,h/2,-z*9])}
+  g.quad([0,h,-.025],[w,h,-.025],[w,h,.025],[0,h,.025],K(c0,.8));g.quad([w,0,-.025],[w,0,.025],[w,h,.025],[w,h,-.025],K(c0,.75),[0,1,0]);for(const y of [.3,h-.35])for(const z of [-.032,.032])g.quad([.03,y,z],[w-.03,y,z],[w-.03,y+.09,z],[.03,y+.09,z],FER,[w/2,y,-z*9]);box(g,[w-.09,h*.5,.045],[.02,.05,.02],FER)}
 const CUN=[[1,1,-Math.PI/2],[1,-1,Math.PI],[-1,1,0],[-1,-1,Math.PI/2]];
 // ---------- CASAS com interior. As paredes têm espessura e as portas são vãos de verdade (a folha aberta para fora); dentro
 // há chão, divisória, lareira e móveis. O telhado (com a chaminé e, na estalagem, o sobrado) vai para outra malha (gr): o
@@ -5134,8 +5180,9 @@ function casaV(g,o,gr){o=o||{};gr=gr||g;const L=o.L||8.5,D=o.D||5.2,h=o.H||2.6,k
   const gab=u=>{const t=D/2-Math.abs(u-D/2);return deg?Math.min(yr+.5,h+k*(Math.floor(t/deg+1e-6)+1)*deg+.1):Math.min(cap,h+k*t)},ruTop=u=>u>L*.42?h*(.45+.35*hash2(Math.round(u*2.5),3)):h,W=[];
   for(let w=0;w<4;w++){const fu=portas.filter(p=>p[0]===w).map(p=>[p[1]*WL[w]-(p[2]||PW)/2,p[1]*WL[w]+(p[2]||PW)/2,0,p[3]||PH]),q=[];if(deg&&w>1)for(let u=deg;u<D-1e-6;u+=deg)q.push(u);
     W.push(paredeF(g,WD[w][0],WD[w][1],h,C0,{cor,pcor,plinto:cal?.5:.45,esp:E,seed:w+1+(o.seed||0),furos:fu,quebras:q,top:w>1?gab:(ru&&w===0?ruTop:null),cw:w>1?.5:.75,capa:w>1||ru?1:0}))}
-  for(const p of portas){const Wl=W[p[0]],u=p[1]*Wl.L,w=p[2]||PW;vao(g,Wl,u,0,w,p[3]||PH,{aberto:1,folha:ru?null:'aberta',lw:w,ang:1.9,fcor:o.porta||HEX(0x3f5a3f),mold:.12,mcor:cal?AZ:CALC});
+  for(const p of portas){const Wl=W[p[0]],u=p[1]*Wl.L,w=p[2]||PW;vao(g,Wl,u,0,w,p[3]||PH,{aberto:1,folha:ru||o.semFolha?null:'aberta',lw:w,ang:1.9,fcor:o.porta||HEX(0x3f5a3f),mold:.12,mcor:cal?AZ:CALC});
     box(g,Wl.P(u,-.02,.3),p[0]<2?[w/2+.15,.06,.3]:[.3,.06,w/2+.15],AZ2)}
+  const PL=portas.map(p=>{const Wl=W[p[0]],u=p[1]*Wl.L,w=p[2]||PW,c=Wl.P(u,0,-E/2),hg=Wl.P(u+w/2,0,.03),ot=Wl.P(u-w/2,0,.03);return {x:c[0],z:c[2],nx:Wl.n[0],nz:Wl.n[2],w,h:p[3]||PH,hx:hg[0],hz:hg[2],tx:ot[0]-hg[0],tz:ot[2]-hg[2],cor:o.porta||HEX(0x3f5a3f),sem:ru}});
   for(const j of jan){const Wl=W[j[0]],u=j[1]*Wl.L,v=j[2]||.95,jw=.75,jh=.95,queim=ru&&j[0]===0&&u>L*.5;
     vao(g,Wl,u,v,jw,jh,queim?{mold:.1,peit:1,fundo:HEX(0x141414)}:{folha:'portadas',mold:.1,peit:1,pcor:o.portadas||HEX(0x3d5a40),mcor:cal?AZ:CALC});
     if(!(o.andar&&v>2.3))g.quad(Wl.P(u-jw/2,v,-E-.01),Wl.P(u+jw/2,v,-E-.01),Wl.P(u+jw/2,v+jh,-E-.01),Wl.P(u-jw/2,v+jh,-E-.01),HEX(0x8f9aa0),Wl.P(u,v,5))}
@@ -5152,18 +5199,18 @@ function casaV(g,o,gr){o=o||{};gr=gr||g;const L=o.L||8.5,D=o.D||5.2,h=o.H||2.6,k
   if(ru){for(let i=0;i<7;i++){const x=-L*.06+i*(L*.5/7);prism(g,[x,h,D/2+.2],[x+(R()-.5)*.25,yr-.12,0],.055,.055,4,HEX(0x262019))}prism(g,[-L*.1,yr-.08,0],[T.xr-.2,yr-.22,.15],.08,.08,4,HEX(0x262019));
     for(const f of [.66,.86]){const u=f*L,P=W[0].P;g.quad(P(u-.5,1.9,.05),P(u+.5,1.9,.05),P(u+.3,2.5,.05),P(u-.3,2.5,.05),HEX(0x2e2a27),W[0].IN(u,2))}
     for(let i=0;i<18;i++)box(g,[L*.02+R()*L*.4,.1+R()*.12,(i%2?D/2+.4+R()*1.4:z0+R()*(z1-z0))],[.16+R()*.14,.1+R()*.08,.12+R()*.1],{top:PAN[i%3],side:K(PAN[i%3],.7),bot:TAR},R()*3);
-    for(let i=0;i<4;i++)prism(g,[R()*L*.35,.1,z0+R()*(z1-z0)],[R()*L*.4,.14,z0+R()*(z1-z0)],.07,.07,4,HEX(0x262019));return {L,D,h,yr,portas}}
+    for(let i=0;i<4;i++)prism(g,[R()*L*.35,.1,z0+R()*(z1-z0)],[R()*L*.4,.14,z0+R()*(z1-z0)],.07,.07,4,HEX(0x262019));return {L,D,h,yr,portas,PL,E}}
   if(o.andar){// estalagem: o sobrado de tábuas e vigas (some com o telhado), mesas, o balcão e os barris
     for(let x=x0;x<x1;x+=.4)gr.quad([x,2.42,z0],[Math.min(x+.4,x1),2.42,z0],[Math.min(x+.4,x1),2.42,z1],[x,2.42,z1],K(MADF[Math.abs(Math.round(x*5))%3],.9+.1*hash2(Math.round(x*5),7)));
     for(let x=x0+.8;x<x1;x+=1.6)viga(gr,[x,2.32,z0],[x,2.32,z1],.14,.18,MADF[1]);
-    mesa(g,[-L*.22,0,z0+1.2]);mesa(g,[L*.05,0,z1-1.3],.1);mesa(g,[-L*.25,0,z1-1.2],-.1);box(g,[x1-1.1,.52,0],[.3,.52,1.5],{top:MADF[2],side:MADF[1],bot:MADF[1]});
+    mesa(g,[-L*.22,0,z0+1.2]);mesa(g,[L*.05,0,z1-1.3],.1);mesa(g,[-L*.25,0,z1-1.2],-.1);mesaPosta(g,[-L*.22,0,z0+1.2]);mesaPosta(g,[L*.05,0,z1-1.3],.1);for(const q of [[-L*.22-1,z0+1.2,1.57],[-L*.22+1,z0+1.2,-1.57],[L*.05,z1-.75,3.14],[-L*.25-1,z1-1.2,1.57],[-L*.25+1.05,z1-1.2,-1.57]])cadeira(g,[q[0],0,q[1]],q[2]);prateleira(g,[-L*.05,0,z0+.02]);tapete(g,[0,0,0],1.3,.8);box(g,[x1-1.1,.52,0],[.3,.52,1.5],{top:MADF[2],side:MADF[1],bot:MADF[1]});
     for(const z of [-1.1,-.4,.3])barril(g,[x1-.38,0,z],.75,{r:.3});barril(g,[x1-1.1,1.04,.9],.3,{r:.13});armario(g,[L*.2,0,z0+.24]);
-    const Pf=W[0].P,u=.5*L+1.3;viga(g,Pf(u,2.5,.05),Pf(u,2.5,.95),.05,.05,FER);box(g,Pf(u,2.15,.55),[.03,.25,.36],{top:MADF[0],side:HEX(0x6a2f25),bot:MADF[0]});return {L,D,h,yr,portas}}
+    const Pf=W[0].P,u=.5*L+1.3;viga(g,Pf(u,2.5,.05),Pf(u,2.5,.95),.05,.05,FER);box(g,Pf(u,2.15,.55),[.03,.25,.36],{top:MADF[0],side:HEX(0x6a2f25),bot:MADF[0]});return {L,D,h,yr,portas,PL,E}}
   if(L>6.6&&!o.semDiv){const xd=x1-2.7,zg=z1-1.0;box(g,[xd,h/2,(z0+zg-.47)/2],[.06,h/2,(zg-.47-z0)/2],REBOCO);box(g,[xd,h/2,(zg+.47+z1)/2],[.06,h/2,(z1-zg-.47)/2],REBOCO);box(g,[xd,(1.95+h)/2,zg],[.06,(h-1.95)/2,.47],REBOCO);
     cama(g,[(xd+x1)/2+.3,0,z0+1.0]);caixaCartuchos(g,[x1-.4,.15,z1-.5],.2);banco(g,[xd+.5,0,z0+.3],0,.4);
-    const xc=(x0+xd)/2;mesa(g,[xc+.4,0,-.2]);armario(g,[xc+.2,0,z0+.24]);barril(g,[x0+.45,0,z0+.45],.62,{r:.24});saco(g,[x0+1.0,0,z0+.4],5);caixaCartuchos(g,[xc+.2,.92,-.2],.4)}
-  else{mesa(g,[x0+2.0,0,.25],0);cama(g,[x1-.6,0,z0+1.05]);barril(g,[x0+.45,0,z0+.45],.62,{r:.24});saco(g,[x1-.5,0,z1-.45],7);caixaCartuchos(g,[x0+2.0,.92,.25],.4)}
-  return {L,D,h,yr,portas}}
+    const xc=(x0+xd)/2;mesa(g,[xc+.4,0,-.2]);mesaPosta(g,[xc+.4,0,-.2]);cadeira(g,[xc+.4,0,-.85],0);cadeira(g,[xc+.4,0,.45],3.14);cadeira(g,[xc-.55,0,-.2],1.57);prateleira(g,[xc+1.6,0,z0+.02]);tapete(g,[xc+.4,0,-.2],1.1,.75);tapete(g,[(xd+x1)/2-.3,0,z0+1.0],.35,.7,HEX(0x4a5a6a));armario(g,[xc+.2,0,z0+.24]);barril(g,[x0+.45,0,z0+.45],.62,{r:.24});saco(g,[x0+1.0,0,z0+.4],5);caixaCartuchos(g,[xc+.2,.92,-.2],.4)}
+  else{mesa(g,[x0+2.0,0,.25],0);mesaPosta(g,[x0+2.0,0,.25]);cadeira(g,[x0+2.0,0,-.4],0);cadeira(g,[x0+2.9,0,.25],-1.57);tapete(g,[x0+2.0,0,.25],1,.65,HEX(0x5a4a2a));prateleira(g,[x0+2.6,0,z0+.02]);cama(g,[x1-.6,0,z0+1.05]);barril(g,[x0+.45,0,z0+.45],.62,{r:.24});saco(g,[x1-.5,0,z1-.45],7);caixaCartuchos(g,[x0+2.0,.92,.25],.4)}
+  return {L,D,h,yr,portas,PL,E}}
 const CASAS={casa:{L:8.5,D:5.2,H:2.6,seed:31},casebre:{L:5.6,D:4.2,H:2.15,mat:'palha',k:1.25,ov:.5,portas:[[0,.62]],janelas:[[0,.25],[1,.5],[2,.5]],semDiv:1,seed:7},
   tijolo:{L:7,D:4.8,H:2.8,cor:TJ,degraus:1,k:1.2,portas:[[0,.5]],janelas:[[0,.2],[0,.8],[1,.3],[1,.7]],seed:11,porta:HEX(0x4a3626),portadas:HEX(0x6a3a2c),piso:'tabuas'},
   estalagem:{L:10.5,D:6,H:4.6,andar:1,mat:'ardosia',k:.95,portas:[[0,.5,1.2],[1,.82]],seed:13,piso:'tabuas',
@@ -5421,8 +5468,8 @@ function poste(g){prism(g,[0,0,0],[0,2.5,0],.07,.06,6,MADF[0]);g.at(0,2.15,0,.5,
 // ---------- o chão do mapa grande, pintado numa textura (N x N pontos sobre o quadrado de lado 2 x text metros): pasto de
 // vários verdes, as plantações com as suas leiras, os terreiros das casas, os caminhos, as manchas (crateras, cinza) e, por
 // cima de tudo, a estrada com a calçada de pedra no meio. Devolve RGBA (Uint8Array); o ponto (i, j) é x = -text + i*S, z = -text + j*S
-const FT={centeio:{c:[HEX(0x8a8250),HEX(0x7b7444)],p:.55,k:.7},trigo:{c:[HEX(0x74803f),HEX(0x667338)],p:.55,k:.7},arado:{c:[HEX(0x66523b),HEX(0x4b3b2b)],p:.9,k:1},
-  horta:{c:[HEX(0x594834),HEX(0x4a6a30)],p:1.1,k:1,rows:1},feno:{c:[HEX(0x8f8c55),HEX(0x7a7a46)],p:2.6,k:.8},trevo:{c:[HEX(0x50663a),HEX(0x5a6f3c)],p:0},pisado:{c:[HEX(0x574732),HEX(0x6f6142)],p:0},pomar:{c:[HEX(0x566a38),HEX(0x4c6032)],p:0}};
+const FT={centeio:{c:[HEX(0x8a8250),HEX(0x7b7444)],p:.55,k:.7,g:.7},trigo:{c:[HEX(0x74803f),HEX(0x667338)],p:.55,k:.7,g:.85},arado:{c:[HEX(0x66523b),HEX(0x4b3b2b)],p:.9,k:1},
+  horta:{c:[HEX(0x594834),HEX(0x4a6a30)],p:1.1,k:1,rows:1},feno:{c:[HEX(0x8f8c55),HEX(0x7a7a46)],p:2.6,k:.8,g:.85},trevo:{c:[HEX(0x50663a),HEX(0x5a6f3c)],p:0,g:1},pisado:{c:[HEX(0x574732),HEX(0x6f6142)],p:0},pomar:{c:[HEX(0x566a38),HEX(0x4c6032)],p:0,g:1}};
 function pintaChao(MP,N){const EXT=MP.text,S=2*EXT/N,D=new Uint8Array(N*N*4),T=256,g1=new Float32Array(T*T),g2=new Float32Array(T*T),rx=MP.roadX,G=PAL.grass;
   for(let i=0;i<T*T;i++)g1[i]=hash2(i%T,(i/T|0)+911);
   {const P=32,L=T/P,h=(p,q)=>hash2((p%P+P)%P,(q%P+P)%P+77);for(let j=0;j<T;j++)for(let i=0;i<T;i++){const a=i/L,b=j/L,i0=Math.floor(a),j0=Math.floor(b),fx=a-i0,fz=b-j0,u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz);
@@ -5438,25 +5485,30 @@ function pintaChao(MP,N){const EXT=MP.text,S=2*EXT/N,D=new Uint8Array(N*N*4),T=2
       for(let q=0;q<3;q++){const v=(B[k0+q]*w0+B[k1+q]*w1+B[k2+q]*w2+B[k3+q]*w3)*gr;D[o+q]=Math.round(255*Math.min(1,v+(AV[q]-v)*e))}D[o+3]=255}}
   // pintar por cima, só dentro da caixa de cada coisa: fn(x, z, i, j) devolve [cor, quanto] ou nada
   const paint=(x0,x1,z0,z1,fn)=>{const i0=Math.max(0,Math.floor((x0+EXT)/S)),i1=Math.min(N-1,Math.ceil((x1+EXT)/S)),j0=Math.max(0,Math.floor((z0+EXT)/S)),j1=Math.min(N-1,Math.ceil((z1+EXT)/S));
-    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const r=fn(-EXT+i*S,-EXT+j*S,i,j);if(!r)continue;const o=(j*N+i)*4,a=r[1],c=r[0];for(let q=0;q<3;q++)D[o+q]=Math.round(D[o+q]*(1-a)+255*Math.min(1,c[q])*a)}};
+    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const r=fn(-EXT+i*S,-EXT+j*S,i,j);if(!r)continue;const o=(j*N+i)*4,a=r[1],c=r[0];for(let q=0;q<3;q++)D[o+q]=Math.round(D[o+q]*(1-a)+255*Math.min(1,c[q])*a);D[o+3]=Math.round(D[o+3]*(1-a)+255*(r[2]||0)*a)}};
   for(const f of MP.fields){const F=FT[f.tipo]||FT.trevo,rr=Math.hypot(f.hx,f.hz)+1.5;paint(f.x-rr,f.x+rr,f.z-rr,f.z+rr,(x,z,i,j)=>{const dx=x-f.x,dz=z-f.z,lx=dx*f.c-dz*f.s,lz=dx*f.s+dz*f.c,e=(G2(i,j)-.5)*.9,a=Math.min(f.hx-Math.abs(lx),f.hz-Math.abs(lz))+e;if(a<=0)return null;
       let t;if(F.p){const v=lx/F.p,fr=v-Math.floor(v);t=(fr<.45?1:0)*F.k;if(F.rows&&(fr>=.45||hash2(Math.floor(lz/.45),Math.floor(v)+f.x|0)>.82))t=0;else if(F.rows)t=1}else t=sm(.3,.7,G2(i>>1,j>>1));
       if(f.tipo==='pisado')t=sm(.35,.65,G2(i>>2,j>>2)*.6+G2(i,j)*.4);
-      return [K(mix(F.c[0],F.c[1],t),GK*(.92+.16*G1(i,j))*(.96+.08*G2(i>>3,j>>3))),Math.min(1,a/.6)*(f.a||1)]})}
+      return [K(mix(F.c[0],F.c[1],t),GK*(.92+.16*G1(i,j))*(.96+.08*G2(i>>3,j>>3))),Math.min(1,a/.6)*(f.a||1),(F.g||0)*(F.rows?t:1)]})}
   for(const y of MP.yards)paint(y.x-y.r-2,y.x+y.r+2,y.z-y.r-2,y.z+y.r+2,(x,z,i,j)=>{const d=Math.hypot(x-y.x,z-y.z),a=sm(y.r+(G2(i,j)-.5)*2.2,y.r*.5,d)*.9;return a>.01?[K(mix(PAL.dirt[0],PAL.dirt[2],G2(i>>1,j>>1)),GK*(.9+.2*G1(i,j))),a]:null});
   for(const p of MP.paths){const [x0,z0,x1,z1,w]=p,ex=x1-x0,ez=z1-z0,L2=ex*ex+ez*ez||1,m=w/2+1.5;paint(Math.min(x0,x1)-m,Math.max(x0,x1)+m,Math.min(z0,z1)-m,Math.max(z0,z1)+m,(x,z,i,j)=>{const t=Math.max(0,Math.min(1,((x-x0)*ex+(z-z0)*ez)/L2)),d=Math.hypot(x-x0-ex*t,z-z0-ez*t),a=sm(w/2+.35+(G2(i,j)-.5)*.9,w/2-.25,d)*.92;
       return a>.01?[K(mix(PAL.road[0],PAL.road[2],G2(i>>1,j>>1)),GK*(.9+.2*G1(i,j))),a]:null})}
   for(const s of MP.stains)paint(s.x-s.r-1,s.x+s.r+1,s.z-s.r-1,s.z+s.r+1,(x,z,i,j)=>{const d=Math.hypot(x-s.x,z-s.z)+(G2(i,j)-.5)*s.r*.5;if(d>s.r)return null;
-      if(s.rim&&d>s.r*.62)return [K(s.rim,GK*(.9+.2*G1(i,j))),sm(s.r,s.r*.75,d)*.8];return [K(s.c,GK*(.88+.24*G1(i,j))),sm(s.r,s.r*.45,d)*(s.a||.85)]});
+      if(s.rim&&d>s.r*.62)return [K(s.rim,GK*(.9+.2*G1(i,j))),sm(s.r,s.r*.75,d)*.8];return [K(s.c,GK*(.88+.24*G1(i,j))),sm(s.r,s.r*.45,d)*(s.a||.85),s.g||0]});
   // a estrada: calçada (1,5 m para cada lado), terra batida com os sulcos das rodas e a borda comida pelo capim
   const RUT=HEX(0x4a3d2e);
   for(let j=0;j<N;j++){const z=-EXT+j*S,r0=rx(z),sl=rx(z+.5)-rx(z-.5),cs=1/Math.sqrt(1+sl*sl),i0=Math.max(0,Math.floor((r0-7+EXT)/S)),i1=Math.min(N-1,Math.ceil((r0+7+EXT)/S));
     for(let i=i0;i<=i1;i++){const x=-EXT+i*S,u=(x-r0)*cs,d=Math.abs(u),e=G2(i,j),o=(j*N+i)*4;let c,a;
       if(d<1.5+(e-.5)*.25){const sx=Math.floor(u/.42),sz=Math.floor(z/.42+(sx&1)*.5),h=hash2(sx+500,sz);c=K(PAL.cob[Math.floor(h*4)],GK*(.84+.22*hash2(sz,sx+9))*(G1(i,j)<.12?.72:1));a=1}
       else{a=sm(3.5+(e-.5)*1.6,2.9+(e-.5)*1.2,d);if(a<.01)continue;c=K(mix(PAL.road[0],PAL.road[2],G2(i>>1,j>>1)),GK*(.9+.2*G1(i,j)));if(Math.abs(d-2.3)<.13+(G2(j,i)-.5)*.12)c=K(RUT,GK*(.9+.2*G1(i,j)))}
-      for(let q=0;q<3;q++)D[o+q]=Math.round(D[o+q]*(1-a)+255*Math.min(1,c[q])*a)}}
+      for(let q=0;q<3;q++)D[o+q]=Math.round(D[o+q]*(1-a)+255*Math.min(1,c[q])*a);D[o+3]=Math.round(D[o+3]*(1-a))}}
   return D}
 
+function miudezas(g,area,n,seed,avoid){const R=rng(seed||5),FL=[HEX(0xb8322a),HEX(0xb8322a),HEX(0xe6e0d0),HEX(0xd9c04a),HEX(0x7a6fb0)];let k=0;
+  for(let i=0;i<n*4&&k<n;i++){const x=area[0]+R()*(area[1]-area[0]),z=area[2]+R()*(area[3]-area[2]);if(avoid&&avoid(x,z))continue;k++;
+    if(R()<.78){const hgt=.18+R()*.2,c=K(FL[Math.floor(R()*5)],GK*(.95+R()*.2)),a=R()*3,s=.045+R()*.02,dx=Math.cos(a)*s,dz=Math.sin(a)*s;g.tri([x,0,z],[x+.012,0,z],[x+dx*.2,hgt,z+dz*.2],K(HEX(0x4d5934),GK));
+      g.quad([x-dx,hgt,z-dz],[x-dz,hgt+.012,z+dx],[x+dx,hgt,z+dz],[x+dz,hgt+.012,z-dx],c)}
+    else{const r=.05+R()*.09;box(g,[x,r*.4,z],[r,r*.5,r*(.7+R()*.5)],K(PEDRA[Math.floor(R()*3)],.85+R()*.25),R()*3)}}}
 // ---------- o mapa da campanha: 300 m de campo do Brabante, do acampamento do batalhão (sul) ao portão de Hougoumont (norte).
 // O chão é uma textura pintada (pintaChao); as peças vão em pedaços de 50 m (a placa só desenha os que estão à vista).
 // Nada fica em cima da estrada: cada construção é posta ao lado dela, de frente para ela, e conferida (as falhas vêm em 'erros').
@@ -5464,7 +5516,7 @@ function pintaChao(MP,N){const EXT=MP.text,S=2*EXT/N,D=new Uint8Array(N*N*4),T=2
 // barricada rompida e o cemitério, o bosque, a fazenda queimada e, no fim, o pomar e o muro de Hougoumont cercado de infectados.
 function mapaCampanha(o){o=o||{};const HALF=o.half||150,EXT=HALF+50,TEXT=HALF+22,CH=50,NC=Math.ceil(2*EXT/CH),R=rng(o.seed||41),E=Math.PI/2,
     roadX=z=>14*Math.sin(z*.017+.4)+4*Math.sin(z*.041+1),rx=roadX,th=z=>Math.atan(roadX(z+.5)-roadX(z-.5)),
-    obst=[],G=[],hordes=[],feasts=[],occ=[],fields=[],yards=[],paths=[],stains=[],erros=[],lugares=[],depois=[];
+    obst=[],G=[],hordes=[],feasts=[],occ=[],fields=[],yards=[],paths=[],stains=[],erros=[],lugares=[],depois=[],casas=[];
   for(let i=0;i<NC*NC;i++)G.push(Geo());const gc=(x,z)=>G[Math.min(NC-1,Math.max(0,Math.floor((z+EXT)/CH)))*NC+Math.min(NC-1,Math.max(0,Math.floor((x+EXT)/CH)))];
   // caixas giradas {x, z, hx, hz, c, s}: se duas se tocam (eixos separadores) e quanto falta de cada uma até a estrada
   const frame=(x,z,ry,hx,hz)=>({x,z,hx,hz,c:Math.cos(ry),s:Math.sin(ry)});
@@ -5473,14 +5525,17 @@ function mapaCampanha(o){o=o||{};const HALF=o.half||150,EXT=HALF+50,TEXT=HALF+22
   const inField=(x,z,m)=>fields.some(f=>{const dx=x-f.x,dz=z-f.z;return Math.abs(dx*f.c-dz*f.s)<f.hx+(m||0)&&Math.abs(dx*f.s+dz*f.c)<f.hz+(m||0)});
   const free=(f,m,road)=>roadGap(f)>=(road||4.8)&&!occ.some(q=>hit(f,q,m||0));
   // põe uma peça: ob = {hx, hz} ou {r} (o que ocupa), passa (não barra ninguém), naEstrada (pode ficar nela), nome
-  const put=(x,z,ry,fn,ob)=>{ob=ob||{};const g=gc(x,z);let m;g.at(x,0,z,ry,()=>{m=fn(g)});let hx=ob.hx,hz=ob.hz;if(ob.r)hx=hz=ob.r;else if(hx===undefined&&m&&m.L){hx=m.L/2+.15;hz=m.D/2+.15}
+  const put=(x,z,ry,fn,ob)=>{ob=ob||{};const g=gc(x,z);let m;g.at(x,0,z,ry,()=>{if(ob.gr)ob.gr.at(x,0,z,ry,()=>{m=fn(g,ob.gr)});else m=fn(g)});let hx=ob.hx,hz=ob.hz;if(ob.r)hx=hz=ob.r;else if(hx===undefined&&m&&m.L){hx=m.L/2+.15;hz=m.D/2+.15}
     if(hx!==undefined){const f=frame(x,z,ry,hx,hz);f.nome=ob.nome||'?';if(!ob.naEstrada&&roadGap(f)<3.7)erros.push('na estrada: '+f.nome+' '+x.toFixed(0)+','+z.toFixed(0));
       const q=occ.find(q=>hit(f,q,-.15));if(q&&!ob.junto)erros.push('sobreposto: '+f.nome+' '+x.toFixed(0)+','+z.toFixed(0)+' x '+q.nome);occ.push(f);
-      if(!ob.passa){if(ob.r)obst.push({x,z,r:ob.r});else obst.push({x,z,hx,hz,ry})}}return m};
+      if(!ob.passa){if(ob.r)obst.push({x,z,r:ob.r});else obst.push({x,z,hx,hz,ry})}if(ob.casa)ob.casa.ob=obst.length-1}return m};
   // ao lado da estrada: o ponto a d metros do eixo (s = -1 oeste, +1 leste) na altura zc, e o giro de quem olha para a estrada
   const lado=(zc,s,d)=>{const t=th(zc),c=Math.cos(t),sn=Math.sin(t);return {x:rx(zc)+s*d*c,z:zc-s*d*sn,ry:Math.atan2(-s*c,s*sn)}};
   const loc=(P,lx,lz)=>{const c=Math.cos(P.ry),s=Math.sin(P.ry);return [P.x+c*lx+s*lz,P.z-s*lx+c*lz]};     // ponto no quadro de uma peça
-  const casa=(zc,s,d,tipo,op)=>{op=op||{};const P=lado(zc,s,d),C=Object.assign({},CASAS[tipo],op.o||{}),ry=P.ry+(op.giro||0);put(P.x,P.z,ry,g=>casaV(g,C,g),{nome:op.nome||tipo});
+  const casaEm=(x,z,ry,C,nome)=>{const gr=Geo(),H={x,z,ry,nome,ruina:!!C.ruina},m=put(x,z,ry,(g,r)=>casaV(g,Object.assign({semFolha:1},C),r),{nome,gr,casa:H}),c=Math.cos(ry),s=Math.sin(ry),W=(lx,lz)=>[x+c*lx+s*lz,z-s*lx+c*lz],V=(lx,lz)=>[c*lx+s*lz,-s*lx+c*lz];
+    H.L=m.L;H.D=m.D;H.E=m.E;H.h=m.h;H.roof=gr.out();H.portas=m.PL.map(p=>{const q=W(p.x,p.z),n=V(p.nx,p.nz),hg=W(p.hx,p.hz),t=V(p.tx,p.tz);return {x:q[0],z:q[1],nx:n[0],nz:n[1],w:p.w,h:p.h,hx:hg[0],hz:hg[1],tx:t[0],tz:t[1],cor:p.cor,sem:p.sem,lx:p.x,lz:p.z}});
+    const r1=R(),r2=R();H.zumbis=C.ruina?0:r1<.38?0:1+Math.floor(R()*4);H.loot=r2<.5?['cartuchos',80+10*Math.floor(R()*9)]:r2<.85?['racoes',3+Math.floor(R()*5)]:null;casas.push(H);return m};
+  const casa=(zc,s,d,tipo,op)=>{op=op||{};const P=lado(zc,s,d),C=Object.assign({},CASAS[tipo],op.o||{}),ry=P.ry+(op.giro||0);casaEm(P.x,P.z,ry,C,op.nome||tipo);
     yards.push({x:P.x,z:P.z,r:Math.max(C.L,C.D)*.72});const dr=loc({x:P.x,z:P.z,ry},0,C.D/2+.6),q=lado(zc,s,2.6);paths.push([dr[0],dr[1],q.x,q.z,1.3]);return {x:P.x,z:P.z,ry,L:C.L,D:C.D}};
   const celeiro=(zc,s,d,op)=>{op=op||{};const P=lado(zc,s,d),ry=P.ry+(op.giro||0);put(P.x,P.z,ry,g=>celeiroF(g,op.o||{},g),{nome:'celeiro',hx:6.1,hz:3.9});yards.push({x:P.x,z:P.z,r:8});return {x:P.x,z:P.z,ry}};
   // peça solta no quadro de outra (um terreiro, uma casa): lx para a direita de quem olha de frente, lz para a frente
@@ -5550,7 +5605,7 @@ function mapaCampanha(o){o=o||{};const HALF=o.half||150,EXT=HALF+50,TEXT=HALF+22
       const g=gc(P.x,P.z);g.at(P.x,0,P.z,R()*6,()=>arvoreLeve(g,900+i,R()<.75?2:0),.9+R()*.3);i++}
     for(let i=0;i<5;i++){const s=i%2?1:-1,P=lado(-64-i*6,s,7.2+R()*1.5),f=frame(P.x,P.z,0,.6,.6);if(free(f,.2,6))put(P.x,P.z,R()*6,g=>(i%2?carvalho:olmo)(g,830+i),{r:.45,nome:'árvore grande'})}
     for(let i=0;i<26;i++){const s=R()<.5?-1:1,P=lado(-60-R()*33,s,7+R()*45),f=frame(P.x,P.z,0,.8,.8);if(free(f,.2,6))put(P.x,P.z,R()*6,g=>arbusto(g,300+i),{passa:1,r:.6,nome:'arbusto'})}});
-    stains.push({x:rx(-76),z:-76,r:40,c:HEX(0x3f4a2c),a:.35},{x:rx(-66)-30,z:-70,r:30,c:HEX(0x3f4a2c),a:.3},{x:rx(-84)+32,z:-78,r:30,c:HEX(0x3f4a2c),a:.3});
+    stains.push({x:rx(-76),z:-76,r:40,c:HEX(0x3f4a2c),a:.35,g:1},{x:rx(-66)-30,z:-70,r:30,c:HEX(0x3f4a2c),a:.3,g:1},{x:rx(-84)+32,z:-78,r:30,c:HEX(0x3f4a2c),a:.3,g:1});
     hordes.push([rx(-70)-16,-70,18,9,1],[rx(-82)+18,-82,20,9,1],[rx(-74)+34,-72,12,8,1],[rx(-88)-30,-86,12,8,1]);}
   // ===== 6. a fazenda queimada (z = -98 a -120): cinza, a casa sem telhado, o canhão largado; a leste, feno e terra arada
   {lugares.push(['Fazenda queimada',rx(-108)-18,-108]);const F=casa(-108,-1,19,'ruina',{nome:'casa queimada'}),B2=celeiro(-121,-1,21,{o:{mat:'telha'}});stains.push({x:F.x,z:F.z,r:11,c:HEX(0x2b2826),a:.8},{x:F.x+6,z:F.z-9,r:5,c:HEX(0x34302c),a:.7});
@@ -5562,7 +5617,7 @@ function mapaCampanha(o){o=o||{};const HALF=o.half||150,EXT=HALF+50,TEXT=HALF+22
   // ===== 7. Hougoumont (z = -128 a -150): o pomar, o muro com seteiras, o portão sul; a horda que o cerca
   {const z=-145,x=rx(z);lugares.push(['Hougoumont',x,z]);put(x,z,0,g=>portao(g,{W:4.2,aberto:1.3}),{passa:1,hx:.2,hz:.2,naEstrada:1,nome:'portão de Hougoumont'});
     for(const s of [-1,1])for(let k=0;k<4;k++)put(x+s*(3.4+7.5+k*15),z,0,g=>muro(g,15,{seteira:1,seed:k+3}),{hx:7.5,hz:.3,nome:'muro de Hougoumont',junto:1,naEstrada:k===0});
-    put(x+17,z-10,0,g=>casaV(g,CASAS.estalagem,g),{nome:'castelo'});put(x-17,z-11,0,g=>celeiroF(g,{},g),{nome:'celeiro grande',hx:6.1,hz:3.9});put(x-33,z-8,E,g=>capelaF(g,{},g),{hx:2.5,hz:4.4,nome:'capela de Hougoumont'});put(x+34,z-9,0,g=>casaV(g,CASAS.casa,g),{nome:'casa do jardineiro'});
+    casaEm(x+17,z-10,0,CASAS.estalagem,'castelo');put(x-17,z-11,0,g=>celeiroF(g,{},g),{nome:'celeiro grande',hx:6.1,hz:3.9});put(x-33,z-8,E,g=>capelaF(g,{},g),{hx:2.5,hz:4.4,nome:'capela de Hougoumont'});casaEm(x+34,z-9,0,CASAS.casa,'casa do jardineiro');
     yards.push({x:x,z:z-9,r:16},{x:x,z:z+3,r:6});
     const pm=campoAo(-134,1,13,6,'pomar',20,{giro:-th(-134)});if(pm)for(let i=0;i<15;i++){const q=loc({x:pm.x,z:pm.z,ry:pm.ry},-10.5+(i%5)*5.2,-3.6+Math.floor(i/5)*3.6);put(q[0],q[1],R()*6,g=>macieira(g,640+i),{r:.3,nome:'macieira',junto:1})}
     const bq=campoAo(-134,-1,12,6,'trevo',19,{giro:-th(-134)});if(bq){const b=borda(bq,0);linha(b[0],b[1],b[2],b[3],5,2,13);const c=borda(bq,2);sebeEm(c[0],c[1],c[2],c[3],9)}
@@ -5582,11 +5637,11 @@ function mapaCampanha(o){o=o||{};const HALF=o.half||150,EXT=HALF+50,TEXT=HALF+22
   for(let i=0,t=0;i<40&&t<900;t++){const x=(R()-.5)*2*(HALF+15),z=(R()-.5)*2*(HALF+15),f=frame(x,z,0,.8,.8);if(!free(f,1.5,6)||inField(x,z,1))continue;put(x,z,R()*6,g=>arbusto(g,330+i),{passa:1,r:.6,nome:'arbusto'});i++}
   // capim: tufos só onde é pasto
   const chao=(x,z)=>Math.abs(x-rx(z))<4.2?'road':inField(x,z,.5)?'field':yards.some(y=>Math.hypot(x-y.x,z-y.z)<y.r*.8)?'yard':'grass';
-  for(let cz=0;cz<NC;cz++)for(let cx=0;cx<NC;cx++){const x0=-EXT+cx*CH,z0=-EXT+cz*CH;if(Math.abs(x0+CH/2)>HALF+20||Math.abs(z0+CH/2)>HALF+20)continue;capim(G[cz*NC+cx],{mat:()=>'grass',h:()=>0},[x0,x0+CH,z0,z0+CH],o.capim||110,cz*7+cx,{avoid:(x,z)=>chao(x,z)!=='grass'})}
+  for(let cz=0;cz<NC;cz++)for(let cx=0;cx<NC;cx++){const x0=-EXT+cx*CH,z0=-EXT+cz*CH;if(Math.abs(x0+CH/2)>HALF+20||Math.abs(z0+CH/2)>HALF+20)continue;capim(G[cz*NC+cx],{mat:()=>'grass',h:()=>0},[x0,x0+CH,z0,z0+CH],o.capim||420,cz*7+cx,{avoid:(x,z)=>chao(x,z)!=='grass'});miudezas(G[cz*NC+cx],[x0,x0+CH,z0,z0+CH],o.flores||190,cz*11+cx+3,(x,z)=>chao(x,z)!=='grass')}
   // bandos soltos nos pastos
   for(let i=0;i<34;i++){const x=(R()-.5)*270,z=-130+R()*225;if(Math.abs(x-rx(z))<10&&z>100)continue;hordes.push([x,z,6+Math.floor(R()*16),4+R()*7,R()<.25?1:0])}
   const MP={text:TEXT,roadX,fields,yards,paths,stains};
-  return {chunks:G.map(g=>g.out()).filter(c=>c.n>0),obst,half:HALF,start:[rx(126),126],goal:[rx(-140),-140,7],hordes,feasts,roadX,erros,lugares,text:TEXT,fundo:K(mix(PAL.grass[0],PAL.grass[2],.5),GK),chao,pinta:N=>pintaChao(MP,N||2048),fields,yards}}
+  return {chunks:G.map(g=>g.out()).filter(c=>c.n>0),obst,half:HALF,start:[rx(126),126],goal:[rx(-140),-140,7],hordes,feasts,roadX,erros,lugares,casas,text:TEXT,fundo:K(mix(PAL.grass[0],PAL.grass[2],.5),GK),chao,pinta:N=>pintaChao(MP,N||2048),fields,yards}}
 // vitrines: cada peça sozinha num pedaço de chão redondo
 function vitrine(nome,op){const g=Geo(),gr=Geo(),M=Mapa({road:nome==='terreno',mud:nome==='terreno'?[-3,3]:null,flat:99});
   const chao=(r,cf)=>{const n=Math.round(2*r/cf);for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=-r+i*cf,z=-r+j*cf,cx=x+cf/2,cz=z+cf/2;if(cx*cx+cz*cz>r*r)continue;
@@ -5614,7 +5669,7 @@ const VIT=[['terreno','Chão',6.5,0,9],['casa','Casa de fazenda',5,1.8,8],['case
   ['carroca','Carroça flamenga',3.4,.9,5],['pilha','Depósito de munição',2.8,.7,3.5],['destrocos','Destroços',3.6,.7,5],['obras','Obras do pioneiro',3.2,.6,4.5],['acampamento','Acampamento e miudezas',3.6,.8,5],['mata','Árvores de mata',6.5,4,5.5],
   ['carvalho','Carvalho',5,3,6],['olmo','Olmo',6,4,6],['choupo','Choupo',6,4.4,4],['salgueiro','Salgueiro podado',3.6,2,4.5],['macieira','Macieira',3,1.6,4],['centeio','Centeio alto',3.4,.9,4.5],
   ['morta','Árvore partida',4,1.8,5],['arbusto','Arbustos',3,.8,4],['meda','Meda e lenha',3.2,1.4,4.5]];
-const api={mapaCampanha,pintaChao,barricadaP,trincheira,barraca,fogueira,cruz,poste,arvoreLeve,Geo,Mapa,terreno,calcada,sulcos,pocas,barricada,capim,carvalho,choupo,arvoreMorta,arbusto,sebe,casa,celeiro,capela,muro,portao,poco,cerca,meda,carroca,pedra,campo,vitrine,HEX,noise,fbm,
+const api={mapaCampanha,pintaChao,folhaPorta,caldeirao,banquinho,tronco,cadeira,tapete,prateleira,mesaPosta,ensarilhadas,miudezas,barricadaP,trincheira,barraca,fogueira,cruz,poste,arvoreLeve,Geo,Mapa,terreno,calcada,sulcos,pocas,barricada,capim,carvalho,choupo,arvoreMorta,arbusto,sebe,casa,celeiro,capela,muro,portao,poco,cerca,meda,carroca,pedra,campo,vitrine,HEX,noise,fbm,
   casaF,casaV,CASAS,celeiroF,capelaF,cercaVime,cercaTabuas,muroPedra,cancela,lenha,bebedouro,olmo,copa,carrocaF,carrocao,carroMunicao,canhao,pilhaMunicao,destrocos,salgueiro,macieira,centeio,rodaF,telhadoF,paredeF,VITRINES:VIT};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Cenario=api;
 })(typeof window!=='undefined'?window:this);
@@ -5637,7 +5692,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Cena
 'use strict';
 const PI=Math.PI,TAU=2*PI,MAXS=128,MAXZ=6000,MAXC=9000,CELL=3,OC=10;
 // estados do soldado: até S_BUILD está de pé; S_DOWN é o ferido no chão
-const S_FORM=0,S_AIM=1,S_FIRE=2,S_LOAD=3,S_MELEE=4,S_GRAB=5,S_GUARD=6,S_DRAG=7,S_HEAL=8,S_RISE=9,S_BUILD=10,S_DOWN=11,S_DYING=12,S_DEAD=13;
+const S_FORM=0,S_AIM=1,S_FIRE=2,S_LOAD=3,S_MELEE=4,S_GRAB=5,S_GUARD=6,S_DRAG=7,S_HEAL=8,S_RISE=9,S_BUILD=10,S_OPEN=11,S_DOWN=12,S_DYING=13,S_DEAD=14;
 const Z_IDLE=0,Z_WALK=1,Z_CHASE=2,Z_ATK=3,Z_HIT=4,Z_EAT=5,Z_EATW=6,Z_DYING=7,Z_DEAD=8;
 // classes: 0 fuzileiro, 1 capitão, 2 sargento, 3 pioneiro, 4 tamborista, 5 cirurgião, 6 porta-bandeira
 const K_FUZ=0,K_CAP=1,K_SGT=2,K_PIO=3,K_TAM=4,K_CIR=5,K_BAN=6;
@@ -5652,7 +5707,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     // soldados
     nS:0,sx:F32(MAXS),sz:F32(MAXS),sf:F32(MAXS),ss:U8(MAXS,S_DEAD),st:F32(MAXS),sec:new Int8Array(MAXS),kind:U8(MAXS),shp:new Int8Array(MAXS),
     slx:F32(MAXS),slz:F32(MAXS),slf:F32(MAXS),stg:I32(MAXS,-1),sph:F32(MAXS),smv:U8(MAXS),sld:U8(MAXS),sth:F32(MAXS),slt:F32(MAXS),sgz:I32(MAXS,-1),
-    sown:U8(MAXS),srs:I32(MAXS,-1),sby:I32(MAXS,-1),snat:U8(MAXS),snea:U8(MAXS),sdx:F32(MAXS),sdz:F32(MAXS),sdt:F32(MAXS),shu:F32(MAXS),sbx:F32(MAXS),sbz:F32(MAXS),sbf:F32(MAXS),sbk:new Int8Array(MAXS),sdrum:U8(MAXS),ssafe:U8(MAXS),seat:F32(MAXS),
+    sown:U8(MAXS),srs:I32(MAXS,-1),sby:I32(MAXS,-1),snat:U8(MAXS),snea:U8(MAXS),sdx:F32(MAXS),sdz:F32(MAXS),sdt:F32(MAXS),shu:F32(MAXS),sbx:F32(MAXS),sbz:F32(MAXS),sbf:F32(MAXS),sbk:new Int8Array(MAXS),sdrum:U8(MAXS),ssafe:U8(MAXS),seat:F32(MAXS),sin:new Int16Array(MAXS),shs:new Int16Array(MAXS).fill(-1),sst:U8(MAXS),sdr:U8(MAXS),zin:new Int16Array(MAXZ),
     // infectados
     nZ:0,zx:F32(MAXZ),zz:F32(MAXZ),zf:F32(MAXZ),zs:U8(MAXZ,Z_DEAD),zt:F32(MAXZ),ztype:U8(MAXZ),ztg:new Int16Array(MAXZ).fill(-1),
     zsp:F32(MAXZ),zph:F32(MAXZ),zix:F32(MAXZ),ziz:F32(MAXZ),zit:F32(MAXZ),zth:F32(MAXZ),zc:I32(MAXZ,-1),zq:U8(MAXZ),zdx:F32(MAXZ),zdz:F32(MAXZ),zdt:F32(MAXZ),zfree:[],
@@ -5660,7 +5715,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     nC:0,cx:F32(MAXC),cz:F32(MAXC),cf:F32(MAXC),cset:U8(MAXC),cpose:U8(MAXC),ckind:U8(MAXC),cmeat:F32(MAXC),
     // a companhia
     nSec:0,form:'linha',fire:true,run:false,sel:-1,man:-1,gx:0,gz:0,gf:PI,secx:F32(16),secz:F32(16),secf:F32(16),secOwn:U8(16),
-    kills:0,lost:0,shots:0,events:[],cap:-1,alive:0,down:0,zAlive:0,won:false,over:false,goal:o.goal||null,works:[],slow:[]};
+    kills:0,lost:0,shots:0,ammo:o.ammo===undefined?450:o.ammo,food:0,H:[],events:[],cap:-1,alive:0,down:0,zAlive:0,won:false,over:false,goal:o.goal||null,works:[],slow:[]};
   const fwd=function(f){return [Math.sin(f),Math.cos(f)]},wrap=function(a){a%=TAU;return a>PI?a-TAU:a<-PI?a+TAU:a};
   // ---------- obstáculos: retângulos girados {x,z,hx,hz,ry} e círculos {x,z,r}, numa grade de 10 m para não testar todos
   const ON=Math.ceil(2*(HALF+60)/OC),O0=-(HALF+60),ogrid=[];for(let i=0;i<ON*ON;i++)ogrid.push(null);
@@ -5669,8 +5724,8 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     for(let j=b0;j<=b1;j++)for(let i=a0;i<=a1;i++){const c=j*ON+i;(ogrid[c]||(ogrid[c]=[])).push(k)}}
   for(let k=0;k<obst.length;k++)oAdd(k);
   // empurra o ponto i para fora do que estiver a ocupar; devolve o retângulo que o barrou (ou -1)
-  function pushOut(X,Z,i,rad){const gx=Math.floor((X[i]-O0)/OC),gz=Math.floor((Z[i]-O0)/OC);if(gx<0||gz<0||gx>=ON||gz>=ON)return -1;const L=ogrid[gz*ON+gx];if(!L)return -1;let hitB=-1;
-    for(let q=0;q<L.length;q++){const b=obst[L[q]],dx=X[i]-b.x,dz=Z[i]-b.z;
+  function pushOut(X,Z,i,rad,skip){const gx=Math.floor((X[i]-O0)/OC),gz=Math.floor((Z[i]-O0)/OC);if(gx<0||gz<0||gx>=ON||gz>=ON)return -1;const L=ogrid[gz*ON+gx];if(!L)return -1;let hitB=-1;
+    for(let q=0;q<L.length;q++){if(L[q]===skip)continue;const b=obst[L[q]],dx=X[i]-b.x,dz=Z[i]-b.z;
       if(b.r!==undefined){const rr=b.r+rad,d2=dx*dx+dz*dz;if(d2<rr*rr&&d2>1e-6){const d=Math.sqrt(d2);X[i]=b.x+dx/d*rr-dz/d*.02;Z[i]=b.z+dz/d*rr+dx/d*.02}continue}
       if(Math.abs(dx)>b.R||Math.abs(dz)>b.R)continue;const lx=dx*b.c-dz*b.s,lz=dx*b.s+dz*b.c,ox=b.hx+rad-Math.abs(lx),oz=b.hz+rad-Math.abs(lz);if(ox<=0||oz<=0)continue;
       let nx=lx,nz=lz;if(ox<oz)nx=(lx<0?-1:1)*(b.hx+rad);else nz=(lz<0?-1:1)*(b.hz+rad);X[i]=b.x+nx*b.c+nz*b.s;Z[i]=b.z-nx*b.s+nz*b.c;hitB=L[q]}return hitB}
@@ -5678,12 +5733,42 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   function detour(k,x,z,tx,tz,rad,out){const b=obst[k],e=rad+.5,dx=x-b.x,dz=z-b.z,lx=dx*b.c-dz*b.s,lz=dx*b.s+dz*b.c,onX=b.hx+rad-Math.abs(lx)<b.hz+rad-Math.abs(lz);let best=1e9;
     for(let q=0;q<2;q++){const cx=onX?(lx<0?-1:1)*(b.hx+e):(q?1:-1)*(b.hx+e),cz=onX?(q?1:-1)*(b.hz+e):(lz<0?-1:1)*(b.hz+e),wx=b.x+cx*b.c+cz*b.s,wz=b.z-cx*b.s+cz*b.c,c=Math.hypot(wx-x,wz-z)+Math.hypot(tx-wx,tz-wz);if(c<best){best=c;out[0]=wx;out[1]=wz}}}
   const DT=[0,0];
+  // ---------- casas onde se pode entrar: por fora valem como um bloco (o obstáculo 'ob'); quem tem a marca da casa (sin, zin)
+  // passa pela porta aberta e, lá dentro, esbarra nas paredes (retângulos no quadro da casa, com os vãos das portas)
+  (o.casas||[]).forEach(function(c,id){const h={id:id,x:c.x,z:c.z,c:Math.cos(c.ry),s:Math.sin(c.ry),hx:c.L/2,hz:c.D/2,E:c.E||.28,ob:c.ob,open:c.ruina?1:0,looted:0,lt:0,loot:c.loot,nome:c.nome,d:[],walls:[],slots:[]};
+    const e=h.E/2;c.portas.forEach(function(q){const lx=(q.x-h.x)*h.c-(q.z-h.z)*h.s,lz=(q.x-h.x)*h.s+(q.z-h.z)*h.c,nlx=q.nx*h.c-q.nz*h.s,nlz=q.nx*h.s+q.nz*h.c;h.d.push({x:q.x,z:q.z,nx:q.nx,nz:q.nz,w:q.w,lx:lx,lz:lz,ax:Math.abs(nlx)>.5?1:0,sg:(Math.abs(nlx)>.5?nlx:nlz)>0?1:-1,open:c.ruina||q.sem?1:0,busy:-1})});
+    // as quatro paredes: eixo (0 = ao longo de x, na frente e atrás; 1 = ao longo de z, nas pontas), lado e os pedaços entre as portas
+    [[0,1],[0,-1],[1,1],[1,-1]].forEach(function(w){const len=w[0]?h.hz:h.hx,pos=w[1]*((w[0]?h.hx:h.hz)-e),cuts=[-len];h.d.forEach(function(d,k){if(d.ax===(w[0]?1:0)&&d.sg===w[1]){const u=w[0]?d.lz:d.lx;cuts.push(u-d.w/2,u+d.w/2);d.wall={a:w[0],p:pos,u0:u-d.w/2,u1:u+d.w/2}}});cuts.push(len);cuts.sort(function(a,b){return a-b});
+      for(let k=0;k<cuts.length;k+=2)if(cuts[k+1]-cuts[k]>.02)h.walls.push({a:w[0],p:pos,u0:cuts[k],u1:cuts[k+1]})});
+    [[-.22,.14],[.22,.14],[-.22,-.18],[.22,-.18]].forEach(function(q){const lx=q[0]*c.L,lz=q[1]*c.D;h.slots.push([h.x+h.c*lx+h.s*lz,h.z-h.s*lx+h.c*lz])});S.H.push(h)});
+  let LX=0,LZ=0;const loc=function(h,x,z){LX=(x-h.x)*h.c-(z-h.z)*h.s;LZ=(x-h.x)*h.s+(z-h.z)*h.c};
+  const inside=function(h,x,z){loc(h,x,z);return Math.abs(LX)<h.hx-h.E-.02&&Math.abs(LZ)<h.hz-h.E-.02};
+  function pushWalls(h,X,Z,i,rad){loc(h,X[i],Z[i]);let lx=LX,lz=LZ,hit=false;const e=h.E/2;const one=function(w){const cu=(w.u0+w.u1)/2,hu=(w.u1-w.u0)/2,du=(w.a?lz:lx)-cu,dp=(w.a?lx:lz)-w.p,ou=hu+rad-Math.abs(du),op=e+rad-Math.abs(dp);if(ou<=0||op<=0)return;hit=true;
+      if(op<ou){const v=w.p+(dp<0?-1:1)*(e+rad);if(w.a)lx=v;else lz=v}else{const v=cu+(du<0?-1:1)*(hu+rad);if(w.a)lz=v;else lx=v}};
+    for(let k=0;k<h.walls.length;k++)one(h.walls[k]);for(let k=0;k<h.d.length;k++)if(!h.d[k].open&&h.d[k].wall)one(h.d[k].wall);
+    if(hit){X[i]=h.x+h.c*lx+h.s*lz;Z[i]=h.z-h.s*lx+h.c*lz}}
+  function doorOf(h,x,z){let b=null,bd=1e9;for(let k=0;k<h.d.length;k++){const d=h.d[k];if(!d.open)continue;const e=(d.x-x)*(d.x-x)+(d.z-z)*(d.z-z);if(e<bd){bd=e;b=d}}return b}
+  // entrar: de fora, vai ao ponto diante da porta; alinhado com ela, ganha a marca e atravessa; dentro, segue para (tx, tz)
+  function goIn(h,x,z,tx,tz,FL,i,out){if(inside(h,x,z)){FL[i]=h.id+1;out[0]=tx;out[1]=tz;return true}const d=doorOf(h,x,z);if(!d)return false;const ex=x-d.x,ez=z-d.z,sd=ex*d.nx+ez*d.nz,lat=Math.abs(-ex*d.nz+ez*d.nx);
+    if(lat<.26&&sd<1.5){FL[i]=h.id+1;out[0]=d.x-d.nx*1.0;out[1]=d.z-d.nz*1.0}else{FL[i]=0;out[0]=d.x+d.nx*1.15;out[1]=d.z+d.nz*1.15}return true}
+  // sair: vai ao ponto de dentro da porta, atravessa e, um metro fora, perde a marca (devolve falso quando já saiu)
+  function goOut(h,x,z,FL,i,out){const d=doorOf(h,x,z);if(!d)return false;const ex=x-d.x,ez=z-d.z,sd=ex*d.nx+ez*d.nz,lat=Math.abs(-ex*d.nz+ez*d.nx);if(sd>1.0&&!inside(h,x,z)){FL[i]=0;return false}
+    if(lat<.26&&sd>-1.3){out[0]=d.x+d.nx*1.5;out[1]=d.z+d.nz*1.5}else{out[0]=d.x-d.nx*1.0;out[1]=d.z-d.nz*1.0}return true}
+  // ordem de revistar a casa h: o homem escolhido, ou até quatro dos mais próximos da porta (da seção escolhida ou da companhia)
+  S.search=function(hi){const h=S.H[hi];if(!h||h.looted)return 0;let n=0;const take=function(i,k){S.shs[i]=hi;S.sst[i]=0;S.sdr[i]=k;S.sown[i]=1;S.sbk[i]=-1;S.sdt[i]=0;n++};
+    const near=function(i){let b=0,bd=1e9;for(let k=0;k<h.d.length;k++){const d=h.d[k],e=Math.hypot(d.x-S.sx[i],d.z-S.sz[i]);if(e<bd){bd=e;b=k}}return [b,bd]};
+    if(S.man>=0&&up(S.man)){take(S.man,near(S.man)[0]);return 1}
+    const C=[];for(let i=0;i<S.nS;i++){const k=S.kind[i],st=S.ss[i];if(!up(i)||S.sown[i]||S.shs[i]>=0||(k!==K_FUZ&&k!==K_SGT&&k!==K_PIO)||(st!==S_FORM&&st!==S_LOAD&&st!==S_GUARD&&st!==S_AIM))continue;if(S.sel>=0&&S.sec[i]!==S.sel)continue;const q=near(i);C.push([q[1]-(k===K_PIO?6:0),i,q[0]])}
+    C.sort(function(a,b){return a[0]-b[0]});for(let q=0;q<Math.min(4,C.length);q++)take(C[q][1],C[q][2]);if(n)S.reslot();return n};
+  // a casa em cujo chão (ou parede) está o ponto (x, z), ou -1
+  S.houseAt=function(x,z){for(let k=0;k<S.H.length;k++){const h=S.H[k];loc(h,x,z);if(Math.abs(LX)<h.hx+.2&&Math.abs(LZ)<h.hz+.2)return k}return -1};
+  function leaveParty(i){S.shs[i]=-1;S.sst[i]=0;S.sown[i]=0;S._re=1}
   // ---------- criar
-  S.addSoldier=function(x,z,sec,kind){const i=S.nS++;kind=kind||0;S.sx[i]=S.slx[i]=x;S.sz[i]=S.slz[i]=z;S.sf[i]=S.slf[i]=PI;S.ss[i]=S_FORM;S.sec[i]=sec;S.kind[i]=kind;S.shp[i]=CLS[kind].hp;S.sld[i]=CLS[kind].gun?1:0;S.sth[i]=rnd();S.stg[i]=-1;S.sgz[i]=-1;S.srs[i]=-1;S.sby[i]=-1;S.sbk[i]=-1;
+  S.addSoldier=function(x,z,sec,kind){const i=S.nS++;kind=kind||0;S.sx[i]=S.slx[i]=x;S.sz[i]=S.slz[i]=z;S.sf[i]=S.slf[i]=PI;S.ss[i]=S_FORM;S.sec[i]=sec;S.kind[i]=kind;S.shp[i]=CLS[kind].hp;S.sld[i]=CLS[kind].gun?1:0;S.sth[i]=rnd();S.stg[i]=-1;S.sgz[i]=-1;S.srs[i]=-1;S.sby[i]=-1;S.sbk[i]=-1;S.shs[i]=-1;S.sin[i]=0;
     if(kind===K_CAP)S.cap=i;if(sec>=S.nSec)S.nSec=sec+1;return i};
   // passo do infectado: lento, comum ou rápido (fast = quanto dos rápidos há no bando, de 0 a 1)
   S.addZombie=function(x,z,type,state,fast){const i=S.zfree.length?S.zfree.pop():(S.nZ<MAXZ?S.nZ++:-1);if(i<0)return -1;S.zx[i]=x;S.zz[i]=z;S.zf[i]=rnd()*TAU;S.zs[i]=state||Z_IDLE;S.zt[i]=rnd()*4;S.ztype[i]=type|0;S.ztg[i]=-1;
-    const r=rnd(),pf=fast?.55:.14;S.zsp[i]=r<pf?2.2+rnd()*.8:r<pf+.3?.55+rnd()*.25:.95+rnd()*.5;S.zph[i]=rnd()*TAU;S.zit[i]=0;S.zth[i]=rnd()*1.5;S.zc[i]=-1;S.zq[i]=0;S.zdt[i]=0;return i};
+    const r=rnd(),pf=fast?.55:.14;S.zsp[i]=r<pf?2.2+rnd()*.8:r<pf+.3?.55+rnd()*.25:.95+rnd()*.5;S.zph[i]=rnd()*TAU;S.zit[i]=0;S.zth[i]=rnd()*1.5;S.zc[i]=-1;S.zq[i]=0;S.zdt[i]=0;S.zin[i]=0;return i};
   S.addCorpse=function(x,z,f,set,kind,meat,pose){if(S.nC>=MAXC)return -1;const i=S.nC++;S.cx[i]=x;S.cz[i]=z;S.cf[i]=f;S.cset[i]=set;S.ckind[i]=kind;S.cmeat[i]=meat||0;S.cpose[i]=pose||12;return i};
   const up=function(i){return S.ss[i]<S_DOWN};
   // ---------- formação: as vagas de quem está de pé e não tem ordem própria. O sargento fica atrás da sua seção
@@ -5700,13 +5785,13 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     for(let i=0;i<S.nS;i++){if(S.sec[i]>=0||!up(i)||S.sown[i])continue;let q=KO.indexOf(S.kind[i]);if(S.kind[i]===K_PIO){q=4+(pk++%2)}if(q<0)q=3;S.slx[i]=x+Rx*P[q][0]+F[0]*P[q][1];S.slz[i]=z+Rz*P[q][0]+F[1]*P[q][1];S.slf[i]=f}};
   // ordem de marcha: a companhia, a seção ou o homem escolhido vai para (x, z); a frente fica virada para onde vai (ou para f)
   S.order=function(x,z,f){x=Math.max(-HALF,Math.min(HALF,x));z=Math.max(-HALF,Math.min(HALF,z));
-    if(S.man>=0&&up(S.man)){const i=S.man;if(f===undefined){const dx=x-S.sx[i],dz=z-S.sz[i];f=dx*dx+dz*dz>.5?Math.atan2(dx,dz):S.sf[i]}S.sown[i]=1;S.slx[i]=x;S.slz[i]=z;S.slf[i]=f;S.sbk[i]=-1;if(S.ss[i]===S_BUILD)S.ss[i]=S_FORM}
+    if(S.man>=0&&up(S.man)){const i=S.man;if(f===undefined){const dx=x-S.sx[i],dz=z-S.sz[i];f=dx*dx+dz*dz>.5?Math.atan2(dx,dz):S.sf[i]}S.sown[i]=1;S.slx[i]=x;S.slz[i]=z;S.slf[i]=f;S.sbk[i]=-1;if(S.shs[i]>=0){S.shs[i]=-1;S.sst[i]=0}if(S.ss[i]===S_BUILD)S.ss[i]=S_FORM}
     else if(S.sel<0){if(f===undefined){const dx=x-S.gx,dz=z-S.gz;f=dx*dx+dz*dz>9?Math.atan2(dx,dz):S.gf}S.gx=x;S.gz=z;S.gf=f}
     else{const s=S.sel;if(f===undefined){const dx=x-S.secx[s],dz=z-S.secz[s];f=dx*dx+dz*dz>4?Math.atan2(dx,dz):S.secf[s]}S.secOwn[s]=1;S.secx[s]=x;S.secz[s]=z;S.secf[s]=f}S.reslot();S.events.push([4,x,z,f])};
   S.turn=function(d){if(S.man>=0){S.slf[S.man]=wrap(S.slf[S.man]+d);return}if(S.sel<0)S.gf=wrap(S.gf+d);else{S.secOwn[S.sel]=1;S.secf[S.sel]=wrap(S.secf[S.sel]+d)}S.reslot()};
-  S.rejoin=function(){for(let s=0;s<16;s++)S.secOwn[s]=0;for(let i=0;i<S.nS;i++){S.sown[i]=0;S.sbk[i]=-1}S.man=-1;S.reslot()};
+  S.rejoin=function(){for(let s=0;s<16;s++)S.secOwn[s]=0;for(let i=0;i<S.nS;i++){if(S.shs[i]>=0){if(S.sin[i])S.sst[i]=3;continue}S.sown[i]=0;S.sbk[i]=-1}S.man=-1;S.reslot()};
   S.setForm=function(n){S.form=n;S.reslot()};
-  S.release=function(i){if(i>=0){S.sown[i]=0;S.sbk[i]=-1;if(S.ss[i]===S_BUILD)S.ss[i]=S_FORM}S.reslot()};
+  S.release=function(i){if(i>=0&&S.shs[i]>=0){if(S.sin[i])S.sst[i]=3;else leaveParty(i);return}if(i>=0){S.sown[i]=0;S.sbk[i]=-1;if(S.ss[i]===S_BUILD)S.ss[i]=S_FORM}S.reslot()};
   // o homem de pé mais perto de (x, z), até r metros (para escolher com o dedo)
   S.pick=function(x,z,r){let b=-1,bd=r*r;for(let i=0;i<S.nS;i++){if(!up(i))continue;const dx=S.sx[i]-x,dz=S.sz[i]-z,d2=dx*dx+dz*dz;if(d2<bd){bd=d2;b=i}}return b};
   // obra do pioneiro i em (x, z), de frente para f: tipo 0 barricada, 1 trincheira. Ele vai até lá e trabalha BUILD_T segundos
@@ -5714,7 +5799,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   function finishWork(i){const x=S.sbx[i],z=S.sbz[i],f=S.sbf[i],t=S.sbk[i];S.sbk[i]=-1;S.works.push([x,z,f,t]);
     if(t===0){obst.push({x:x,z:z,hx:1.55,hz:.5,ry:f});oAdd(obst.length-1)}else{const F=fwd(f);S.slow.push({x:x+F[0]*.5,z:z+F[1]*.5,c:Math.cos(f),s:Math.sin(f),hx:1.6,hz:.7})}S.events.push([7,x,z,f,t])}
   // ---------- grade dos infectados (refeita a cada passo)
-  function gridBuild(){head.fill(-1);for(let i=0;i<S.nZ;i++){if(S.zs[i]>=Z_DYING)continue;const gx=((S.zx[i]-G0)/CELL)|0,gz=((S.zz[i]-G0)/CELL)|0;if(gx<0||gz<0||gx>=GN||gz>=GN)continue;const c=gz*GN+gx;next[i]=head[c];head[c]=i}}
+  function gridBuild(){head.fill(-1);for(let i=0;i<S.nZ;i++){if(S.zs[i]>=Z_DYING)continue;if(S.zin[i]&&!S.H[S.zin[i]-1].open)continue;const gx=((S.zx[i]-G0)/CELL)|0,gz=((S.zz[i]-G0)/CELL)|0;if(gx<0||gz<0||gx>=GN||gz>=GN)continue;const c=gz*GN+gx;next[i]=head[c];head[c]=i}}
   // o infectado mais perto de (x, z) dentro de 'range', no cone 'cone' em volta da direção f (cone >= PI: qualquer lado)
   function nearestZ(x,z,range,f,cone){const r=Math.ceil(range/CELL),gx=((x-G0)/CELL)|0,gz=((z-G0)/CELL)|0;let best=-1,bd=range*range;
     for(let a=Math.max(0,gz-r);a<=Math.min(GN-1,gz+r);a++)for(let b=Math.max(0,gx-r);b<=Math.min(GN-1,gx+r);b++)for(let i=head[a*GN+b];i>=0;i=next[i]){if(S.zs[i]>=Z_DYING)continue;
@@ -5736,7 +5821,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     S.shp[i]--;S.shu[i]=.35;S.events.push([5,S.sx[i],S.sz[i],0]);if(S.shp[i]<=0){fall(i);return true}
     if(st===S_LOAD||st===S_AIM||st===S_FORM||st===S_HEAL||st===S_BUILD||st===S_DRAG){if(st===S_LOAD||st===S_BUILD)S.slt[i]=S.st[i];if(st===S_HEAL){const w=S.srs[i];S.srs[i]=-1;if(w>=0&&S.sby[w]===i)S.sby[w]=-1}if(st===S_DRAG){dropCarry(i);S.sth[i]=0}S.ss[i]=S_GUARD;S.st[i]=0;if(zi>=0)S.stg[i]=zi}return true}
   function dropCarry(i){const w=S.srs[i];if(w>=0){S.srs[i]=-1;if(S.sby[w]===i)S.sby[w]=-1}}
-  function fall(i){dropCarry(i);const zi=S.sgz[i];S.sgz[i]=-1;S.ss[i]=S_DOWN;S.st[i]=0;S.seat[i]=0;S.smv[i]=0;S.sown[i]=0;S.sbk[i]=-1;S.ssafe[i]=0;S.sby[i]=-1;S.down++;S.events.push([10,S.sx[i],S.sz[i],0]);if(i===S.man)S.man=-1;S._re=1}
+  function fall(i){dropCarry(i);const zi=S.sgz[i];S.sgz[i]=-1;S.ss[i]=S_DOWN;S.st[i]=0;S.seat[i]=0;S.smv[i]=0;S.sown[i]=0;if(S.shs[i]>=0){const dd=S.H[S.shs[i]].d[S.sdr[i]];if(dd.busy===i)dd.busy=-1;S.shs[i]=-1}S.sbk[i]=-1;S.ssafe[i]=0;S.sby[i]=-1;S.down++;S.events.push([10,S.sx[i],S.sz[i],0]);if(i===S.man)S.man=-1;S._re=1}
   function die(i){if(S.sby[i]>=0){const r=S.sby[i];S.srs[r]=-1;if(S.ss[r]===S_DRAG||S.ss[r]===S_HEAL){S.ss[r]=S_FORM;S.st[r]=0}}S.sby[i]=-1;if(S.ss[i]===S_DOWN)S.down--;S.ss[i]=S_DYING;S.st[i]=0}
   // ---------- um passo
   S.step=function(dt){if(S.over)return;S.time+=dt;gridBuild();let cx=0,cz=0,al=0;S._rt=(S._rt||0)-dt;if(S._rt<=0||S._re){S._rt=4;if(S._re||S.lost!==S._l){S._l=S.lost;S._re=0;S.reslot()}}
@@ -5751,6 +5836,8 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
         if(S.st[i]>BLEED||S.seat[i]>10)die(i);continue}
       al++;cx+=S.sx[i];cz+=S.sz[i];if(S.shu[i]>0)S.shu[i]-=dt;
       const ddx=S.sx[i]-dx0,ddz=S.sz[i]-dz0,drum=ddx*ddx+ddz*ddz<1024;S.sdrum[i]=drum?1:0;const bm=drum?1.12:1;
+      if(st===S_OPEN){S.st[i]+=dt;S.smv[i]=0;const hi=S.shs[i];if(hi<0){S.ss[i]=S_FORM;continue}const h=S.H[hi],d=h.d[S.sdr[i]];if(d.open){S.ss[i]=S_FORM;S.st[i]=0;S.sst[i]=1;continue}
+        if(S.st[i]>(K===K_PIO?1.6:K===K_FUZ?.9:.6)){d.open=1;h.open=1;d.busy=-1;S.ss[i]=S_FORM;S.st[i]=0;S.sst[i]=1;S.events.push([12,hi,S.sdr[i],K===K_PIO?2:K===K_FUZ?1:0]);noise(d.x,d.z,K===K_PIO?40:25)}continue}
       if(st===S_RISE){S.st[i]+=dt;S.smv[i]=0;if(S.st[i]>1.8){S.ss[i]=S_FORM;S.st[i]=0;S._re=1}continue}
       if(st===S_GRAB){S.st[i]+=dt;S.smv[i]=0;const zi=S.sgz[i];if(zi<0||S.zs[zi]!==Z_ATK){S.ss[i]=S_GUARD;S.st[i]=0;S.sgz[i]=-1;continue}
         // um só agarrado a ele: solta-se; dois ou mais em cima: não consegue, e vai levando
@@ -5764,15 +5851,19 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
         if(S.sth[i]<50){if(S.snea[w]){S.ss[i]=S_FORM;S.st[i]=0;S.srs[i]=-1;S.sby[w]=-1;S.sth[i]=0;continue}tx=S.sx[w];tz=S.sz[w];sp=2.6*bm;const ex=tx-S.sx[i],ez=tz-S.sz[i];if(ex*ex+ez*ez<.9){S.sth[i]=99}}
         else{carry=true;sp=.95*bm;if(cir>=0&&cir!==i){tx=S.sx[cir];tz=S.sz[cir]}else{tx=S.gx-GF[0]*7;tz=S.gz-GF[1]*7}const ex=tx-S.sx[i],ez=tz-S.sz[i];
           if(ex*ex+ez*ez<4){S.ssafe[w]=1;S.sby[w]=-1;S.srs[i]=-1;S.ss[i]=S_FORM;S.st[i]=0;S.sth[i]=0;continue}}}
+      else if(S.shs[i]>=0){const hi=S.shs[i],h=S.H[hi],sg=S.sst[i],d=h.d[S.sdr[i]];sp=2.2*bm;
+        if(sg===0){if(d.open){S.sst[i]=1}else{tx=d.x+d.nx*1.0;tz=d.z+d.nz*1.0;const ex=tx-S.sx[i],ez=tz-S.sz[i];if(ex*ex+ez*ez<.2){if(d.busy<0||d.busy===i||!up(d.busy)||S.ss[d.busy]!==S_OPEN){if(st===S_FORM||st===S_GUARD||st===S_LOAD){d.busy=i;if(st===S_LOAD)S.slt[i]=S.st[i];S.ss[i]=S_OPEN;S.st[i]=0;S.sf[i]=Math.atan2(-d.nx,-d.nz);S.smv[i]=0;continue}}tx=S.sx[i];tz=S.sz[i]}}}
+        if(S.sst[i]===1||S.sst[i]===2){const q=h.slots[i%h.slots.length];if(goIn(h,S.sx[i],S.sz[i],q[0],q[1],S.sin,i,DT)){tx=DT[0];tz=DT[1];if(S.sin[i]&&inside(h,S.sx[i],S.sz[i])){const ex=q[0]-S.sx[i],ez=q[1]-S.sz[i];if(ex*ex+ez*ez<.5)S.sst[i]=2}}else{tx=S.sx[i];tz=S.sz[i]}}
+        else if(S.sst[i]===3){if(goOut(h,S.sx[i],S.sz[i],S.sin,i,DT)){tx=DT[0];tz=DT[1]}else{leaveParty(i);tx=S.sx[i];tz=S.sz[i]}}}
       // o cirurgião procura o ferido mais perto (primeiro os já postos a salvo) e trata dele
-      else if(K===K_CIR&&st===S_FORM&&S.down>0){let b=-1,bd=1e9;for(let j=0;j<S.nS;j++){if(S.ss[j]!==S_DOWN||S.snea[j])continue;const ex=S.sx[j]-S.sx[i],ez=S.sz[j]-S.sz[i],d2=(ex*ex+ez*ez)*(S.ssafe[j]?.25:1);if(d2<bd){bd=d2;b=j}}
+      else if(K===K_CIR&&st===S_FORM&&S.down>0){let b=-1,bd=1e9;for(let j=0;j<S.nS;j++){if(S.ss[j]!==S_DOWN||S.snea[j]||S.sin[j])continue;const ex=S.sx[j]-S.sx[i],ez=S.sz[j]-S.sz[i],d2=(ex*ex+ez*ez)*(S.ssafe[j]?.25:1);if(d2<bd){bd=d2;b=j}}
         if(b>=0&&bd<900){tx=S.sx[b];tz=S.sz[b];sp=2.4*bm;const ex=tx-S.sx[i],ez=tz-S.sz[i];if(ex*ex+ez*ez<1.1&&(S.sby[b]<0||S.ss[S.sby[b]]!==S_DRAG)){S.ss[i]=S_HEAL;S.st[i]=0;S.srs[i]=b;S.sby[b]=i;S.sf[i]=Math.atan2(ex,ez);continue}}}
       // andar (com desvio em volta das casas e muros)
       const fx=tx,fz=tz;if(S.sdt[i]>0){S.sdt[i]-=dt;const ex=S.sdx[i]-S.sx[i],ez=S.sdz[i]-S.sz[i];if(ex*ex+ez*ez<.12)S.sdt[i]=0;else{tx=S.sdx[i];tz=S.sdz[i]}}
       const dx=tx-S.sx[i],dz=tz-S.sz[i],d=Math.sqrt(dx*dx+dz*dz),busy=st===S_MELEE||st===S_FIRE||st===S_BUILD;let mv=0;
       if(d>.12&&!busy){const v=sp*(d>3&&!carry?1.25:1),stp=Math.min(d,v*dt),ox=S.sx[i],oz=S.sz[i];S.sx[i]+=dx/d*stp;S.sz[i]+=dz/d*stp;S.sph[i]+=stp;mv=d>.5?1:0;
         if(mv){S.sf[i]+=wrap(Math.atan2(dx,dz)-S.sf[i])*Math.min(1,dt*8);if(st===S_AIM||st===S_GUARD){S.ss[i]=S_FORM}}
-        const hb=pushOut(S.sx,S.sz,i,.3);if(hb>=0&&S.sdt[i]<=0){const px=S.sx[i]-ox,pz=S.sz[i]-oz;if(px*dx+pz*dz<stp*d*.45){detour(hb,S.sx[i],S.sz[i],fx,fz,.3,DT);S.sdx[i]=DT[0];S.sdz[i]=DT[1];S.sdt[i]=7}}}
+        const hin=S.sin[i]?S.H[S.sin[i]-1]:null,hb=pushOut(S.sx,S.sz,i,.3,hin?hin.ob:-2);if(hin)pushWalls(hin,S.sx,S.sz,i,.2);if(hb>=0&&S.sdt[i]<=0&&S.shs[i]<0){const px=S.sx[i]-ox,pz=S.sz[i]-oz;if(px*dx+pz*dz<stp*d*.45){detour(hb,S.sx[i],S.sz[i],fx,fz,.3,DT);S.sdx[i]=DT[0];S.sdz[i]=DT[1];S.sdt[i]=7}}}
       if(!mv&&st!==S_DRAG&&!busy&&st!==S_GUARD&&st!==S_AIM)S.sf[i]+=wrap(S.slf[i]-S.sf[i])*Math.min(1,dt*6);S.smv[i]=mv;
       // obra do pioneiro: chegou ao lugar, trabalha
       if(S.sbk[i]>=0&&st===S_FORM&&!mv&&d<.4){S.ss[i]=S_BUILD;S.st[i]=S.slt[i];S.sf[i]=S.sbf[i];continue}
@@ -5794,7 +5885,8 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
               if(t<0)t=nearestZ(S.sx[i],S.sz[i],range,S.sown[i]||K!==K_FUZ?S.sf[i]:S.slf[i],S.sown[i]||K!==K_FUZ?PI:1.05);if(t>=0){S.stg[i]=t;S.ss[i]=S_AIM;S.st[i]=0}else if(st===S_GUARD&&arrival(S.sx[i],S.sz[i])>6){S.ss[i]=S_FORM;S.st[i]=0}}}
           else{// descarregado: só recarrega se der tempo antes de o primeiro infectado chegar; senão, em guarda, de frente para ele
             const left=RELOAD/bm-(st===S_LOAD?S.st[i]:S.slt[i]),ta=arrival(S.sx[i],S.sz[i]);
-            if(ta<left+.6){if(st!==S_GUARD){if(st===S_LOAD)S.slt[i]=S.st[i];S.ss[i]=S_GUARD;S.st[i]=0}if(ARR[1]>=0)S.stg[i]=ARR[1]}
+            if(S.ammo<=0){if(st===S_LOAD){S.ss[i]=S_FORM;S.st[i]=0}if(ta<5&&st!==S_GUARD){S.ss[i]=S_GUARD;S.st[i]=0;if(ARR[1]>=0)S.stg[i]=ARR[1]}else if(ta>=6&&st===S_GUARD){S.ss[i]=S_FORM;S.st[i]=0}}
+            else if(ta<left+.6){if(st!==S_GUARD){if(st===S_LOAD)S.slt[i]=S.st[i];S.ss[i]=S_GUARD;S.st[i]=0}if(ARR[1]>=0)S.stg[i]=ARR[1]}
             else if(st!==S_LOAD){S.ss[i]=S_LOAD;S.st[i]=S.slt[i]}}}
         else if(!C.gun&&!mv){const ta=arrival(S.sx[i],S.sz[i]);if(ta<5){if(st!==S_GUARD){S.ss[i]=S_GUARD;S.st[i]=0}if(ARR[1]>=0)S.stg[i]=ARR[1]}else if(st===S_GUARD){S.ss[i]=S_FORM;S.st[i]=0}}}
       const s2=S.ss[i];
@@ -5802,25 +5894,33 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       else if(s2===S_AIM){S.st[i]+=dt;const zi=S.stg[i];if(zi<0||S.zs[zi]>=Z_DYING){S.ss[i]=S_FORM;S.sth[i]=0;continue}const ex=S.zx[zi]-S.sx[i],ez=S.zz[zi]-S.sz[i];S.sf[i]+=wrap(Math.atan2(ex,ez)-S.sf[i])*Math.min(1,dt*7);
         if(S.st[i]>(C.gun===2?.6:.85)+S.sph[i]%.3){const dist=Math.sqrt(ex*ex+ez*ez),p=C.gun===2?Math.max(.3,Math.min(.9,1-dist/16)):Math.max(.2,Math.min(.85,.95-dist/42));S.ss[i]=S_FIRE;S.st[i]=0;S.sld[i]=0;S.slt[i]=0;S.shots++;S.events.push([C.gun===2?9:1,S.sx[i],S.sz[i],S.sf[i]]);
           if(rnd()<p)killZ(zi,0);noise(S.sx[i],S.sz[i],C.gun===2?55:75)}}
-      else if(s2===S_LOAD){if(!mv)S.st[i]+=dt*bm;if(S.st[i]>RELOAD){S.sld[i]=1;S.slt[i]=0;S.ss[i]=S_FORM;S.st[i]=0}}}
+      else if(s2===S_LOAD){if(!mv)S.st[i]+=dt*bm;if(S.st[i]>RELOAD){if(S.ammo>0){S.ammo--;S.sld[i]=1}S.slt[i]=0;S.ss[i]=S_FORM;S.st[i]=0}}}
     S.alive=al;if(al){S.ccx=cx/al;S.ccz=cz/al}
     // feridos sem ninguém: o homem livre mais perto (fuzileiro de preferência) larga a fila e vai buscá-lo
-    S._wt=(S._wt||0)-dt;if(S._wt<=0&&S.down>0){S._wt=.5;for(let w=0;w<S.nS;w++){if(S.ss[w]!==S_DOWN||S.sby[w]>=0||S.ssafe[w]||S.snea[w])continue;let b=-1,bd=18*18;
+    S._wt=(S._wt||0)-dt;if(S._wt<=0&&S.down>0){S._wt=.5;for(let w=0;w<S.nS;w++){if(S.ss[w]!==S_DOWN||S.sby[w]>=0||S.ssafe[w]||S.snea[w]||S.sin[w])continue;let b=-1,bd=18*18;
         for(let j=0;j<S.nS;j++){const sj=S.ss[j],kj=S.kind[j];if(kj===K_CAP||kj===K_CIR||kj===K_BAN||S.sown[j]||(sj!==S_FORM&&sj!==S_LOAD&&sj!==S_GUARD))continue;const ex=S.sx[j]-S.sx[w],ez=S.sz[j]-S.sz[w],d2=(ex*ex+ez*ez)*(kj===K_FUZ?1:2.5);if(d2>=bd)continue;
           if(sj===S_GUARD&&nearestZ(S.sx[j],S.sz[j],3,0,PI)>=0)continue;bd=d2;b=j}
         if(b>=0){if(S.ss[b]===S_LOAD)S.slt[b]=S.st[b];S.ss[b]=S_DRAG;S.st[b]=0;S.sth[b]=0;S.srs[b]=w;S.sby[w]=b;S.sdt[b]=0}}}
+    // casas abertas e ainda não revistadas: quando não sobra infectado dentro e os da revista chegaram aos seus lugares, três
+    // segundos de busca e o saque entra na conta; os feridos de dentro saem com eles
+    S._ht=(S._ht||0)-dt;if(S._ht<=0){S._ht=.4;for(let k=0;k<S.H.length;k++){const h=S.H[k];if(!h.open||h.looted)continue;let nin=0,nall=0;for(let i=0;i<S.nS;i++)if(S.shs[i]===k&&up(i)){nall++;if(S.sst[i]===2)nin++}if(!nall){h.lt=0;continue}
+        let zn=0;for(let i=0;i<S.nZ;i++)if(S.zin[i]===k+1&&S.zs[i]<Z_DYING)zn++;if(zn||nin<nall){h.lt=0;continue}h.lt+=.4;if(h.lt<3)continue;h.looted=1;
+        if(h.loot){if(h.loot[0]==='cartuchos')S.ammo+=h.loot[1];else S.food+=h.loot[1]}S.events.push([13,h.x,h.z,h.loot?(h.loot[0]==='cartuchos'?1:2):0,h.loot?h.loot[1]:0]);
+        for(let i=0;i<S.nS;i++){if(S.shs[i]===k)S.sst[i]=3;else if(S.sin[i]===k+1&&S.ss[i]===S_DOWN){const d=doorOf(h,S.sx[i],S.sz[i]);if(d){S.sx[i]=d.x+d.nx*1.6;S.sz[i]=d.z+d.nz*1.6;S.sin[i]=0}}}}}
+    // rações: de tempos em tempos, um homem de pé e machucado come e recupera um ponto
+    S._ft=(S._ft||0)-dt;if(S._ft<=0){S._ft=6;if(S.food>0)for(let i=0;i<S.nS;i++)if(up(i)&&S.shp[i]<CLS[S.kind[i]].hp){S.shp[i]++;S.food--;S.events.push([14,S.sx[i],S.sz[i],0]);break}}
     // ----- infectados
     let za=0;const frame=(S.frame=(S.frame|0)+1),ccx=S.ccx||0,ccz=S.ccz||0;
     for(let i=0;i<S.nZ;i++){const st=S.zs[i];if(st===Z_DEAD)continue;
       if(st===Z_DYING){S.zt[i]+=dt;if(S.zt[i]>(S.zq[i]?.8:1.5)){S.zs[i]=Z_DEAD;S.addCorpse(S.zx[i],S.zz[i],S.zf[i],7+S.ztype[i],0,0,S.zq[i]?16:12);S.zfree.push(i)}continue}
-      za++;
+      za++;const zh=S.zin[i]?S.H[S.zin[i]-1]:null;if(zh&&!zh.open)continue;
       if(st===Z_HIT){S.zt[i]+=dt;const F=fwd(S.zf[i]);S.zx[i]-=F[0]*dt*.5;S.zz[i]-=F[1]*dt*.5;if(S.zt[i]>.7){S.zs[i]=Z_CHASE;S.zth[i]=0}continue}
       const dcx=S.zx[i]-ccx,dcz=S.zz[i]-ccz,far=dcx*dcx+dcz*dcz>70*70;
       // parado ou comendo, longe da companhia: só pensa de oito em oito quadros
       if(far&&(st===Z_IDLE||st===Z_EAT)&&((i+frame)&7))continue;const k=far&&(st===Z_IDLE||st===Z_EAT)?8:1,h=dt*k;
       // pensar: um homem à vista (de pé, ou caído com lugar à mesa); senão, um corpo para comer. Prefere quem tem menos em cima
       S.zth[i]-=h;if(S.zth[i]<=0&&st!==Z_ATK&&st!==Z_EATW){S.zth[i]=.6+rnd()*.5;const sight=st===Z_EAT?11:st===Z_CHASE?34:24;let best=-1,bd=sight*sight;
-        if(!far||st===Z_CHASE)for(let j=0;j<S.nS;j++){const sj=S.ss[j];if(sj>=S_DYING)continue;if(sj===S_DOWN&&S.snea[j]>=4)continue;const dx=S.sx[j]-S.zx[i],dz=S.sz[j]-S.zz[i],d2=(dx*dx+dz*dz)*(sj===S_DOWN?.8:1+S.snat[j]*.9);if(d2<bd){bd=d2;best=j}}
+        if(!far||st===Z_CHASE)for(let j=0;j<S.nS;j++){const sj=S.ss[j];if(sj>=S_DYING)continue;if(sj===S_DOWN&&S.snea[j]>=4)continue;const dx=S.sx[j]-S.zx[i],dz=S.sz[j]-S.zz[i],d2=(dx*dx+dz*dz)*(sj===S_DOWN?.8:1+S.snat[j]*.9)*(S.sin[j]!==S.zin[i]?2.2:1);if(d2<bd){bd=d2;best=j}}
         if(best>=0){S.ztg[i]=best;S.zs[i]=Z_CHASE;S.zc[i]=-1}
         else if(st===Z_CHASE){S.zs[i]=Z_IDLE;S.ztg[i]=-1}
         else if(st===Z_IDLE&&S.zit[i]<=0&&rnd()<.5){let bc=-1,bd2=16*16;for(let c=Math.max(0,S.nC-220);c<S.nC;c++){if(S.ckind[c]<1||S.cmeat[c]<=0)continue;const dx=S.cx[c]-S.zx[i],dz=S.cz[c]-S.zz[i],d2=dx*dx+dz*dz;if(d2<bd2){bd2=d2;bc=c}}
@@ -5831,17 +5931,19 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       if(s2===Z_EATW){// devorando um ferido: fica até ele morrer (aí passa a comer o corpo) ou ser levado
         S.zt[i]+=dt;const j=S.ztg[i];if(j<0||S.ss[j]!==S_DOWN){S.zs[i]=Z_IDLE;S.zth[i]=.3+rnd();S.ztg[i]=-1;continue}const dx=S.sx[j]-S.zx[i],dz=S.sz[j]-S.zz[i];if(dx*dx+dz*dz>2.2){if(S.snea[j])S.snea[j]--;S.zs[i]=Z_CHASE}continue}
       if(s2===Z_ATK){const j=S.ztg[i];if(j<0||!up(j)){if(j>=0&&S.snat[j])S.snat[j]--;S.zs[i]=j>=0&&S.ss[j]===S_DOWN?Z_CHASE:Z_IDLE;S.zth[i]=.4+rnd()*.6;if(S.zs[i]===Z_IDLE)S.ztg[i]=-1;continue}
-        const dx=S.sx[j]-S.zx[i],dz=S.sz[j]-S.zz[i];if(dx*dx+dz*dz>2.0){unAtk(i);S.zs[i]=Z_CHASE;continue}S.zf[i]=Math.atan2(dx,dz);
+        const dx=S.sx[j]-S.zx[i],dz=S.sz[j]-S.zz[i];if(dx*dx+dz*dz>2.0||S.sin[j]!==S.zin[i]){unAtk(i);S.zs[i]=Z_CHASE;continue}S.zf[i]=Math.atan2(dx,dz);
         // o golpe: devagar quando está sozinho, depressa quando são muitos em volta
         const T=S.zq[i]?.75:1.5,t0=S.zt[i];S.zt[i]+=dt;if(S.sgz[j]===i)continue;if(t0<T*.55&&S.zt[i]>=T*.55){const got=hurt(j,i);if(got&&up(j)&&S.sgz[j]<0&&rnd()<(S.ss[j]===S_MELEE?.12:.25)){S.ss[j]=S_GRAB;S.st[j]=0;S.sgz[j]=i;S.events.push([6,S.sx[j],S.sz[j],0])}}
         if(S.zt[i]>=T){S.zt[i]=0;S.zq[i]=crowd(i)>=3?1:0}continue}
       let tx,tz,sp=S.zsp[i],tgt=false;
       if(s2===Z_CHASE){const j=S.ztg[i];if(j<0||S.ss[j]>=S_DYING){S.zs[i]=Z_IDLE;S.zth[i]=0;continue}tx=S.sx[j];tz=S.sz[j];const dx=tx-S.zx[i],dz=tz-S.zz[i],d2=dx*dx+dz*dz;
-        if(d2<1.0){S.zf[i]=Math.atan2(dx,dz);if(S.ss[j]===S_DOWN){if(S.snea[j]<4&&(S.sby[j]<0||S.ss[S.sby[j]]!==S_DRAG||S.sth[S.sby[j]]<50)){S.snea[j]++;S.zs[i]=Z_EATW;S.zt[i]=0;const r=S.sby[j];if(r>=0&&S.ss[r]===S_HEAL){S.ss[r]=S_GUARD;S.st[r]=0;S.srs[r]=-1;S.sby[j]=-1}}else S.zth[i]=0;continue}
+        if(d2<1.0&&S.sin[j]===S.zin[i]){S.zf[i]=Math.atan2(dx,dz);if(S.ss[j]===S_DOWN){if(S.snea[j]<4&&(S.sby[j]<0||S.ss[S.sby[j]]!==S_DRAG||S.sth[S.sby[j]]<50)){S.snea[j]++;S.zs[i]=Z_EATW;S.zt[i]=0;const r=S.sby[j];if(r>=0&&S.ss[r]===S_HEAL){S.ss[r]=S_GUARD;S.st[r]=0;S.srs[r]=-1;S.sby[j]=-1}}else S.zth[i]=0;continue}
           if(S.snat[j]<3){S.snat[j]++;S.zs[i]=Z_ATK;S.zt[i]=rnd()*.3;S.zq[i]=crowd(i)>=3?1:0}else S.zth[i]=0;continue}
         // em leque: cada um aponta um pouco para o lado (a sua vez), cada vez menos conforme chega perto
-        const d=Math.sqrt(d2),off=((i*0.6180339)%1-.5)*2*Math.min(4.5,d*.4);tx+=-dz/d*off;tz+=dx/d*off;sp*=1.25;tgt=true}
-      else if(s2===Z_WALK){tx=S.zix[i];tz=S.ziz[i];S.zit[i]-=dt;const dx=tx-S.zx[i],dz=tz-S.zz[i];if(dx*dx+dz*dz<.5||S.zit[i]<=0){const c=S.zc[i];S.zit[i]=0;if(c>=0&&S.cmeat[c]>0&&dx*dx+dz*dz<4){S.zs[i]=Z_EAT;S.zt[i]=0;S.zf[i]=Math.atan2(S.cx[c]-S.zx[i],S.cz[c]-S.zz[i])}else{S.zs[i]=Z_IDLE;S.zc[i]=-1}continue}sp*=.7}
+        const d=Math.sqrt(d2),off=((i*0.6180339)%1-.5)*2*Math.min(4.5,d*.4);sp*=1.25;const a=S.zin[i],b=S.sin[j];
+        if(a!==b){S.zdt[i]=0;if(a>0){if(goOut(S.H[a-1],S.zx[i],S.zz[i],S.zin,i,DT)){tx=DT[0];tz=DT[1]}}else if(!goIn(S.H[b-1],S.zx[i],S.zz[i],tx,tz,S.zin,i,DT)){S.zs[i]=Z_IDLE;S.zth[i]=1;continue}else{tx=DT[0];tz=DT[1]}}
+        else if(a>0){S.zdt[i]=0}else{tx+=-dz/d*off;tz+=dx/d*off;tgt=true}}
+      else if(s2===Z_WALK){tx=S.zix[i];tz=S.ziz[i];if(S.zin[i]){if(goOut(S.H[S.zin[i]-1],S.zx[i],S.zz[i],S.zin,i,DT)){tx=DT[0];tz=DT[1]}}S.zit[i]-=dt;const dx=tx-S.zx[i],dz=tz-S.zz[i];if(dx*dx+dz*dz<.5||S.zit[i]<=0){const c=S.zc[i];S.zit[i]=0;if(c>=0&&S.cmeat[c]>0&&dx*dx+dz*dz<4){S.zs[i]=Z_EAT;S.zt[i]=0;S.zf[i]=Math.atan2(S.cx[c]-S.zx[i],S.cz[c]-S.zz[i])}else{S.zs[i]=Z_IDLE;S.zc[i]=-1}continue}sp*=.7}
       else continue;
       // trincheiras: atravessa devagar
       for(let q=0;q<S.slow.length;q++){const b=S.slow[q],ex=S.zx[i]-b.x,ez=S.zz[i]-b.z;if(Math.abs(ex)>2.5||Math.abs(ez)>2.5)continue;if(Math.abs(ex*b.c-ez*b.s)<b.hx&&Math.abs(ex*b.s+ez*b.c)<b.hz){sp*=.22;break}}
@@ -5851,7 +5953,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       for(let a=gz-1;a<=gz+1&&n<10;a++){if(a<0||a>=GN)continue;for(let b=gx-1;b<=gx+1&&n<10;b++){if(b<0||b>=GN)continue;for(let j=head[a*GN+b];j>=0&&n<10;j=next[j]){if(j===i)continue;const ex=S.zx[i]-S.zx[j],ez=S.zz[i]-S.zz[j],e2=ex*ex+ez*ez;if(e2<.72&&e2>1e-5){const e=Math.sqrt(e2);px+=ex/e*(.85-e);pz+=ez/e*(.85-e);n++}}}}
       if(tgt){const lat=px*-dz+pz*dx;px+=-dz*lat*.8;pz+=dx*lat*.8}
       const ox=S.zx[i],oz=S.zz[i],vx=(dx*sp+px*3)*dt,vz=(dz*sp+pz*3)*dt;S.zx[i]+=vx;S.zz[i]+=vz;S.zf[i]+=wrap(Math.atan2(dx,dz)-S.zf[i])*Math.min(1,dt*5);S.zph[i]+=sp*dt*3.2;
-      const hb=pushOut(S.zx,S.zz,i,.3);if(hb>=0&&S.zdt[i]<=0){const qx=S.zx[i]-ox,qz=S.zz[i]-oz;if(qx*dx+qz*dz<sp*dt*.45){detour(hb,S.zx[i],S.zz[i],tx,tz,.3,DT);S.zdx[i]=DT[0];S.zdz[i]=DT[1];S.zdt[i]=6}}}
+      const zh2=S.zin[i]?S.H[S.zin[i]-1]:null,hb=pushOut(S.zx,S.zz,i,.3,zh2?zh2.ob:-2);if(zh2)pushWalls(zh2,S.zx,S.zz,i,.2);if(hb>=0&&S.zdt[i]<=0&&!zh2){const qx=S.zx[i]-ox,qz=S.zz[i]-oz;if(qx*dx+qz*dz<sp*dt*.45){detour(hb,S.zx[i],S.zz[i],tx,tz,.3,DT);S.zdx[i]=DT[0];S.zdz[i]=DT[1];S.zdt[i]=6}}}
     S.zAlive=za;
     if(S.goal&&S.cap>=0&&up(S.cap)){const dx=S.sx[S.cap]-S.goal[0],dz=S.sz[S.cap]-S.goal[1];if(dx*dx+dz*dz<S.goal[2]*S.goal[2]){S.won=true;S.over=true}}
     if(!al||(S.cap>=0&&S.ss[S.cap]>=S_DYING)){S.over=true}};
@@ -5863,9 +5965,11 @@ CampSim.company=function(S,x,z,f,nSec){for(let s=0;s<nSec;s++){for(let m=0;m<9;m
   [1,6,4,5,3,3].forEach(function(k){S.addSoldier(x,z,-1,k)});S.gx=x;S.gz=z;S.gf=f;S.reslot();for(let i=0;i<S.nS;i++){S.sx[i]=S.slx[i];S.sz[i]=S.slz[i];S.sf[i]=S.slf[i]}};
 // espalha um bando de n infectados em volta de (x, z); banquete: corpos de antes no chão e infectados comendo
 CampSim.horde=function(S,x,z,n,r,types,fast){for(let i=0;i<n;i++){const a=S.rnd()*TAU,d=Math.sqrt(S.rnd())*r;S.addZombie(x+Math.cos(a)*d,z+Math.sin(a)*d,Math.floor(S.rnd()*types),Z_IDLE,fast)}};
+// os infectados fechados em cada casa (dormem até a porta abrir)
+CampSim.indoors=function(S,casas,types){casas.forEach(function(c,k){const h=S.H[k];for(let q=0;q<(c.zumbis||0);q++){const lx=(S.rnd()-.5)*(c.L-1.6),lz=(S.rnd()-.5)*(c.D-1.6),i=S.addZombie(h.x+h.c*lx+h.s*lz,h.z-h.s*lx+h.c*lz,Math.floor(S.rnd()*types),0);if(i>=0)S.zin[i]=k+1}})};
 CampSim.feast=function(S,x,z,nc,nz,types,sets){for(let c=0;c<nc;c++){const a=S.rnd()*TAU,d=S.rnd()*3.5,ci=S.addCorpse(x+Math.cos(a)*d,z+Math.sin(a)*d,S.rnd()*TAU,sets[Math.floor(S.rnd()*sets.length)],2,400);
     for(let k=0;k<nz/nc;k++){const b=S.rnd()*TAU,i=S.addZombie(S.cx[ci]+Math.cos(b)*.75,S.cz[ci]+Math.sin(b)*.75,Math.floor(S.rnd()*types),Z_EAT);if(i>=0){S.zc[i]=ci;S.zf[i]=Math.atan2(-Math.cos(b),-Math.sin(b))}}}};
-CampSim.ST={S_FORM,S_AIM,S_FIRE,S_LOAD,S_MELEE,S_GRAB,S_GUARD,S_DRAG,S_HEAL,S_RISE,S_BUILD,S_DOWN,S_DYING,S_DEAD,Z_IDLE,Z_WALK,Z_CHASE,Z_ATK,Z_HIT,Z_EAT,Z_EATW,Z_DYING,Z_DEAD};
+CampSim.ST={S_FORM,S_AIM,S_FIRE,S_LOAD,S_MELEE,S_GRAB,S_GUARD,S_DRAG,S_HEAL,S_RISE,S_BUILD,S_OPEN,S_DOWN,S_DYING,S_DEAD,Z_IDLE,Z_WALK,Z_CHASE,Z_ATK,Z_HIT,Z_EAT,Z_EATW,Z_DYING,Z_DEAD};
 CampSim.K={FUZ:K_FUZ,CAP:K_CAP,SGT:K_SGT,PIO:K_PIO,TAM:K_TAM,CIR:K_CIR,BAN:K_BAN};CampSim.CLS=CLS;CampSim.NAMES=['Fuzileiro','Capitão','Sargento','Pioneiro','Tamborista','Cirurgião','Porta-bandeira'];
 CampSim.MAXS=MAXS;CampSim.MAXZ=MAXZ;CampSim.MAXC=MAXC;
 if(typeof module!=='undefined'&&module.exports)module.exports=CampSim;else root.CampSim=CampSim;
@@ -5994,6 +6098,113 @@ function stepC(dt){if(cSpin&&!cDrag)cAzT+=dt*.25;const k=Math.min(1,dt*5);cAz+=(
   document.getElementById('copt').addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;
     if(b.dataset.o==='gira'){cSpin=!cSpin;b.setAttribute('aria-pressed',cSpin);return}if(b.dataset.o==='telhado'){cTelhado=!cTelhado;b.setAttribute('aria-pressed',cTelhado);cRoofs.forEach(function(m){m.visible=cTelhado});return}this.querySelectorAll('button[data-r]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});cRes=+b.dataset.r;resize()})})();
 
+// ================= MENU, CONFIGURAÇÕES E SOM =================
+// As configurações ficam guardadas no aparelho: volume da música e dos efeitos, resolução do desenho (altura em pontos; o
+// palco estica isso em pixel art) e tamanho das figuras da campanha (lado de cada figura na folha, em pontos).
+const CFG=(function(){const d={musica:.6,efeitos:.7,res:360,figs:(navigator.deviceMemory||4)>=4?96:64};try{const s=JSON.parse(localStorage.getItem('barricada-cfg')||'{}');for(const k in d)if(typeof s[k]==='number'&&isFinite(s[k]))d[k]=s[k]}catch(e){}
+  if(renderer.capabilities.maxTextureSize<4096)d.figs=64;return d})();
+function cfgSave(){try{localStorage.setItem('barricada-cfg',JSON.stringify(CFG))}catch(e){}}
+// ---------- som: tudo sintetizado (Web Audio), sem arquivos. A música do menu é "Dumbarton's Drums", a marcha dos Royal
+// Scots (melodia tradicional, publicada em 1697), em pífaro e tambor: dois pífaros quase em uníssono, caixa com rufos e bumbo.
+const SND=(function(){let ac=null,mus=null,sfx=null,nbuf=null,on=false,timer=null,t0=0,g8=0,lfo=null,unl=false;const E8=.265,TR=9;
+  const N={C:0,D:2,E:4,F:5,G:7,A:9,B:10};                                   // em fá maior: o si é bemol
+  const P=function(txt){const o=[];let t=0;txt.split(/\s+/).forEach(function(k){if(!k||k==='|')return;const m=k.split(':'),d=+m[1];o.push([t,12*(+m[0][1]+1)+N[m[0][0]]+TR,d]);t+=d});return o};
+  const A=P('F4:1 G4:1 | A4:3 C5:1 A4:1 B4:1 G4:1 A4:1 | F4:2 C5:1.5 D5:.5 C5:2 B4:1 A4:1 | G4:1 F4:1 G4:1 A4:1 B4:1 A4:1 G4:1 F4:1 | D4:2 D5:1.5 E5:.5 D5:2 C5:1 D5:1 | F5:3 G5:1 A5:1 G5:1 F5:1 D5:1 | C5:1 A4:1 C5:1 D5:1 F5:3 F4:1 | G4:1 A4:1 F5:1 D5:1 C5:1 A4:1 G4:1 F4:1 | D4:2 D5:1.5 E5:.5 D5:2'),
+    B=P('C5:1 D5:1 | F5:3 G5:1 F5:1 G5:1 A5:1 G5:1 | F5:2 A5:1.5 B5:.5 A5:2 G5:1 F5:1 | G5:1 F5:1 G5:1 A5:1 B5:1 A5:1 G5:1 F5:1 | D5:2 G5:1.5 A5:.5 G5:2 F5:1 D5:1 | C5:1 D5:1 F5:1 G5:1 A5:1 G5:1 F5:1 D5:1 | C5:1 A4:1 C5:1 D5:1 F5:2 F5:1 G5:1 | A5:1 G5:1 F5:1 D5:1 C5:1 A4:1 G4:1 F4:1 | D4:2 D5:1.5 E5:.5 D5:2');
+  // a volta inteira: A A B B (256 colcheias); cada parte começa duas colcheias antes do seu primeiro compasso
+  const LOOP=[];[A,A,B,B].forEach(function(S,k){S.forEach(function(n){LOOP.push([((k*64-2+n[0])%256+256)%256,n[1],n[2]])})});
+  const BY=[];for(let i=0;i<256;i++)BY.push([]);LOOP.forEach(function(n){BY[Math.floor(n[0]+1e-6)].push(n)});
+  function ctx(){if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;try{ac=new AC()}catch(e){return null}mus=ac.createGain();sfx=ac.createGain();const cp=ac.createDynamicsCompressor();mus.connect(cp);sfx.connect(cp);cp.connect(ac.destination);
+      nbuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;lfo=ac.createOscillator();lfo.frequency.value=5.3;lfo.start();vol()}
+    if(ac.state==='suspended')ac.resume();return ac}
+  function vol(){if(mus){mus.gain.value=CFG.musica*.55;sfx.gain.value=CFG.efeitos*.7}}
+  function noise(t,dur,f0,f1,q,g,dest,type){const s=ac.createBufferSource();s.buffer=nbuf;s.loop=true;const f=ac.createBiquadFilter();f.type=type||'bandpass';f.Q.value=q;f.frequency.setValueAtTime(f0,t);if(f1!==f0)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    const a=ac.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(f);f.connect(a);a.connect(dest);s.start(t,Math.random()*.8);s.stop(t+dur+.02)}
+  function tone(t,dur,f0,f1,g,dest,type){const o=ac.createOscillator();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur);const a=ac.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(a);a.connect(dest);o.start(t);o.stop(t+dur+.02)}
+  // pífaro: fundamental e segundo harmônico, um sopro de ruído, ataque com um toque de língua; dois tocadores (um pouco desafinados)
+  function fife(t,midi,dur){const f=440*Math.pow(2,(midi-69)/12),len=Math.max(.07,dur*E8-.035);[[-5,.5],[6,.42]].forEach(function(v){const o=ac.createOscillator(),o2=ac.createOscillator(),a=ac.createGain(),a2=ac.createGain(),vb=ac.createGain();
+      o.frequency.value=f;o2.frequency.value=f*2;o.detune.value=v[0];o2.detune.value=v[0];vb.gain.value=7;lfo.connect(vb);vb.connect(o.detune);vb.connect(o2.detune);
+      a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v[1]*.2,t+.022);a.gain.setValueAtTime(v[1]*.17,t+Math.max(.03,len-.04));a.gain.linearRampToValueAtTime(0,t+len);a2.gain.value=.2;o.connect(a);o2.connect(a2);a2.connect(a);a.connect(mus);o.start(t);o2.start(t);o.stop(t+len+.03);o2.stop(t+len+.03)});
+    noise(t,Math.min(.09,len),f*2,f*2,6,.045,mus)}
+  function snare(t,g){noise(t,.085,2400,1500,.9,g*.34,mus);tone(t,.05,210,150,g*.1,mus,'triangle')}
+  function bass(t,g){tone(t,.2,82,44,g*.5,mus)}
+  // a caixa: compasso de marcha (acentos no 1 e no 3, toques leves, rufo de cinco na última colcheia); rufo longo no fim das frases
+  function drums(g,t){if(g<16){if(g<8){for(let q=0;q<4;q++)snare(t+q*E8/4,.25+.6*(g*4+q)/32)}else{const k=g-8;if(k===0||k===2||k===4)snare(t,1),bass(t,1)}return}
+    const n=(g-16)%256,k=n%8,bar=Math.floor(n/8)%8;if(k===0||k===4){snare(t,1);snare(t-.03,.35);bass(t,k===0?1:.75)}else if(k===2||k===6)snare(t,.6);else if(k===1||k===3||k===5)snare(t,.28);
+    if(k===7||(bar%4===3&&k===6))for(let q=0;q<4;q++)snare(t+q*E8/4,.3+.12*q)}
+  function tick(){if(!on||!ac)return;while(t0+g8*E8<ac.currentTime+.4){const t=t0+g8*E8,n=((g8-16)%256+256)%256;if(g8>=16||n>=254)BY[n].forEach(function(q){fife(t+(q[0]-n)*E8,q[1],q[2])});drums(g8,t);g8++}}
+  return {vol:vol,unlock:function(){unl=true;ctx()},playing:function(){return on},
+    music:function(go){if(go===on)return;if(!go){on=false;clearInterval(timer);if(mus&&ac){mus.gain.cancelScheduledValues(ac.currentTime);mus.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(function(){if(!on)vol()},900)}return}
+      if(!unl||!ctx()||ac.state!=='running')return;vol();on=true;t0=ac.currentTime+.15;g8=0;tick();timer=setInterval(tick,90)},
+    shot:function(pistol,dist){if(!ac||CFG.efeitos<=0||ac.state!=='running')return;const t=ac.currentTime,g=1/(1+(dist||0)/22);noise(t,pistol?.16:.3,pistol?3200:2200,260,.6,g*(pistol?.5:.8),sfx,'lowpass');tone(t,.12,pistol?190:120,50,g*.5,sfx)},
+    door:function(how){if(!ac||CFG.efeitos<=0||ac.state!=='running')return;const t=ac.currentTime;for(let q=0;q<(how===2?3:1);q++){tone(t+q*.22,.16,how===2?160:95,45,.7,sfx);noise(t+q*.22,.12,900,300,.8,.5,sfx,'lowpass')}},
+    loot:function(){if(!ac||CFG.efeitos<=0||ac.state!=='running')return;const t=ac.currentTime;tone(t,.25,880,880,.18,sfx,'triangle');tone(t+.12,.35,1320,1320,.16,sfx,'triangle')},
+    ready:function(){return !!ac&&ac.state==='running'}}})();
+// ---------- a cena do menu: o acampamento ao anoitecer, visto do chão. As tendas, a fogueira com o caldeirão, um pioneiro
+// sentado no banquinho a fumar cachimbo e um fuzileiro sentado no chão, sem a barretina. A cena fica parada; mexem-se o
+// fogo, as fagulhas, a fumaça (da fogueira, do caldeirão e do cachimbo) e as nuvens.
+const mnScene=new THREE.Scene(),camMn=new THREE.PerspectiveCamera(36,1,.1,400);let mnReady=false,mnT=0,mnFire=null,mnFlames=[],mnParts=[],mnClouds=[],mnPipe=null,mnPG=null,mnEmit=[0,0,0,0],mnPio=null,mnFuz=null,mnCam=null;
+const MN_SKY=0x6f7f95;mnScene.background=new THREE.Color(MN_SKY);mnScene.fog=new THREE.Fog(MN_SKY,22,95);
+function mnSit(u,b,arms){setBody(u,b);if(u.shako)u.shako.matrix.identity();fBegin(u);arms(u);if(u.hair)syncHair(u)}
+// partículas da cena (fumaça e fagulhas): bolinhas facetadas que sobem, crescem e somem
+function mnPuff(x,y,z,o){let p=null;for(let i=0;i<mnParts.length;i++)if(mnParts[i].t>=mnParts[i].life){p=mnParts[i];break}
+  if(!p){if(mnParts.length>150)return;const m=new THREE.Mesh(mnPG,new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,fog:false}));mnScene.add(m);p={m:m};mnParts.push(p)}
+  p.t=0;p.life=o.life;p.s0=o.s0;p.s1=o.s1;p.op=o.op;p.vx=o.vx||0;p.vy=o.vy;p.vz=o.vz||0;p.m.position.set(x,y,z);p.m.material.color.setHex(o.col);p.m.visible=true;p.m.rotation.set(Math.random()*3,Math.random()*3,0)}
+function menuBuild(){const g=Cenario.Geo(),MP=Cenario.Mapa({flat:999,zflat:[-999,999],road:false}),HX=Cenario.HEX,dirt=HX(0x5e4d38),R=function(a,b){return a+Math.random()*(b-a)};
+  // chão: pasto, com a terra pisada em volta do fogo
+  for(let x=-26;x<26;x+=.8)for(let z=-34;z<12;z+=.8){const cx=x+.4,cz=z+.4,c=MP.cor(cx*1.3+40,cz*1.3-17),d=Math.hypot(cx,cz*1.15),k=Math.max(0,Math.min(1,(4.2-d)/2.2+(Math.sin(cx*3.1)+Math.cos(cz*2.3))*.12)),j=.8*(.95+.1*Math.random());
+    g.quad([x,0,z],[x+.8,0,z],[x+.8,0,z+.8],[x,0,z+.8],[(c[0]+(dirt[0]-c[0])*k)*j,(c[1]+(dirt[1]-c[1])*k)*j,(c[2]+(dirt[2]-c[2])*k)*j])}
+  Cenario.capim(g,{mat:function(){return 'grass'},h:function(){return 0}},[-14,14,-18,5],1500,5,{avoid:function(x,z){return Math.hypot(x,z*1.15)<3.1}});Cenario.miudezas(g,[-10,10,-12,4.5],120,8,function(x,z){return Math.hypot(x,z)<3});
+  // o acampamento
+  g.at(0,0,0,0,function(){Cenario.fogueira(g,3);Cenario.caldeirao(g)});
+  [[-3.3,-2.9,.55,1],[.5,-4.4,-.05,2],[4.1,-2.6,-.7,3],[-6.6,-5.6,.3,4],[7.3,-6,-.4,5]].forEach(function(q){g.at(q[0],0,q[1],q[2]+Math.PI/2,function(){Cenario.barraca(g,q[3])},1.25)});
+  g.at(-1.2,0,.55,0,function(){Cenario.banquinho(g)});g.at(.2,0,-2.1,.15,function(){Cenario.tronco(g,1.7,4)});g.at(2.9,0,-1.5,.4,function(){Cenario.ensarilhadas(g,[0,0,0])});
+  g.at(-4.6,0,-.2,1.2,function(){Cenario.lenha(g,5)});g.at(-9.5,0,-9,.5,function(){Cenario.carrocao(g,{})});g.at(10.5,0,-10.5,-.4,function(){Cenario.carroMunicao(g,{})});
+  g.at(-3,0,-13,0,function(){Cenario.carvalho(g,104)});g.at(8.5,0,-16,0,function(){Cenario.olmo(g,802)});[-17,-11,13,18,23,-23].forEach(function(x,i){g.at(x,0,-21-i%3*3,0,function(){Cenario.choupo(g,7+i)})});
+  for(let i=0;i<26;i++)g.at(-30+i*2.4,0,-33+Math.sin(i)*1.5,i,function(){Cenario.arvoreLeve(g,40+i,i%3===0?1:2)},1.2);
+  const o=g.out();cenMesh(mnScene,o.P,o.C,CEN_MAT,false);
+  // luz: fim de tarde azulado, um resto de sol baixo e o fogo
+  mnScene.add(new THREE.HemisphereLight(0x93a3c4,0x3a3226,.62));const sun=new THREE.DirectionalLight(0xffc9a0,.5);sun.position.set(-9,5,-4);mnScene.add(sun);
+  mnFire=new THREE.PointLight(0xff8a3a,2.4,13,1.6);mnFire.position.set(0,.55,0);mnScene.add(mnFire);
+  [[0xff6a1a,.26,.62,0],[0xffa030,.19,.5,.07],[0xffe07a,.11,.34,-.05]].forEach(function(q,i){const m=new THREE.Mesh(new THREE.ConeGeometry(q[1],q[2],5),new THREE.MeshBasicMaterial({color:q[0],fog:false}));m.position.set(q[3],.06+q[2]/2,q[3]*.6);mnScene.add(m);mnFlames.push({m:m,h:q[2],k:i})});
+  mnPG=new THREE.IcosahedronGeometry(1,0);
+  // nuvens: massas facetadas, claras em cima e cor de fim de tarde embaixo, que passam devagar
+  for(let i=0;i<9;i++){const cg=Cenario.Geo(),n=3+Math.floor(Math.random()*3);for(let k=0;k<n;k++){const r=5+Math.random()*5;Cenario.copa(cg,[(k-(n-1)/2)*r*1.1,Math.random()*2,Math.random()*3],[r*1.5,r*.55,r],HX(0x8f8fa0),i*7+k,{jit:.3,base:.25,hi:HX(0xd9b9a6)})}
+    const co=cg.out(),m=new THREE.Mesh(cenGeo(co.P,co.C),new THREE.MeshBasicMaterial({vertexColors:true,fog:false}));m.position.set(-90+i*23+Math.random()*8,26+Math.random()*16,-70-Math.random()*40);mnScene.add(m);mnClouds.push({m:m,v:.5+Math.random()*.5})}
+  // o pioneiro no banquinho, virado para o fogo, com o cachimbo
+  {const u=unit(false,mnScene,MH,{kind:'pioneiro'});mnPio=u;u.fig.position.set(-1.2,0,.55);u.fig.rotation.y=Math.PI/2-.3;try{poseFig(u,0,'idle')}catch(e){}
+    ['machado','estaca'].forEach(function(k){if(u.items&&u.items[k])u.items[k].visible=false});
+    mnSit(u,{ry:.56,rz:-.02,tx:.3,ty:-.12,hx:.12,hy:-.25,lhx:-1.42,lkx:1.5,rhx:-1.3,rkx:1.25},function(u){H1.set(-.06,.5,.2);ikN(u.RA,H1,-1,[-.34,.1,.12],.6);H2.set(.14,-.02,.34);ikN(u.LA,H2,1,[.34,.05,.1],.5)});
+    const pg=new THREE.Group(),st=new THREE.Mesh(new THREE.BoxGeometry(.012,.012,.12),M(0x3a2a1c)),bw=new THREE.Mesh(new THREE.BoxGeometry(.03,.04,.03),M(0x5a3a22));st.position.set(0,0,.06);bw.position.set(0,.012,.125);pg.add(st);pg.add(bw);pg.position.set(-.012,.045,.085);pg.rotation.set(.25,-.2,0);u.head.add(pg);mnPipe=bw}
+  // o fuzileiro sentado no chão, joelhos dobrados, braços sobre os joelhos, sem a barretina; o mosquete deitado ao lado
+  {const u=unit(false,mnScene,MH,{});mnFuz=u;u.fig.position.set(1.15,0,.8);u.fig.rotation.y=-Math.PI/2+.4;try{poseStand(u,0)}catch(e){}
+    if(u.shako)u.shako.visible=false;if(u.musket)u.musket.visible=false;
+    mnSit(u,{ry:.23,rz:-.05,tx:.5,hx:-.12,hy:.3,lhx:-2.22,lkx:2.02,rhx:-2.08,rkx:1.84},function(u){H1.set(-.15,.27,.36);ikN(u.RA,H1,-1,[-.36,.0,.1],.5);H2.set(.15,.3,.36);ikN(u.LA,H2,1,[.36,.0,.1],.5)});
+    const mg=Cenario.Geo(),W=HX(0x5a4030),F=HX(0x4a4a4c);mg.at(0,0,0,0,function(){mg.quad([-.03,0,-.7],[.03,0,-.7],[.03,0,.75],[-.03,0,.75],W);for(const s of [-1,1])mg.quad([s*.03,0,-.7],[s*.03,0,.75],[s*.03,.05,.75],[s*.03,.05,-.7],W,[0,0,0]);mg.quad([-.03,.05,-.7],[.03,.05,-.7],[.03,.05,.75],[-.03,.05,.75],W);
+      mg.quad([-.045,0,-.7],[.045,0,-.7],[.045,.12,-.95],[-.045,.12,-.95],W);mg.quad([-.012,.055,.0],[.012,.055,.0],[.012,.055,1.2],[-.012,.055,1.2],F)});const mo=mg.out(),mm=cenMesh(mnScene,mo.P,mo.C,CEN_MAT,false);mm.position.set(1.8,.02,1.25);mm.rotation.y=.5;
+    // a barretina dele, pousada no chão ao lado
+    const sk=new THREE.Group(),bd=new THREE.Mesh(new THREE.CylinderGeometry(.088,.098,.19,8),M(0x1f1f24)),pk=new THREE.Mesh(new THREE.BoxGeometry(.11,.012,.07),M(0x1f1f24)),pl=new THREE.Mesh(new THREE.BoxGeometry(.05,.07,.012),M(0xc99a38)),tf=new THREE.Mesh(new THREE.ConeGeometry(.028,.1,5),M(0xf0ece4));
+    bd.position.y=.095;pk.position.set(0,.012,.12);pl.position.set(0,.11,.1);tf.position.set(0,.24,.07);sk.add(bd);sk.add(pk);sk.add(pl);sk.add(tf);sk.position.set(1.72,0,.28);sk.rotation.y=-1.9;mnScene.add(sk)}
+  mnReady=true}
+function stepMenu(dt){if(!mnReady)return;mnT+=dt;const t=mnT,fl=.75+.25*Math.sin(t*11.3)*Math.sin(t*7.1+1)+.12*Math.sin(t*23);
+  mnFire.intensity=2.1+fl*.9;mnFire.position.x=.05*Math.sin(t*9);mnFlames.forEach(function(f){const s=.8+.35*Math.sin(t*(9+f.k*3.7)+f.k*2)*Math.sin(t*(5.3+f.k))+.1*Math.sin(t*31+f.k);f.m.scale.set(.9+.15*Math.sin(t*13+f.k),s,.9+.15*Math.cos(t*11+f.k));f.m.position.y=.06+f.h*s/2;f.m.rotation.y=t*(1.5+f.k)});
+  // a câmera: no chão, quase parada (um respirar leve)
+  const pt=camMn.aspect<1,fv=pt?56:36;if(camMn.fov!==fv){camMn.fov=fv;camMn.updateProjectionMatrix()}camMn.position.set((pt?.05:.35)+.05*Math.sin(t*.21),(pt?.6:.46)+.015*Math.sin(t*.33),pt?7.3:4.9);camMn.lookAt(.02,pt?.55:1.0,0);if(mnCam){camMn.position.set(mnCam[0],mnCam[1],mnCam[2]);camMn.lookAt(mnCam[3],mnCam[4],mnCam[5])}
+  mnEmit[0]-=dt;if(mnEmit[0]<=0){mnEmit[0]=.16;mnPuff((Math.random()-.5)*.25,.75,(Math.random()-.5)*.25,{life:5,s0:.1,s1:.55,op:.2,vy:.62,vx:.14,col:0x8a8a8e})}
+  mnEmit[1]-=dt;if(mnEmit[1]<=0){mnEmit[1]=.22+Math.random()*.3;mnPuff((Math.random()-.5)*.3,.5,(Math.random()-.5)*.3,{life:1.6,s0:.022,s1:.008,op:1,vy:1.1+Math.random()*.6,vx:(Math.random()-.5)*.7,vz:(Math.random()-.5)*.5,col:Math.random()<.5?0xffb040:0xff7a20})}
+  mnEmit[2]-=dt;if(mnEmit[2]<=0&&mnPipe){mnEmit[2]=.55+Math.random()*.5;const v=new THREE.Vector3();mnPipe.getWorldPosition(v);mnPuff(v.x,v.y+.03,v.z,{life:3.2,s0:.012,s1:.12,op:.5,vy:.2,vx:.05,col:0xc8c8cc})}
+  mnEmit[3]-=dt;if(mnEmit[3]<=0){mnEmit[3]=.4;mnPuff((Math.random()-.5)*.2,.98,(Math.random()-.5)*.2,{life:2.4,s0:.05,s1:.3,op:.22,vy:.42,vx:.1,col:0xd8d8dc})}
+  for(let i=0;i<mnParts.length;i++){const p=mnParts[i];if(p.t>=p.life){p.m.visible=false;continue}p.t+=dt;const k=p.t/p.life;p.m.position.x+=(p.vx+.1*Math.sin(t*1.3+i))*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;const s=p.s0+(p.s1-p.s0)*k;p.m.scale.set(s,s,s);p.m.material.opacity=p.op*(k<.15?k/.15:1-(k-.15)/.85)}
+  mnClouds.forEach(function(c){c.m.position.x+=c.v*dt;if(c.m.position.x>120)c.m.position.x=-120})}
+// ---------- os botões do menu e das configurações
+(function(){const el=document.getElementById('menu'),main=document.getElementById('mn-main'),cfg=document.getElementById('mn-cfg'),foot=document.getElementById('mn-foot');
+  const sync=function(){cfg.querySelectorAll('.grp').forEach(function(gp){const k=gp.dataset.k;gp.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',Math.abs(+b.dataset.v-CFG[k])<1e-6?'true':'false')})})};
+  window.menuMusic=function(){const want=tab==='menu'&&CFG.musica>0;SND.music(want);foot.textContent=want&&!SND.ready()?'Toque na tela para ligar o som':'“Dumbarton’s Drums”, a marcha dos Royal Scots, em pífaro e tambor'};
+  document.addEventListener('pointerdown',function(){SND.unlock();setTimeout(window.menuMusic,60)},true);
+  main.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='campanha'){location.hash='#campanha';setTimeout(function(){if(!document.body.classList.contains('kfull'))document.getElementById('k-full').click()},60)}
+    else if(a==='oficina')location.hash='#modelos';else if(a==='config'){main.hidden=true;cfg.hidden=false;sync()}});
+  cfg.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='voltar'){cfg.hidden=true;main.hidden=false;return}const k=b.closest('.grp').dataset.k,v=+b.dataset.v;CFG[k]=v;cfgSave();sync();SND.vol();
+    if(k==='musica')window.menuMusic();else if(k==='efeitos')SND.loot();else if(k==='res'){kRes=v;resize()}else if(k==='figs'&&kRT){kBakeStart()}})})();
 // ================= ABA CAMPANHA (protótipo): a companhia num mapa grande, em tempo real =================
 // Para caber no celular, as figuras não são desenhadas em 3D uma a uma. Ao abrir a aba, cada tipo (as sete classes da companhia
 // e sete infectados) é posto em cada pose e fotografado de oito lados para uma folha de figuras (4096 x 2048); no jogo, cada
@@ -6001,18 +6212,18 @@ function stepC(dt){if(cSpin&&!cDrag)cAzT+=dt*.25;const k=Math.min(1,dt*5);cAz+=(
 // só, todos os corpos noutra; por isso os corpos podem ficar no chão para sempre. O chão é uma textura pintada (Cenario.pinta).
 const kScene=new THREE.Scene();kScene.background=new THREE.Color(0x9aa1a3);kScene.fog=new THREE.Fog(0x9aa1a3,80,240);
 const kSun=lights(kScene,new THREE.Vector3(0,0,0),40);kSun.castShadow=false;
-const camK=new THREE.PerspectiveCamera(30,1,.5,1200),K_EL=.7,K_CW=64,K_COLS=64,K_ROWS=32,K_NF=18,K_NSET=14,K_HALF=1.3,K_CY=.8,K_ZT=[null,'frances','prussiano','lavrador','camponesa','dama','ferreiro'],K_ZD=[0,1,2,5,7,9,10],K_NSEC=8,
-  K_KIND=[null,'capitao','sargento','pioneiro','tambor','cirurgiao','porta'],K_BIG=.65;
-const K_VS='attribute vec3 aPos;attribute vec3 aCell;uniform vec3 uRight;uniform vec3 uUp;uniform vec3 uToCam;uniform float uHalf;uniform float uCy;uniform float uBias;uniform vec2 uGrid;varying vec2 vUv;varying float vTint;varying float vFog;'+
+const camK=new THREE.PerspectiveCamera(30,1,.5,1200),K_EL=.7,K_COLS=32,K_NF=18,K_NSET=14,K_HALF=1.3,K_CY=.8,K_ZT=[null,'frances','prussiano','lavrador','camponesa','dama','ferreiro'],K_ZD=[0,1,2,5,7,9,10],K_NSEC=8,
+  K_KIND=[null,'capitao','sargento','pioneiro','tambor','cirurgiao','porta'],K_BIG=.65;let K_CW=CFG.figs;
+const K_VS='attribute vec3 aPos;attribute vec3 aCell;uniform vec3 uRight;uniform vec3 uUp;uniform vec3 uToCam;uniform float uHalf;uniform float uCy;uniform float uBias;varying vec2 vUv;varying float vTint;varying float vFog;varying float vT;'+
   'void main(){float sc=1.0+aPos.y;vec3 c=vec3(aPos.x,uCy*sc,aPos.z);vec3 wp=c+uRight*(position.x*uHalf*sc)+uUp*(position.y*uHalf*sc);vec4 mv=viewMatrix*vec4(wp,1.0);gl_Position=projectionMatrix*mv;'+
   'vec4 ac=projectionMatrix*(viewMatrix*vec4(aPos.x+uToCam.x*uBias,0.0,aPos.z+uToCam.z*uBias,1.0));gl_Position.z=ac.z/ac.w*gl_Position.w;'+
-  'vUv=(aCell.xy+uv*0.984+0.008)/uGrid;vTint=aCell.z;vFog=-mv.z;}';
-const K_FS='uniform sampler2D uMap;uniform vec3 uFogColor;uniform float uFogNear;uniform float uFogFar;varying vec2 vUv;varying float vTint;varying float vFog;'+
-  'void main(){vec4 t=texture2D(uMap,vUv);if(t.a<0.5)discard;float f=clamp((vFog-uFogNear)/(uFogFar-uFogNear),0.0,1.0);gl_FragColor=vec4(mix(t.rgb*vTint,uFogColor,f),1.0);}';
-let kS=null,kMap=null,kReady=false,kAz=0,kAzT=0,kHalf=15,kHalfT=15,kTx=0,kTz=0,kSlow=false,kPause=false,kRT=null,kLive=null,kDead=null,kSh=null,kRing=null,kHurt=null,kFx=null,kMark=null,kGoal=null,kDeadN=0,kDeadAz=99,kDrag=null,kBakeQ=null,kWorld=null,kWorks=null,kFps=0,kFpsT=0,kFpsN=0,kMarkT=9,kArm=null,kPoseErr=[],kRes=360;
+  'float tz=step(31.5,aCell.x);vT=tz;vUv=(vec2(aCell.x-32.0*tz,aCell.y)+uv*0.984+0.008)/32.0;vTint=aCell.z;vFog=-mv.z;}';
+const K_FS='uniform sampler2D uMap;uniform sampler2D uMap2;uniform vec3 uFogColor;uniform float uFogNear;uniform float uFogFar;varying vec2 vUv;varying float vTint;varying float vFog;varying float vT;'+
+  'void main(){vec4 t=vT<0.5?texture2D(uMap,vUv):texture2D(uMap2,vUv);if(t.a<0.4)discard;t.rgb/=t.a;float f=clamp((vFog-uFogNear)/(uFogFar-uFogNear),0.0,1.0);gl_FragColor=vec4(mix(t.rgb*vTint,uFogColor,f),1.0);}';
+let kS=null,kMap=null,kReady=false,kAz=0,kAzT=0,kHalf=15,kHalfT=15,kTx=0,kTz=0,kSlow=false,kPause=false,kRT=null,kLive=null,kDead=null,kSh=null,kRing=null,kHurt=null,kFx=null,kMark=null,kGoal=null,kDeadN=0,kDeadAz=99,kDrag=null,kBakeQ=null,kWorld=null,kWorks=null,kFps=0,kFpsT=0,kFpsN=0,kMarkT=9,kArm=null,kPoseErr=[],kRes=CFG.res,kRoofs=[],kDoors=[],kToastT=0;
 const kBScene=new THREE.Scene(),kBCam=new THREE.OrthographicCamera(-K_HALF,K_HALF,K_HALF,-K_HALF,.1,40);
 (function(){const s=lights(kBScene,new THREE.Vector3(0,1,0),4);s.castShadow=false;kBCam.position.set(0,K_CY+12*Math.sin(K_EL),12*Math.cos(K_EL));kBCam.lookAt(0,K_CY,0)})();
-window.campZoom=function(v){if(v===undefined)return kHalfT;kHalfT=Math.max(5,Math.min(55,v))};
+window.campZoom=function(v){if(v===undefined)return kHalfT;kHalfT=Math.max(2.4,Math.min(55,v))};
 // ---------- a folha de figuras: 14 conjuntos x 18 poses x 8 lados.
 // Soldados: 0-3 andar, 4 parado, 5 apontar, 6 atirar, 7-8 recarregar, 9-10 golpe, 11 a cair, 12 corpo, 13 agarrado, 14 em guarda,
 //   15 ferido no chão, 16 arrastando o ferido (no cirurgião: ajoelhado a tratar), 17 a levantar-se
@@ -6027,7 +6238,7 @@ function kPoses(set){const T2=2*Math.PI,W=[0,.25,.5,.75];let T1=0,Tm=0;
     rise=function(u){Tm=soldDeathDemo(u,'morte2',0);soldDeathDemo(u,'morte2',Tm*.42)},down=function(u){soldDeathDemo(u,'morte2',Tm+.03)};
   if(set===0){const st=function(u){poseStand(u,0)};return {mk:function(p){return unit(false,p,GH,{})},f:W.map(function(q,i){return [i,function(u){poseMarch(u,q*MARCH_T,false)}]}).concat([
       [4,st],[5,function(u){poseAim(u,0,9)}],[6,function(u){poseAim(u,0,.04)}],[7,function(u){poseReload(u,3.2)}],[8,function(u){poseReload(u,7.6)}],[9,function(u){poseBayonet(u,.95)}],[10,function(u){poseBayonet(u,1.35)}],
-      [13,function(u){runTL(u,HURT_S.dano1[0],HURT_S.dano1[1]*.45)}],[14,function(u){kStrike(u,'bloqueio',.5)},function(u){poseBayonet(u,.5)}],[16,kDragPose,st],[17,rise],[15,down],[11,die],[12,dead]])}}
+      [13,function(u){runTL(u,HURT_S.dano1[0],HURT_S.dano1[1]*.45)}],[14,function(u){kStrike(u,'bloqueio',.5)},function(u){poseBayonet(u,.5)}],[18,function(u){kStrike(u,'chute1',GP_H*.95)},function(u){poseBayonet(u,.95)}],[16,kDragPose,st],[17,rise],[15,down],[11,die],[12,dead]])}}
   if(set<7){const K=K_KIND[set],cap=set===1,ban=set===6,st=cap?function(u){poseOfficer(u,0)}:ban?function(u){poseEnsign(u,0)}:function(u){poseFig(u,0,'idle')},
       wk=function(q){return cap?function(u){poseMarchOff(u,q*MARCH_T,false)}:ban?function(u){poseMarchEn(u,q*MARCH_T,false)}:function(u){poseFig(u,q*MARCH_T,'march')}},
       g1=function(u){kStrike(u,'golpe1',GP_H*.62)},g2=function(u){kStrike(u,'golpe1',GP_H)},gd=function(u){kStrike(u,'bloqueio',.5)};
@@ -6042,29 +6253,39 @@ function kPoses(set){const T2=2*Math.PI,W=[0,.25,.5,.75];let T1=0,Tm=0;
 function kBakeSet(set){const P=kPoses(set),piv=grp(kBScene),u=P.mk(piv),bs=set===6?1+K_BIG:1;kBCam.left=-K_HALF*bs;kBCam.right=K_HALF*bs;kBCam.top=K_HALF*bs;kBCam.bottom=-K_HALF*bs;kBCam.updateProjectionMatrix();kBCam.position.set(0,K_CY*bs+12*Math.sin(K_EL),12*Math.cos(K_EL));kBCam.lookAt(0,K_CY*bs,0);
   for(let fi=0;fi<P.f.length;fi++){const pose=P.f[fi][0];try{P.f[fi][1](u)}catch(e){kPoseErr.push(set+'/'+pose+': '+e.message);try{(P.f[fi][2]||function(){})(u)}catch(e2){kPoseErr.push(set+'/'+pose+' (reserva): '+e2.message)}}
     if(u.hair)syncHair(u);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);
-    for(let d=0;d<8;d++){piv.rotation.y=d*Math.PI/4;const cell=set*K_NF*8+pose*8+d,x=(cell%K_COLS)*K_CW,y=Math.floor(cell/K_COLS)*K_CW;kRT.viewport.set(x,y,K_CW,K_CW);kRT.scissor.set(x,y,K_CW,K_CW);kRT.scissorTest=true;renderer.setRenderTarget(kRT);renderer.render(kBScene,kBCam)}}
+    const rt=kRT[set<7?0:1];for(let d=0;d<8;d++){piv.rotation.y=d*Math.PI/4;const cell=pose>=18?1008+(pose-18)*8+d:(set%7)*K_NF*8+pose*8+d,x=(cell%K_COLS)*K_CW,y=Math.floor(cell/K_COLS)*K_CW;rt.viewport.set(x,y,K_CW,K_CW);rt.scissor.set(x,y,K_CW,K_CW);rt.scissorTest=true;renderer.setRenderTarget(rt);renderer.render(kBScene,kBCam)}}
   kBScene.remove(piv);renderer.setRenderTarget(null)}
-function kBakeStart(){kRT=new THREE.WebGLRenderTarget(K_COLS*K_CW,K_ROWS*K_CW,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});kRT.texture.generateMipmaps=false;
-  const oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha();renderer.setRenderTarget(kRT);renderer.setClearColor(0x000000,0);renderer.clear();renderer.setRenderTarget(null);kBakeQ={i:0,oc:oc,oa:oa}}
+function kBakeStart(){if(kRT)kRT.forEach(function(r){r.dispose()});K_CW=CFG.figs;const mk=function(){const r=new THREE.WebGLRenderTarget(K_COLS*K_CW,K_COLS*K_CW,{minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});r.texture.generateMipmaps=false;return r};kRT=[mk(),mk()];
+  const oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha();renderer.setClearColor(0x000000,0);kRT.forEach(function(r){renderer.setRenderTarget(r);renderer.clear()});renderer.setRenderTarget(null);renderer.setClearColor(oc,oa);kBakeQ={i:0,oc:oc,oa:oa};kPoseErr.length=0;
+  if(kLive)[kLive,kDead].forEach(function(o){o.U.uMap.value=kRT[0].texture;o.U.uMap2.value=kRT[1].texture})}
+// pronta a folha: liga os níveis reduzidos (uma última foto em cada folha faz o three.js gerá-los)
+function kBakeEnd(){kRT.forEach(function(r,k){r.texture.generateMipmaps=true;r.viewport.set(0,0,1,1);r.scissor.set(0,0,1,1);r.scissorTest=true;renderer.setRenderTarget(r);renderer.render(kBScene,kBCam)});renderer.setRenderTarget(null)
+  // as folhas já não precisam da memória de profundidade (só servia para fotografar): devolve-a ao aparelho
+  try{const gl=renderer.getContext();kRT.forEach(function(r){const pr=renderer.properties.get(r);if(pr&&pr.__webglDepthbuffer&&pr.__webglFramebuffer){gl.bindFramebuffer(gl.FRAMEBUFFER,pr.__webglFramebuffer);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,null);gl.deleteRenderbuffer(pr.__webglDepthbuffer);pr.__webglDepthbuffer=null}});gl.bindFramebuffer(gl.FRAMEBUFFER,null)}catch(e){}}
 function kBakeStep(){const q=kBakeQ;if(!q)return true;renderer.setClearColor(0x000000,0);kBakeSet(q.i);renderer.setClearColor(q.oc,q.oa);q.i++;busyEl.hidden=false;busyEl.textContent='Preparando as tropas… '+q.i+'/'+K_NSET;
-  if(q.i>=K_NSET){kBakeQ=null;busyEl.hidden=true;busyEl.textContent='Esculpindo os modelos…';if(kPoseErr.length)console.warn('poses com falha: '+kPoseErr.join(' | '));return true}return false}
+  if(q.i>=K_NSET){kBakeEnd();kBakeQ=null;busyEl.hidden=true;busyEl.textContent='Esculpindo os modelos…';if(kPoseErr.length)console.warn('poses com falha: '+kPoseErr.join(' | '));return true}return false}
 // ---------- as malhas de figuras: um retângulo por unidade (aPos = lugar; aCell = coluna, linha e brilho)
 function kSprites(max,bias){const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,1,2,0,2,3]);
   const P=new Float32Array(max*3),C=new Float32Array(max*3),aP=new THREE.InstancedBufferAttribute(P,3),aC=new THREE.InstancedBufferAttribute(C,3);aP.setUsage(THREE.DynamicDrawUsage);aC.setUsage(THREE.DynamicDrawUsage);g.setAttribute('aPos',aP);g.setAttribute('aCell',aC);g.instanceCount=0;
-  const U={uMap:{value:kRT.texture},uRight:{value:new THREE.Vector3(1,0,0)},uUp:{value:new THREE.Vector3(0,1,0)},uToCam:{value:new THREE.Vector3(0,0,1)},uHalf:{value:K_HALF},uCy:{value:K_CY},uBias:{value:bias},uGrid:{value:new THREE.Vector2(K_COLS,K_ROWS)},
+  const U={uMap:{value:kRT[0].texture},uMap2:{value:kRT[1].texture},uRight:{value:new THREE.Vector3(1,0,0)},uUp:{value:new THREE.Vector3(0,1,0)},uToCam:{value:new THREE.Vector3(0,0,1)},uHalf:{value:K_HALF},uCy:{value:K_CY},uBias:{value:bias},
     uFogColor:{value:new THREE.Color(0x9aa1a3)},uFogNear:{value:80},uFogFar:{value:240}},m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:U,vertexShader:K_VS,fragmentShader:K_FS}));m.frustumCulled=false;kScene.add(m);
   return {m:m,g:g,P:P,C:C,aP:aP,aC:aC,U:U,n:0}}
 function kFlat(geo,max,color,op){const A=new Float32Array(max*16),m=new THREE.InstancedMesh(geo,new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:op,depthWrite:false}),max);m.instanceMatrix=new THREE.InstancedBufferAttribute(A,16);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   for(let i=0;i<max;i++){A[i*16]=A[i*16+5]=A[i*16+10]=A[i*16+15]=1}m.count=0;m.frustumCulled=false;kScene.add(m);return {m:m,A:A}}
-function kCell(o,i,x,z,set,pose,face,tint){if(set===6&&(pose===11||pose===12||pose===15||pose===17))set=0;const d=((Math.round((face-kAz)/(Math.PI/4))%8)+8)%8,cell=set*K_NF*8+pose*8+d;o.P[i*3]=x;o.P[i*3+1]=set===6?K_BIG:0;o.P[i*3+2]=z;o.C[i*3]=cell%K_COLS;o.C[i*3+1]=Math.floor(cell/K_COLS);o.C[i*3+2]=tint}
+function kCell(o,i,x,z,set,pose,face,tint){if(set===6&&(pose===11||pose===12||pose===15||pose===17))set=0;if(pose>=18&&set)pose=9;const d=((Math.round((face-kAz)/(Math.PI/4))%8)+8)%8,cell=pose>=18?1008+(pose-18)*8+d:(set%7)*K_NF*8+pose*8+d;o.P[i*3]=x;o.P[i*3+1]=set===6?K_BIG:0;o.P[i*3+2]=z;o.C[i*3]=cell%K_COLS+(set<7?0:32);o.C[i*3+1]=Math.floor(cell/K_COLS);o.C[i*3+2]=tint}
 // ---------- o chão: a textura pintada num quadrado, com um grão fino por cima (para não ficar borrado de perto), e um
 // plano liso em volta até a névoa
 function kGround(){const N=2048,E=kMap.text,D=kMap.pinta(N),tex=new THREE.DataTexture(D,N,N,THREE.RGBAFormat);tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;
   tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():1);tex.needsUpdate=true;
-  const dn=128,dd=new Uint8Array(dn*dn*4);let s=12345;for(let i=0;i<dn*dn;i++){s=(s*1103515245+12345)>>>0;const v=96+((s>>>16)&127);dd[i*4]=dd[i*4+1]=dd[i*4+2]=v;dd[i*4+3]=255}
-  const det=new THREE.DataTexture(dd,dn,dn,THREE.RGBAFormat);det.wrapS=det.wrapT=THREE.RepeatWrapping;det.magFilter=THREE.LinearFilter;det.minFilter=THREE.LinearMipmapLinearFilter;det.generateMipmaps=true;det.needsUpdate=true;
-  const mat=new THREE.MeshStandardMaterial({map:tex,roughness:.95,metalness:0});mat.onBeforeCompile=function(sh){sh.uniforms.uDet={value:det};sh.uniforms.uDetRep={value:2*E/2.6};
-    sh.fragmentShader='uniform sampler2D uDet;uniform float uDetRep;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb*=0.80+0.32*texture2D(uDet,vUv*uDetRep).r;')};
+  // ladrilho de detalhe (256 pontos sobre 2,2 m): R = folhas de capim, G = grão de terra e pedrinhas, B = manchas largas
+  const dn=256,dd=new Uint8Array(dn*dn*4),fr=new Float32Array(dn*dn).fill(.5),fs=new Float32Array(dn*dn);let sd=12345;const rn=function(){sd=(sd*1103515245+12345)>>>0;return (sd>>>8)/16777216};
+  for(let k=0;k<3400;k++){let x=rn()*dn,y=rn()*dn;const a=(rn()-.5)*1.5+(rn()<.5?0:Math.PI),len=5+rn()*11,v=(rn()<.5?-1:1)*(.16+rn()*.3),cx=Math.sin(a),cy=Math.cos(a);for(let q=0;q<len;q++){const i=((x|0)%dn+dn)%dn,j=((y|0)%dn+dn)%dn;fr[j*dn+i]=Math.max(0,Math.min(1,fr[j*dn+i]+v*(1-q/len*.6)));x+=cx;y+=cy}}
+  for(let i=0;i<dn*dn;i++)fs[i]=.38+rn()*.24;for(let k=0;k<120;k++){const cx=rn()*dn,cy=rn()*dn,r=1.5+rn()*3.5,v=.25+rn()*.3;for(let y=-6;y<=6;y++)for(let x=-6;x<=6;x++){const d=Math.hypot(x,y*1.2);if(d>r+1)continue;const i=(((cx+x)|0)%dn+dn)%dn,j=(((cy+y)|0)%dn+dn)%dn;fs[j*dn+i]=d>r?.22:.5+v*(1-d/r*.5)-(y>0?.12:0)}}
+  for(let j=0;j<dn;j++)for(let i=0;i<dn;i++){const P=8,L=dn/P,a=i/L,b=j/L,i0=Math.floor(a),j0=Math.floor(b),fx=a-i0,fz=b-j0,u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz),h=function(p,q){let t=(((p%P+P)%P)*374761393+((q%P+P)%P)*668265263)>>>0;t=((t^(t>>>13))*1274126177)>>>0;return ((t^(t>>>16))>>>0)/4294967296},o=(j*dn+i)*4;
+      dd[o]=fr[j*dn+i]*255;dd[o+1]=fs[j*dn+i]*255;dd[o+2]=(h(i0,j0)*(1-u)*(1-v)+h(i0+1,j0)*u*(1-v)+h(i0,j0+1)*(1-u)*v+h(i0+1,j0+1)*u*v)*255;dd[o+3]=255}
+  const det=new THREE.DataTexture(dd,dn,dn,THREE.RGBAFormat);det.wrapS=det.wrapT=THREE.RepeatWrapping;det.magFilter=THREE.LinearFilter;det.minFilter=THREE.LinearMipmapLinearFilter;det.generateMipmaps=true;det.anisotropy=tex.anisotropy;det.needsUpdate=true;
+  const mat=new THREE.MeshStandardMaterial({map:tex,roughness:.95,metalness:0});mat.onBeforeCompile=function(sh){sh.uniforms.uDet={value:det};sh.uniforms.uDetRep={value:2*E/2.2};
+    sh.fragmentShader='uniform sampler2D uDet;uniform float uDetRep;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n vec4 dt=texture2D(uDet,vUv*uDetRep);float dl=texture2D(uDet,vUv*uDetRep*0.19).b;diffuseColor.rgb*=mix(0.66+0.68*dt.g,0.62+0.76*dt.r,texelColor.a)*(0.9+0.2*dl);diffuseColor.a=1.0;')};
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-E,0,-E,E,0,-E,E,0,E,-E,0,E],3));g.setAttribute('normal',new THREE.Float32BufferAttribute([0,1,0,0,1,0,0,1,0,0,1,0],3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,3,2,0,2,1]);
   const m=new THREE.Mesh(g,mat);m.frustumCulled=false;kScene.add(m);
   {const cn=128,cd=new Uint8Array(cn*cn*4),CB=[[125,122,114],[142,138,128],[109,106,99],[153,148,138]],hh=function(a,b){let h=(a*374761393+b*668265263)>>>0;h=((h^(h>>>13))*1274126177)>>>0;return ((h^(h>>>16))>>>0)/4294967296};
@@ -6078,13 +6299,15 @@ function kGround(){const N=2048,E=kMap.text,D=kMap.pinta(N),tex=new THREE.DataTe
   const f=kMap.fundo,g2=new THREE.PlaneGeometry(2400,2400);g2.rotateX(-Math.PI/2);const m2=new THREE.Mesh(g2,new THREE.MeshStandardMaterial({color:new THREE.Color(f[0],f[1],f[2]),roughness:.95,metalness:0}));m2.position.y=-.03;kScene.add(m2)}
 // ---------- começar (ou recomeçar) a campanha
 function kStart(){if(!kMap){kMap=Cenario.mapaCampanha();kWorld=grp(kScene);kGround();kMap.chunks.forEach(function(c){cenMesh(kWorld,c.P,c.C,CEN_MAT,false)});
+    kMap.casas.forEach(function(c){kRoofs.push(cenMesh(kWorld,c.roof.P,c.roof.C,CEN_MAT,false));c.portas.forEach(function(q,di){if(q.sem)return;const g=Cenario.Geo();Cenario.folhaPorta(g,q.w,q.h,q.cor);const o=g.out(),m=cenMesh(kWorld,o.P,o.C,CEN_MAT,false),a0=Math.atan2(-q.tz,q.tx);let a1=a0+1.9;if(Math.cos(a1)*q.nx-Math.sin(a1)*q.nz<0)a1=a0-1.9;
+        m.position.set(q.hx,0,q.hz);m.rotation.y=a0;kDoors.push({m:m,h:kMap.casas.indexOf(c),d:di,a0:a0,a1:a1,a:a0,at:a0})})});
     const gm=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,7,6),M(0x3a3530));gm.position.set(kMap.goal[0],3.5,kMap.goal[1]);kScene.add(gm);const fl=new THREE.Mesh(new THREE.BoxGeometry(2.2,1.3,.05),M(0xb5312b));fl.position.set(kMap.goal[0]+1.15,6.2,kMap.goal[1]);kScene.add(fl);kGoal=fl;kFx=FX(kScene)}
   if(!kRT)kBakeStart();
   if(!kLive){kLive=kSprites(CampSim.MAXS+CampSim.MAXZ,.45);kDead=kSprites(CampSim.MAXC,1.1);const c=new THREE.CircleGeometry(.3,8);c.rotateX(-Math.PI/2);kSh=kFlat(c,CampSim.MAXS+CampSim.MAXZ,0x000000,.24);
     const r=new THREE.RingGeometry(.36,.46,10);r.rotateX(-Math.PI/2);kRing=kFlat(r,CampSim.MAXS,0xe8c860,.9);const r2=new THREE.RingGeometry(.5,.62,12);r2.rotateX(-Math.PI/2);kHurt=kFlat(r2,CampSim.MAXS,0xd23a2a,.9);
     const mk=new THREE.RingGeometry(.8,1.0,16);mk.rotateX(-Math.PI/2);kMark=new THREE.Mesh(mk,new THREE.MeshBasicMaterial({color:0xe8c860,transparent:true,opacity:.9,depthWrite:false}));kMark.visible=false;kScene.add(kMark)}
   if(kWorks)kScene.remove(kWorks);kWorks=grp(kScene);
-  kS=CampSim({half:kMap.half,seed:1+Math.floor(Math.random()*9999),goal:kMap.goal,obst:kMap.obst});CampSim.company(kS,kMap.start[0],kMap.start[1],Math.PI,K_NSEC);
+  kS=CampSim({half:kMap.half,seed:1+Math.floor(Math.random()*9999),goal:kMap.goal,obst:kMap.obst,casas:kMap.casas});CampSim.indoors(kS,kMap.casas,K_ZT.length);kDoors.forEach(function(q){q.a=q.at=q.a0;q.m.rotation.y=q.a0;q.m.visible=true});CampSim.company(kS,kMap.start[0],kMap.start[1],Math.PI,K_NSEC);
   kMap.hordes.forEach(function(h){CampSim.horde(kS,h[0],h[1],h[2],h[3],K_ZT.length,h[4])});kMap.feasts.forEach(function(f){CampSim.feast(kS,f[0],f[1],f[2],f[3],K_ZT.length,[0])});
   kDeadN=0;kDead.n=0;kDead.g.instanceCount=0;kDeadAz=99;kTx=kMap.start[0];kTz=kMap.start[1]-6;kAz=kAzT=0;kHalf=kHalfT=15;kSlow=false;kPause=false;kArm=null;kReady=true;kUi()}
 function kUi(){if(!kS)return;const S=kS,man=S.man;press(document.getElementById('kform'),document.querySelector('#kform button[data-f="'+S.form+'"]'));document.querySelectorAll('#ksel button').forEach(function(b){b.setAttribute('aria-pressed',(man<0&&+b.dataset.s===S.sel)?'true':'false')});
@@ -6102,16 +6325,20 @@ function kPointer(kind,e){if(!kS)return;if(kind==='down'){kDrag={x:e.clientX,y:e
   // soltar sem arrastar: em cima de um homem, escolhe-o; no chão, ordem de marcha (ou a obra do pioneiro, se foi pedida)
   if(kind==='up'&&!kDrag.pan&&performance.now()-kDrag.t<600&&!kS.over){const S=kS,p=kRay(e.clientX,e.clientY);
     if(kArm&&S.man>=0){const zi=S.nearestZ(p[0],p[1],45,0,9),f=zi>=0?Math.atan2(S.zx[zi]-p[0],S.zz[zi]-p[1]):S.gf;S.build(S.man,p[0],p[1],f,kArm==='barricada'?0:1);kArm=null;kMarkAt(p[0],p[1]);kUi()}
-    else{const q=kRay(e.clientX,e.clientY,.9),i=S.pick(q[0],q[1],Math.max(.55,kHalf*.05));if(i>=0){S.man=i;kArm=null;kUi()}else{S.order(p[0],p[1]);kMarkAt(p[0],p[1])}}}kDrag=null}
+    else{const q=kRay(e.clientX,e.clientY,.9),i=S.pick(q[0],q[1],Math.max(.55,kHalf*.05)),hi=i<0?S.houseAt(p[0],p[1]):-1;if(i>=0){S.man=i;kArm=null;kUi()}
+      else if(hi>=0&&!S.H[hi].looted){const n=S.search(hi);kToast(n?'Revistar a casa: '+n+(n>1?' homens':' homem'):'Ninguém livre para revistar a casa');kMarkAt(S.H[hi].x,S.H[hi].z)}else if(hi>=0){kToast('Casa já revistada')}else{S.order(p[0],p[1]);kMarkAt(p[0],p[1])}}}kDrag=null}
+function kToast(t){phaseEl.textContent=t;phaseEl.hidden=false;kToastT=3.2}
 // uma obra pronta: a peça entra no cenário
 function kWork(x,z,f,t){const g=Cenario.Geo();g.at(x,0,z,f,function(){if(t===0)Cenario.barricadaP(g,Math.round(x*7+z*3));else Cenario.trincheira(g,Math.round(x*5+z*7))});const o=g.out();cenMesh(kWorks,o.P,o.C,CEN_MAT,false)}
 // ---------- um quadro
 function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
   kFpsT+=dt;kFpsN++;if(kFpsT>.5){kFps=Math.round(kFpsN/kFpsT);kFpsT=0;kFpsN=0}
   const S=kS,ST=CampSim.ST,sim=kPause?0:Math.min(dt,.05)*(kSlow?.15:1);if(sim>0)S.step(sim);
-  S.events.forEach(function(e){const k=e[0];if(k===1||k===9){const p=new THREE.Vector3(e[1]+Math.sin(e[3])*1.0,1.4,e[2]+Math.cos(e[3])*1.0);kFx.puff(p,0xffd060,2,1.0,.08,.07,0);kFx.puff(p,0xf0ece4,k===9?2:4,.5,k===9?1:1.5,k===9?.09:.12,0)}
+  let nsh=0;S.events.forEach(function(e){const k=e[0];if(k===1||k===9){if(nsh++<3)SND.shot(k===9,Math.hypot(e[1]-kTx,e[2]-kTz));const p=new THREE.Vector3(e[1]+Math.sin(e[3])*1.0,1.4,e[2]+Math.cos(e[3])*1.0);kFx.puff(p,0xffd060,2,1.0,.08,.07,0);kFx.puff(p,0xf0ece4,k===9?2:4,.5,k===9?1:1.5,k===9?.09:.12,0)}
     else if(k===2)kFx.puff(new THREE.Vector3(e[1],1.1,e[2]),0x8a1414,5,1.2,.9,.05,9);else if(k===5)kFx.puff(new THREE.Vector3(e[1],1.2,e[2]),0xa01818,3,1.0,.7,.04,9);
-    else if(k===8)kFx.puff(new THREE.Vector3(e[1],1.2,e[2]),0xd8d0c0,2,.7,.3,.03,0);else if(k===7){kWork(e[1],e[2],e[3],e[4]);kFx.puff(new THREE.Vector3(e[1],.4,e[2]),0x8a7350,8,1.2,.9,.07,3)}});
+    else if(k===8)kFx.puff(new THREE.Vector3(e[1],1.2,e[2]),0xd8d0c0,2,.7,.3,.03,0);else if(k===12){kDoors.forEach(function(q){if(q.h===e[1]&&q.d===e[2]){q.at=q.a1;if(e[3]===2){q.m.visible=false;kFx.puff(new THREE.Vector3(q.m.position.x,1,q.m.position.z),0x6a5236,10,1.6,.8,.06,6)}}});SND.door(e[3])}
+    else if(k===13){kToast(e[3]===1?'Casa revistada: +'+e[4]+' cartuchos':e[3]===2?'Casa revistada: +'+e[4]+' rações':'Casa revistada: nada de útil');SND.loot()}else if(k===14)kFx.puff(new THREE.Vector3(e[1],1.5,e[2]),0x9ac27a,3,.5,.8,.04,-1)
+    else if(k===7){kWork(e[1],e[2],e[3],e[4]);kFx.puff(new THREE.Vector3(e[1],.4,e[2]),0x8a7350,8,1.2,.9,.07,3)}});
   const hadMan=S.man;S.events.length=0;
   // câmera
   const k=Math.min(1,dt*6);kAz+=(kAzT-kAz)*k;kHalf+=(kHalfT-kHalf)*Math.min(1,dt*8);const R=kHalf*CAM_K,ce=Math.cos(K_EL),se=Math.sin(K_EL),sa=Math.sin(kAz),ca=Math.cos(kAz);
@@ -6121,7 +6348,7 @@ function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
   let n=0,nr=0,nh=0;const L=kLive,SA=kSh.A,RA=kRing.A,HA=kHurt.A,man=S.man;
   for(let i=0;i<S.nS;i++){const st=S.ss[i];if(st===ST.S_DEAD)continue;const t=S.st[i];let pose=4,face=S.sf[i];
     if(st===ST.S_DYING)pose=t<.75?11:12;else if(st===ST.S_DOWN){pose=15;HA[nh*16+12]=S.sx[i];HA[nh*16+13]=.05;HA[nh*16+14]=S.sz[i];nh++}else if(st===ST.S_RISE)pose=t<1.1?17:4;else if(st===ST.S_GRAB)pose=13;
-    else if(st===ST.S_MELEE)pose=t>.3&&t<.7?10:9;else if(st===ST.S_BUILD)pose=(Math.floor(t*2.2)&1)?10:9;else if(st===ST.S_HEAL)pose=16;else if(st===ST.S_DRAG&&S.sth[i]>50){pose=16;face+=Math.PI}
+    else if(st===ST.S_MELEE)pose=t>.3&&t<.7?10:9;else if(st===ST.S_BUILD)pose=(Math.floor(t*2.2)&1)?10:9;else if(st===ST.S_OPEN)pose=S.kind[i]===0?(t>.25?18:14):S.kind[i]===3?((Math.floor(t*2.6)&1)?10:9):9;else if(st===ST.S_HEAL)pose=16;else if(st===ST.S_DRAG&&S.sth[i]>50){pose=16;face+=Math.PI}
     else if(S.smv[i])pose=Math.floor(S.sph[i]/.42)%4;else if(st===ST.S_GUARD)pose=14;else if(st===ST.S_AIM)pose=5;else if(st===ST.S_FIRE)pose=6;else if(st===ST.S_LOAD)pose=(Math.floor(t*1.1)&1)?8:7;
     const sel=i===man||(man<0&&S.sel>=0&&S.sec[i]===S.sel);kCell(L,n,S.sx[i],S.sz[i],S.kind[i],pose,face,S.shu[i]>0?1.7:sel?1.12:1);SA[n*16+12]=S.sx[i];SA[n*16+13]=.03;SA[n*16+14]=S.sz[i];n++;
     if(sel||S.kind[i]===1){const b=i===man?1.5:1;RA[nr*16]=RA[nr*16+10]=b;RA[nr*16+12]=S.sx[i];RA[nr*16+13]=.04;RA[nr*16+14]=S.sz[i];nr++}}
@@ -6132,11 +6359,13 @@ function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
   // corpos: só entram os novos; se a câmera girou, refaz o lado de todos
   if(Math.abs(kAz-kDeadAz)>.01){kDeadN=0;kDeadAz=kAz}
   if(S.nC>kDeadN){for(let i=kDeadN;i<S.nC;i++)kCell(kDead,i,S.cx[i],S.cz[i],S.cset[i],S.cpose[i],S.cf[i],S.ckind[i]===0?.92:1);kDeadN=S.nC;kDead.g.instanceCount=S.nC;kDead.aP.needsUpdate=true;kDead.aC.needsUpdate=true}
+  for(let k=0;k<kRoofs.length;k++){const h=S.H[k];let on=true;for(let i=0;i<S.nS&&on;i++)if(S.sin[i]===k+1&&S.ss[i]<ST.S_DYING)on=false;if(on&&kHalf<11&&h.open){const dx=kTx-h.x,dz=kTz-h.z;if(Math.abs(dx*h.c-dz*h.s)<h.hx+1.5&&Math.abs(dx*h.s+dz*h.c)<h.hz+1.5)on=false}kRoofs[k].visible=on}
+  kDoors.forEach(function(q){if(q.a!==q.at){q.a+=(q.at-q.a)*Math.min(1,dt*9);if(Math.abs(q.at-q.a)<.01)q.a=q.at;q.m.rotation.y=q.a}});if(kToastT>0){kToastT-=dt;if(kToastT<=0)phaseEl.hidden=true}
   kMarkT+=dt;if(kMark.visible){const s=1+kMarkT*.6;kMark.scale.set(s,1,s);kMark.material.opacity=Math.max(0,.9-kMarkT*.6);if(kMarkT>1.5)kMark.visible=false}
   if(kGoal)kGoal.rotation.y=Math.sin(performance.now()*.002)*.2;kFx.step(dt);if(man!==hadMan||(man>=0&&S.ss[man]>=ST.S_DOWN)){if(man>=0&&S.ss[man]>=ST.S_DOWN)S.man=-1;kUi()}
   // onde a companhia está (o lugar do mapa mais perto do capitão)
   let lug='';if(S.cap>=0){let bd=45*45;kMap.lugares.forEach(function(q){const dx=q[1]-S.sx[S.cap],dz=q[2]-S.sz[S.cap],d2=dx*dx+dz*dz;if(d2<bd){bd=d2;lug=q[0]+' · '}})}
-  hud.textContent=(S.won?'Vitória: a companhia chegou a Hougoumont. ':S.over?'A companhia caiu. ':'')+lug+'Homens '+S.alive+'/'+S.nS+(S.down?' · Feridos '+S.down:'')+' · Infectados '+S.zAlive+' · Abatidos '+S.kills+' · '+kFps+' qps'}
+  hud.textContent=(S.won?'Vitória: a companhia chegou a Hougoumont. ':S.over?'A companhia caiu. ':'')+lug+'Homens '+S.alive+'/'+S.nS+(S.down?' · Feridos '+S.down:'')+' · Cartuchos '+S.ammo+(S.food?' · Rações '+S.food:'')+' · Infectados '+S.zAlive+' · '+kFps+' qps'}
 // ---------- botões
 (function(){const fs=document.getElementById('kfs'),bf=document.getElementById('k-full'),bm=document.getElementById('k-menu'),bar=document.getElementById('bar-campanha');
   ['pointerdown','pointerup','pointermove'].forEach(function(n){fs.addEventListener(n,function(e){e.stopPropagation()})});
@@ -6152,7 +6381,7 @@ function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
   document.getElementById('kman').addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS||kS.man<0)return;const o=b.dataset.o,S=kS;
     if(o==='fila'){S.release(S.man);S.man=-1;kArm=null}else if(o==='barricada'||o==='trincheira')kArm=kArm===o?null:o;else if(o==='ver'){kTx=S.sx[S.man];kTz=S.sz[S.man]}kUi()});
   document.getElementById('ktempo').addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS)return;const o=b.dataset.o;
-    if(o==='lento')kSlow=!kSlow;else if(o==='pausa')kPause=!kPause;else if(o==='ce')kAzT+=Math.PI/4;else if(o==='cd')kAzT-=Math.PI/4;else if(o==='cap'&&kS.cap>=0){kTx=kS.sx[kS.cap];kTz=kS.sz[kS.cap]}else if(o==='novo')kStart();kUi()})})();
+    if(o==='lento')kSlow=!kSlow;else if(o==='pausa')kPause=!kPause;else if(o==='ce')kAzT+=Math.PI/4;else if(o==='cd')kAzT-=Math.PI/4;else if(o==='cap'&&kS.cap>=0){kTx=kS.sx[kS.cap];kTz=kS.sz[kS.cap]}else if(o==='novo')kStart();else if(o==='menu'){location.hash='#menu';return}kUi()})})();
 
 // ================= abas, tamanho, controles
 let tab='modelos';
@@ -6163,14 +6392,16 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight,a=w/h;
   else if(tab==='campanha'){camK.aspect=a;camK.updateProjectionMatrix();renderer.setSize(Math.round(kRes*a),kRes,false);cv.classList.add('px')}
   else if(tab==='cenario'){camC.aspect=a;camC.updateProjectionMatrix();
     if(cRes){renderer.setSize(Math.round(cRes*a),cRes,false);cv.classList.add('px')}else{const d=Math.min(2,window.devicePixelRatio||1);renderer.setSize(Math.round(w*d),Math.round(h*d),false);cv.classList.remove('px')}}
+  else if(tab==='menu'){camMn.aspect=a;camMn.updateProjectionMatrix();renderer.setSize(Math.round(CFG.res*a),CFG.res,false);cv.classList.add('px')}
   else{camG.aspect=a;camG.updateProjectionMatrix();renderer.setSize(Math.round(gRes*a),gRes,false);cv.classList.add('px')}}
-function route(){tab=location.hash==='#gameplay'?'gameplay':location.hash==='#cenario'?'cenario':location.hash==='#campanha'?'campanha':'modelos';
+function route(){tab=location.hash==='#gameplay'?'gameplay':location.hash==='#cenario'?'cenario':location.hash==='#campanha'?'campanha':location.hash==='#modelos'?'modelos':'menu';
+  document.body.classList.toggle('menu',tab==='menu');document.getElementById('menu').hidden=tab!=='menu';if(window.menuMusic)window.menuMusic();
   document.getElementById('t-campanha').setAttribute('aria-current',tab==='campanha'?'page':'false');document.getElementById('bar-campanha').hidden=tab!=='campanha';document.getElementById('kfs').hidden=tab!=='campanha';if(tab!=='campanha')document.body.classList.remove('kfull');
   document.getElementById('t-modelos').setAttribute('aria-current',tab==='modelos'?'page':'false');
   document.getElementById('t-gameplay').setAttribute('aria-current',tab==='gameplay'?'page':'false');document.getElementById('t-cenario').setAttribute('aria-current',tab==='cenario'?'page':'false');document.getElementById('bar-cenario').hidden=tab!=='cenario';
   document.getElementById('bar-modelos').hidden=tab!=='modelos';document.getElementById('bar-gameplay').hidden=tab!=='gameplay';
-  tags.hidden=tab!=='modelos';hud.hidden=tab!=='gameplay'&&tab!=='campanha';phaseEl.hidden=true;hud.textContent='Abatidos: '+kills;
-  note.textContent=tab==='campanha'?'Protótipo da campanha em tempo real. O 3º Batalhão ficou para trás: a sua companhia (o capitão, o porta-bandeira, o tamborista, o cirurgião, dois pioneiros e oito seções de um sargento e nove fuzileiros) sai do acampamento e segue a estrada para o norte, pela quinta, pelo campo da batalha, pela vila, pelo bosque e pela fazenda queimada, até o portão de Hougoumont. Toque no chão para mandar a companhia (ou a seção escolhida em "Quem") marchar para lá; toque num homem, ou num botão de "Especialistas", para mandar só nele ("Voltar à fila" devolve-o). Arraste para mover a câmera; dois dedos (ou a roda do mouse) aproximam e afastam; "Tela cheia" dá o palco inteiro ao mapa. Cada soldado faz sozinho o que sabe: parado, aponta e atira (mosquete e pistola matam no tiro que acerta); descarregado, só recarrega se der tempo antes de o infectado mais próximo chegar, senão fica em guarda e defende-se; de perto, golpeia (só o machado do pioneiro mata sempre). Quem apanha golpes demais cai e fica agonizando (anel vermelho): um fuzileiro livre arrasta-o até o cirurgião, que o põe de pé; se os infectados chegam antes, devoram-no, até quatro no mesmo ferido. O capitão e o pioneiro aguentam o dobro. Quem ouve o tambor marcha, recarrega e golpeia um pouco mais depressa. Com um pioneiro escolhido, "Barricada" ou "Trincheira" e um toque no chão mandam-no construir ali (a barricada barra a passagem; a trincheira atrasa quem a atravessa). Os infectados têm passos diferentes (lentos, comuns e rápidos; os do bosque são quase todos rápidos), abrem-se em leque em vez de fazer fila, no máximo três atacam o mesmo homem e, quando são muitos, usam os golpes rápidos. Os tiros chamam os que ouvem ("Fogo à vontade" desligado cala as armas). Os corpos ficam no chão para sempre. Por baixo, para aguentar o celular: cada figura é fotografada uma vez dos modelos 3D em oito lados e desenhada como um retângulo virado para a câmera; o chão é uma textura pintada; a simulação usa só arrays numéricos. O número no canto são os quadros por segundo.'
+  tags.hidden=tab!=='modelos';hud.hidden=tab!=='gameplay'&&tab!=='campanha';if(tab==='menu'){resize();if(!mnReady)busyDo(menuBuild);return}phaseEl.hidden=true;hud.textContent='Abatidos: '+kills;
+  note.textContent=tab==='campanha'?'Protótipo da campanha em tempo real. O 3º Batalhão ficou para trás: a sua companhia (o capitão, o porta-bandeira, o tamborista, o cirurgião, dois pioneiros e oito seções de um sargento e nove fuzileiros) sai do acampamento e segue a estrada para o norte, pela quinta, pelo campo da batalha, pela vila, pelo bosque e pela fazenda queimada, até o portão de Hougoumont. Toque no chão para mandar a companhia (ou a seção escolhida em "Quem") marchar para lá; toque num homem, ou num botão de "Especialistas", para mandar só nele ("Voltar à fila" devolve-o). Arraste para mover a câmera; dois dedos (ou a roda do mouse) aproximam e afastam, até bem perto. Toque numa casa para mandar revistá-la: até quatro homens vão à porta, abrem-na (o fuzileiro chuta, o pioneiro derruba a machado), entram e, com a casa limpa, trazem o que houver: cartuchos ou rações. Pode haver infectados fechados lá dentro, que só acordam quando a porta abre. Os cartuchos são contados: cada recarga gasta um e, sem eles, sobra a baioneta. As rações devolvem aos poucos a força dos machucados. Cada soldado faz sozinho o que sabe: parado, aponta e atira (mosquete e pistola matam no tiro que acerta); descarregado, só recarrega se der tempo antes de o infectado mais próximo chegar, senão fica em guarda e defende-se; de perto, golpeia (só o machado do pioneiro mata sempre). Quem apanha golpes demais cai e fica agonizando (anel vermelho): um fuzileiro livre arrasta-o até o cirurgião, que o põe de pé; se os infectados chegam antes, devoram-no, até quatro no mesmo ferido. O capitão e o pioneiro aguentam o dobro. Quem ouve o tambor marcha, recarrega e golpeia um pouco mais depressa. Com um pioneiro escolhido, "Barricada" ou "Trincheira" e um toque no chão mandam-no construir ali. Os infectados têm passos diferentes (lentos, comuns e rápidos), abrem-se em leque em vez de fazer fila, no máximo três atacam o mesmo homem e, quando são muitos, usam os golpes rápidos. Os tiros chamam os que ouvem. Os corpos ficam no chão para sempre. A resolução do desenho e o tamanho das figuras mudam em Menu, Configurações. O número no canto são os quadros por segundo.'
     :'Seis fuzileiros atrás dos sacos de areia contra ondas de infectados. Depois de cada tiro, eles fazem a recarga completa antes de apontar de novo. O capitão, atrás da linha, de vez em quando saca a pistola, atira num infectado à frente e recarrega antes de guardá-la, e a cada 12 abatidos ergue o sabre para animar os homens. Atrás dele, os dois alferes seguram as bandeiras do batalhão (a Do Rei e a Regimental) tremulando ao vento. O chão é o do cenário: a calçada de Bruxelas que passa pela barricada, lama e poças, pasto, a quinta, o celeiro e a capela; o que ficar entre a câmera e a linha fica transparente. Em "Ângulo", veja a cena de frente, de lado, por trás ou de cima, ou deixe girando; arraste na cena para girar (horizontal) e inclinar (vertical).';
   resize();
   if(tab==='modelos'&&!mSold)busyDo(buildModels);
@@ -6275,6 +6506,7 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   if(tab==='modelos'){stepModels(dt);renderer.render(mScene,camM)}
   else if(tab==='cenario'){stepC(dt);renderer.render(cScene,camC)}
   else if(tab==='campanha'){stepCamp(dt);renderer.render(kScene,camK)}
+  else if(tab==='menu'){stepMenu(dt);renderer.render(mnScene,camMn)}
   else{if(!paused&&gReady)stepGame(dt);stepCamG(dt);renderer.render(gScene,camG)}
   requestAnimationFrame(loop)}
 requestAnimationFrame(loop);

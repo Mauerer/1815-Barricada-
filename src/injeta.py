@@ -27,8 +27,10 @@ sim=open(os.path.join(D,'camp_sim.js')).read()
 if SIM not in s:s=s.replace('// ================= ABA GAMEPLAY',sim+'\n// ================= ABA GAMEPLAY',1)
 else:
     i=s.index(SIM);j=s.index(END,i)+len(END);s=s[:i]+sim.rstrip('\n')+s[j:]
-CP='// ================= ABA CAMPANHA (protótipo)';AB='// ================= abas, tamanho, controles'
-cp=open(os.path.join(D,'camp_page.js')).read()
+MN='// ================= MENU, CONFIGURAÇÕES E SOM';CP='// ================= ABA CAMPANHA (protótipo)';AB='// ================= abas, tamanho, controles'
+cp=open(os.path.join(D,'menu_page.js')).read()+open(os.path.join(D,'camp_page.js')).read()
+if MN in s:
+    i=s.index(MN);j=s.index(CP,i);s=s[:i]+s[j:]
 if CP not in s:s=s.replace(AB,cp+'\n'+AB,1)
 else:
     i=s.index(CP);j=s.index(AB,i);s=s[:i]+cp+'\n'+s[j:]
