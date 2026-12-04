@@ -5,10 +5,10 @@
 // só, todos os corpos noutra; por isso os corpos podem ficar no chão para sempre. O chão é uma textura pintada (Cenario.pinta).
 const kScene=new THREE.Scene();kScene.background=new THREE.Color(0x9aa1a3);kScene.fog=new THREE.Fog(0x9aa1a3,80,240);
 const kSun=lights(kScene,new THREE.Vector3(0,0,0),40);kSun.castShadow=false;
-const camK=new THREE.OrthographicCamera(-1,1,1,-1,1,1500),K_EL=.7,K_COLS=41,K_NSET=14,K_HALF=1.3,K_CY=.8,K_ZT=[null,'frances','prussiano','lavrador','camponesa','dama','ferreiro'],K_ZD=[0,1,2,5,7,9,10],K_NSEC=8,
+const camK=new THREE.OrthographicCamera(-1,1,1,-1,1,1500),K_EL=.7,K_COLS=41,K_NSET=17,K_HALF=1.3,K_CY=.8,K_ZT=[null,'frances','prussiano','lavrador','camponesa','dama','ferreiro'],K_ZD=[0,1,2,5,7,9,10],K_NSEC=8,
   K_KIND=[null,'capitao','sargento','pioneiro','tambor','cirurgiao','porta'],K_BIG=.65;let K_CW=CFG.figs;
 const K_VS='attribute vec3 aPos;attribute vec3 aCell;uniform vec3 uToCam;uniform float uCy;uniform float uBias;uniform float uCols;uniform vec2 uRes;uniform float uCell;varying vec2 vUv;varying float vTint;varying float vFog;'+
-  'void main(){float sc=1.0+aPos.y;vec4 mv=viewMatrix*vec4(aPos.x,uCy*sc,aPos.z,1.0);vec4 c=projectionMatrix*mv;vec2 px=floor(c.xy/c.w*uRes*0.5+0.5);gl_Position=vec4((px+position.xy*uCell*0.5*sc)/(uRes*0.5),0.0,1.0);'+
+  'void main(){vec4 mv=viewMatrix*vec4(aPos.x,uCy,aPos.z,1.0);vec4 c=projectionMatrix*mv;vec2 px=floor(c.xy/c.w*uRes*0.5+0.5)+vec2(0.0,floor(uCell+0.5)*aPos.y);gl_Position=vec4((px+position.xy*uCell*0.5)/(uRes*0.5),0.0,1.0);'+
   'vec4 ac=projectionMatrix*(viewMatrix*vec4(aPos.x+uToCam.x*uBias,0.0,aPos.z+uToCam.z*uBias,1.0));gl_Position.z=ac.z/ac.w;'+
   'vUv=(aCell.xy+uv)/uCols;vTint=aCell.z;vFog=-mv.z;}';
 const K_FS='uniform sampler2D uMap;uniform vec3 uFogColor;uniform float uFogNear;uniform float uFogFar;varying vec2 vUv;varying float vTint;varying float vFog;'+
@@ -26,8 +26,10 @@ const K_ND=24,K_FMAX=128,K_ZND=12;
 function kTab(L){const T={n:0};L.forEach(function(q){T[q[0]]=[T.n,q[1]];T.n+=q[1]});return T}
 const K_TF=kTab([['walk',16],['stand',1],['aim',4],['fire',4],['load',32],['melee',10],['guard',1],['grab',6],['kick',6],['drag',8],['rise',8],['down',3],['fall',10],['corpse',1]]),
   K_TE=kTab([['walk',16],['stand',1],['melee',8],['guard',1],['grab',4],['rise',8],['down',2],['fall',10],['corpse',1]]),
-  K_TZ=kTab([['walk',12],['idle',6],['claw',8],['swipe',6],['hit',4],['eat',8],['fall',10],['corpse',1],['fall2',8],['corpse2',1]]),K_ALT={aim:'guard',fire:'guard',load:'stand',kick:'melee',drag:'walk'},K_DEATH={rise:1,down:1,fall:1,corpse:1,fall2:1,corpse2:1};
-function kTabOf(set){return set===0?K_TF:set<7?K_TE:K_TZ}
+  K_TB=kTab([['walk',16],['stand',12],['melee',8],['guard',1],['grab',4]]),K_TZ=kTab([['walk',12],['idle',6],['claw',8],['swipe',6],['hit',4],['eat',8],['fall',10],['corpse',1],['fall2',8],['corpse2',1]]),K_ALT={aim:'guard',fire:'guard',load:'stand',kick:'melee',drag:'walk'},K_DEATH={rise:1,down:1,fall:1,corpse:1,fall2:1,corpse2:1};
+function kBan(set){return set===6||set>=14}
+function kTop(set){return set===6?15:16}   // a célula de cima (a bandeira) do tipo 6 é o tipo 15; a do 14 é o 16
+function kTabOf(set){return set===0?K_TF:kBan(set)?K_TB:set<7?K_TE:K_TZ}
 function kStrike(u,name,t){const W=cqWeapon(u),SC=cqScene(name,W.wk||W.cls);if(!SC)throw new Error('sem cena '+name);const cls=cqKey(SC,W),tt=Math.min(SC.T,t);runCQ(u,SC.sold[cls],tt,0,{SC:SC,cls:cls,t:tt})}
 // quem arrasta um companheiro: de joelhos dobrados, tronco para a frente, as duas mãos embaixo, à frente (o ferido está diante dele)
 function kDragPose(u,ph){poseMarch(u,ph*MARCH_T,false);const b=gaitBody(ph,false);b.tx=(b.tx||0)+.85;b.ry=(b.ry||0)-.2;b.lkx=(b.lkx||0)+.75;b.rkx=(b.rkx||0)+.55;b.lhx=(b.lhx||0)-.75;b.rhx=(b.rhx||0)-.35;b.hx=-.5;b.hy=0;b.hz=0;setBody(u,b);
@@ -40,10 +42,10 @@ function kPoses(set){const T2=2*Math.PI,T=kTabOf(set),FN=[],add=function(nm,fn,f
     add('aim',function(u,k){if(k<3)poseRaise(u,[.25,.5,.8][k]);else poseAim(u,0,9)},function(u){poseAim(u,0,9)});add('fire',function(u,k){poseAim(u,0,[.02,.07,.14,.24][k])});add('load',function(u,k,n){poseReload(u,RT*(k+.5)/n)},st);
     add('melee',function(u,k){poseBayonet(u,.3+k*.17)});add('guard',function(u){kStrike(u,'bloqueio',.5)},function(u){poseBayonet(u,.5)});add('grab',function(u,k){runTL(u,HURT_S.dano1[0],HURT_S.dano1[1]*(.12+k*.15))});
     add('kick',function(u,k){kStrike(u,'chute1',GP_H*(.35+k*.13))},by);add('drag',function(u,k,n){kDragPose(u,k/n)},st);mortes();return {mk:function(p){return unit(false,p,GH,{})},fn:FN}}
-  if(set<7){const K=K_KIND[set],cap=set===1,ban=set===6,st=cap?function(u){poseOfficer(u,0)}:ban?function(u){poseEnsign(u,0)}:function(u){poseFig(u,0,'idle')};
+  if(set<7||set===14){const K=K_KIND[set],cap=set===1,ban=kBan(set),st=cap?function(u){poseOfficer(u,0)}:ban?function(u){poseEnsign(u,0)}:function(u){poseFig(u,0,'idle')};
     add('walk',function(u,k,n){const t=k/n*MARCH_T;if(cap)poseMarchOff(u,t,false);else if(ban)poseMarchEn(u,t,false);else poseFig(u,t,'march')});add('stand',st);
     add('melee',function(u,k){kStrike(u,'golpe1',GP_H*(.25+k*.14))},st);add('guard',function(u){kStrike(u,'bloqueio',.5)},st);add('grab',function(u,k){kStrike(u,'agarrao1',.5+k*.35)},st);if(!ban)mortes();
-    return {mk:function(p){return unit(false,p,GH,cap?{kind:'capitao',officer:true}:{kind:K})},fn:FN}}
+    return {mk:function(p){return unit(false,p,GH,cap?{kind:'capitao',officer:true}:ban?{kind:'porta',flag:set===14?'rei':'regimental'}:{kind:K})},fn:FN}}
   const zi=set-7,kd=K_ZD[zi],k2=K_ZD[(zi+3)%7],KN={ry:.5,rz:0,tx:1.05,hx:-.55,hz:0,lsx:-1.3,lsz:0,lex:-.5,rsx:-1.3,rsz:0,rex:-.5,lhx:-.25,lkx:1.75,rhx:-.4,rkx:1.8,rrz:0},R=function(u){zArmReset(u)},
     EA=[{tx:1.05,hx:-.55,lex:-.5,rex:-.5},{tx:1.2,hx:-.3,lex:-.9,rex:-.2},{tx:1.05,hx:-.55,lex:-.5,rex:-.5},{tx:.95,hx:-.75,lex:-.2,rex:-.9}];
   add('walk',function(u,k,n){R(u);zWalk(u,k/n*T2)});add('idle',function(u,k){R(u);zIdle(u,k*.5)});add('claw',function(u,k){R(u);zClaw(u,k*.075)});add('swipe',function(u,k){R(u);zSwipe(u,.06+k*.07)},function(u){R(u);zClaw(u,.3)});
@@ -53,7 +55,7 @@ function kPoses(set){const T2=2*Math.PI,T=kTabOf(set),FN=[],add=function(nm,fn,f
 // ---- o atlas: kSlotOf[chave] = lugar (ou -1); chave = (tipo, quadro, lado)
 let kCols=51,kCap=0,kSlotOf=null,kKeyOf=null,kUse=null,kOk=null,kPin=null,kWantS=null,kWant=[],kPend=[],kFrame=1,kClock=0,kMipT=0,kUnits=[],kDef=null,kDeadMiss=false,kBakeMs=2,kBakes=0;
 function kKey(set,fr,d){return (set*K_FMAX+fr)*K_ND+d}
-function kUnit(set,dead){const id=set*2+(dead?1:0);let U=kUnits[id];if(!U){const P=kPoses(set),piv=grp(kBScene);U=kUnits[id]={P:P,piv:piv,u:P.mk(piv)};piv.visible=false}return U}
+function kUnit(set,dead){if(set>=15)set=set===15?6:14;const id=set*2+(dead?1:0);let U=kUnits[id];if(!U){const P=kPoses(set),piv=grp(kBScene);U=kUnits[id]={P:P,piv:piv,u:P.mk(piv)};piv.visible=false}return U}
 function kNeed(key,pin){if(kWantS[key]===kFrame)return;kWantS[key]=kFrame;kWant.push(pin?-key-1:key)}
 // o lugar de uma célula; se ainda não existe, encomenda-a e devolve a mais parecida que houver (outro lado do mesmo quadro,
 // um quadro anterior da mesma animação, ou a figura parada)
@@ -64,11 +66,11 @@ function kSlot(set,fr,d,a0,pin){const key=kKey(set,fr,d);let sl=kSlotOf[key];if(
   return kDef[set*8+((Math.round(d/3)%8)+8)%8]}
 let kMiss=false,kPixW=2,kPixH=2,kPix1=false,kPpm=30;
 function kFree(){for(let c=0;c<kCap;c++){kClock=(kClock+1)%kCap;const p=kClock;if(kPin[p])continue;if(kKeyOf[p]<0)return p;if(kUse[p]<kFrame-50){kSlotOf[kKeyOf[p]]=-1;kKeyOf[p]=-1;return p}}return -1}
-function kBakeCell(key,sl,pin){const d=key%K_ND,q=(key-d)/K_ND,fr=q%K_FMAX,set=(q-fr)/K_FMAX,T=kTabOf(set);let dead=false;for(const nm in K_DEATH){const a=T[nm];if(a&&fr>=a[0]&&fr<a[0]+a[1])dead=true}
-  const U=kUnit(set,dead),u=U.u,F=U.P.fn[fr]||U.P.fn[(T.stand||T.idle)[0]],bs=set===6?1+K_BIG:1;
-  try{F[0](u)}catch(e){if(kPoseErr.length<40)kPoseErr.push(set+'/'+fr+': '+e.message);try{(F[1]||function(){})(u)}catch(e2){}}
+function kBakeCell(key,sl,pin,semPose){const d=key%K_ND,q=(key-d)/K_ND,fr=q%K_FMAX,set=(q-fr)/K_FMAX,T=kTabOf(set);let dead=false;for(const nm in K_DEATH){const a=T[nm];if(a&&fr>=a[0]&&fr<a[0]+a[1])dead=true}
+  const U=kUnit(set,dead),u=U.u,F=U.P.fn[fr]||U.P.fn[(T.stand||T.idle)[0]],up=set>=15?2*K_HALF:0;
+  if(!semPose)try{F[0](u)}catch(e){if(kPoseErr.length<40)kPoseErr.push(set+'/'+fr+': '+e.message);try{(F[1]||function(){})(u)}catch(e2){}}
   if(u.hair)syncHair(u);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);U.piv.rotation.y=d*2*Math.PI/K_ND;
-  kBCam.left=-K_HALF*bs;kBCam.right=K_HALF*bs;kBCam.top=K_HALF*bs;kBCam.bottom=-K_HALF*bs;kBCam.updateProjectionMatrix();kBCam.position.set(0,K_CY*bs+12*Math.sin(K_EL),12*Math.cos(K_EL));kBCam.lookAt(0,K_CY*bs,0);
+  kBCam.left=-K_HALF;kBCam.right=K_HALF;kBCam.top=K_HALF+up;kBCam.bottom=-K_HALF+up;kBCam.updateProjectionMatrix();kBCam.position.set(0,K_CY+12*Math.sin(K_EL),12*Math.cos(K_EL));kBCam.lookAt(0,K_CY,0);
   const rt=kRT[0],x=(sl%kCols)*K_CW,y=Math.floor(sl/kCols)*K_CW;rt.viewport.set(x,y,K_CW,K_CW);rt.scissor.set(x,y,K_CW,K_CW);rt.scissorTest=true;U.piv.visible=true;renderer.setRenderTarget(rt);renderer.render(kBScene,kBCam);U.piv.visible=false;
   kKeyOf[sl]=key;kSlotOf[key]=sl;kOk[sl]=kPix1?1:0;kUse[sl]=kFrame;if(pin)kPin[sl]=1;kPend.push(sl);kBakes++}
 // fotografa o que foi encomendado neste quadro, até gastar o tempo dado; de tempos a tempos refaz os níveis reduzidos do
@@ -85,8 +87,12 @@ function kBakeStart(){if(kRT)kRT.forEach(function(r){r.dispose()});K_CW=CFG.figs
   const NK=K_NSET*K_FMAX*K_ND;kSlotOf=new Int32Array(NK).fill(-1);kWantS=new Uint32Array(NK);kKeyOf=new Int32Array(kCap).fill(-1);kUse=new Uint32Array(kCap);kOk=new Uint8Array(kCap);kPin=new Uint8Array(kCap);kDef=new Int32Array(K_NSET*8);kWant.length=0;kPend.length=0;kClock=0;kFrame=60;kBakes=0;
   kBakeQ={i:0};kPoseErr.length=0;if(kLive)[kLive,kDead].forEach(function(o){o.U.uMap.value=r.texture;o.U.uCols.value=kCols})}
 // carga: cria os bonecos de cada tipo e fotografa o mínimo que nunca sai do atlas (parado e primeiro passo, de oito lados)
-function kBakeStep(){const q=kBakeQ;if(!q)return true;const set=q.i,T=kTabOf(set),oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha();renderer.setClearColor(0x000000,0);kUnit(set,false);if(set!==6)kUnit(set,true);
+function kBakeStep(){const q=kBakeQ;if(!q)return true;const set=q.i,T=kTabOf(set),oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha();renderer.setClearColor(0x000000,0);kUnit(set,false);if(!kBan(set))kUnit(set,true);
   for(let d8=0;d8<8;d8++){const st=(T.stand||T.idle)[0];let sl=kFree();kBakeCell(kKey(set,st,d8*3),sl,true);kDef[set*8+d8]=sl;sl=kFree();kBakeCell(kKey(set,T.walk[0],d8*3),sl,true)}
+  // as bandeiras: o pano é simulado de verdade, por isso os quadros de parado (12) e de marcha (16) são fotografados em
+  // sequência, com o pano a correr entre um e outro, de doze lados, e ficam guardados para sempre
+  if(set===6||set===14){const u=kUnit(set,false).u;let t=500;for(let k=0;k<70;k++)poseEnsign(u,t+=1/30);for(let k=0;k<T.stand[1];k++){poseEnsign(u,t+=.1);for(let d=0;d<K_ND;d+=2)for(const q of [set,kTop(set)]){const key=kKey(q,T.stand[0]+k,d);if(kSlotOf[key]<0)kBakeCell(key,kFree(),true,true)}}
+    for(let k=0;k<12;k++)poseMarchEn(u,t+=MARCH_T/16,false);const t0=Math.ceil(t/MARCH_T)*MARCH_T;for(let k=0;k<T.walk[1];k++){poseMarchEn(u,t0+k/16*MARCH_T,false);for(let d=0;d<K_ND;d+=2)for(const q of [set,kTop(set)]){const key=kKey(q,T.walk[0]+k,d);if(kSlotOf[key]<0)kBakeCell(key,kFree(),true,true)}}}
   renderer.setRenderTarget(null);renderer.setClearColor(oc,oa);q.i++;busyEl.hidden=false;busyEl.textContent='Preparando as tropas… '+q.i+'/'+K_NSET;
   if(q.i>=K_NSET){kMip();kBakeQ=null;busyEl.hidden=true;busyEl.textContent='Esculpindo os modelos…';return true}return false}
 // ---------- as malhas de figuras: um retângulo por unidade (aPos = lugar; aCell = coluna, linha e brilho)
@@ -97,11 +103,13 @@ function kSprites(max,bias){const g=new THREE.InstancedBufferGeometry();g.setAtt
   return {m:m,g:g,P:P,C:C,aP:aP,aC:aC,U:U,n:0}}
 function kFlat(geo,max,color,op){const A=new Float32Array(max*16),m=new THREE.InstancedMesh(geo,new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:op,depthWrite:false}),max);m.instanceMatrix=new THREE.InstancedBufferAttribute(A,16);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   for(let i=0;i<max;i++){A[i*16]=A[i*16+5]=A[i*16+10]=A[i*16+15]=1}m.count=0;m.frustumCulled=false;kScene.add(m);return {m:m,A:A}}
-function kCell(o,i,x,z,set,nm,k,face,tint){let big=set===6;if(big&&K_DEATH[nm]){set=0;big=false}const T=kTabOf(set);let q=T[nm];if(!q)q=T[K_ALT[nm]]||T.stand||T.idle;
-  const kk=Math.min(q[1]-1,Math.max(0,k|0)),fr=q[0]+kk,cp=nm==='corpse'||nm==='corpse2',nd=cp?8:set<7?K_ND:K_ZND,stp=K_ND/nd,d=(((Math.round((face-kAz)/(2*Math.PI/nd))%nd)+nd)%nd)*stp,sl=kSlot(set,fr,d,q[0],cp);
+function kCell(o,i,x,z,set,nm,k,face,tint){let big=kBan(set);if(big&&K_DEATH[nm]){set=0;big=false}const T=kTabOf(set);let q=T[nm];if(!q)q=T[K_ALT[nm]]||T.stand||T.idle;
+  const kk=Math.min(q[1]-1,Math.max(0,k|0)),fr=q[0]+kk,cp=nm==='corpse'||nm==='corpse2',nd=cp?8:big?12:set<7?K_ND:K_ZND,stp=K_ND/nd,d=(((Math.round((face-kAz)/(2*Math.PI/nd))%nd)+nd)%nd)*stp,sl=kSlot(set,fr,d,q[0],cp);
   // encomenda já os dois quadros seguintes da mesma animação, para estarem prontos quando chegar a vez deles
-  if(q[1]>1&&!cp){const k1=kKey(set,q[0]+(kk+1)%q[1],d);if(kSlotOf[k1]<0)kNeed(k1,false);const k2=kKey(set,q[0]+(kk+2)%q[1],d);if(kSlotOf[k2]<0)kNeed(k2,false)}
-  o.P[i*3]=x;o.P[i*3+1]=big?K_BIG:0;o.P[i*3+2]=z;o.C[i*3]=sl%kCols;o.C[i*3+1]=Math.floor(sl/kCols);o.C[i*3+2]=tint}
+  if(q[1]>1&&!cp&&!big){const k1=kKey(set,q[0]+(kk+1)%q[1],d);if(kSlotOf[k1]<0)kNeed(k1,false);const k2=kKey(set,q[0]+(kk+2)%q[1],d);if(kSlotOf[k2]<0)kNeed(k2,false)}
+  o.P[i*3]=x;o.P[i*3+1]=0;o.P[i*3+2]=z;o.C[i*3]=sl%kCols;o.C[i*3+1]=Math.floor(sl/kCols);o.C[i*3+2]=tint;if(!big)return 1;
+  // a bandeira: a segunda célula, uma célula acima
+  const s2=kSlot(kTop(set),fr,d,q[0],false),j=i+1;o.P[j*3]=x;o.P[j*3+1]=1;o.P[j*3+2]=z;o.C[j*3]=s2%kCols;o.C[j*3+1]=Math.floor(s2/kCols);o.C[j*3+2]=tint;return 2}
 // ---------- o chão: a textura pintada num quadrado, com um grão fino por cima (para não ficar borrado de perto), e um
 // plano liso em volta até a névoa
 function kGround(){const N=2048,E=kMap.text,D=kMap.pinta(N),tex=new THREE.DataTexture(D,N,N,THREE.RGBAFormat);tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;
@@ -136,7 +144,7 @@ function kStart(){if(!kMap){kMap=Cenario.mapaCampanha();kWorld=grp(kScene);kGrou
         m.position.set(q.hx,0,q.hz);m.rotation.y=a0;kDoors.push({m:m,h:kMap.casas.indexOf(c),d:di,a0:a0,a1:a1,a:a0,at:a0})})});
     const gm=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,7,6),M(0x3a3530));gm.position.set(kMap.goal[0],3.5,kMap.goal[1]);kScene.add(gm);const fl=new THREE.Mesh(new THREE.BoxGeometry(2.2,1.3,.05),M(0xb5312b));fl.position.set(kMap.goal[0]+1.15,6.2,kMap.goal[1]);kScene.add(fl);kGoal=fl;kFx=FX(kScene)}
   if(!kRT)kBakeStart();
-  if(!kLive){kLive=kSprites(CampSim.MAXS+CampSim.MAXZ,.45);kDead=kSprites(CampSim.MAXC,1.1);const c=new THREE.CircleGeometry(.3,8);c.rotateX(-Math.PI/2);kSh=kFlat(c,CampSim.MAXS+CampSim.MAXZ,0x000000,.24);
+  if(!kLive){kLive=kSprites(CampSim.MAXS+CampSim.MAXZ+8,.45);kDead=kSprites(CampSim.MAXC,1.1);const c=new THREE.CircleGeometry(.3,8);c.rotateX(-Math.PI/2);kSh=kFlat(c,CampSim.MAXS+CampSim.MAXZ+8,0x000000,.24);
     const r=new THREE.RingGeometry(.36,.46,10);r.rotateX(-Math.PI/2);kRing=kFlat(r,CampSim.MAXS,0xe8c860,.9);const r2=new THREE.RingGeometry(.5,.62,12);r2.rotateX(-Math.PI/2);kHurt=kFlat(r2,CampSim.MAXS,0xd23a2a,.9);
     const mk=new THREE.RingGeometry(.8,1.0,16);mk.rotateX(-Math.PI/2);kMark=new THREE.Mesh(mk,new THREE.MeshBasicMaterial({color:0xe8c860,transparent:true,opacity:.9,depthWrite:false}));kMark.visible=false;kScene.add(kMark);kSmokeInit();
     // sangue no chão: manchas que ficam (as mais antigas somem quando passam de 900)
@@ -156,12 +164,12 @@ function kUi(){if(!kS)return;const S=kS,man=S.man;kCardT=0;press(document.getEle
   document.querySelectorAll('#kesp button').forEach(function(b){b.setAttribute('aria-pressed',(man>=0&&S.kind[man]===+b.dataset.k)?'true':'false')})}
 // ---------- a ficha do homem escolhido: retrato, patente, nome, o que faz; "ver mais" abre idade, terra, serviço e estado
 let kMore=false,kFaceOf=-2,kCardT=0;
-const K_FUNC=['Fuzileiro de linha: atira em fileira e defende-se à baioneta','Comanda a companhia; é dele a ordem de marcha','Chefe de seção: espontão, pistola e a fileira alinhada','Pioneiro: abre portas a machado, ergue barricadas e cava trincheiras','Tambor: marca o passo, a recarga e o combate','Cirurgião: trata os feridos que os companheiros arrastam até ele','Alferes: leva a bandeira do regimento'],
+const K_FUNC=['Fuzileiro de linha: atira em fileira e defende-se à baioneta','Comanda a companhia; é dele a ordem de marcha','Chefe de seção: espontão, pistola e a fileira alinhada','Pioneiro: abre portas a machado, ergue barricadas e cava trincheiras','Tambor: marca o passo, a recarga e o combate','Cirurgião: trata os feridos que os companheiros arrastam até ele','Alferes: leva a bandeira do regimento','Alferes: leva a bandeira do rei'],
   K_EST=['em forma','apontando','atirando','recarregando','no corpo a corpo','agarrado por um infectado!','em guarda','arrastando um ferido','tratando um ferido','levantando-se','trabalhando na obra','abrindo a porta','ferido, no chão','morrendo','morto'];
 function kNome(i){return CampSim.NOMES[kS.snm[i]]+' '+CampSim.SOBRENOMES[kS.ssn[i]]}
 let kFaceRT=null,kRos=[];
 function kFace(set){const cvs=document.getElementById('kc-face'),N=112;if(!kFaceRT)kFaceRT=new THREE.WebGLRenderTarget(N,N,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});
-  const U=kUnit(set,false),u=U.u,T=kTabOf(set),F=U.P.fn[T.stand[0]],oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha(),h=set===6?.4:.33,cy=1.73;try{F[0](u)}catch(e){}if(u.hair)syncHair(u);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);U.piv.rotation.y=.42;
+  const U=kUnit(set,false),u=U.u,T=kTabOf(set),F=U.P.fn[T.stand[0]],oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha(),h=kBan(set)?.4:.33,cy=1.73;try{F[0](u)}catch(e){}if(u.hair)syncHair(u);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);U.piv.rotation.y=.42;
   kBCam.left=-h;kBCam.right=h;kBCam.top=h;kBCam.bottom=-h;kBCam.updateProjectionMatrix();kBCam.position.set(0,cy+12*Math.sin(.1),12*Math.cos(.1));kBCam.lookAt(0,cy,0);renderer.setClearColor(0x000000,0);U.piv.visible=true;renderer.setRenderTarget(kFaceRT);renderer.render(kBScene,kBCam);U.piv.visible=false;
   const b=new Uint8Array(N*N*4);try{renderer.readRenderTargetPixels(kFaceRT,0,0,N,N,b)}catch(e){}renderer.setRenderTarget(null);renderer.setClearColor(oc,oa);cvs.width=N;cvs.height=N;const cx=cvs.getContext('2d'),im=cx.createImageData(N,N);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const sI=((N-1-y)*N+x)*4,d=(y*N+x)*4,a=b[sI+3];if(a<100){im.data[d+3]=0;continue}im.data[d]=Math.min(255,b[sI]*255/a);im.data[d+1]=Math.min(255,b[sI+1]*255/a);im.data[d+2]=Math.min(255,b[sI+2]*255/a);im.data[d+3]=255}cx.putImageData(im,0,0)}
@@ -171,7 +179,7 @@ function kRoster(S){const box=document.getElementById('kros'),ST=CampSim.ST;if(!
       ['pointerdown','pointerup','pointermove'].forEach(function(n){b.addEventListener(n,function(ev){ev.stopPropagation()})});b.addEventListener('click',function(){if(!kS||kS.over)return;kS.sel=(kS.sel===k&&kS.man<0)?-1:k;kS.man=-1;kArm=null;kUi()});box.appendChild(b);kRos.push({b:b,bar:b.querySelector('b'),n:-1,c:'?'})}}
   const N=new Int16Array(K_NSEC),Fg=new Int16Array(K_NSEC),D=new Int16Array(K_NSEC);for(let i=0;i<S.nS;i++){const k=S.sec[i],st=S.ss[i];if(k<0||st>=ST.S_DYING)continue;if(st===ST.S_DOWN){D[k]++;continue}N[k]++;if(st===ST.S_MELEE||st===ST.S_GRAB||st===ST.S_GUARD||st===ST.S_AIM||st===ST.S_FIRE)Fg[k]++}
   for(let k=0;k<K_NSEC;k++){const q=kRos[k],c=N[k]===0?'fora':(Fg[k]>N[k]*.3?'luta':'')+(D[k]?' baixa':'');if(q.n!==N[k]){q.n=N[k];q.bar.style.width=Math.round(N[k]*10)+'%'}if(q.c!==c){q.c=c;q.b.className=c}}}
-function kCard(){const S=kS,i=S?S.man:-1,el=document.getElementById('kcard');if(S)kRoster(S);if(i<0||!S){if(!el.hidden)el.hidden=true;return}el.hidden=false;const K=S.kind[i],sec=S.sec[i],st=S.ss[i];if(kFaceOf!==K){kFaceOf=K;kFace(K)}
+function kCard(){const S=kS,i=S?S.man:-1,el=document.getElementById('kcard');if(S)kRoster(S);if(i<0||!S){if(!el.hidden)el.hidden=true;return}el.hidden=false;const K=S.kind[i],sec=S.sec[i],st=S.ss[i];if(kFaceOf!==K){kFaceOf=K;kFace(K===7?14:K)}
   kHudSet('kc-rank',CampSim.PATENTES[S.srk[i]]);kHudSet('kc-name',kNome(i));kHudSet('kc-role',CampSim.NAMES[K]+(sec>=0?' · '+K_ROM[sec]+' seção':' · estado-maior'));
   const hp=Math.max(0,S.shp[i]),mx=CampSim.CLS[K].hp;let pips='';for(let q=0;q<mx;q++)pips+=q<hp?'◆':'◇';kHudSet('kc-hp',pips);kHudSet('kc-kills',S.skl[i]===1?'1 abate':S.skl[i]+' abates');kHudSet('kc-state',st===0&&S.smv[i]?'marchando':st===4&&K===3?'a machado':K_EST[st]||'');
   document.getElementById('kc-det').hidden=!kMore;kLabel(document.getElementById('kc-more'),kMore?'Ver menos':'Ver mais');
@@ -278,14 +286,14 @@ function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
     [kLive,kDead].forEach(function(o){o.U.uToCam.value.set(sa,0,ca);o.U.uFogNear.value=DR+70;o.U.uFogFar.value=DR+260;o.U.uRes.value.set(W,H);o.U.uCell.value=2*K_HALF*ppm});kPpm=ppm}
   // vivos: soldados e infectados
   kFrame++;let n=0,nr=0,nh=0;const L=kLive,SA=kSh.A,RA=kRing.A,HA=kHurt.A,man=S.man;
-  for(let i=0;i<S.nS;i++){const st=S.ss[i];if(st===ST.S_DEAD)continue;const t=S.st[i],K=S.kind[i];let nm='stand',k=0,face=S.sf[i];
+  for(let i=0;i<S.nS;i++){const st=S.ss[i];if(st===ST.S_DEAD)continue;const t=S.st[i],K=S.kind[i];let nm='stand',k=K>=6?Math.floor(S.time*10+i*3)%12:0,face=S.sf[i];
     if(st===ST.S_DYING){if(t<1.2){nm='fall';k=t/1.2*10}else nm='corpse'}else if(st===ST.S_DOWN){nm='down';k=Math.floor(S.time*1.4+i)%3;HA[nh*16+12]=S.sx[i];HA[nh*16+13]=.05;HA[nh*16+14]=S.sz[i];nh++}
     else if(st===ST.S_RISE){if(t<1.3){nm='rise';k=t/1.3*8}}else if(st===ST.S_GRAB){nm='grab';const ph=Math.floor(t*9)%10;k=ph<6?ph:10-ph}
     else if(st===ST.S_MELEE){nm='melee';k=t/CampSim.CLS[K].sw*10}else if(st===ST.S_BUILD){nm='melee';k=Math.floor(t*9)%10}
     else if(st===ST.S_OPEN){if(K===0){nm='kick';k=t/.9*6}else{nm='melee';k=K===3?Math.floor(t*9)%10:t/.6*8}}else if(st===ST.S_HEAL){nm='rise';k=2}
     else if(st===ST.S_DRAG&&S.sth[i]>50){nm='drag';k=Math.floor(S.sph[i]/.7*8)%8;face+=Math.PI}
     else if(S.smv[i]){nm='walk';k=Math.floor(S.sph[i]/1.392*16)%16}else if(st===ST.S_GUARD)nm='guard';else if(st===ST.S_AIM){nm='aim';k=t/.09}else if(st===ST.S_FIRE){nm='fire';k=t/.0625}else if(st===ST.S_LOAD){nm='load';k=t/8*32}
-    const sel=i===man||(man<0&&S.sel>=0&&S.sec[i]===S.sel);kCell(L,n,S.sx[i],S.sz[i],K,nm,k,face,S.shu[i]>0?1.7:sel?1.12:1);SA[n*16+12]=S.sx[i];SA[n*16+13]=.03;SA[n*16+14]=S.sz[i];n++;
+    const sel=i===man||(man<0&&S.sel>=0&&S.sec[i]===S.sel);const nc=kCell(L,n,S.sx[i],S.sz[i],K===7?14:K,nm,k,face,S.shu[i]>0?1.7:sel?1.12:1);SA[n*16+12]=S.sx[i];SA[n*16+13]=.03;SA[n*16+14]=S.sz[i];n++;if(nc>1){SA[n*16+12]=S.sx[i];SA[n*16+13]=-9;SA[n*16+14]=S.sz[i];n++}
     if(sel||K===1){const b=i===man?1.5:1;RA[nr*16]=RA[nr*16+10]=b;RA[nr*16+12]=S.sx[i];RA[nr*16+13]=.04;RA[nr*16+14]=S.sz[i];nr++}}
   for(let i=0;i<S.nZ;i++){const st=S.zs[i];if(st===ST.Z_DEAD)continue;const t=S.zt[i],q=S.zq[i];let nm='idle',k=Math.floor(t*2+i)%6;
     if(st===ST.Z_DYING){if(q){if(t<.5){nm='fall2';k=t/.5*8}else nm='corpse2'}else if(t<1.2){nm='fall';k=t/1.2*10}else nm='corpse'}else if(st===ST.Z_HIT){nm='hit';k=t/.6*4}

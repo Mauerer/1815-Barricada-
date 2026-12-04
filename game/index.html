@@ -147,12 +147,56 @@ body.kfull #bar-campanha:not(.more)>#kord button:active,body.kfull #bar-campanha
 #kros button i{display:block;margin:4px 4px 0;height:4px;background:#2a1c1040}#kros button i b{display:block;height:100%;width:100%;background:#3f6b3a}
 #kros button.luta,#kros button.luta.baixa{box-shadow:inset 0 4px 0 #b9362e;padding-top:5px}#kros button.luta i{margin-top:2px}#kros button.baixa i b{background:#8e1f1a}#kros button.fora{opacity:.35}
 #kros button[aria-pressed="true"]{background:linear-gradient(180deg,#b9362e,#7c1a16);color:#fff}#kros button[aria-pressed="true"] i{background:#fff3}#kros button[aria-pressed="true"] i b{background:#f0d999}
+
+/* ===== v57: o HUD com os enfeites da época — coroa e louros, flâmulas azuis do regimento (o 1º de Infantaria é regimento
+   real: vivos azuis, ouro), selos de botão de farda com a borda serrilhada, placa de latão com rebites, ficha como folha do
+   livro de registro da companhia ===== */
+.kh-place::before{content:"";display:inline-block;width:19px;height:16px;margin-right:9px;vertical-align:-2px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20' fill='%232a1c10'><path d='M4 17h16v2.200H4zM4 15.500L2.500 8l4.300 3.300L9.300 6l2.700 4.500L14.700 6l2.500 5.300L21.500 8 20 15.500z'/><circle cx='2.500' cy='7' r='1.100'/><circle cx='21.500' cy='7' r='1.100'/><circle cx='9.300' cy='5' r='1.100'/><circle cx='14.700' cy='5' r='1.100'/><path d='M11.400 1h1.200v1.300h1.300v1.200h-1.300V5h-1.200V3.500h-1.300V2.300h1.300z'/></svg>") center/contain no-repeat}
+#kros button,#kbad button:not(.cia){color:#f3dfa2;background:linear-gradient(180deg,#2c4686,#182a57);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);box-shadow:inset 0 0 0 1px #e8c86088}
+#kros button{height:40px}#kros button i{background:#0007}#kros button i b{background:#e8c860}#kros button.baixa i b{background:#e0584a}
+#kros button.luta,#kros button.luta.baixa{box-shadow:inset 0 0 0 1px #e8c86088,inset 0 5px 0 #c8473c}
+#kros button[aria-pressed="true"],#kbad button:not(.cia)[aria-pressed="true"]{color:#fff;background:linear-gradient(180deg,#c8473c,#7c1a16);box-shadow:inset 0 0 0 1px #f3dfa2}
+#kbad button:not(.cia){width:28px;height:34px;margin:-17px 0 0 -14px;padding-bottom:6px;border:0;border-radius:0;filter:drop-shadow(0 2px 2px #000a)}#kbad.sm button:not(.cia){width:22px;height:27px;margin:-13px 0 0 -11px;padding-bottom:5px}
+#kbad button.cia{width:40px;height:40px;margin:-20px 0 0 -20px;border:0;color:#f3dfa2;background:radial-gradient(circle at 50% 45%,#2c4686,#16264f 70%);box-shadow:0 2px 5px #000b,inset 0 0 0 2px #e8c860}
+#kbad button.cia::before{content:"";position:absolute;inset:-9px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23d9b866'><ellipse cx='10.5' cy='64.4' rx='7.5' ry='2.900' transform='rotate(-262 10.5 64.4)'/><ellipse cx='8.2' cy='53.7' rx='7.5' ry='2.900' transform='rotate(-247 8.2 53.7)'/><ellipse cx='8.6' cy='42.7' rx='7.5' ry='2.900' transform='rotate(-232 8.6 42.7)'/><ellipse cx='11.9' cy='32.3' rx='7.5' ry='2.900' transform='rotate(-217 11.9 32.3)'/><ellipse cx='17.8' cy='23.0' rx='7.5' ry='2.900' transform='rotate(-202 17.8 23.0)'/><ellipse cx='25.9' cy='15.6' rx='7.5' ry='2.900' transform='rotate(-187 25.9 15.6)'/><ellipse cx='35.6' cy='10.5' rx='7.5' ry='2.900' transform='rotate(-172 35.6 10.5)'/><ellipse cx='46.3' cy='8.2' rx='7.5' ry='2.900' transform='rotate(-157 46.3 8.2)'/><ellipse cx='57.3' cy='8.6' rx='7.5' ry='2.900' transform='rotate(-142 57.3 8.6)'/><ellipse cx='67.7' cy='11.9' rx='7.5' ry='2.900' transform='rotate(-127 67.7 11.9)'/><ellipse cx='77.0' cy='17.8' rx='7.5' ry='2.900' transform='rotate(-112 77.0 17.8)'/><ellipse cx='89.5' cy='64.4' rx='7.5' ry='2.900' transform='rotate(82 89.5 64.4)'/><ellipse cx='91.8' cy='53.7' rx='7.5' ry='2.900' transform='rotate(67 91.8 53.7)'/><ellipse cx='91.4' cy='42.7' rx='7.5' ry='2.900' transform='rotate(52 91.4 42.7)'/><ellipse cx='88.1' cy='32.3' rx='7.5' ry='2.900' transform='rotate(37 88.1 32.3)'/><ellipse cx='82.2' cy='23.0' rx='7.5' ry='2.900' transform='rotate(22 82.2 23.0)'/><ellipse cx='74.1' cy='15.6' rx='7.5' ry='2.900' transform='rotate(7 74.1 15.6)'/><ellipse cx='64.4' cy='10.5' rx='7.5' ry='2.900' transform='rotate(-8 64.4 10.5)'/><ellipse cx='53.7' cy='8.2' rx='7.5' ry='2.900' transform='rotate(-23 53.7 8.2)'/><ellipse cx='42.7' cy='8.6' rx='7.5' ry='2.900' transform='rotate(-38 42.7 8.6)'/><ellipse cx='32.3' cy='11.9' rx='7.5' ry='2.900' transform='rotate(-53 32.3 11.9)'/><ellipse cx='23.0' cy='17.8' rx='7.5' ry='2.900' transform='rotate(-68 23.0 17.8)'/><path d='M44 93l6-3.500 6 3.500-6 2.500z'/></svg>") center/contain no-repeat;pointer-events:none}
+#kbad button.cia svg{display:none}#kbad button.cia{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20' fill='%23f3dfa2'><path d='M4 17h16v2.200H4zM4 15.500L2.500 8l4.300 3.300L9.300 6l2.700 4.500L14.700 6l2.500 5.300L21.500 8 20 15.500z'/><circle cx='2.500' cy='7' r='1.100'/><circle cx='21.500' cy='7' r='1.100'/><circle cx='9.300' cy='5' r='1.100'/><circle cx='14.700' cy='5' r='1.100'/><path d='M11.400 1h1.200v1.300h1.300v1.200h-1.300V5h-1.200V3.500h-1.300V2.300h1.300z'/></svg>"),radial-gradient(circle at 50% 45%,#2c4686,#16264f 70%);background-size:58% auto,auto;background-position:center 46%,center;background-repeat:no-repeat}
+#kbad button.cia[aria-pressed="true"]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20' fill='%23f3dfa2'><path d='M4 17h16v2.200H4zM4 15.500L2.500 8l4.300 3.300L9.300 6l2.700 4.500L14.700 6l2.500 5.300L21.500 8 20 15.500z'/><circle cx='2.500' cy='7' r='1.100'/><circle cx='21.500' cy='7' r='1.100'/><circle cx='9.300' cy='5' r='1.100'/><circle cx='14.700' cy='5' r='1.100'/><path d='M11.400 1h1.200v1.300h1.300v1.200h-1.300V5h-1.200V3.500h-1.300V2.300h1.300z'/></svg>"),radial-gradient(circle at 50% 45%,#c8473c,#7c1a16 70%)}
+/* os selos das ordens: botões de farda, com a borda serrilhada; o do fogo leva louros */
+body.kfull #bar-campanha:not(.more)>#kord button{border:4px solid transparent;background:radial-gradient(circle at 35% 26%,#5c4a34,#241a11 74%) padding-box,repeating-conic-gradient(#b8944a 0 5deg,#6f5a2e 5deg 10deg) border-box}
+body.kfull #bar-campanha:not(.more)>#kord button[aria-pressed="true"]{background:radial-gradient(circle at 35% 26%,#d0503f,#7c1a16 72%) padding-box,repeating-conic-gradient(#f0d999 0 5deg,#b8944a 5deg 10deg) border-box;border-color:transparent}
+body.kfull #bar-campanha:not(.more)>#kord{gap:10px 10px}
+body.kfull #bar-campanha:not(.more)>#kord #k-fogo{position:relative;overflow:visible}
+body.kfull #bar-campanha:not(.more)>#kord #k-fogo::before{content:"";position:absolute;inset:-11px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23d9b866'><ellipse cx='10.5' cy='64.4' rx='7.5' ry='2.900' transform='rotate(-262 10.5 64.4)'/><ellipse cx='8.2' cy='53.7' rx='7.5' ry='2.900' transform='rotate(-247 8.2 53.7)'/><ellipse cx='8.6' cy='42.7' rx='7.5' ry='2.900' transform='rotate(-232 8.6 42.7)'/><ellipse cx='11.9' cy='32.3' rx='7.5' ry='2.900' transform='rotate(-217 11.9 32.3)'/><ellipse cx='17.8' cy='23.0' rx='7.5' ry='2.900' transform='rotate(-202 17.8 23.0)'/><ellipse cx='25.9' cy='15.6' rx='7.5' ry='2.900' transform='rotate(-187 25.9 15.6)'/><ellipse cx='35.6' cy='10.5' rx='7.5' ry='2.900' transform='rotate(-172 35.6 10.5)'/><ellipse cx='46.3' cy='8.2' rx='7.5' ry='2.900' transform='rotate(-157 46.3 8.2)'/><ellipse cx='57.3' cy='8.6' rx='7.5' ry='2.900' transform='rotate(-142 57.3 8.6)'/><ellipse cx='67.7' cy='11.9' rx='7.5' ry='2.900' transform='rotate(-127 67.7 11.9)'/><ellipse cx='77.0' cy='17.8' rx='7.5' ry='2.900' transform='rotate(-112 77.0 17.8)'/><ellipse cx='89.5' cy='64.4' rx='7.5' ry='2.900' transform='rotate(82 89.5 64.4)'/><ellipse cx='91.8' cy='53.7' rx='7.5' ry='2.900' transform='rotate(67 91.8 53.7)'/><ellipse cx='91.4' cy='42.7' rx='7.5' ry='2.900' transform='rotate(52 91.4 42.7)'/><ellipse cx='88.1' cy='32.3' rx='7.5' ry='2.900' transform='rotate(37 88.1 32.3)'/><ellipse cx='82.2' cy='23.0' rx='7.5' ry='2.900' transform='rotate(22 82.2 23.0)'/><ellipse cx='74.1' cy='15.6' rx='7.5' ry='2.900' transform='rotate(7 74.1 15.6)'/><ellipse cx='64.4' cy='10.5' rx='7.5' ry='2.900' transform='rotate(-8 64.4 10.5)'/><ellipse cx='53.7' cy='8.2' rx='7.5' ry='2.900' transform='rotate(-23 53.7 8.2)'/><ellipse cx='42.7' cy='8.6' rx='7.5' ry='2.900' transform='rotate(-38 42.7 8.6)'/><ellipse cx='32.3' cy='11.9' rx='7.5' ry='2.900' transform='rotate(-53 32.3 11.9)'/><ellipse cx='23.0' cy='17.8' rx='7.5' ry='2.900' transform='rotate(-68 23.0 17.8)'/><path d='M44 93l6-3.500 6 3.500-6 2.500z'/></svg>") center/contain no-repeat;opacity:.9;pointer-events:none}
+body.kfull #bar-campanha:not(.more)>#kord button .lb{font-family:var(--display);font-size:9.5px;letter-spacing:.06em;line-height:1}
+/* a placa das formações: latão escurecido com filete gravado e quatro rebites */
+body.kfull #bar-campanha:not(.more)>#kform,body.kfull #bar-campanha:not(.more)>#kfil{padding:7px 9px;border-color:#b8944a;background:linear-gradient(180deg,#3a2d18f7,#1d150bf7);box-shadow:0 3px 10px #000c,inset 0 0 0 2px #120c06,inset 0 0 0 3px #b8944a55}
+body.kfull #bar-campanha:not(.more)>#kform{bottom:calc(64px + env(safe-area-inset-bottom));background-image:radial-gradient(circle at 5px 5px,#e8cf8f 0 1.6px,#0000 2.2px),radial-gradient(circle at calc(100% - 5px) 5px,#e8cf8f 0 1.6px,#0000 2.2px),linear-gradient(180deg,#3a2d18f7,#241a0ef7)}
+body.kfull #bar-campanha:not(.more)>#kfil{background-image:radial-gradient(circle at 5px calc(100% - 5px),#e8cf8f 0 1.6px,#0000 2.2px),radial-gradient(circle at calc(100% - 5px) calc(100% - 5px),#e8cf8f 0 1.6px,#0000 2.2px),linear-gradient(180deg,#241a0ef7,#1d150bf7)}
+/* a ficha: folha do livro de registro da companhia */
+#kcard{font-family:Georgia,"Times New Roman",serif;font-size:13px;padding:12px 14px 20px;background:linear-gradient(180deg,#f3e9d0,#dccdaa);box-shadow:0 3px 12px #000c,inset 0 0 0 3px #f3e9d0,inset 0 0 0 4px #7a603099,inset 0 0 0 6px #f3e9d0,inset 0 0 0 7px #7a603055}
+#kcard::before{content:"";position:absolute;right:46px;top:9px;width:26px;height:22px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20' fill='%232a1c10'><path d='M4 17h16v2.200H4zM4 15.500L2.500 8l4.300 3.300L9.300 6l2.700 4.500L14.700 6l2.500 5.300L21.500 8 20 15.500z'/><circle cx='2.500' cy='7' r='1.100'/><circle cx='21.500' cy='7' r='1.100'/><circle cx='9.300' cy='5' r='1.100'/><circle cx='14.700' cy='5' r='1.100'/><path d='M11.400 1h1.200v1.300h1.300v1.200h-1.300V5h-1.200V3.500h-1.300V2.300h1.300z'/></svg>") center/contain no-repeat;opacity:.5;pointer-events:none}
+#kcard::after{content:"1st (Royal) Regiment of Foot · 3rd Battalion";position:absolute;left:0;right:0;bottom:6px;text-align:center;font:400 9.5px var(--display);letter-spacing:.18em;color:#7a6030;pointer-events:none}
+.kc-rank{letter-spacing:.22em}.kc-name{font:400 22px/1.05 var(--display)}.kc-role,#kc-state{font-style:italic}
+.kc-line{border-top:0;background:linear-gradient(90deg,#0000,#7a6030aa 12%,#7a6030aa 88%,#0000) top/100% 1px no-repeat;padding-top:7px}
+#kc-det{border-top:0;background:linear-gradient(90deg,#0000,#7a6030aa 12%,#7a6030aa 88%,#0000) top/100% 1px no-repeat}#kc-det dt{border-bottom:1px dotted #7a603088;align-self:start;padding-right:6px}
+#kcard #kman{border-top:0;background:linear-gradient(90deg,#0000,#7a6030aa 12%,#7a6030aa 88%,#0000) top/100% 1px no-repeat}
+#kc-face{border:0;box-shadow:0 0 0 2px #f3e9d0,0 0 0 3px #7a6030,0 0 0 5px #f3e9d0,0 0 0 6px #7a603088;background:radial-gradient(circle at 50% 35%,#9aa79a,#5a6a5a)}
+/* ===== o mapa da campanha ===== */
+#mapa{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#d9caa6;color:#2a1c10;font-family:Georgia,"Times New Roman",serif}#mapa[hidden]{display:none}
+#mp-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:7px 10px;background:linear-gradient(180deg,#32251a,#1c140d);border-bottom:1px solid #b8944a;color:#efe3c8}
+#mp-top h2{margin:0 auto 0 0;font:400 17px var(--display);letter-spacing:.05em}#mp-top h2 small{display:block;font:italic 11px Georgia,serif;letter-spacing:0;color:#c9b58a}
+#mp-lay{display:flex;flex-wrap:wrap;gap:5px}#mapa button{padding:5px 10px;border:1px solid #7a6030;border-radius:3px;background:linear-gradient(180deg,#3d2e1f,#231a12);color:#efe3c8;font:400 12.5px var(--display);letter-spacing:.05em;cursor:pointer}
+#mapa button[aria-pressed="true"]{color:#2a1c10;background:linear-gradient(180deg,#f0d999,#b8944a);border-color:#f6e8bb}
+#mp-cv{flex:1;min-height:0;width:100%;display:block;touch-action:none;cursor:grab}
+#mp-bot{padding:6px 12px 10px;border-top:1px solid #7a6030;background:linear-gradient(180deg,#efe3c8,#dccdaa);max-height:38vh;overflow:auto;font-size:13px;line-height:1.35}
+#mp-prof{display:block;width:100%;height:64px}#mp-info ol{margin:4px 0;padding-left:0;list-style:none}#mp-info p{margin:4px 0 0;color:#5a4630}#mp-info i{color:#5a4630}
+@media (orientation:landscape) and (max-height:520px){#mp-bot{max-height:30vh}#mp-prof{height:48px}#mp-top{padding:4px 10px}}
 </style>
 
 <div id="menu" hidden>
   <div><h1>Barricada, 1815</h1><svg class="mn-rule" viewBox="0 0 300 12" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h128M172 6h128"/><path d="M150 1l6 5-6 5-6-5z" fill="currentColor"/><path d="M132 6h8M160 6h8"/></svg><p class="mn-sub">3º Batalhão dos Royal Scots · Flandres, junho de 1815</p></div>
   <div>
-    <div class="mn-col" id="mn-main"><button data-a="campanha">Campanha</button><button data-a="oficina">Oficina de modelos</button><button data-a="config">Configurações</button></div>
+    <div class="mn-col" id="mn-main"><button data-a="campanha">Campanha</button><button data-a="mapa">Mapa da campanha</button><button data-a="oficina">Oficina de modelos</button><button data-a="config">Configurações</button></div>
     <div class="mn-col" id="mn-cfg" hidden>
       <div class="grp" data-k="musica"><span>Música</span><button data-v="0">Desligada</button><button data-v="0.3">Baixa</button><button data-v="0.6">Média</button><button data-v="1">Alta</button></div>
       <div class="grp" data-k="efeitos"><span>Efeitos</span><button data-v="0">Desligados</button><button data-v="0.35">Baixos</button><button data-v="0.7">Médios</button><button data-v="1">Altos</button></div>
@@ -176,6 +220,7 @@ body.kfull #bar-campanha:not(.more)>#kord button:active,body.kfull #bar-campanha
     <a href="#gameplay" id="t-gameplay">Gameplay</a>
     <a href="#cenario" id="t-cenario">Cenário</a>
     <a href="#campanha" id="t-campanha">Campanha</a>
+    <a href="#mapa" id="t-mapa">Mapa</a>
   </nav>
   <div class="stage" id="stage">
     <canvas id="cv" class="px" aria-label="Cena 3D"></canvas>
@@ -5905,10 +5950,10 @@ const PI=Math.PI,TAU=2*PI,MAXS=128,MAXZ=6000,MAXC=9000,CELL=3,OC=10;
 const S_FORM=0,S_AIM=1,S_FIRE=2,S_LOAD=3,S_MELEE=4,S_GRAB=5,S_GUARD=6,S_DRAG=7,S_HEAL=8,S_RISE=9,S_BUILD=10,S_OPEN=11,S_DOWN=12,S_DYING=13,S_DEAD=14;
 const Z_IDLE=0,Z_WALK=1,Z_CHASE=2,Z_ATK=3,Z_HIT=4,Z_EAT=5,Z_EATW=6,Z_DYING=7,Z_DEAD=8;
 // classes: 0 fuzileiro, 1 capitão, 2 sargento, 3 pioneiro, 4 tamborista, 5 cirurgião, 6 porta-bandeira
-const K_FUZ=0,K_CAP=1,K_SGT=2,K_PIO=3,K_TAM=4,K_CIR=5,K_BAN=6;
+const K_FUZ=0,K_CAP=1,K_SGT=2,K_PIO=3,K_TAM=4,K_CIR=5,K_BAN=6,K_BN2=7;   // BAN = a bandeira do regimento; BN2 = a bandeira do rei
 // por classe: vida, acerto do golpe (mata), alcance, duração do golpe, defesa em guarda, arma de fogo (1 mosquete, 2 pistola)
 const CLS=[{hp:3,kill:.2,reach:1.9,sw:1.1,blk:.32,gun:1},{hp:6,kill:.42,reach:1.9,sw:.9,blk:.55,gun:2},{hp:3,kill:.36,reach:2.5,sw:1.0,blk:.45,gun:2},
-  {hp:6,kill:1,reach:1.9,sw:1.3,blk:.4,gun:0},{hp:3,kill:.24,reach:1.8,sw:1.0,blk:.32,gun:0},{hp:3,kill:.2,reach:1.8,sw:1.0,blk:.28,gun:0},{hp:3,kill:.18,reach:1.8,sw:1.1,blk:.28,gun:0}];
+  {hp:6,kill:1,reach:1.9,sw:1.3,blk:.4,gun:0},{hp:3,kill:.24,reach:1.8,sw:1.0,blk:.32,gun:0},{hp:3,kill:.2,reach:1.8,sw:1.0,blk:.28,gun:0},{hp:3,kill:.18,reach:1.8,sw:1.1,blk:.28,gun:0},{hp:3,kill:.18,reach:1.8,sw:1.1,blk:.28,gun:0}];
 const FILE=.75,RANK=1.0,SECW=5*FILE+.45,RELOAD=8,BUILD_T=9,HEAL_T=7,BLEED=80;
 function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=seed<<13;seed>>>=0;seed^=seed>>17;seed^=seed<<5;seed>>>=0;return seed/4294967296};
   const HALF=o.half||150,GN=Math.ceil(2*(HALF+12)/CELL),G0=-(HALF+12),head=new Int32Array(GN*GN),next=new Int32Array(MAXZ),obst=(o.obst||[]).slice();
@@ -5978,8 +6023,8 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     if(kind===K_CAP)S.cap=i;if(sec>=S.nSec)S.nSec=sec+1;
     // nome e sobrenome sem repetir a dupla; idade conforme o posto; o primeiro fuzileiro de cada seção é o cabo
     let a,b,t=0;do{a=Math.floor(rnd()*NOMES.length);b=Math.floor(rnd()*SOBRENOMES.length);t++}while(t<40&&S._nm[a*256+b]);S._nm[a*256+b]=1;S.snm[i]=a;S.ssn[i]=b;S.sor[i]=Math.floor(rnd()*TERRAS.length);
-    const cabo=kind===K_FUZ&&sec>=0&&!S._cb[sec];if(cabo)S._cb[sec]=1;S.srk[i]=kind===K_CAP?4:kind===K_BAN?3:kind===K_SGT?2:cabo?1:kind===K_TAM?5:kind===K_CIR?6:0;
-    const A=kind===K_CAP?[26,40]:kind===K_BAN?[17,21]:kind===K_SGT?[27,44]:kind===K_TAM?[16,22]:kind===K_CIR?[25,46]:kind===K_PIO?[25,41]:cabo?[23,36]:[18,37];S.sage[i]=A[0]+Math.floor(rnd()*rnd()*(A[1]-A[0]+1)*1.6)%(A[1]-A[0]+1);S.syr[i]=Math.max(kind===K_BAN?0:1,Math.min(S.sage[i]-(kind===K_TAM?13:16),Math.floor(rnd()*(S.srk[i]===2||S.srk[i]===4?14:9))+(S.srk[i]?3:0)));return i};
+    const cabo=kind===K_FUZ&&sec>=0&&!S._cb[sec];if(cabo)S._cb[sec]=1;S.srk[i]=kind===K_CAP?4:kind===K_BAN||kind===K_BN2?3:kind===K_SGT?2:cabo?1:kind===K_TAM?5:kind===K_CIR?6:0;
+    const A=kind===K_CAP?[26,40]:kind===K_BAN||kind===K_BN2?[17,21]:kind===K_SGT?[27,44]:kind===K_TAM?[16,22]:kind===K_CIR?[25,46]:kind===K_PIO?[25,41]:cabo?[23,36]:[18,37];S.sage[i]=A[0]+Math.floor(rnd()*rnd()*(A[1]-A[0]+1)*1.6)%(A[1]-A[0]+1);S.syr[i]=Math.max(kind===K_BAN?0:1,Math.min(S.sage[i]-(kind===K_TAM?13:16),Math.floor(rnd()*(S.srk[i]===2||S.srk[i]===4?14:9))+(S.srk[i]?3:0)));return i};
   S._nm={};S._cb={};
   // passo do infectado: lento, comum ou rápido (fast = quanto dos rápidos há no bando, de 0 a 1)
   S.addZombie=function(x,z,type,state,fast){const i=S.zfree.length?S.zfree.pop():(S.nZ<MAXZ?S.nZ++:-1);if(i<0)return -1;S.zx[i]=x;S.zz[i]=z;S.zf[i]=rnd()*TAU;S.zs[i]=state||Z_IDLE;S.zt[i]=rnd()*4;S.ztype[i]=type|0;S.ztg[i]=-1;
@@ -6020,7 +6065,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     for(let k=0;k<m;k++){const q=own[k][0];S.spu[q]=P[k][0];S.spv[q]=P[k][1];S.srot[q]=P[k][2];secAssign(q,f+P[k][2],col)}
     // o estado-maior: o capitão logo atrás do meio da linha, com a bandeira e o tambor; os pioneiros nas pontas e o cirurgião
     // mais atrás (na coluna, o capitão vai ao lado da cabeça e os outros na cauda; no quadrado, todos dentro)
-    const fm=S.form,b=back,T=fm==='quadrado'?[[0,.9],[-.9,-.3],[.9,-.3],[0,-1.7],[-2.2,0],[2.2,0]]:fm==='coluna'?[[2.1,-.6],[-.9,-b],[.9,-b],[0,-b-2.6],[-1.2,-b-1.3],[1.2,-b-1.3]]:[[0,-b],[-1,-b-1.1],[1,-b-1.1],[0,-b-5],[-4.5,-b-.3],[4.5,-b-.3]],KO=[K_CAP,K_BAN,K_TAM,K_CIR,K_PIO,K_PIO];let pk=0;
+    const fm=S.form,b=back,T=fm==='quadrado'?[[0,.9],[-.7,-.3],[1.5,-.5],[0,-1.7],[-2.2,0],[2.2,0],[.7,-.3]]:fm==='coluna'?[[2.1,-.6],[-.7,-b],[1.9,-b-.4],[0,-b-2.6],[-1.2,-b-1.3],[1.2,-b-1.3],[.7,-b]]:[[0,-b],[-.7,-b-1.1],[2,-b-1.3],[0,-b-5],[-4.5,-b-.3],[4.5,-b-.3],[.7,-b-1.1]],KO=[K_CAP,K_BAN,K_TAM,K_CIR,K_PIO,K_PIO,K_BN2];let pk=0;
     for(let i=0;i<S.nS;i++){if(S.sec[i]>=0||!up(i)||S.sown[i])continue;let q=KO.indexOf(S.kind[i]);if(S.kind[i]===K_PIO){q=4+(pk++%2)}if(q<0)q=3;SOU[i]=T[q][0];SOV[i]=T[q][1]}
     place()};
   // a âncora anda para o destino; a fração de homens formados que já está na vaga dita o passo (com três quartos no lugar,
@@ -6086,7 +6131,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     const GF=fwd(S.gf);S.snat.fill(0);S.snea.fill(0);for(let i=0;i<S.nZ;i++){const zs=S.zs[i],j=S.ztg[i];if(j<0)continue;if(zs===Z_ATK)S.snat[j]++;else if(zs===Z_EATW)S.snea[j]++}
     // ----- soldados
     for(let i=0;i<S.nS;i++){const st=S.ss[i];if(st===S_DEAD)continue;const K=S.kind[i],C=CLS[K];
-      if(st===S_DYING){S.st[i]+=dt;if(S.st[i]>1.6){S.ss[i]=S_DEAD;S.addCorpse(S.sx[i],S.sz[i],S.sf[i],K,1,60);S.lost++;S.events.push([3,S.sx[i],S.sz[i],0])}continue}
+      if(st===S_DYING){S.st[i]+=dt;if(S.st[i]>1.6){S.ss[i]=S_DEAD;S.addCorpse(S.sx[i],S.sz[i],S.sf[i],K===K_BN2?K_BAN:K,1,60);S.lost++;S.events.push([3,S.sx[i],S.sz[i],0])}continue}
       if(st===S_DOWN){// agonizando: sangra; se o estão devorando, morre depressa; arrastado, segue quem o leva
         S.st[i]+=dt;S.seat[i]+=dt*S.snea[i];const r=S.sby[i];if(r>=0&&S.ss[r]===S_DRAG&&S.srs[r]===i&&S.sth[r]>50){const F=fwd(S.sf[r]);S.sx[i]=S.sx[r]-F[0]*.85;S.sz[i]=S.sz[r]-F[1]*.85;S.sf[i]=S.sf[r]}
         if(S.st[i]>BLEED||S.seat[i]>10)die(i);continue}
@@ -6158,7 +6203,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     S.alive=al;if(al){S.ccx=cx/al;S.ccz=cz/al}
     // feridos sem ninguém: o homem livre mais perto (fuzileiro de preferência) larga a fila e vai buscá-lo
     S._wt=(S._wt||0)-dt;if(S._wt<=0&&S.down>0){S._wt=.5;for(let w=0;w<S.nS;w++){if(S.ss[w]!==S_DOWN||S.sby[w]>=0||S.ssafe[w]||S.snea[w]||S.sin[w])continue;let b=-1,bd=18*18;
-        for(let j=0;j<S.nS;j++){const sj=S.ss[j],kj=S.kind[j];if(kj===K_CAP||kj===K_CIR||kj===K_BAN||S.sown[j]||(sj!==S_FORM&&sj!==S_LOAD&&sj!==S_GUARD))continue;const ex=S.sx[j]-S.sx[w],ez=S.sz[j]-S.sz[w],d2=(ex*ex+ez*ez)*(kj===K_FUZ?1:2.5);if(d2>=bd)continue;
+        for(let j=0;j<S.nS;j++){const sj=S.ss[j],kj=S.kind[j];if(kj===K_CAP||kj===K_CIR||kj===K_BAN||kj===K_BN2||S.sown[j]||(sj!==S_FORM&&sj!==S_LOAD&&sj!==S_GUARD))continue;const ex=S.sx[j]-S.sx[w],ez=S.sz[j]-S.sz[w],d2=(ex*ex+ez*ez)*(kj===K_FUZ?1:2.5);if(d2>=bd)continue;
           if(sj===S_GUARD&&nearestZ(S.sx[j],S.sz[j],3,0,PI)>=0)continue;bd=d2;b=j}
         if(b>=0){if(S.ss[b]===S_LOAD)S.slt[b]=S.st[b];S.ss[b]=S_DRAG;S.st[b]=0;S.sth[b]=0;S.srs[b]=w;S.sby[w]=b;S.sdt[b]=0}}}
     // casas abertas e ainda não revistadas: quando não sobra infectado dentro e os da revista chegaram aos seus lugares, três
@@ -6222,7 +6267,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
 // monta a companhia em (x, z), de frente para f: nSec seções (um sargento e nove fuzileiros cada) e o estado-maior
 // (capitão, porta-bandeira, tamborista, cirurgião e dois pioneiros)
 CampSim.company=function(S,x,z,f,nSec){for(let s=0;s<nSec;s++){for(let m=0;m<9;m++)S.addSoldier(x,z,s,0);S.addSoldier(x,z,s,2)}
-  [1,6,4,5,3,3].forEach(function(k){S.addSoldier(x,z,-1,k)});S.gx=S.ax=x;S.gz=S.az=z;S.gf=f;S.reslot();for(let i=0;i<S.nS;i++){S.sx[i]=S.slx[i];S.sz[i]=S.slz[i];S.sf[i]=S.slf[i]}};
+  [1,6,7,4,5,3,3].forEach(function(k){S.addSoldier(x,z,-1,k)});S.gx=S.ax=x;S.gz=S.az=z;S.gf=f;S.reslot();for(let i=0;i<S.nS;i++){S.sx[i]=S.slx[i];S.sz[i]=S.slz[i];S.sf[i]=S.slf[i]}};
 // espalha um bando de n infectados em volta de (x, z); banquete: corpos de antes no chão e infectados comendo
 CampSim.horde=function(S,x,z,n,r,types,fast){for(let i=0;i<n;i++){const a=S.rnd()*TAU,d=Math.sqrt(S.rnd())*r;S.addZombie(x+Math.cos(a)*d,z+Math.sin(a)*d,Math.floor(S.rnd()*types),Z_IDLE,fast)}};
 // os infectados fechados em cada casa (dormem até a porta abrir)
@@ -6235,7 +6280,7 @@ const NOMES='Alexander,Andrew,Angus,Archibald,Arthur,Benjamin,Charles,Colin,Dani
   SOBRENOMES='MacDonald,Campbell,Stewart,Robertson,Fraser,Murray,Cameron,MacKenzie,MacLeod,Grant,Ross,Sinclair,Gordon,Graham,Douglas,Hamilton,Kerr,Scott,Wallace,Bruce,Armstrong,Elliot,Johnstone,Maxwell,Ferguson,Forbes,Munro,MacGregor,MacLean,MacKay,MacIntosh,MacPherson,MacFarlane,MacMillan,MacNeil,MacRae,Buchanan,Crawford,Cunningham,Drummond,Dunbar,Erskine,Fleming,Gillespie,Henderson,Innes,Irvine,Jardine,Keith,Lamont,Leslie,Lindsay,Livingstone,Lockhart,Menzies,Moffat,Montgomery,Morrison,Napier,Ogilvie,Paterson,Ramsay,Rattray,Rutherford,Shaw,Sutherland,Urquhart,Watson,Wemyss,Young,Anderson,Baird,Black,Boyd,Brown,Burns,Chisholm,Cochrane,Colquhoun,Dalrymple,Davidson,Dewar,Duff,Dundas,Findlay,Galbraith,Gibson,Gunn,Hay,Hunter,Kennedy,Laing,Lauder,MacAlister,MacArthur,MacAulay,MacCallum,MacDougall,MacEwan,MacInnes,MacKinnon,MacLachlan,MacNab,MacQueen,Matheson,Melville,Mitchell,Nicolson,Pringle,Reid,Rennie,Rose,Skene,Smith,Thomson,Turnbull,Walker,Wilson,Wood,Wright'.split(','),
   TERRAS=['Edimburgo','Leith','Glasgow','Stirling','Perth','Dundee','Aberdeen','Inverness','Fife','Lothian','Lanark','Ayr','Dumfries','Berwick','Haddington','Linlithgow','Paisley','Falkirk','Argyll','Caithness','Galloway','Peebles','Selkirk','Kirkcaldy','Dublin','Cork','Belfast','Newcastle','Carlisle','Durham'];
 CampSim.NOMES=NOMES;CampSim.SOBRENOMES=SOBRENOMES;CampSim.TERRAS=TERRAS;CampSim.PATENTES=['Soldado','Cabo','Sargento','Alferes','Capitão','Tambor','Cirurgião-ajudante'];
-CampSim.K={FUZ:K_FUZ,CAP:K_CAP,SGT:K_SGT,PIO:K_PIO,TAM:K_TAM,CIR:K_CIR,BAN:K_BAN};CampSim.CLS=CLS;CampSim.NAMES=['Fuzileiro','Capitão','Sargento','Pioneiro','Tamborista','Cirurgião','Porta-bandeira'];
+CampSim.K={FUZ:K_FUZ,CAP:K_CAP,SGT:K_SGT,PIO:K_PIO,TAM:K_TAM,CIR:K_CIR,BAN:K_BAN,BN2:K_BN2};CampSim.CLS=CLS;CampSim.NAMES=['Fuzileiro','Capitão','Sargento','Pioneiro','Tamborista','Cirurgião','Porta-bandeira','Porta-bandeira'];
 CampSim.MAXS=MAXS;CampSim.MAXZ=MAXZ;CampSim.MAXC=MAXC;
 if(typeof module!=='undefined'&&module.exports)module.exports=CampSim;else root.CampSim=CampSim;
 })(typeof window!=='undefined'?window:this);
@@ -6538,7 +6583,7 @@ function stepMenu(dt){if(!mnReady)return;mnT+=dt;const t=mnT,fl=.75+.25*Math.sin
   window.menuMusic=function(){const want=tab==='menu'&&CFG.musica>0;SND.music(want);SND.amb(tab==='menu'?{amb_noite:.5,amb_fogo:.6,bandeira:.12,amb_assobio:.22}:tab==='campanha'?{amb_vendaval:.55,amb_assobio:.3,amb_dia:.1,amb_vento:.25}:{});foot.textContent=want&&!SND.ready()?'Toque na tela para ligar o som':'“Dumbarton’s Drums”, a marcha dos Royal Scots, em pífaro e tambor · sons gravados: BigSoundBank.com (CC0)'};
   document.addEventListener('pointerdown',function(){SND.unlock();setTimeout(window.menuMusic,60)},true);
   main.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='campanha'){location.hash='#campanha';setTimeout(function(){if(!document.body.classList.contains('kfull'))document.getElementById('k-full').click()},60)}
-    else if(a==='oficina')location.hash='#modelos';else if(a==='config'){main.hidden=true;cfg.hidden=false;sync()}});
+    else if(a==='oficina')location.hash='#modelos';else if(a==='mapa')location.hash='#mapa';else if(a==='config'){main.hidden=true;cfg.hidden=false;sync()}});
   cfg.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='voltar'){cfg.hidden=true;main.hidden=false;return}const k=b.closest('.grp').dataset.k,v=+b.dataset.v;CFG[k]=v;cfgSave();sync();SND.vol();
     if(k==='musica')window.menuMusic();else if(k==='efeitos')SND.loot();else if(k==='pos')resize();else if(k==='res'){kRes=v;resize()}else if(k==='figs'&&kRT){kBakeStart()}})})();
 // ================= ABA CAMPANHA (protótipo): a companhia num mapa grande, em tempo real =================
@@ -6548,10 +6593,10 @@ function stepMenu(dt){if(!mnReady)return;mnT+=dt;const t=mnT,fl=.75+.25*Math.sin
 // só, todos os corpos noutra; por isso os corpos podem ficar no chão para sempre. O chão é uma textura pintada (Cenario.pinta).
 const kScene=new THREE.Scene();kScene.background=new THREE.Color(0x9aa1a3);kScene.fog=new THREE.Fog(0x9aa1a3,80,240);
 const kSun=lights(kScene,new THREE.Vector3(0,0,0),40);kSun.castShadow=false;
-const camK=new THREE.OrthographicCamera(-1,1,1,-1,1,1500),K_EL=.7,K_COLS=41,K_NSET=14,K_HALF=1.3,K_CY=.8,K_ZT=[null,'frances','prussiano','lavrador','camponesa','dama','ferreiro'],K_ZD=[0,1,2,5,7,9,10],K_NSEC=8,
+const camK=new THREE.OrthographicCamera(-1,1,1,-1,1,1500),K_EL=.7,K_COLS=41,K_NSET=17,K_HALF=1.3,K_CY=.8,K_ZT=[null,'frances','prussiano','lavrador','camponesa','dama','ferreiro'],K_ZD=[0,1,2,5,7,9,10],K_NSEC=8,
   K_KIND=[null,'capitao','sargento','pioneiro','tambor','cirurgiao','porta'],K_BIG=.65;let K_CW=CFG.figs;
 const K_VS='attribute vec3 aPos;attribute vec3 aCell;uniform vec3 uToCam;uniform float uCy;uniform float uBias;uniform float uCols;uniform vec2 uRes;uniform float uCell;varying vec2 vUv;varying float vTint;varying float vFog;'+
-  'void main(){float sc=1.0+aPos.y;vec4 mv=viewMatrix*vec4(aPos.x,uCy*sc,aPos.z,1.0);vec4 c=projectionMatrix*mv;vec2 px=floor(c.xy/c.w*uRes*0.5+0.5);gl_Position=vec4((px+position.xy*uCell*0.5*sc)/(uRes*0.5),0.0,1.0);'+
+  'void main(){vec4 mv=viewMatrix*vec4(aPos.x,uCy,aPos.z,1.0);vec4 c=projectionMatrix*mv;vec2 px=floor(c.xy/c.w*uRes*0.5+0.5)+vec2(0.0,floor(uCell+0.5)*aPos.y);gl_Position=vec4((px+position.xy*uCell*0.5)/(uRes*0.5),0.0,1.0);'+
   'vec4 ac=projectionMatrix*(viewMatrix*vec4(aPos.x+uToCam.x*uBias,0.0,aPos.z+uToCam.z*uBias,1.0));gl_Position.z=ac.z/ac.w;'+
   'vUv=(aCell.xy+uv)/uCols;vTint=aCell.z;vFog=-mv.z;}';
 const K_FS='uniform sampler2D uMap;uniform vec3 uFogColor;uniform float uFogNear;uniform float uFogFar;varying vec2 vUv;varying float vTint;varying float vFog;'+
@@ -6569,8 +6614,10 @@ const K_ND=24,K_FMAX=128,K_ZND=12;
 function kTab(L){const T={n:0};L.forEach(function(q){T[q[0]]=[T.n,q[1]];T.n+=q[1]});return T}
 const K_TF=kTab([['walk',16],['stand',1],['aim',4],['fire',4],['load',32],['melee',10],['guard',1],['grab',6],['kick',6],['drag',8],['rise',8],['down',3],['fall',10],['corpse',1]]),
   K_TE=kTab([['walk',16],['stand',1],['melee',8],['guard',1],['grab',4],['rise',8],['down',2],['fall',10],['corpse',1]]),
-  K_TZ=kTab([['walk',12],['idle',6],['claw',8],['swipe',6],['hit',4],['eat',8],['fall',10],['corpse',1],['fall2',8],['corpse2',1]]),K_ALT={aim:'guard',fire:'guard',load:'stand',kick:'melee',drag:'walk'},K_DEATH={rise:1,down:1,fall:1,corpse:1,fall2:1,corpse2:1};
-function kTabOf(set){return set===0?K_TF:set<7?K_TE:K_TZ}
+  K_TB=kTab([['walk',16],['stand',12],['melee',8],['guard',1],['grab',4]]),K_TZ=kTab([['walk',12],['idle',6],['claw',8],['swipe',6],['hit',4],['eat',8],['fall',10],['corpse',1],['fall2',8],['corpse2',1]]),K_ALT={aim:'guard',fire:'guard',load:'stand',kick:'melee',drag:'walk'},K_DEATH={rise:1,down:1,fall:1,corpse:1,fall2:1,corpse2:1};
+function kBan(set){return set===6||set>=14}
+function kTop(set){return set===6?15:16}   // a célula de cima (a bandeira) do tipo 6 é o tipo 15; a do 14 é o 16
+function kTabOf(set){return set===0?K_TF:kBan(set)?K_TB:set<7?K_TE:K_TZ}
 function kStrike(u,name,t){const W=cqWeapon(u),SC=cqScene(name,W.wk||W.cls);if(!SC)throw new Error('sem cena '+name);const cls=cqKey(SC,W),tt=Math.min(SC.T,t);runCQ(u,SC.sold[cls],tt,0,{SC:SC,cls:cls,t:tt})}
 // quem arrasta um companheiro: de joelhos dobrados, tronco para a frente, as duas mãos embaixo, à frente (o ferido está diante dele)
 function kDragPose(u,ph){poseMarch(u,ph*MARCH_T,false);const b=gaitBody(ph,false);b.tx=(b.tx||0)+.85;b.ry=(b.ry||0)-.2;b.lkx=(b.lkx||0)+.75;b.rkx=(b.rkx||0)+.55;b.lhx=(b.lhx||0)-.75;b.rhx=(b.rhx||0)-.35;b.hx=-.5;b.hy=0;b.hz=0;setBody(u,b);
@@ -6583,10 +6630,10 @@ function kPoses(set){const T2=2*Math.PI,T=kTabOf(set),FN=[],add=function(nm,fn,f
     add('aim',function(u,k){if(k<3)poseRaise(u,[.25,.5,.8][k]);else poseAim(u,0,9)},function(u){poseAim(u,0,9)});add('fire',function(u,k){poseAim(u,0,[.02,.07,.14,.24][k])});add('load',function(u,k,n){poseReload(u,RT*(k+.5)/n)},st);
     add('melee',function(u,k){poseBayonet(u,.3+k*.17)});add('guard',function(u){kStrike(u,'bloqueio',.5)},function(u){poseBayonet(u,.5)});add('grab',function(u,k){runTL(u,HURT_S.dano1[0],HURT_S.dano1[1]*(.12+k*.15))});
     add('kick',function(u,k){kStrike(u,'chute1',GP_H*(.35+k*.13))},by);add('drag',function(u,k,n){kDragPose(u,k/n)},st);mortes();return {mk:function(p){return unit(false,p,GH,{})},fn:FN}}
-  if(set<7){const K=K_KIND[set],cap=set===1,ban=set===6,st=cap?function(u){poseOfficer(u,0)}:ban?function(u){poseEnsign(u,0)}:function(u){poseFig(u,0,'idle')};
+  if(set<7||set===14){const K=K_KIND[set],cap=set===1,ban=kBan(set),st=cap?function(u){poseOfficer(u,0)}:ban?function(u){poseEnsign(u,0)}:function(u){poseFig(u,0,'idle')};
     add('walk',function(u,k,n){const t=k/n*MARCH_T;if(cap)poseMarchOff(u,t,false);else if(ban)poseMarchEn(u,t,false);else poseFig(u,t,'march')});add('stand',st);
     add('melee',function(u,k){kStrike(u,'golpe1',GP_H*(.25+k*.14))},st);add('guard',function(u){kStrike(u,'bloqueio',.5)},st);add('grab',function(u,k){kStrike(u,'agarrao1',.5+k*.35)},st);if(!ban)mortes();
-    return {mk:function(p){return unit(false,p,GH,cap?{kind:'capitao',officer:true}:{kind:K})},fn:FN}}
+    return {mk:function(p){return unit(false,p,GH,cap?{kind:'capitao',officer:true}:ban?{kind:'porta',flag:set===14?'rei':'regimental'}:{kind:K})},fn:FN}}
   const zi=set-7,kd=K_ZD[zi],k2=K_ZD[(zi+3)%7],KN={ry:.5,rz:0,tx:1.05,hx:-.55,hz:0,lsx:-1.3,lsz:0,lex:-.5,rsx:-1.3,rsz:0,rex:-.5,lhx:-.25,lkx:1.75,rhx:-.4,rkx:1.8,rrz:0},R=function(u){zArmReset(u)},
     EA=[{tx:1.05,hx:-.55,lex:-.5,rex:-.5},{tx:1.2,hx:-.3,lex:-.9,rex:-.2},{tx:1.05,hx:-.55,lex:-.5,rex:-.5},{tx:.95,hx:-.75,lex:-.2,rex:-.9}];
   add('walk',function(u,k,n){R(u);zWalk(u,k/n*T2)});add('idle',function(u,k){R(u);zIdle(u,k*.5)});add('claw',function(u,k){R(u);zClaw(u,k*.075)});add('swipe',function(u,k){R(u);zSwipe(u,.06+k*.07)},function(u){R(u);zClaw(u,.3)});
@@ -6596,7 +6643,7 @@ function kPoses(set){const T2=2*Math.PI,T=kTabOf(set),FN=[],add=function(nm,fn,f
 // ---- o atlas: kSlotOf[chave] = lugar (ou -1); chave = (tipo, quadro, lado)
 let kCols=51,kCap=0,kSlotOf=null,kKeyOf=null,kUse=null,kOk=null,kPin=null,kWantS=null,kWant=[],kPend=[],kFrame=1,kClock=0,kMipT=0,kUnits=[],kDef=null,kDeadMiss=false,kBakeMs=2,kBakes=0;
 function kKey(set,fr,d){return (set*K_FMAX+fr)*K_ND+d}
-function kUnit(set,dead){const id=set*2+(dead?1:0);let U=kUnits[id];if(!U){const P=kPoses(set),piv=grp(kBScene);U=kUnits[id]={P:P,piv:piv,u:P.mk(piv)};piv.visible=false}return U}
+function kUnit(set,dead){if(set>=15)set=set===15?6:14;const id=set*2+(dead?1:0);let U=kUnits[id];if(!U){const P=kPoses(set),piv=grp(kBScene);U=kUnits[id]={P:P,piv:piv,u:P.mk(piv)};piv.visible=false}return U}
 function kNeed(key,pin){if(kWantS[key]===kFrame)return;kWantS[key]=kFrame;kWant.push(pin?-key-1:key)}
 // o lugar de uma célula; se ainda não existe, encomenda-a e devolve a mais parecida que houver (outro lado do mesmo quadro,
 // um quadro anterior da mesma animação, ou a figura parada)
@@ -6607,11 +6654,11 @@ function kSlot(set,fr,d,a0,pin){const key=kKey(set,fr,d);let sl=kSlotOf[key];if(
   return kDef[set*8+((Math.round(d/3)%8)+8)%8]}
 let kMiss=false,kPixW=2,kPixH=2,kPix1=false,kPpm=30;
 function kFree(){for(let c=0;c<kCap;c++){kClock=(kClock+1)%kCap;const p=kClock;if(kPin[p])continue;if(kKeyOf[p]<0)return p;if(kUse[p]<kFrame-50){kSlotOf[kKeyOf[p]]=-1;kKeyOf[p]=-1;return p}}return -1}
-function kBakeCell(key,sl,pin){const d=key%K_ND,q=(key-d)/K_ND,fr=q%K_FMAX,set=(q-fr)/K_FMAX,T=kTabOf(set);let dead=false;for(const nm in K_DEATH){const a=T[nm];if(a&&fr>=a[0]&&fr<a[0]+a[1])dead=true}
-  const U=kUnit(set,dead),u=U.u,F=U.P.fn[fr]||U.P.fn[(T.stand||T.idle)[0]],bs=set===6?1+K_BIG:1;
-  try{F[0](u)}catch(e){if(kPoseErr.length<40)kPoseErr.push(set+'/'+fr+': '+e.message);try{(F[1]||function(){})(u)}catch(e2){}}
+function kBakeCell(key,sl,pin,semPose){const d=key%K_ND,q=(key-d)/K_ND,fr=q%K_FMAX,set=(q-fr)/K_FMAX,T=kTabOf(set);let dead=false;for(const nm in K_DEATH){const a=T[nm];if(a&&fr>=a[0]&&fr<a[0]+a[1])dead=true}
+  const U=kUnit(set,dead),u=U.u,F=U.P.fn[fr]||U.P.fn[(T.stand||T.idle)[0]],up=set>=15?2*K_HALF:0;
+  if(!semPose)try{F[0](u)}catch(e){if(kPoseErr.length<40)kPoseErr.push(set+'/'+fr+': '+e.message);try{(F[1]||function(){})(u)}catch(e2){}}
   if(u.hair)syncHair(u);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);U.piv.rotation.y=d*2*Math.PI/K_ND;
-  kBCam.left=-K_HALF*bs;kBCam.right=K_HALF*bs;kBCam.top=K_HALF*bs;kBCam.bottom=-K_HALF*bs;kBCam.updateProjectionMatrix();kBCam.position.set(0,K_CY*bs+12*Math.sin(K_EL),12*Math.cos(K_EL));kBCam.lookAt(0,K_CY*bs,0);
+  kBCam.left=-K_HALF;kBCam.right=K_HALF;kBCam.top=K_HALF+up;kBCam.bottom=-K_HALF+up;kBCam.updateProjectionMatrix();kBCam.position.set(0,K_CY+12*Math.sin(K_EL),12*Math.cos(K_EL));kBCam.lookAt(0,K_CY,0);
   const rt=kRT[0],x=(sl%kCols)*K_CW,y=Math.floor(sl/kCols)*K_CW;rt.viewport.set(x,y,K_CW,K_CW);rt.scissor.set(x,y,K_CW,K_CW);rt.scissorTest=true;U.piv.visible=true;renderer.setRenderTarget(rt);renderer.render(kBScene,kBCam);U.piv.visible=false;
   kKeyOf[sl]=key;kSlotOf[key]=sl;kOk[sl]=kPix1?1:0;kUse[sl]=kFrame;if(pin)kPin[sl]=1;kPend.push(sl);kBakes++}
 // fotografa o que foi encomendado neste quadro, até gastar o tempo dado; de tempos a tempos refaz os níveis reduzidos do
@@ -6628,8 +6675,12 @@ function kBakeStart(){if(kRT)kRT.forEach(function(r){r.dispose()});K_CW=CFG.figs
   const NK=K_NSET*K_FMAX*K_ND;kSlotOf=new Int32Array(NK).fill(-1);kWantS=new Uint32Array(NK);kKeyOf=new Int32Array(kCap).fill(-1);kUse=new Uint32Array(kCap);kOk=new Uint8Array(kCap);kPin=new Uint8Array(kCap);kDef=new Int32Array(K_NSET*8);kWant.length=0;kPend.length=0;kClock=0;kFrame=60;kBakes=0;
   kBakeQ={i:0};kPoseErr.length=0;if(kLive)[kLive,kDead].forEach(function(o){o.U.uMap.value=r.texture;o.U.uCols.value=kCols})}
 // carga: cria os bonecos de cada tipo e fotografa o mínimo que nunca sai do atlas (parado e primeiro passo, de oito lados)
-function kBakeStep(){const q=kBakeQ;if(!q)return true;const set=q.i,T=kTabOf(set),oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha();renderer.setClearColor(0x000000,0);kUnit(set,false);if(set!==6)kUnit(set,true);
+function kBakeStep(){const q=kBakeQ;if(!q)return true;const set=q.i,T=kTabOf(set),oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha();renderer.setClearColor(0x000000,0);kUnit(set,false);if(!kBan(set))kUnit(set,true);
   for(let d8=0;d8<8;d8++){const st=(T.stand||T.idle)[0];let sl=kFree();kBakeCell(kKey(set,st,d8*3),sl,true);kDef[set*8+d8]=sl;sl=kFree();kBakeCell(kKey(set,T.walk[0],d8*3),sl,true)}
+  // as bandeiras: o pano é simulado de verdade, por isso os quadros de parado (12) e de marcha (16) são fotografados em
+  // sequência, com o pano a correr entre um e outro, de doze lados, e ficam guardados para sempre
+  if(set===6||set===14){const u=kUnit(set,false).u;let t=500;for(let k=0;k<70;k++)poseEnsign(u,t+=1/30);for(let k=0;k<T.stand[1];k++){poseEnsign(u,t+=.1);for(let d=0;d<K_ND;d+=2)for(const q of [set,kTop(set)]){const key=kKey(q,T.stand[0]+k,d);if(kSlotOf[key]<0)kBakeCell(key,kFree(),true,true)}}
+    for(let k=0;k<12;k++)poseMarchEn(u,t+=MARCH_T/16,false);const t0=Math.ceil(t/MARCH_T)*MARCH_T;for(let k=0;k<T.walk[1];k++){poseMarchEn(u,t0+k/16*MARCH_T,false);for(let d=0;d<K_ND;d+=2)for(const q of [set,kTop(set)]){const key=kKey(q,T.walk[0]+k,d);if(kSlotOf[key]<0)kBakeCell(key,kFree(),true,true)}}}
   renderer.setRenderTarget(null);renderer.setClearColor(oc,oa);q.i++;busyEl.hidden=false;busyEl.textContent='Preparando as tropas… '+q.i+'/'+K_NSET;
   if(q.i>=K_NSET){kMip();kBakeQ=null;busyEl.hidden=true;busyEl.textContent='Esculpindo os modelos…';return true}return false}
 // ---------- as malhas de figuras: um retângulo por unidade (aPos = lugar; aCell = coluna, linha e brilho)
@@ -6640,11 +6691,13 @@ function kSprites(max,bias){const g=new THREE.InstancedBufferGeometry();g.setAtt
   return {m:m,g:g,P:P,C:C,aP:aP,aC:aC,U:U,n:0}}
 function kFlat(geo,max,color,op){const A=new Float32Array(max*16),m=new THREE.InstancedMesh(geo,new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:op,depthWrite:false}),max);m.instanceMatrix=new THREE.InstancedBufferAttribute(A,16);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   for(let i=0;i<max;i++){A[i*16]=A[i*16+5]=A[i*16+10]=A[i*16+15]=1}m.count=0;m.frustumCulled=false;kScene.add(m);return {m:m,A:A}}
-function kCell(o,i,x,z,set,nm,k,face,tint){let big=set===6;if(big&&K_DEATH[nm]){set=0;big=false}const T=kTabOf(set);let q=T[nm];if(!q)q=T[K_ALT[nm]]||T.stand||T.idle;
-  const kk=Math.min(q[1]-1,Math.max(0,k|0)),fr=q[0]+kk,cp=nm==='corpse'||nm==='corpse2',nd=cp?8:set<7?K_ND:K_ZND,stp=K_ND/nd,d=(((Math.round((face-kAz)/(2*Math.PI/nd))%nd)+nd)%nd)*stp,sl=kSlot(set,fr,d,q[0],cp);
+function kCell(o,i,x,z,set,nm,k,face,tint){let big=kBan(set);if(big&&K_DEATH[nm]){set=0;big=false}const T=kTabOf(set);let q=T[nm];if(!q)q=T[K_ALT[nm]]||T.stand||T.idle;
+  const kk=Math.min(q[1]-1,Math.max(0,k|0)),fr=q[0]+kk,cp=nm==='corpse'||nm==='corpse2',nd=cp?8:big?12:set<7?K_ND:K_ZND,stp=K_ND/nd,d=(((Math.round((face-kAz)/(2*Math.PI/nd))%nd)+nd)%nd)*stp,sl=kSlot(set,fr,d,q[0],cp);
   // encomenda já os dois quadros seguintes da mesma animação, para estarem prontos quando chegar a vez deles
-  if(q[1]>1&&!cp){const k1=kKey(set,q[0]+(kk+1)%q[1],d);if(kSlotOf[k1]<0)kNeed(k1,false);const k2=kKey(set,q[0]+(kk+2)%q[1],d);if(kSlotOf[k2]<0)kNeed(k2,false)}
-  o.P[i*3]=x;o.P[i*3+1]=big?K_BIG:0;o.P[i*3+2]=z;o.C[i*3]=sl%kCols;o.C[i*3+1]=Math.floor(sl/kCols);o.C[i*3+2]=tint}
+  if(q[1]>1&&!cp&&!big){const k1=kKey(set,q[0]+(kk+1)%q[1],d);if(kSlotOf[k1]<0)kNeed(k1,false);const k2=kKey(set,q[0]+(kk+2)%q[1],d);if(kSlotOf[k2]<0)kNeed(k2,false)}
+  o.P[i*3]=x;o.P[i*3+1]=0;o.P[i*3+2]=z;o.C[i*3]=sl%kCols;o.C[i*3+1]=Math.floor(sl/kCols);o.C[i*3+2]=tint;if(!big)return 1;
+  // a bandeira: a segunda célula, uma célula acima
+  const s2=kSlot(kTop(set),fr,d,q[0],false),j=i+1;o.P[j*3]=x;o.P[j*3+1]=1;o.P[j*3+2]=z;o.C[j*3]=s2%kCols;o.C[j*3+1]=Math.floor(s2/kCols);o.C[j*3+2]=tint;return 2}
 // ---------- o chão: a textura pintada num quadrado, com um grão fino por cima (para não ficar borrado de perto), e um
 // plano liso em volta até a névoa
 function kGround(){const N=2048,E=kMap.text,D=kMap.pinta(N),tex=new THREE.DataTexture(D,N,N,THREE.RGBAFormat);tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;
@@ -6679,7 +6732,7 @@ function kStart(){if(!kMap){kMap=Cenario.mapaCampanha();kWorld=grp(kScene);kGrou
         m.position.set(q.hx,0,q.hz);m.rotation.y=a0;kDoors.push({m:m,h:kMap.casas.indexOf(c),d:di,a0:a0,a1:a1,a:a0,at:a0})})});
     const gm=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,7,6),M(0x3a3530));gm.position.set(kMap.goal[0],3.5,kMap.goal[1]);kScene.add(gm);const fl=new THREE.Mesh(new THREE.BoxGeometry(2.2,1.3,.05),M(0xb5312b));fl.position.set(kMap.goal[0]+1.15,6.2,kMap.goal[1]);kScene.add(fl);kGoal=fl;kFx=FX(kScene)}
   if(!kRT)kBakeStart();
-  if(!kLive){kLive=kSprites(CampSim.MAXS+CampSim.MAXZ,.45);kDead=kSprites(CampSim.MAXC,1.1);const c=new THREE.CircleGeometry(.3,8);c.rotateX(-Math.PI/2);kSh=kFlat(c,CampSim.MAXS+CampSim.MAXZ,0x000000,.24);
+  if(!kLive){kLive=kSprites(CampSim.MAXS+CampSim.MAXZ+8,.45);kDead=kSprites(CampSim.MAXC,1.1);const c=new THREE.CircleGeometry(.3,8);c.rotateX(-Math.PI/2);kSh=kFlat(c,CampSim.MAXS+CampSim.MAXZ+8,0x000000,.24);
     const r=new THREE.RingGeometry(.36,.46,10);r.rotateX(-Math.PI/2);kRing=kFlat(r,CampSim.MAXS,0xe8c860,.9);const r2=new THREE.RingGeometry(.5,.62,12);r2.rotateX(-Math.PI/2);kHurt=kFlat(r2,CampSim.MAXS,0xd23a2a,.9);
     const mk=new THREE.RingGeometry(.8,1.0,16);mk.rotateX(-Math.PI/2);kMark=new THREE.Mesh(mk,new THREE.MeshBasicMaterial({color:0xe8c860,transparent:true,opacity:.9,depthWrite:false}));kMark.visible=false;kScene.add(kMark);kSmokeInit();
     // sangue no chão: manchas que ficam (as mais antigas somem quando passam de 900)
@@ -6699,12 +6752,12 @@ function kUi(){if(!kS)return;const S=kS,man=S.man;kCardT=0;press(document.getEle
   document.querySelectorAll('#kesp button').forEach(function(b){b.setAttribute('aria-pressed',(man>=0&&S.kind[man]===+b.dataset.k)?'true':'false')})}
 // ---------- a ficha do homem escolhido: retrato, patente, nome, o que faz; "ver mais" abre idade, terra, serviço e estado
 let kMore=false,kFaceOf=-2,kCardT=0;
-const K_FUNC=['Fuzileiro de linha: atira em fileira e defende-se à baioneta','Comanda a companhia; é dele a ordem de marcha','Chefe de seção: espontão, pistola e a fileira alinhada','Pioneiro: abre portas a machado, ergue barricadas e cava trincheiras','Tambor: marca o passo, a recarga e o combate','Cirurgião: trata os feridos que os companheiros arrastam até ele','Alferes: leva a bandeira do regimento'],
+const K_FUNC=['Fuzileiro de linha: atira em fileira e defende-se à baioneta','Comanda a companhia; é dele a ordem de marcha','Chefe de seção: espontão, pistola e a fileira alinhada','Pioneiro: abre portas a machado, ergue barricadas e cava trincheiras','Tambor: marca o passo, a recarga e o combate','Cirurgião: trata os feridos que os companheiros arrastam até ele','Alferes: leva a bandeira do regimento','Alferes: leva a bandeira do rei'],
   K_EST=['em forma','apontando','atirando','recarregando','no corpo a corpo','agarrado por um infectado!','em guarda','arrastando um ferido','tratando um ferido','levantando-se','trabalhando na obra','abrindo a porta','ferido, no chão','morrendo','morto'];
 function kNome(i){return CampSim.NOMES[kS.snm[i]]+' '+CampSim.SOBRENOMES[kS.ssn[i]]}
 let kFaceRT=null,kRos=[];
 function kFace(set){const cvs=document.getElementById('kc-face'),N=112;if(!kFaceRT)kFaceRT=new THREE.WebGLRenderTarget(N,N,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});
-  const U=kUnit(set,false),u=U.u,T=kTabOf(set),F=U.P.fn[T.stand[0]],oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha(),h=set===6?.4:.33,cy=1.73;try{F[0](u)}catch(e){}if(u.hair)syncHair(u);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);U.piv.rotation.y=.42;
+  const U=kUnit(set,false),u=U.u,T=kTabOf(set),F=U.P.fn[T.stand[0]],oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha(),h=kBan(set)?.4:.33,cy=1.73;try{F[0](u)}catch(e){}if(u.hair)syncHair(u);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);U.piv.rotation.y=.42;
   kBCam.left=-h;kBCam.right=h;kBCam.top=h;kBCam.bottom=-h;kBCam.updateProjectionMatrix();kBCam.position.set(0,cy+12*Math.sin(.1),12*Math.cos(.1));kBCam.lookAt(0,cy,0);renderer.setClearColor(0x000000,0);U.piv.visible=true;renderer.setRenderTarget(kFaceRT);renderer.render(kBScene,kBCam);U.piv.visible=false;
   const b=new Uint8Array(N*N*4);try{renderer.readRenderTargetPixels(kFaceRT,0,0,N,N,b)}catch(e){}renderer.setRenderTarget(null);renderer.setClearColor(oc,oa);cvs.width=N;cvs.height=N;const cx=cvs.getContext('2d'),im=cx.createImageData(N,N);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const sI=((N-1-y)*N+x)*4,d=(y*N+x)*4,a=b[sI+3];if(a<100){im.data[d+3]=0;continue}im.data[d]=Math.min(255,b[sI]*255/a);im.data[d+1]=Math.min(255,b[sI+1]*255/a);im.data[d+2]=Math.min(255,b[sI+2]*255/a);im.data[d+3]=255}cx.putImageData(im,0,0)}
@@ -6714,7 +6767,7 @@ function kRoster(S){const box=document.getElementById('kros'),ST=CampSim.ST;if(!
       ['pointerdown','pointerup','pointermove'].forEach(function(n){b.addEventListener(n,function(ev){ev.stopPropagation()})});b.addEventListener('click',function(){if(!kS||kS.over)return;kS.sel=(kS.sel===k&&kS.man<0)?-1:k;kS.man=-1;kArm=null;kUi()});box.appendChild(b);kRos.push({b:b,bar:b.querySelector('b'),n:-1,c:'?'})}}
   const N=new Int16Array(K_NSEC),Fg=new Int16Array(K_NSEC),D=new Int16Array(K_NSEC);for(let i=0;i<S.nS;i++){const k=S.sec[i],st=S.ss[i];if(k<0||st>=ST.S_DYING)continue;if(st===ST.S_DOWN){D[k]++;continue}N[k]++;if(st===ST.S_MELEE||st===ST.S_GRAB||st===ST.S_GUARD||st===ST.S_AIM||st===ST.S_FIRE)Fg[k]++}
   for(let k=0;k<K_NSEC;k++){const q=kRos[k],c=N[k]===0?'fora':(Fg[k]>N[k]*.3?'luta':'')+(D[k]?' baixa':'');if(q.n!==N[k]){q.n=N[k];q.bar.style.width=Math.round(N[k]*10)+'%'}if(q.c!==c){q.c=c;q.b.className=c}}}
-function kCard(){const S=kS,i=S?S.man:-1,el=document.getElementById('kcard');if(S)kRoster(S);if(i<0||!S){if(!el.hidden)el.hidden=true;return}el.hidden=false;const K=S.kind[i],sec=S.sec[i],st=S.ss[i];if(kFaceOf!==K){kFaceOf=K;kFace(K)}
+function kCard(){const S=kS,i=S?S.man:-1,el=document.getElementById('kcard');if(S)kRoster(S);if(i<0||!S){if(!el.hidden)el.hidden=true;return}el.hidden=false;const K=S.kind[i],sec=S.sec[i],st=S.ss[i];if(kFaceOf!==K){kFaceOf=K;kFace(K===7?14:K)}
   kHudSet('kc-rank',CampSim.PATENTES[S.srk[i]]);kHudSet('kc-name',kNome(i));kHudSet('kc-role',CampSim.NAMES[K]+(sec>=0?' · '+K_ROM[sec]+' seção':' · estado-maior'));
   const hp=Math.max(0,S.shp[i]),mx=CampSim.CLS[K].hp;let pips='';for(let q=0;q<mx;q++)pips+=q<hp?'◆':'◇';kHudSet('kc-hp',pips);kHudSet('kc-kills',S.skl[i]===1?'1 abate':S.skl[i]+' abates');kHudSet('kc-state',st===0&&S.smv[i]?'marchando':st===4&&K===3?'a machado':K_EST[st]||'');
   document.getElementById('kc-det').hidden=!kMore;kLabel(document.getElementById('kc-more'),kMore?'Ver menos':'Ver mais');
@@ -6821,14 +6874,14 @@ function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
     [kLive,kDead].forEach(function(o){o.U.uToCam.value.set(sa,0,ca);o.U.uFogNear.value=DR+70;o.U.uFogFar.value=DR+260;o.U.uRes.value.set(W,H);o.U.uCell.value=2*K_HALF*ppm});kPpm=ppm}
   // vivos: soldados e infectados
   kFrame++;let n=0,nr=0,nh=0;const L=kLive,SA=kSh.A,RA=kRing.A,HA=kHurt.A,man=S.man;
-  for(let i=0;i<S.nS;i++){const st=S.ss[i];if(st===ST.S_DEAD)continue;const t=S.st[i],K=S.kind[i];let nm='stand',k=0,face=S.sf[i];
+  for(let i=0;i<S.nS;i++){const st=S.ss[i];if(st===ST.S_DEAD)continue;const t=S.st[i],K=S.kind[i];let nm='stand',k=K>=6?Math.floor(S.time*10+i*3)%12:0,face=S.sf[i];
     if(st===ST.S_DYING){if(t<1.2){nm='fall';k=t/1.2*10}else nm='corpse'}else if(st===ST.S_DOWN){nm='down';k=Math.floor(S.time*1.4+i)%3;HA[nh*16+12]=S.sx[i];HA[nh*16+13]=.05;HA[nh*16+14]=S.sz[i];nh++}
     else if(st===ST.S_RISE){if(t<1.3){nm='rise';k=t/1.3*8}}else if(st===ST.S_GRAB){nm='grab';const ph=Math.floor(t*9)%10;k=ph<6?ph:10-ph}
     else if(st===ST.S_MELEE){nm='melee';k=t/CampSim.CLS[K].sw*10}else if(st===ST.S_BUILD){nm='melee';k=Math.floor(t*9)%10}
     else if(st===ST.S_OPEN){if(K===0){nm='kick';k=t/.9*6}else{nm='melee';k=K===3?Math.floor(t*9)%10:t/.6*8}}else if(st===ST.S_HEAL){nm='rise';k=2}
     else if(st===ST.S_DRAG&&S.sth[i]>50){nm='drag';k=Math.floor(S.sph[i]/.7*8)%8;face+=Math.PI}
     else if(S.smv[i]){nm='walk';k=Math.floor(S.sph[i]/1.392*16)%16}else if(st===ST.S_GUARD)nm='guard';else if(st===ST.S_AIM){nm='aim';k=t/.09}else if(st===ST.S_FIRE){nm='fire';k=t/.0625}else if(st===ST.S_LOAD){nm='load';k=t/8*32}
-    const sel=i===man||(man<0&&S.sel>=0&&S.sec[i]===S.sel);kCell(L,n,S.sx[i],S.sz[i],K,nm,k,face,S.shu[i]>0?1.7:sel?1.12:1);SA[n*16+12]=S.sx[i];SA[n*16+13]=.03;SA[n*16+14]=S.sz[i];n++;
+    const sel=i===man||(man<0&&S.sel>=0&&S.sec[i]===S.sel);const nc=kCell(L,n,S.sx[i],S.sz[i],K===7?14:K,nm,k,face,S.shu[i]>0?1.7:sel?1.12:1);SA[n*16+12]=S.sx[i];SA[n*16+13]=.03;SA[n*16+14]=S.sz[i];n++;if(nc>1){SA[n*16+12]=S.sx[i];SA[n*16+13]=-9;SA[n*16+14]=S.sz[i];n++}
     if(sel||K===1){const b=i===man?1.5:1;RA[nr*16]=RA[nr*16+10]=b;RA[nr*16+12]=S.sx[i];RA[nr*16+13]=.04;RA[nr*16+14]=S.sz[i];nr++}}
   for(let i=0;i<S.nZ;i++){const st=S.zs[i];if(st===ST.Z_DEAD)continue;const t=S.zt[i],q=S.zq[i];let nm='idle',k=Math.floor(t*2+i)%6;
     if(st===ST.Z_DYING){if(q){if(t<.5){nm='fall2';k=t/.5*8}else nm='corpse2'}else if(t<1.2){nm='fall';k=t/1.2*10}else nm='corpse'}else if(st===ST.Z_HIT){nm='hit';k=t/.6*4}
@@ -6919,8 +6972,8 @@ function resize(){fitStage();const w=stage.clientWidth,h=stage.clientHeight,a=w/
     if(cRes){renderer.setSize(Math.round(cRes*a),cRes,false);cv.classList.add('px')}else{const d=Math.min(2,window.devicePixelRatio||1);renderer.setSize(Math.round(w*d),Math.round(h*d),false);cv.classList.remove('px')}}
   else if(tab==='menu'){camMn.aspect=a;camMn.updateProjectionMatrix();const q=resWH(MN_RES,a);renderer.setSize(q[0],q[1],false);cv.classList.add('px')}
   else{camG.aspect=a;camG.updateProjectionMatrix();renderer.setSize(Math.round(gRes*a),gRes,false);cv.classList.add('px')}}
-function route(){tab=location.hash==='#gameplay'?'gameplay':location.hash==='#cenario'?'cenario':location.hash==='#campanha'?'campanha':location.hash==='#modelos'?'modelos':'menu';
-  document.body.classList.toggle('menu',tab==='menu');document.getElementById('menu').hidden=tab!=='menu';if(window.menuMusic)window.menuMusic();
+function route(){tab=location.hash==='#mapa'?'mapa':location.hash==='#gameplay'?'gameplay':location.hash==='#cenario'?'cenario':location.hash==='#campanha'?'campanha':location.hash==='#modelos'?'modelos':'menu';
+  document.body.classList.toggle('menu',tab==='menu');document.getElementById('menu').hidden=tab!=='menu';if(window.mapaShow)window.mapaShow(tab==='mapa');document.getElementById('t-mapa').setAttribute('aria-current',tab==='mapa'?'page':'false');if(window.menuMusic)window.menuMusic();
   document.getElementById('t-campanha').setAttribute('aria-current',tab==='campanha'?'page':'false');document.getElementById('bar-campanha').hidden=tab!=='campanha';document.getElementById('kfs').hidden=tab!=='campanha';document.getElementById('khud').hidden=tab!=='campanha';document.getElementById('kbad').hidden=tab!=='campanha';document.getElementById('kros').hidden=tab!=='campanha';if(tab!=='campanha')document.getElementById('kcard').hidden=true;document.body.classList.toggle('camp',tab==='campanha');if(tab!=='campanha')document.body.classList.remove('kfull');
   document.getElementById('t-modelos').setAttribute('aria-current',tab==='modelos'?'page':'false');
   document.getElementById('t-gameplay').setAttribute('aria-current',tab==='gameplay'?'page':'false');document.getElementById('t-cenario').setAttribute('aria-current',tab==='cenario'?'page':'false');document.getElementById('bar-cenario').hidden=tab!=='cenario';
@@ -7045,8 +7098,73 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   else if(tab==='cenario'){stepC(dt);renderer.render(cScene,camC)}
   else if(tab==='campanha'){stepCamp(dt);renderPost(kScene,camK,.46,.22,.3,.3,1,.8,.9,kPixW,kPixH)}
   else if(tab==='menu'){stepMenu(dt);renderPost(mnScene,camMn,.45,.6,.6)}
+  else if(tab==='mapa'){}
   else{if(!paused&&gReady)stepGame(dt);stepCamG(dt);renderer.render(gScene,camG)}
   requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 })();
+</script>
+<div id="mapa" hidden><div id="mp-top"><h2>Brabante, junho de 1815<small>a marcha até Hougoumont · escala real</small></h2><div id="mp-lay"><button data-l="ferraris" aria-pressed="true">Ferraris 1777</button><button data-l="relevo" aria-pressed="false">Relevo</button><button data-l="vias" aria-pressed="true">Vias de hoje</button><button data-l="casas" aria-pressed="false">Edifícios de hoje</button><button data-l="enq">Enquadrar</button></div><button id="mp-volta" type="button">Voltar</button></div><canvas id="mp-cv"></canvas><div id="mp-bot"><canvas id="mp-prof"></canvas><div id="mp-info">Carregando o mapa…</div></div></div>
+<script>
+/*MAPA*/
+// ================= o mapa da campanha em escala real (marco B, primeiro passo) =================
+// Mostra, na mesma régua (metros), a carta de Ferraris de 1777, o relevo, as vias e os edifícios de HOJE (só como régua
+// de posição) e os cinco pontos da marcha, com a rota medida pela malha de caminhos. É a base para traçar o mapa de 1815.
+(function(){const el=document.getElementById('mapa'),cv=document.getElementById('mp-cv'),cx=cv.getContext('2d'),info=document.getElementById('mp-info'),pf=document.getElementById('mp-prof');
+  let W=null,img=null,imgOk=false,vx=0,vy=0,sc=.1,need=true,hill=null,raf=0;const lay={ferraris:1,relevo:0,vias:1,casas:0};
+  const km=function(m){return (m/1000).toFixed(m<10000?1:0).replace('.',',')+' km'};
+  function load(){if(W!==null)return;W=0;const x=new XMLHttpRequest();x.open('GET','mapa/mundo.json');x.onload=function(){try{W=JSON.parse(x.responseText)}catch(e){W=0;info.textContent='Não consegui ler os dados do mapa.';return}size();fit();mkHill();side();prof();need=true};
+    x.onerror=function(){info.textContent='Não consegui carregar os dados do mapa (mapa/mundo.json).'};try{x.send()}catch(e){info.textContent='Não consegui carregar os dados do mapa.'}img=new Image();img.onload=function(){imgOk=true;need=true};img.src='mapa/ferraris.jpg'}
+  function size(){const d=Math.min(2,window.devicePixelRatio||1),r=cv.getBoundingClientRect(),w=Math.max(2,Math.round(r.width*d)),h=Math.max(2,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){const k=cv.width?w/cv.width:1;cv.width=w;cv.height=h;sc*=k}need=true}
+  function fit(){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;W.pontos.forEach(function(p){x0=Math.min(x0,p.p[0]);x1=Math.max(x1,p.p[0]);y0=Math.min(y0,p.p[1]);y1=Math.max(y1,p.p[1])});vx=(x0+x1)/2;vy=(y0+y1)/2;sc=Math.min(cv.width/(x1-x0+1500),cv.height/(y1-y0+1500))}
+  const SX=function(x){return (x-vx)*sc+cv.width/2},SY=function(y){return cv.height/2-(y-vy)*sc};
+  // relevo: cor pela altitude e sombra do sol a noroeste
+  function mkHill(){const R=W.relevo,c=document.createElement('canvas');c.width=R.nc;c.height=R.nr;const g=c.getContext('2d'),im=g.createImageData(R.nc,R.nr),z=function(i,j){return R.z2[Math.max(0,Math.min(R.nr-1,j))][Math.max(0,Math.min(R.nc-1,i))]/2};
+    for(let j=0;j<R.nr;j++)for(let i=0;i<R.nc;i++){const t=(z(i,j)-R.min)/(R.max-R.min),dx=(z(i+1,j)-z(i-1,j))/120,dy=(z(i,j-1)-z(i,j+1))/120,sh=Math.max(.45,Math.min(1.35,1+(-dx+dy)*3.2)),o=(j*R.nc+i)*4;
+      im.data[o]=(196+40*t)*sh*.92;im.data[o+1]=(188+22*t)*sh*.92;im.data[o+2]=(150-20*t)*sh*.92;im.data[o+3]=255}g.putImageData(im,0,0);hill=c}
+  function line(p,close){cx.beginPath();for(let i=0;i<p.length;i+=2){const x=SX(p[i]),y=SY(p[i+1]);if(i)cx.lineTo(x,y);else cx.moveTo(x,y)}if(close)cx.closePath()}
+  function label(t,x,y,f,col,al){cx.font=f;cx.textAlign=al||'center';cx.lineJoin='round';cx.lineWidth=Math.max(3,cv.width/360);cx.strokeStyle='#efe3c8e6';cx.strokeText(t,x,y);cx.fillStyle=col||'#2a1c10';cx.fillText(t,x,y)}
+  function draw(){need=false;const w=cv.width,h=cv.height,u=w/420*(w>h?.62:1),B=W.bbox;cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.fillStyle='#d9caa6';cx.fillRect(0,0,w,h);if(!W)return;
+    const rx=SX(B[0]),ry=SY(B[3]),rw=(B[2]-B[0])*sc,rh=(B[3]-B[1])*sc;cx.imageSmoothingEnabled=true;
+    if(lay.relevo&&hill)cx.drawImage(hill,rx,ry,rw,rh);
+    if(lay.ferraris&&imgOk){cx.globalAlpha=lay.relevo?.72:1;cx.drawImage(img,rx,ry,rw,rh);cx.globalAlpha=1}
+    if(!lay.ferraris){cx.fillStyle='#6f8a4a55';W.mato.forEach(function(m){line(m.p,true);cx.fill()});cx.strokeStyle='#3d6f8a';cx.lineWidth=1.2*u;W.agua.forEach(function(a){line(a.p);cx.stroke()})}
+    // grade de 1 km
+    cx.strokeStyle='#2a1c1026';cx.lineWidth=1;cx.beginPath();for(let x=Math.ceil(B[0]/1000)*1000;x<B[2];x+=1000){cx.moveTo(SX(x),ry);cx.lineTo(SX(x),ry+rh)}for(let y=Math.ceil(B[1]/1000)*1000;y<B[3];y+=1000){cx.moveTo(rx,SY(y));cx.lineTo(rx+rw,SY(y))}cx.stroke();
+    if(lay.casas&&sc>.05*u){cx.fillStyle='#2a1c10aa';const E=W.edificios,s=Math.max(1.5,9*sc);for(let i=0;i<E.length;i+=2){const x=SX(E[i]),y=SY(E[i+1]);if(x>-4&&x<w+4&&y>-4&&y<h+4)cx.fillRect(x-s/2,y-s/2,s,s)}}
+    if(lay.vias){const ST=[['#8e1f1a',2.2,[6,5]],['#3a2412',2.4,null],['#4a3018',1.6,null],['#5a4028',1,null],['#5a4028',.8,[3,3]]];for(let c=4;c>=0;c--){if(c>=3&&sc<.06*u)continue;cx.strokeStyle=ST[c][0];cx.lineWidth=ST[c][1]*u;cx.setLineDash(ST[c][2]?ST[c][2].map(function(v){return v*u}):[]);cx.globalAlpha=lay.ferraris?.55:.9;cx.beginPath();
+        W.vias.forEach(function(v){if(v.c!==c)return;const p=v.p;for(let i=0;i<p.length;i+=2){const x=SX(p[i]),y=SY(p[i+1]);if(i)cx.lineTo(x,y);else cx.moveTo(x,y)}});cx.stroke()}cx.setLineDash([]);cx.globalAlpha=1}
+    // o tamanho do mapa atual do jogo, para comparar
+    {const P=W.pontos[4].p,x=SX(P[0]-150),y=SY(P[1]+450),s=300*sc;cx.strokeStyle='#1c3a6e';cx.lineWidth=1.5*u;cx.setLineDash([4*u,3*u]);cx.strokeRect(x,y,s,s);cx.setLineDash([]);if(s>26*u)label('mapa atual do jogo',x+s/2,y-4*u,'italic '+Math.round(10*u)+'px Georgia,serif','#1c3a6e')}
+    // a rota
+    cx.lineCap='round';cx.lineJoin='round';W.pernas.forEach(function(L){if(!L.p.length)return;line(L.p);cx.strokeStyle='#efe3c8';cx.lineWidth=6*u;cx.stroke();line(L.p);cx.strokeStyle='#b9362e';cx.lineWidth=3*u;cx.setLineDash([9*u,6*u]);cx.stroke();cx.setLineDash([]);
+      const m=Math.floor(L.p.length/4)*2;label(km(L.m),SX(L.p[m]),SY(L.p[m+1])-7*u,'600 '+Math.round(11*u)+'px Georgia,serif','#7c1a16')});
+    W.pontos.forEach(function(p){const x=SX(p.p[0]),y=SY(p.p[1]),r=11*u;cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle='#8e1f1a';cx.fill();cx.strokeStyle='#efe3c8';cx.lineWidth=2*u;cx.stroke();cx.fillStyle='#fff';cx.font='600 '+Math.round(11*u)+'px Georgia,serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(p.k,x,y+.5*u);cx.textBaseline='alphabetic';
+      label(p.n,x,y-r-5*u,'600 '+Math.round(13*u)+'px Georgia,serif');if(sc>.07*u)label(p.cap,x,y+r+13*u,'italic '+Math.round(10.5*u)+'px Georgia,serif','#5a4630')});
+    // escala e norte
+    {const L=sc*1000>w*.5?250:1000,x=14*u,y=h-16*u;cx.fillStyle='#2a1c10';cx.fillRect(x,y,L*sc,3*u);cx.fillRect(x,y-4*u,1.5*u,10*u);cx.fillRect(x+L*sc-1.5*u,y-4*u,1.5*u,10*u);label(L===1000?'1 km':'250 m',x+L*sc/2,y-6*u,Math.round(11*u)+'px Georgia,serif');
+      const nx=w-22*u,ny=h-22*u;cx.beginPath();cx.moveTo(nx,ny-16*u);cx.lineTo(nx-6*u,ny);cx.lineTo(nx,ny-4*u);cx.lineTo(nx+6*u,ny);cx.closePath();cx.fillStyle='#2a1c10';cx.fill();label('N',nx,ny+12*u,'600 '+Math.round(11*u)+'px Georgia,serif')}}
+  function side(){const P=W.pontos;let s='<b>'+km(W.total)+'</b> pelos caminhos de hoje · cerca de <b>'+Math.round(W.total/4000*60)+' min</b> de marcha a 4 km/h<ol>';
+    W.pernas.forEach(function(L,i){s+='<li><b>'+P[i].k+' → '+P[i+1].k+'</b> '+P[i].n+' a '+P[i+1].n+': '+km(L.m)+' <i>(em linha reta '+km(L.reta)+')</i></li>'});
+    info.innerHTML=s+'</ol><p>Altitudes: '+P.map(function(p){return p.k+' '+Math.round(p.alt)+' m'}).join(' · ')+'. As vias e os edifícios são os de hoje e servem só de régua; o traçado de 1815 sai da carta de Ferraris.</p>'}
+  // perfil de altitude ao longo da rota
+  function prof(){const d=Math.min(2,window.devicePixelRatio||1),r=pf.getBoundingClientRect();pf.width=Math.max(2,Math.round(r.width*d));pf.height=Math.max(2,Math.round(r.height*d));const g=pf.getContext('2d'),w=pf.width,h=pf.height,Q=W.perfil;let a0=1e9,a1=-1e9;Q.forEach(function(q){a0=Math.min(a0,q[1]);a1=Math.max(a1,q[1])});a0-=4;a1+=6;
+    const X=function(m){return 6*d+m/W.total*(w-12*d)},Y=function(a){return h-14*d-(a-a0)/(a1-a0)*(h-30*d)};g.clearRect(0,0,w,h);g.beginPath();g.moveTo(X(0),h-14*d);Q.forEach(function(q){g.lineTo(X(q[0]),Y(q[1]))});g.lineTo(X(W.total),h-14*d);g.closePath();g.fillStyle='#8a755055';g.fill();
+    g.beginPath();Q.forEach(function(q,i){if(i)g.lineTo(X(q[0]),Y(q[1]));else g.moveTo(X(q[0]),Y(q[1]))});g.strokeStyle='#5a4028';g.lineWidth=1.5*d;g.stroke();let m=0;g.font=Math.round(10*d)+'px Georgia,serif';g.textAlign='center';
+    W.pontos.forEach(function(p,i){const x=X(m);g.fillStyle='#8e1f1a';g.fillRect(x-.75*d,10*d,1.5*d,h-24*d);g.fillText(p.k+' · '+Math.round(p.alt)+' m',Math.max(22*d,Math.min(w-24*d,x)),9*d);if(W.pernas[i])m+=W.pernas[i].m});g.fillStyle='#5a4630';g.textAlign='left';g.fillText(Math.round(a0)+' m',6*d,h-3*d);g.textAlign='right';g.fillText(km(W.total),w-6*d,h-3*d)}
+  // arrastar move, dois dedos (ou a roda) aproximam
+  const PT={};let pin=null;const pos=function(e){const r=cv.getBoundingClientRect(),k=cv.width/r.width;return [(e.clientX-r.left)*k,(e.clientY-r.top)*k]},zoom=function(f,px,py){const wx=(px-cv.width/2)/sc+vx,wy=(cv.height/2-py)/sc+vy,mn=Math.min(cv.width/(W.bbox[2]-W.bbox[0]),cv.height/(W.bbox[3]-W.bbox[1]))*.8;sc=Math.max(mn,Math.min(4,sc*f));vx=wx-(px-cv.width/2)/sc;vy=wy-(cv.height/2-py)/sc;need=true};
+  cv.addEventListener('pointerdown',function(e){if(!W)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}PT[e.pointerId]=pos(e);const k=Object.keys(PT);if(k.length===2){const a=PT[k[0]],b=PT[k[1]];pin=Math.hypot(a[0]-b[0],a[1]-b[1])||1}});
+  cv.addEventListener('pointermove',function(e){const o=PT[e.pointerId];if(!o||!W)return;const p=pos(e),k=Object.keys(PT);if(k.length>=2&&pin){PT[e.pointerId]=p;const a=PT[k[0]],b=PT[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1])||1;zoom(d/pin,(a[0]+b[0])/2,(a[1]+b[1])/2);pin=d}else{vx-=(p[0]-o[0])/sc;vy+=(p[1]-o[1])/sc;PT[e.pointerId]=p;need=true}});
+  ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(e){delete PT[e.pointerId];if(Object.keys(PT).length<2)pin=null})});
+  cv.addEventListener('wheel',function(e){if(!W)return;e.preventDefault();const p=pos(e);zoom(Math.exp(-e.deltaY*.0015),p[0],p[1])},{passive:false});
+  document.getElementById('mp-lay').addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;const k=b.dataset.l;if(k==='enq'){if(W){fit();need=true}return}lay[k]=lay[k]?0:1;b.setAttribute('aria-pressed',lay[k]?'true':'false');need=true});
+  document.getElementById('mp-volta').addEventListener('click',function(){location.hash='#menu'});
+  function tick(){raf=0;if(el.hidden)return;if(need&&W)draw();raf=requestAnimationFrame(tick)}
+  window.mapaShow=function(on){el.hidden=!on;if(!on)return;load();if(W){size();prof()}need=true;if(!raf)raf=requestAnimationFrame(tick)};
+  window.addEventListener('resize',function(){if(!el.hidden&&W){size();prof()}});window.mapaDbg=function(){return W?{total:W.total,sc:sc,vx:vx,vy:vy,img:imgOk,w:cv.width,h:cv.height}:null};
+})();
+
+if(location.hash==='#mapa')window.mapaShow(true);
+/*FIM-MAPA*/
 </script>
