@@ -1,0 +1,198 @@
+{
+ "fonte": "BigSoundBank.com (Joseph Sardin), licença CC0",
+ "sons": [
+  {
+   "nome": "amb_dia",
+   "som": "0097",
+   "titulo": "Countryside",
+   "bytes": 448802
+  },
+  {
+   "nome": "amb_vento",
+   "som": "0908",
+   "titulo": "Wind in Tall Grass",
+   "bytes": 320634
+  },
+  {
+   "nome": "amb_noite",
+   "som": "1880",
+   "titulo": "Campaign at Night #4",
+   "bytes": 464660
+  },
+  {
+   "nome": "amb_fogo",
+   "som": "0988",
+   "titulo": "Big branching fire #2",
+   "bytes": 320634
+  },
+  {
+   "nome": "corvos",
+   "som": "0754",
+   "titulo": "Crows #1",
+   "bytes": 240595
+  },
+  {
+   "nome": "sino",
+   "som": "0135",
+   "titulo": "Church Bell",
+   "bytes": 170673
+  },
+  {
+   "nome": "passos",
+   "som": "1253",
+   "titulo": "Steps in the Grass, Slow",
+   "bytes": 176686
+  },
+  {
+   "nome": "comer",
+   "som": "0720",
+   "titulo": "Mouth open",
+   "bytes": 112491
+  },
+  {
+   "nome": "tiro1",
+   "som": "2853",
+   "titulo": "Rifle: Shot #1",
+   "bytes": 12115
+  },
+  {
+   "nome": "tiro2",
+   "som": "2854",
+   "titulo": "Rifle: Shot #2",
+   "bytes": 11854
+  },
+  {
+   "nome": "tiro3",
+   "som": "0397",
+   "titulo": "Shot of Winchester Magnum XTR",
+   "bytes": 20437
+  },
+  {
+   "nome": "pistola",
+   "som": "0438",
+   "titulo": "Shot in .357 Magnum",
+   "bytes": 25644
+  },
+  {
+   "nome": "corte",
+   "som": "0127",
+   "titulo": "Sword That Cuts",
+   "bytes": 8453
+  },
+  {
+   "nome": "zunido",
+   "som": "0128",
+   "titulo": "Sword Through the Air",
+   "bytes": 5580
+  },
+  {
+   "nome": "soco1",
+   "som": "2460",
+   "titulo": "Punch #5",
+   "bytes": 8458
+  },
+  {
+   "nome": "soco2",
+   "som": "2461",
+   "titulo": "Punch #6",
+   "bytes": 8981
+  },
+  {
+   "nome": "soco3",
+   "som": "2468",
+   "titulo": "Punch #13",
+   "bytes": 7152
+  },
+  {
+   "nome": "zumbi1",
+   "som": "2111",
+   "titulo": "Zombie #6",
+   "bytes": 14206
+  },
+  {
+   "nome": "zumbi2",
+   "som": "2112",
+   "titulo": "Zombie #7",
+   "bytes": 22304
+  },
+  {
+   "nome": "zumbi3",
+   "som": "2110",
+   "titulo": "Zombie #5",
+   "bytes": 40329
+  },
+  {
+   "nome": "zumbi4",
+   "som": "2109",
+   "titulo": "Zombie #4",
+   "bytes": 47120
+  },
+  {
+   "nome": "zumbi5",
+   "som": "2107",
+   "titulo": "Zombie #2",
+   "bytes": 60443
+  },
+  {
+   "nome": "porta",
+   "som": "0103",
+   "titulo": "Door Slamming #1",
+   "bytes": 25672
+  },
+  {
+   "nome": "ranger",
+   "som": "3205",
+   "titulo": "Creaking Door #2",
+   "bytes": 30723
+  },
+  {
+   "nome": "madeira",
+   "som": "1299",
+   "titulo": "Broken twigs #1",
+   "bytes": 28312
+  },
+  {
+   "nome": "queda",
+   "som": "2452",
+   "titulo": "Body Fall #1",
+   "bytes": 15250
+  },
+  {
+   "nome": "caixa1",
+   "som": "2304",
+   "titulo": "Snare drum #1",
+   "bytes": 8774
+  },
+  {
+   "nome": "caixa2",
+   "som": "2307",
+   "titulo": "Snare drum #4",
+   "bytes": 8252
+  },
+  {
+   "nome": "rufo",
+   "som": "2400",
+   "titulo": "Drum roll 1 S",
+   "bytes": 30401
+  },
+  {
+   "nome": "grito",
+   "som": "0477",
+   "titulo": "Wilhelm Scream",
+   "bytes": 11816
+  },
+  {
+   "nome": "saque",
+   "som": "1988",
+   "titulo": "Gun, loading #1",
+   "bytes": 5063
+  },
+  {
+   "nome": "bandeira",
+   "som": "1633",
+   "titulo": "Flag in the Wind #2",
+   "bytes": 160595
+  }
+ ],
+ "falhas": []
+}
