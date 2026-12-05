@@ -19,7 +19,7 @@ const PI=Math.PI,TAU=2*PI,MAXS=128,MAXZ=6000,MAXC=9000,CELL=3,OC=10;
 const S_FORM=0,S_AIM=1,S_FIRE=2,S_LOAD=3,S_MELEE=4,S_GRAB=5,S_GUARD=6,S_DRAG=7,S_HEAL=8,S_RISE=9,S_BUILD=10,S_OPEN=11,S_PIN=12,S_DOWN=13,S_DYING=14,S_DEAD=15;
 const Z_IDLE=0,Z_WALK=1,Z_CHASE=2,Z_ATK=3,Z_HIT=4,Z_EAT=5,Z_EATW=6,Z_LEAP=7,Z_MOUNT=8,Z_FIN=9,Z_DYING=10,Z_DEAD=11,PIN_T=10;
 // v65: gente da estrada (nem da companhia, nem infectado): estados; tipos (civil armado que foge, miliciano de tocaia, francês ferido)
-const P_STAND=0,P_RUN=1,P_AIM=2,P_FIRE=3,P_LOAD=4,P_MELEE=5,P_HIDE=6,P_DOWN=7,P_DYING=8,P_DEAD=9,P_CIV=1,P_MIL=2,P_FRA=3,MAXP=48,REP_T=12;
+const P_STAND=0,P_RUN=1,P_AIM=2,P_FIRE=3,P_LOAD=4,P_MELEE=5,P_HIDE=6,P_DOWN=7,P_DYING=8,P_DEAD=9,P_CIV=1,P_MIL=2,P_FRA=3,P_ALI=4,MAXP=48,REP_T=12;   // v66: P_ALI = soldado aliado (francês ou prussiano) que ainda não se juntou
 // classes: 0 fuzileiro, 1 capitão, 2 sargento, 3 pioneiro, 4 tamborista, 5 cirurgião, 6 porta-bandeira
 const K_FUZ=0,K_CAP=1,K_SGT=2,K_PIO=3,K_TAM=4,K_CIR=5,K_BAN=6,K_BN2=7;   // BAN = a bandeira do regimento; BN2 = a bandeira do rei
 // por classe: vida, acerto do golpe (mata), alcance, duração do golpe, defesa em guarda, arma de fogo (1 mosquete, 2 pistola)
@@ -31,6 +31,11 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   const F32=function(n){return new Float32Array(n)},I32=function(n,v){const a=new Int32Array(n);if(v)a.fill(v);return a},U8=function(n,v){const a=new Uint8Array(n);if(v)a.fill(v);return a};
   const S={time:0,HALF,rnd,obst,
     // soldados
+    // v66: sset = a figura de quem veio de fora (o francês, o prussiano), 0 = a da classe; snac = 0 britânico, 1 francês, 2 prussiano
+    sset:U8(MAXS),snac:U8(MAXS),
+    // v66: guarnição de casa: sgar = ocupa a casa shs (não sai com a revista), spost = a janela dele, sup = quanto subiu (0 em baixo,
+    // 1 no andar de cima); zdr = a porta que o infectado arromba (casa*8 + porta + 1)
+    sgar:U8(MAXS),spost:U8(MAXS),sup:F32(MAXS),zdr:new Int16Array(MAXZ),
     nS:0,sx:F32(MAXS),sz:F32(MAXS),sf:F32(MAXS),ss:U8(MAXS,S_DEAD),st:F32(MAXS),sec:new Int8Array(MAXS),sec8:new Int8Array(MAXS),sqm:U8(MAXS),srt:F32(MAXS),div:8,kind:U8(MAXS),shp:new Int8Array(MAXS),
     slx:F32(MAXS),slz:F32(MAXS),slf:F32(MAXS),svl:F32(MAXS),sdrv:U8(MAXS),sbrd:U8(MAXS),spr:U8(MAXS),sres:U8(MAXS),sdk:U8(MAXS),sdw:U8(MAXS),zv:U8(MAXZ),zly:F32(MAXZ),zdk:U8(MAXZ),sfin:U8(MAXS),W:[],mov:[],wagOk:true,stg:I32(MAXS,-1),sph:F32(MAXS),smv:U8(MAXS),sld:U8(MAXS),sth:F32(MAXS),slt:F32(MAXS),sgz:I32(MAXS,-1),
     sown:U8(MAXS),srs:I32(MAXS,-1),sby:I32(MAXS,-1),snat:U8(MAXS),snea:U8(MAXS),sdx:F32(MAXS),sdz:F32(MAXS),sdt:F32(MAXS),shu:F32(MAXS),sbx:F32(MAXS),sbz:F32(MAXS),sbf:F32(MAXS),sbk:new Int8Array(MAXS),sdrum:U8(MAXS),ssafe:U8(MAXS),seat:F32(MAXS),sin:new Int16Array(MAXS),shs:new Int16Array(MAXS).fill(-1),sst:U8(MAXS),sdr:U8(MAXS),zin:new Int16Array(MAXZ),
@@ -41,7 +46,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     nC:0,cx:F32(MAXC),cz:F32(MAXC),cf:F32(MAXC),cset:U8(MAXC),cpose:U8(MAXC),ckind:U8(MAXC),cmeat:F32(MAXC),
     // v65: gente da estrada (pk: 1 civil, 2 miliciano, 3 francês ferido; pset: a figura; pgrp: o bando de tocaia; pinfo: já salvo / já falou)
     nP:0,px:F32(MAXP),pz:F32(MAXP),pf:F32(MAXP),ps:U8(MAXP,P_DEAD),pt:F32(MAXP),pk:U8(MAXP),pset:U8(MAXP),php:new Int8Array(MAXP),ptg:I32(MAXP,-1),pld:U8(MAXP),pph:F32(MAXP),pmv:U8(MAXP),pvl:F32(MAXP),
-    ptx:F32(MAXP),ptz:F32(MAXP),pth:F32(MAXP),pnat:U8(MAXP),pdk:U8(MAXP),pinfo:U8(MAXP),pcob:U8(MAXP),pgrp:I32(MAXP,-1),pdx:F32(MAXP),pdz:F32(MAXP),pdt:F32(MAXP),
+    ptx:F32(MAXP),ptz:F32(MAXP),pth:F32(MAXP),pnat:U8(MAXP),pdk:U8(MAXP),pinfo:U8(MAXP),pcob:U8(MAXP),pgrp:I32(MAXP,-1),pnac:U8(MAXP),prk:U8(MAXP),pdin:U8(MAXP),pwin:F32(MAXP),pdx:F32(MAXP),pdz:F32(MAXP),pdt:F32(MAXP),
     // a companhia
     nSec:0,form:'linha',fire:true,run:false,sel:-1,man:-1,gx:0,gz:0,gf:PI,secx:F32(16),secz:F32(16),secf:F32(16),secOwn:U8(16),
     kills:0,lost:0,shots:0,ammo:o.ammo===undefined?450:o.ammo,food:0,H:[],events:[],cap:-1,alive:0,down:0,zAlive:0,won:false,over:false,goal:o.goal||null,works:[],slow:[],cover:[]};
@@ -92,7 +97,11 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     // as quatro paredes: eixo (0 = ao longo de x, na frente e atrás; 1 = ao longo de z, nas pontas), lado e os pedaços entre as portas
     [[0,1],[0,-1],[1,1],[1,-1]].forEach(function(w){const len=w[0]?h.hz:h.hx,pos=w[1]*((w[0]?h.hx:h.hz)-e),cuts=[-len];h.d.forEach(function(d,k){if(d.ax===(w[0]?1:0)&&d.sg===w[1]){const u=w[0]?d.lz:d.lx;cuts.push(u-d.w/2,u+d.w/2);d.wall={a:w[0],p:pos,u0:u-d.w/2,u1:u+d.w/2}}});cuts.push(len);cuts.sort(function(a,b){return a-b});
       for(let k=0;k<cuts.length;k+=2)if(cuts[k+1]-cuts[k]>.02)h.walls.push({a:w[0],p:pos,u0:cuts[k],u1:cuts[k+1]})});
-    [[-.22,.14],[.22,.14],[-.22,-.18],[.22,-.18]].forEach(function(q){const lx=q[0]*c.L,lz=q[1]*c.D;h.slots.push([h.x+h.c*lx+h.s*lz,h.z-h.s*lx+h.c*lz])});return h}
+    [[-.22,.14],[.22,.14],[-.22,-.18],[.22,-.18]].forEach(function(q){const lx=q[0]*c.L,lz=q[1]*c.D;h.slots.push([h.x+h.c*lx+h.s*lz,h.z-h.s*lx+h.c*lz])});
+    // v66: os postos de quem ocupa a casa: um por janela, meio metro para dentro da parede, de frente para fora (os de cima só com
+    // escada); as portas aguentam 30 pancadas antes de ceder
+    h.andar=c.andar&&c.esc?1:0;h.esc=c.esc||null;h.posts=[];(c.janelas||[]).forEach(function(j){if(j.alto&&!h.andar)return;const k=e+.42;h.posts.push({x:j.x-j.nx*k,z:j.z-j.nz*k,f:Math.atan2(j.nx,j.nz),alto:j.alto?1:0})});
+    h.d.forEach(function(d){d.hp=30;d.que=0});return h}
   const hmem=new Map();(o.casas||[]).forEach(function(c,id){S.H.push(mkHouse(c,id))});
   // v58: a janela do mundo andou (dx, dz): tudo o que tem posição recua isso, entram os obstáculos e as casas da janela nova
   // (já nas coordenadas novas). As casas já vistas guardam o estado (portas abertas, revistada); as obras da companhia ficam;
@@ -102,9 +111,10 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     S.gx-=dx;S.gz-=dz;S.ax-=dx;S.az-=dz;if(S.ccx!==undefined){S.ccx-=dx;S.ccz-=dz}if(S.goal){S.goal[0]-=dx;S.goal[1]-=dz}S.works.forEach(function(w){w[0]-=dx;w[1]-=dz});S.slow.forEach(function(b){b.x-=dx;b.z-=dz});
     obst.length=0;for(let k=0;k<ob.length;k++)obst.push(ob[k]);for(let k=0;k<S.works.length;k++){const w=S.works[k];if(w[3]===0)obst.push({x:w[0],z:w[1],hx:1.55,hz:.5,ry:w[2]})}
     for(let i=0;i<ogrid.length;i++)ogrid[i]=null;for(let k=0;k<obst.length;k++)oAdd(k);
-    const old=S.H,aqui=new Map(),map=new Int16Array(old.length+1),novas=[];old.forEach(function(h,i){if(!h.key)return;aqui.set(h.key,i);hmem.set(h.key,{open:h.open,looted:h.looted,lt:h.lt,d:h.d.map(function(d){return [d.open,d.busy]})})});S.H=[];
-    casas.forEach(function(c,id){const h=mkHouse(c,id),m=c.key?hmem.get(c.key):null,fica=m&&aqui.has(c.key);if(m){h.open=m.open;h.looted=m.looted;h.lt=m.lt;h.d.forEach(function(d,k){if(m.d[k]){d.open=m.d[k][0];d.busy=fica?m.d[k][1]:-1}});if(fica)map[aqui.get(c.key)+1]=id+1}else novas.push(id);S.H.push(h)});
-    for(let i=0;i<S.nS;i++){if(S.sin[i])S.sin[i]=map[S.sin[i]];if(S.shs[i]>=0){const k=map[S.shs[i]+1]-1;S.shs[i]=k;if(k<0)S.sown[i]=0}}
+    const old=S.H,aqui=new Map(),map=new Int16Array(old.length+1),novas=[];old.forEach(function(h,i){if(!h.key)return;aqui.set(h.key,i);hmem.set(h.key,{open:h.open,looted:h.looted,lt:h.lt,d:h.d.map(function(d){return [d.open,d.busy,d.hp,d.que]})})});S.H=[];
+    casas.forEach(function(c,id){const h=mkHouse(c,id),m=c.key?hmem.get(c.key):null,fica=m&&aqui.has(c.key);if(m){h.open=m.open;h.looted=m.looted;h.lt=m.lt;h.d.forEach(function(d,k){if(m.d[k]){d.open=m.d[k][0];d.busy=fica?m.d[k][1]:-1;if(m.d[k][2]!==undefined){d.hp=m.d[k][2];d.que=m.d[k][3]}}});if(fica)map[aqui.get(c.key)+1]=id+1}else novas.push(id);S.H.push(h)});
+    for(let i=0;i<S.nS;i++){if(S.sin[i])S.sin[i]=map[S.sin[i]];if(S.shs[i]>=0){const k=map[S.shs[i]+1]-1;S.shs[i]=k;if(k<0){S.sown[i]=0;S.sgar[i]=0;S.sup[i]=0}}}
+    for(let i=0;i<S.nZ;i++)if(S.zdr[i]){const q=S.zdr[i]-1,k=map[(q>>3)+1];S.zdr[i]=k?((k-1)*8+(q&7)+1):0;if(!k&&S.zs[i]===Z_ATK&&S.ztg[i]===-1000){S.zs[i]=Z_CHASE;S.ztg[i]=-1;S.zth[i]=0}}
     const lim=HALF+72;for(let i=0;i<S.nZ;i++){if(S.zs[i]>=Z_DEAD)continue;let out=Math.abs(S.zx[i])>lim||Math.abs(S.zz[i])>lim;if(S.zin[i]){const k=map[S.zin[i]];if(k)S.zin[i]=k;else out=true}
       if(out){S.zs[i]=Z_DEAD;S.zin[i]=0;S.zfree.push(i)}}
     for(let p=0;p<S.nP;p++)if(S.ps[p]!==P_DEAD&&(Math.abs(S.px[p])>lim||Math.abs(S.pz[p])>lim)){S.ps[p]=P_DEAD;S.pk[p]=0}
@@ -131,7 +141,24 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     C.sort(function(a,b){return a[0]-b[0]});for(let q=0;q<Math.min(4,C.length);q++)take(C[q][1],C[q][2]);if(n)S.reslot();return n};
   // a casa em cujo chão (ou parede) está o ponto (x, z), ou -1
   S.houseAt=function(x,z){for(let k=0;k<S.H.length;k++){const h=S.H[k];loc(h,x,z);if(Math.abs(LX)<h.hx+.2&&Math.abs(LZ)<h.hz+.2)return k}return -1};
-  function leaveParty(i){S.shs[i]=-1;S.sst[i]=0;S.sown[i]=0;S._re=1}
+  function leaveParty(i){S.shs[i]=-1;S.sst[i]=0;S.sown[i]=0;S.sgar[i]=0;S.sup[i]=0;S._re=1}
+  // v66: OCUPAR A CASA hi: o homem escolhido, ou os mais perto dela (da seção escolhida ou da companhia), um por janela livre, até
+  // dez; os do andar de cima primeiro. Entram pela porta (arrombando-a, se for preciso), cada um vai para a sua janela e fica
+  S.garrison=function(hi){const h=S.H[hi];if(!h||!h.posts.length||h.d.length===0)return 0;const usado=new Uint8Array(h.posts.length);
+    for(let i=0;i<S.nS;i++)if(S.sgar[i]&&S.shs[i]===hi&&up(i))usado[S.spost[i]]=1;
+    const livres=[];h.posts.forEach(function(p,k){if(!usado[k])livres.push(k)});livres.sort(function(a,b){return h.posts[b].alto-h.posts[a].alto||a-b});
+    const N=Math.min(10,livres.length);if(!N)return 0;let n=0;
+    const near=function(i){let b=0,bd=1e9;for(let k=0;k<h.d.length;k++){const d=h.d[k],e=Math.hypot(d.x-S.sx[i],d.z-S.sz[i]);if(e<bd){bd=e;b=k}}return b};
+    const take=function(i){S.shs[i]=hi;S.sst[i]=0;S.sdr[i]=near(i);S.sown[i]=1;S.sbk[i]=-1;S.sdt[i]=0;S.satk[i]=-1;S.sgar[i]=1;S.spost[i]=livres[n];S.sup[i]=0;n++};
+    if(S.man>=0&&up(S.man)&&!S.sdrv[S.man]&&!S.sbrd[S.man]&&S.shs[S.man]<0){take(S.man);S.reslot();return 1}
+    const C=[];for(let i=0;i<S.nS;i++){const k=S.kind[i],st=S.ss[i];if(!up(i)||S.sown[i]||S.sdrv[i]||S.sbrd[i]||S.shs[i]>=0||(k!==K_FUZ&&k!==K_SGT)||(st!==S_FORM&&st!==S_LOAD&&st!==S_GUARD&&st!==S_AIM))continue;if(S.sel>=0&&S.sec[i]!==S.sel)continue;C.push([Math.hypot(h.x-S.sx[i],h.z-S.sz[i]),i])}
+    C.sort(function(a,b){return a[0]-b[0]});for(let q=0;q<C.length&&n<N;q++)take(C[q][1]);if(n)S.reslot();return n};
+  // a guarnição da casa hi (ou de todas, hi = -1) sai: quem está dentro desce, abre a porta e volta à fila
+  S.ungarrison=function(hi){let n=0;for(let i=0;i<S.nS;i++){if(!S.sgar[i]||S.shs[i]<0||(hi>=0&&S.shs[i]!==hi))continue;n++;if(S.sin[i]){S.sst[i]=3;abrePorta(S.H[S.shs[i]],i)}else leaveParty(i)}if(n)S.reslot();return n};
+  // quantos guardam a casa hi
+  S.garrisonN=function(hi){let n=0;for(let i=0;i<S.nS;i++)if(S.sgar[i]&&S.shs[i]===hi&&up(i))n++;return n};
+  // a porta por onde se sai: se estão todas fechadas, quem sai abre a mais perto dele
+  function abrePorta(h,i){if(!h||h.d.some(function(d){return d.open}))return;let b=-1,bd=1e9;for(let k=0;k<h.d.length;k++){const d=h.d[k],e=Math.hypot(d.x-S.sx[i],d.z-S.sz[i]);if(e<bd){bd=e;b=k}}if(b<0)return;h.d[b].open=1;h.open=1;S.events.push([12,h.id,b,1])}
   // ---------- criar
   S.board=function(i,w){if(i<0||!up(i)||S.sdrv[i])return false;S.sbrd[i]=w+1;S.sown[i]=1;S.satk[i]=-1;return true};
   S.addSoldier=function(x,z,sec,kind){const i=S.nS++;kind=kind||0;S.sx[i]=S.slx[i]=x;S.sz[i]=S.slz[i]=z;S.sf[i]=S.slf[i]=PI;S.ss[i]=S_FORM;S.sec[i]=sec;S.kind[i]=kind;S.shp[i]=CLS[kind].hp;S.sld[i]=CLS[kind].gun?1:0;S.sth[i]=rnd();S.stg[i]=-1;S.sgz[i]=-1;S.srs[i]=-1;S.sby[i]=-1;S.sbk[i]=-1;S.shs[i]=-1;S.sin[i]=0;
@@ -141,6 +168,12 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     const cabo=kind===K_FUZ&&sec>=0&&!S._cb[sec];if(cabo)S._cb[sec]=1;S.srk[i]=kind===K_CAP?4:kind===K_BAN||kind===K_BN2?3:kind===K_SGT?2:cabo?1:kind===K_TAM?5:kind===K_CIR?6:0;
     const A=kind===K_CAP?[26,40]:kind===K_BAN||kind===K_BN2?[17,21]:kind===K_SGT?[27,44]:kind===K_TAM?[16,22]:kind===K_CIR?[25,46]:kind===K_PIO?[25,41]:cabo?[23,36]:[18,37];S.sage[i]=A[0]+Math.floor(rnd()*rnd()*(A[1]-A[0]+1)*1.6)%(A[1]-A[0]+1);S.syr[i]=Math.max(kind===K_BAN?0:1,Math.min(S.sage[i]-(kind===K_TAM?13:16),Math.floor(rnd()*(S.srk[i]===2||S.srk[i]===4?14:9))+(S.srk[i]?3:0)));if(kind===K_CAP){S.sage[i]=34;S.syr[i]=16}return i};
   S._nm={};S._cb={};
+  // v66: um soldado de outro exército entra na companhia (fuzileiro para o jogo, com a figura e o nome da terra dele): francês
+  // (nac 1) ou prussiano (nac 2); rk 2 = sargento (ou Unteroffizier). Vai para o último pelotão (sec8 depois das oito seções)
+  S.recruit=function(x,z,f,set,nac,rk){if(S.nS>=MAXS)return -1;const i=S.addSoldier(x,z,7+nac,K_FUZ),NM=nac===1?NOMES_FR:NOMES_PR,SN=nac===1?SOBRENOMES_FR:SOBRENOMES_PR,TR=nac===1?TERRAS_FR:TERRAS_PR;
+    let a,b,t=0;do{a=Math.floor(rnd()*NM.length);b=Math.floor(rnd()*SN.length);t++}while(t<40&&S._nm[nac*65536+a*256+b]);S._nm[nac*65536+a*256+b]=1;
+    S.snm[i]=a;S.ssn[i]=b;S.sor[i]=Math.floor(rnd()*TR.length);S.sset[i]=set;S.snac[i]=nac;S.srk[i]=rk||0;S.sf[i]=S.slf[i]=f||0;S.sage[i]=(rk?26:19)+Math.floor(rnd()*rnd()*16);S.syr[i]=Math.max(1,Math.min(S.sage[i]-17,(rk?5:1)+Math.floor(rnd()*6)));
+    if(S.nSec<1)S.nSec=1;S.setDiv(S.div||2);S._re=1;return i};
   // passo do infectado: lento, comum ou rápido (fast = quanto dos rápidos há no bando, de 0 a 1)
   S.addZombie=function(x,z,type,state,fast,viral){const i=S.zfree.length?S.zfree.pop():(S.nZ<MAXZ?S.nZ++:-1);if(i<0)return -1;S.zx[i]=x;S.zz[i]=z;S.zf[i]=rnd()*TAU;S.zs[i]=state||Z_IDLE;S.zt[i]=rnd()*4;S.ztype[i]=type|0;S.ztg[i]=-1;
     const r=rnd(),pf=fast?.6:.24;S.zsp[i]=r<pf?2.2+rnd()*.8:r<pf+.3?.55+rnd()*.25:.95+rnd()*.5;S.zph[i]=rnd()*TAU;S.zit[i]=0;S.zth[i]=rnd()*1.5;S.zc[i]=-1;S.zq[i]=0;S.zdt[i]=0;S.zin[i]=0;S.zv[i]=viral?1:0;S.zly[i]=0;if(viral)S.zsp[i]=3.6+rnd()*.6;return i};
@@ -207,7 +240,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     else{const s=S.sel;ownSec(s);if(f===undefined){const dx=x-S.sax[s],dz=z-S.saz[s];f=dx*dx+dz*dz>4?Math.atan2(dx,dz):S.secf[s]}S.secx[s]=x;S.secz[s]=z;S.secf[s]=f}S.reslot();S.events.push([4,x,z,f])};
   S.turn=function(d){if(S.man>=0){S.slf[S.man]=wrap(S.slf[S.man]+d);return}if(S.sel<0)S.gf=wrap(S.gf+d);else{ownSec(S.sel);S.secf[S.sel]=wrap(S.secf[S.sel]+d)}S.reslot()};
   S.face=function(f){if(S.man>=0){S.slf[S.man]=f;return}if(S.sel<0)S.gf=f;else{ownSec(S.sel);S.secf[S.sel]=f}S.reslot()};
-  S.rejoin=function(){for(let s=0;s<16;s++)S.secOwn[s]=0;for(let i=0;i<S.nS;i++){if(S.shs[i]>=0){if(S.sin[i])S.sst[i]=3;continue}S.sown[i]=0;S.sbk[i]=-1}S.man=-1;S.reslot()};
+  S.rejoin=function(){for(let s=0;s<16;s++)S.secOwn[s]=0;for(let i=0;i<S.nS;i++){if(S.shs[i]>=0){if(S.sgar[i]){if(S.sin[i]){S.sst[i]=3;abrePorta(S.H[S.shs[i]],i)}else leaveParty(i)}else if(S.sin[i])S.sst[i]=3;continue}S.sown[i]=0;S.sbk[i]=-1}S.man=-1;S.reslot()};
   S.setForm=function(n){S.form=n;S.reslot()};
   S.setRanks=function(n){S.ranks=Math.max(1,Math.min(3,n|0));S.reslot()};
   // v64: a companhia em 1, 2 ou 3 pelotões. Os homens das oito seções de origem são repartidos por igual, na ordem das seções
@@ -220,7 +253,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     if(S.ss[i]===S_LOAD)S.slt[i]=S.st[i];S.satk[i]=-1;S.ss[i]=S_DRAG;S.st[i]=0;S.sth[i]=0;S.srs[i]=w;S.sby[w]=i;S.sdt[i]=0;return true};
   S.pickZ=function(x,z,r){let b=-1,bd=r*r;for(let i=0;i<S.nZ;i++){if(S.zs[i]>=Z_DYING||(S.zin[i]&&!S.H[S.zin[i]-1].open))continue;const dx=S.zx[i]-x,dz=S.zz[i]-z,d2=dx*dx+dz*dz;if(d2<bd){bd=d2;b=i}}return b};
   S.pickDown=function(x,z,r){let b=-1,bd=r*r;for(let i=0;i<S.nS;i++){if(S.ss[i]!==S_DOWN)continue;const dx=S.sx[i]-x,dz=S.sz[i]-z,d2=dx*dx+dz*dz;if(d2<bd){bd=d2;b=i}}return b};
-  S.release=function(i){if(i>=0)S.satk[i]=-1;if(i>=0&&S.shs[i]>=0){if(S.sin[i])S.sst[i]=3;else leaveParty(i);return}if(i>=0){S.sown[i]=0;S.sbk[i]=-1;if(S.ss[i]===S_BUILD)S.ss[i]=S_FORM}S.reslot()};
+  S.release=function(i){if(i>=0)S.satk[i]=-1;if(i>=0&&S.shs[i]>=0){if(S.sin[i]){S.sst[i]=3;if(S.sgar[i])abrePorta(S.H[S.shs[i]],i)}else leaveParty(i);return}if(i>=0){S.sown[i]=0;S.sbk[i]=-1;if(S.ss[i]===S_BUILD)S.ss[i]=S_FORM}S.reslot()};
   // o homem de pé mais perto de (x, z), até r metros (para escolher com o dedo)
   S.pick=function(x,z,r){let b=-1,bd=r*r;for(let i=0;i<S.nS;i++){if(!up(i))continue;const dx=S.sx[i]-x,dz=S.sz[i]-z,d2=dx*dx+dz*dz;if(d2<bd){bd=d2;b=i}}return b};
   // obra do pioneiro i em (x, z), de frente para f: tipo 0 barricada, 1 trincheira. Ele vai até lá e trabalha BUILD_T segundos
@@ -235,10 +268,11 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     for(let a=Math.max(0,gz-r);a<=Math.min(GN-1,gz+r);a++)for(let b=Math.max(0,gx-r);b<=Math.min(GN-1,gx+r);b++)for(let i=head[a*GN+b];i>=0;i=next[i]){if(S.zs[i]>=Z_DYING)continue;
         const dx=S.zx[i]-x,dz=S.zz[i]-z,d2=dx*dx+dz*dz;if(d2>=bd)continue;if(cone<PI&&Math.abs(wrap(Math.atan2(dx,dz)-f))>cone)continue;bd=d2;best=i}return best}
   S.nearestZ=nearestZ;
-  // quanto tempo falta para o primeiro infectado que vem atrás de alguém chegar a (x, z): olha até 18 m
+  // quanto tempo falta para o primeiro infectado que vem atrás de alguém chegar a (x, z): olha até 18 m. v66: o que corre atrás
+  // de gente da estrada (civis, aliados numa casa) não conta, a não ser já em cima: senão a linha fica em guarda e não recarrega
   function arrival(x,z){const r=6,gx=((x-G0)/CELL)|0,gz=((z-G0)/CELL)|0;let best=99,bi=-1;
     for(let a=Math.max(0,gz-r);a<=Math.min(GN-1,gz+r);a++)for(let b=Math.max(0,gx-r);b<=Math.min(GN-1,gx+r);b++)for(let i=head[a*GN+b];i>=0;i=next[i]){const st=S.zs[i];if(st!==Z_CHASE&&st!==Z_ATK)continue;
-        const dx=S.zx[i]-x,dz=S.zz[i]-z,d=Math.sqrt(dx*dx+dz*dz),t=Math.max(0,d-1.4)/(S.zsp[i]*1.25);if(t<best){best=t;bi=i}}ARR[0]=best;ARR[1]=bi;return best}
+        const dx=S.zx[i]-x,dz=S.zz[i]-z,d=Math.sqrt(dx*dx+dz*dz);if(S.ztg[i]<=-100&&d>4)continue;const t=Math.max(0,d-1.4)/(S.zsp[i]*1.25);if(t<best){best=t;bi=i}}ARR[0]=best;ARR[1]=bi;return best}
   const ARR=[99,-1];
   function crowd(i){const gx=((S.zx[i]-G0)/CELL)|0,gz=((S.zz[i]-G0)/CELL)|0;let n=0;if(gx<0||gz<0||gx>=GN||gz>=GN)return 0;for(let j=head[gz*GN+gx];j>=0&&n<6;j=next[j])n++;return n}
   function deathOf(i,how,by){const q=crowd(i)>=3,R=function(a){return a[Math.floor(rnd()*a.length)]};
@@ -265,16 +299,21 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   // que fala quando um homem chega a ele e morre pouco depois. Os infectados caçam toda esta gente como caçam os soldados
   S.addPerson=function(x,z,f,k,set,o){o=o||{};let p=-1;for(let q=0;q<S.nP;q++)if(S.ps[q]===P_DEAD){p=q;break}if(p<0){if(S.nP>=MAXP)return -1;p=S.nP++}
     S.px[p]=x;S.pz[p]=z;S.pf[p]=f||0;S.pk[p]=k;S.pset[p]=set;S.php[p]=k===P_CIV?2:1;S.ptg[p]=-1;S.pld[p]=1;S.pph[p]=rnd()*4;S.pmv[p]=0;S.pvl[p]=0;S.pth[p]=rnd()*.5;S.pnat[p]=0;S.pdk[p]=1+Math.floor(rnd()*3);
-    S.pinfo[p]=o.avisado?1:0;S.pcob[p]=o.cob?1:0;S.pgrp[p]=o.g===undefined?-1:o.g;S.pdt[p]=0;S.ptx[p]=o.tx===undefined?x:o.tx;S.ptz[p]=o.tz===undefined?z:o.tz;S.ps[p]=k===P_MIL?P_HIDE:k===P_FRA?P_DOWN:P_RUN;S.pt[p]=0;return p};
+    S.pinfo[p]=o.avisado?1:0;S.pcob[p]=o.cob?1:0;S.pnac[p]=o.nac|0;S.prk[p]=o.rk|0;S.pdin[p]=o.dentro?1:0;S.pwin[p]=o.win===undefined?S.pf[p]:o.win;if(k===P_ALI)S.php[p]=4;S.pgrp[p]=o.g===undefined?-1:o.g;S.pdt[p]=0;S.ptx[p]=o.tx===undefined?x:o.tx;S.ptz[p]=o.tz===undefined?z:o.tz;S.ps[p]=k===P_MIL?P_HIDE:k===P_FRA?P_DOWN:k===P_ALI?P_STAND:P_RUN;S.pt[p]=0;return p};
+  // v66: o aliado p entra na companhia (vira soldado dela, com a vida que lhe resta); a vaga de gente fica livre, sem corpo
+  S.recruitP=function(p){if(p<0||p>=S.nP||S.pk[p]!==P_ALI||S.ps[p]>=P_DYING)return -1;const i=S.recruit(S.px[p],S.pz[p],S.pf[p],S.pset[p],S.pnac[p],S.prk[p]);if(i<0)return -1;S.shp[i]=Math.max(1,Math.min(CLS[K_FUZ].hp,S.php[p]));S.ps[p]=P_DEAD;S.pk[p]=0;S.events.push([32,S.sx[i],S.sz[i],i]);return i};
   // o homem de pé da companhia mais perto de (x, z), até r metros (fora os que estão dentro das casas)
   function nearestUp(x,z,r){let b=-1,bd=r*r;for(let j=0;j<S.nS;j++){if(!up(j)||S.sin[j])continue;const dx=S.sx[j]-x,dz=S.sz[j]-z,d2=dx*dx+dz*dz;if(d2<bd){bd=d2;b=j}}return b}
   // o miliciano à vista (já se mostrou) mais perto, até r metros
   function nearestMil(x,z,r){let b=-1,bd=r*r;for(let p=0;p<S.nP;p++){const ps=S.ps[p];if(S.pk[p]!==P_MIL||(ps===P_HIDE&&!S.pinfo[p])||ps>=P_DOWN)continue;const dx=S.px[p]-x,dz=S.pz[p]-z,d2=dx*dx+dz*dz;if(d2<bd){bd=d2;b=p}}return b}
   function killP(p){if(S.ps[p]>=P_DYING)return;const hid=S.ps[p]===P_HIDE;S.ps[p]=P_DYING;S.pt[p]=0;S.pmv[p]=0;S.events.push([27,S.px[p],S.pz[p],p,S.pk[p]]);if(hid&&S.pk[p]===P_MIL)revealG(S.pgrp[p],nearestUp(S.px[p],S.pz[p],40)<0)}
-  function hurtP(p){if(S.ps[p]>=P_DYING)return;S.php[p]--;S.events.push([5,S.px[p],S.pz[p],0]);if(S.php[p]<=0)killP(p);else if(S.ps[p]===P_AIM||S.ps[p]===P_LOAD||S.ps[p]===P_HIDE){S.ps[p]=P_STAND;S.pt[p]=0}}
+  function hurtP(p){if(S.ps[p]>=P_DYING)return;if(S.pk[p]===P_ALI&&rnd()<.4){S.events.push([8,S.px[p],S.pz[p],0]);return}S.php[p]--;S.events.push([5,S.px[p],S.pz[p],0]);if(S.php[p]<=0)killP(p);else if(S.ps[p]===P_AIM||S.ps[p]===P_LOAD||S.ps[p]===P_HIDE){S.ps[p]=P_STAND;S.pt[p]=0}}
   S.killP=killP;
-  // um tiro do miliciano acertou o soldado j: a bala fere mais que a unhada (dois pontos); atrás da trincheira, quase sempre passa por cima
-  function shotAt(j){if(S.cover.length&&covered(j)&&rnd()<.6)return false;S.shp[j]-=2;S.shu[j]=.35;S.events.push([5,S.sx[j],S.sz[j],0]);if(S.shp[j]<=0){fall(j);return true}
+  // um tiro do miliciano acertou o soldado j. v66: eles erram muito, mas a bala de mosquete que acerta é séria: metade mata
+  // na hora (o capitão não: um ferimento só); as outras ferem mais que a unhada (dois pontos). Atrás da trincheira, quase sempre passa por cima
+  function shotAt(j){if(S.cover.length&&covered(j)&&rnd()<.6)return false;S.shu[j]=.35;S.events.push([5,S.sx[j],S.sz[j],0]);
+    if(j!==S.cap&&rnd()<.5){fall(j);S.down--;S.ss[j]=S_DYING;S.st[j]=0;S.sdw[j]=0;return true}
+    S.shp[j]-=2;if(S.shp[j]<=0){fall(j);return true}
     const st=S.ss[j];if(st===S_LOAD||st===S_BUILD){S.slt[j]=S.st[j];S.ss[j]=S_FORM;S.st[j]=0}return true}
   // a tocaia se mostra: todos do bando g saem do esconderijo, um de cada vez
   // quieto: longe da companhia (os infectados deram com eles), sem o aviso de emboscada
@@ -297,6 +336,14 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
         if(S.pt[p]-dt<.45&&S.pt[p]>=.45&&zn>=0&&S.zs[zn]<Z_DYING){const ex=S.zx[zn]-S.px[p],ez=S.zz[zn]-S.pz[p];if(ex*ex+ez*ez<2.6*2.6){if(rnd()<.3)killZ(zn,1);else if(S.zs[zn]!==Z_MOUNT&&S.zs[zn]!==Z_FIN){unAtk(zn);S.zs[zn]=Z_HIT;S.zt[zn]=0}}}
         if(S.pt[p]>1.0){S.ps[p]=k===P_MIL&&S.pt[p]>0?P_STAND:P_RUN;S.pt[p]=0;S.ptg[p]=-1}continue}
       S.pth[p]-=dt;if(S.pth[p]<=0&&st!==P_FIRE){S.pth[p]=.3+rnd()*.2;const zn=nearestZ(S.px[p],S.pz[p],1.7,0,PI);if(zn>=0&&S.pnat[p]<2){S.ps[p]=P_MELEE;S.pt[p]=0;S.ptg[p]=zn;S.pmv[p]=0;continue}}
+      if(k===P_ALI){S.pt[p]+=dt;
+        if(st===P_RUN){S.pt[p]=0;if(!moveP(p,dt,2.6)){S.ps[p]=P_STAND}continue}S.pmv[p]=0;
+        if(st===P_AIM){const zi=S.ptg[p];if(zi<0||S.zs[zi]>=Z_DYING){S.ps[p]=P_STAND;S.pt[p]=0;continue}const ex=S.zx[zi]-S.px[p],ez=S.zz[zi]-S.pz[p];S.pf[p]+=wrap(Math.atan2(ex,ez)-S.pf[p])*Math.min(1,dt*7);
+          if(S.pt[p]>.9+(S.pph[p]%.6)){const d=Math.sqrt(ex*ex+ez*ez),pr=Math.max(.15,Math.min(.75,.85-d/30));S.ps[p]=P_FIRE;S.pt[p]=0;S.pld[p]=0;S.events.push([1,S.px[p],S.pz[p],S.pf[p]]);noise(S.px[p],S.pz[p],90);if(rnd()<pr)killZ(zi,0)}}
+        else if(st===P_FIRE){if(S.pt[p]>.3){S.ps[p]=P_LOAD;S.pt[p]=0}}
+        else if(st===P_LOAD){if(S.pt[p]>6.5+(S.pph[p]%2)){S.pld[p]=1;S.ps[p]=P_STAND;S.pt[p]=0}}
+        else if(!S.pinfo[p]){if(S.pdin[p])S.pf[p]+=wrap(S.pwin[p]-S.pf[p])*Math.min(1,dt*4);const zi=nearestZ(S.px[p],S.pz[p],24,S.pdin[p]?S.pwin[p]:S.pf[p],S.pdin[p]?1.15:PI);if(zi>=0){S.ptg[p]=zi;S.ps[p]=S.pld[p]?P_AIM:P_LOAD;S.pt[p]=0}}
+        continue}
       if(k===P_CIV){
         // chegou à companhia: está salvo, deixa as rações que trazia e segue para a retaguarda; longe de todos, sai de cena
         if(!S.pinfo[p]&&cd2<11*11){S.pinfo[p]=1;S.food+=2;S.events.push([28,S.px[p],S.pz[p],p]);const ex=S.ptx[p]-S.px[p],ez=S.ptz[p]-S.pz[p],L=Math.hypot(ex,ez)||1;S.ptx[p]=S.px[p]+ex/L*90;S.ptz[p]=S.pz[p]+ez/L*90}
@@ -307,7 +354,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       if(S.ps[p]===P_RUN){if(cd2>85*85){S.ps[p]=P_DEAD;S.pk[p]=0;continue}if(S.pnat[p]){S.pmv[p]=0;continue}moveP(p,dt,3.2);continue}
       S.pmv[p]=0;S.pt[p]+=dt;
       if(st===P_AIM){const j=S.ptg[p];if(j<0||!up(j)||S.sin[j]){S.ps[p]=P_STAND;S.pt[p]=0;S.pth[p]=0;continue}const ex=S.sx[j]-S.px[p],ez=S.sz[j]-S.pz[p];S.pf[p]+=wrap(Math.atan2(ex,ez)-S.pf[p])*Math.min(1,dt*6);
-        if(S.pt[p]>1.4+(S.pph[p]%1)){const d=Math.sqrt(ex*ex+ez*ez),pr=Math.max(.1,Math.min(.42,.5-d/70));S.ps[p]=P_FIRE;S.pt[p]=0;S.pld[p]=0;S.events.push([24,S.px[p],S.pz[p],S.pf[p]]);noise(S.px[p],S.pz[p],90);if(rnd()<pr)shotAt(j)}}
+        if(S.pt[p]>1.4+(S.pph[p]%1)){const d=Math.sqrt(ex*ex+ez*ez),pr=Math.max(.1,Math.min(.3,.4-d/90));S.ps[p]=P_FIRE;S.pt[p]=0;S.pld[p]=0;S.events.push([24,S.px[p],S.pz[p],S.pf[p]]);noise(S.px[p],S.pz[p],90);if(rnd()<pr)shotAt(j)}}
       else if(st===P_FIRE){if(S.pt[p]>.3){S.ps[p]=P_LOAD;S.pt[p]=0}}
       else if(st===P_LOAD){if(S.pt[p]>9+(S.pph[p]%3)){S.pld[p]=1;S.ps[p]=P_STAND;S.pt[p]=0;S.pth[p]=0}}
       else{const j=nearestUp(S.px[p],S.pz[p],34);if(j>=0){S.pf[p]+=wrap(Math.atan2(S.sx[j]-S.px[p],S.sz[j]-S.pz[p])-S.pf[p])*Math.min(1,dt*5);if(S.pth[p]<=0||S.pt[p]>.4){S.ptg[p]=j;S.ps[p]=S.pld[p]?P_AIM:P_LOAD;S.pt[p]=0}}
@@ -319,7 +366,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     const GF=fwd(S.gf);S.snat.fill(0);S.snea.fill(0);S.pnat.fill(0);for(let i=0;i<S.nZ;i++){const zs=S.zs[i],j=S.ztg[i];if(j<=-100){if(zs===Z_ATK&&-100-j<MAXP)S.pnat[-100-j]++;continue}if(j<0)continue;if(zs===Z_ATK)S.snat[j]++;else if(zs===Z_EATW)S.snea[j]++}
     // ----- soldados
     for(let i=0;i<S.nS;i++){const st=S.ss[i];if(st===S_DEAD)continue;const K=S.kind[i],C=CLS[K];
-      if(st===S_DYING){S.st[i]+=dt;if(S.st[i]>(S.sdw[i]||S.spr[i]===2?.4:2.6)){S.ss[i]=S_DEAD;S.addCorpse(S.sx[i],S.sz[i],S.sf[i],K===K_BN2?K_BAN:K,1,60,S.spr[i]===2?40:(S.sdw[i]?30:20)+(S.sdk[i]||1));S.lost++;S.events.push([3,S.sx[i],S.sz[i],0])}continue}
+      if(st===S_DYING){S.st[i]+=dt;if(S.st[i]>(S.sdw[i]||S.spr[i]===2?.4:2.6)){S.ss[i]=S_DEAD;S.addCorpse(S.sx[i],S.sz[i],S.sf[i],S.sset[i]||(K===K_BN2?K_BAN:K),1,60,S.spr[i]===2?40:(S.sdw[i]?30:20)+(S.sdk[i]||1));S.lost++;S.events.push([3,S.sx[i],S.sz[i],0])}continue}
       if(st===S_PIN){S.st[i]+=dt;S.smv[i]=0;const zi=S.sgz[i];if(zi<0||S.zs[zi]!==Z_MOUNT||S.ztg[zi]!==i){S.ss[i]=S_RISE;S.st[i]=0;S.spr[i]=1;S.sgz[i]=-1;S.shp[i]=Math.max(1,S.shp[i]-1);S.events.push([20,S.sx[i],S.sz[i],i]);continue}
         if(S.st[i]>PIN_T){S.sgz[i]=-1;S.spr[i]=2;S.events.push([21,S.sx[i],S.sz[i],i]);die(i)}continue}
       if(st===S_DOWN){// agonizando: sangra; se o estão devorando, morre depressa; arrastado, segue quem o leva
@@ -355,8 +402,15 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
           if(d.brk===i){tx=d.x+d.nx*1.0;tz=d.z+d.nz*1.0;const ex=tx-S.sx[i],ez=tz-S.sz[i];if(ex*ex+ez*ez<.2){if(st===S_FORM||st===S_GUARD||st===S_LOAD){d.busy=i;if(st===S_LOAD)S.slt[i]=S.st[i];S.ss[i]=S_OPEN;S.st[i]=0;S.sf[i]=Math.atan2(-d.nx,-d.nz);S.smv[i]=0;continue}tx=S.sx[i];tz=S.sz[i]}}
           else{let r=0;for(let j=0;j<i;j++)if(S.shs[j]===hi&&j!==d.brk&&up(j))r++;const sd=r%2?1:-1,row=r>>1,tgx=d.nz,tgz=-d.nx;tx=d.x+d.nx*(.55+row*.55)+tgx*sd*(1.05+row*.2);tz=d.z+d.nz*(.55+row*.55)+tgz*sd*(1.05+row*.2);
             const ex=tx-S.sx[i],ez=tz-S.sz[i];if(ex*ex+ez*ez<.15){tx=S.sx[i];tz=S.sz[i];S.sf[i]=Math.atan2(d.x-S.sx[i],d.z-S.sz[i])}}}}
-        if(S.sst[i]===1||S.sst[i]===2){const q=h.slots[i%h.slots.length];if(goIn(h,S.sx[i],S.sz[i],q[0],q[1],S.sin,i,DT)){tx=DT[0];tz=DT[1];if(S.sin[i]&&inside(h,S.sx[i],S.sz[i])){const ex=q[0]-S.sx[i],ez=q[1]-S.sz[i];if(ex*ex+ez*ez<.5)S.sst[i]=2}}else{tx=S.sx[i];tz=S.sz[i]}}
-        else if(S.sst[i]===3){if(goOut(h,S.sx[i],S.sz[i],S.sin,i,DT)){tx=DT[0];tz=DT[1]}else{leaveParty(i);tx=S.sx[i];tz=S.sz[i]}}}
+        if((S.sst[i]===1||S.sst[i]===2)&&S.sgar[i]){const P=h.posts[S.spost[i]]||h.posts[0],E=h.esc,dentro=S.sin[i]&&inside(h,S.sx[i],S.sz[i]);let gx=P.x,gz=P.z;
+          // para a janela de cima: ao pé da escada, sobe (sup vai de 0 a 1 ao longo dela) e lá em cima segue para a janela
+          if(P.alto&&E&&dentro&&S.sup[i]<1){if(S.sup[i]<=0){gx=E[0];gz=E[1];const ex=gx-S.sx[i],ez=gz-S.sz[i];if(ex*ex+ez*ez<.1)S.sup[i]=.002}
+            if(S.sup[i]>0){gx=E[2];gz=E[3];const Le=Math.hypot(E[2]-E[0],E[3]-E[1])||1,r=Math.hypot(E[2]-S.sx[i],E[3]-S.sz[i]);S.sup[i]=r<.15?1:Math.max(.002,Math.min(.999,1-r/Le));sp=1.1*bm}}
+          if(goIn(h,S.sx[i],S.sz[i],gx,gz,S.sin,i,DT)){tx=DT[0];tz=DT[1];S.slf[i]=P.f;if(dentro&&(!P.alto||!E||S.sup[i]>=1)){const ex=P.x-S.sx[i],ez=P.z-S.sz[i];if(ex*ex+ez*ez<.05)S.sst[i]=2}}else{tx=S.sx[i];tz=S.sz[i]}}
+        else if(S.sst[i]===1||S.sst[i]===2){const q=h.slots[i%h.slots.length];if(goIn(h,S.sx[i],S.sz[i],q[0],q[1],S.sin,i,DT)){tx=DT[0];tz=DT[1];if(S.sin[i]&&inside(h,S.sx[i],S.sz[i])){const ex=q[0]-S.sx[i],ez=q[1]-S.sz[i];if(ex*ex+ez*ez<.5)S.sst[i]=2}}else{tx=S.sx[i];tz=S.sz[i]}}
+        else if(S.sst[i]===3&&S.sup[i]>0&&h.esc){const E=h.esc;if(S.sup[i]>=1){tx=E[2];tz=E[3];const ex=tx-S.sx[i],ez=tz-S.sz[i];if(ex*ex+ez*ez<.05)S.sup[i]=.998}
+          else{tx=E[0];tz=E[1];const Le=Math.hypot(E[2]-E[0],E[3]-E[1])||1,r=Math.hypot(E[0]-S.sx[i],E[1]-S.sz[i]);S.sup[i]=r<.15?0:Math.max(.001,Math.min(.998,r/Le));sp=1.1*bm}}
+        else if(S.sst[i]===3){abrePorta(h,i);if(goOut(h,S.sx[i],S.sz[i],S.sin,i,DT)){tx=DT[0];tz=DT[1]}else{leaveParty(i);tx=S.sx[i];tz=S.sz[i]}}}
       // o cirurgião procura o ferido mais perto (primeiro os já postos a salvo) e trata dele
       else if(K===K_CIR&&st===S_FORM&&S.down>0){let b=-1,bd=1e9;for(let j=0;j<S.nS;j++){if(S.ss[j]!==S_DOWN||S.snea[j]||S.sin[j])continue;const ex=S.sx[j]-S.sx[i],ez=S.sz[j]-S.sz[i],d2=(ex*ex+ez*ez)*(S.ssafe[j]?.25:1);if(d2<bd){bd=d2;b=j}}
         if(b>=0&&bd<900){tx=S.sx[b];tz=S.sz[b];sp=2.4*bm;const ex=tx-S.sx[i],ez=tz-S.sz[i];if(ex*ex+ez*ez<1.1&&(S.sby[b]<0||S.ss[S.sby[b]]!==S_DRAG)){S.ss[i]=S_HEAL;S.st[i]=0;S.srs[i]=b;S.sby[b]=i;const F=fwd(S.sf[b]),cx=S.sx[b]-F[0]*.42,cz=S.sz[b]-F[1]*.42,P=[F[1],-F[0]],sd=((S.sx[i]-cx)*P[0]+(S.sz[i]-cz)*P[1])<0?-1:1;S.sx[i]=cx+P[0]*.62*sd;S.sz[i]=cz+P[1]*.62*sd;S.sf[i]=Math.atan2(cx-S.sx[i],cz-S.sz[i]);continue}}}
@@ -394,7 +448,9 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
               for(let j=0;j<S.nS&&t<0&&fr;j++)if(S.ss[j]===S_PIN&&S.sgz[j]>=0){const q=S.sgz[j],ex=S.zx[q]-S.sx[i],ez=S.zz[q]-S.sz[i];if(ex*ex+ez*ez<Math.min(range,10)*Math.min(range,10))t=q}
               for(let j=0;j<S.nS&&t<0&&fr;j++)if((S.ss[j]===S_DRAG&&S.sth[j]>50)||(S.ss[j]===S_DOWN&&S.snea[j])){const q=nearestZ(S.sx[j],S.sz[j],S.ss[j]===S_DOWN?1.6:9,0,PI);if(q>=0){const ex=S.zx[q]-S.sx[i],ez=S.zz[q]-S.sz[i];if(ex*ex+ez*ez<range*range)t=q}}
               if(t<0&&S.satk[i]>=0){const q=S.satk[i],ex=S.zx[q]-S.sx[i],ez=S.zz[q]-S.sz[i];if(S.zs[q]<Z_DYING&&ex*ex+ez*ez<range*range)t=q}
-              if(t<0&&fr)t=nearestZ(S.sx[i],S.sz[i],range,S.sown[i]||K!==K_FUZ?S.sf[i]:S.slf[i],S.sown[i]||K!==K_FUZ?PI:1.05);
+              // v66: quem guarda a casa só atira pela sua janela (um leque de 57 graus para fora); lá de cima vê mais longe
+              const gar=S.sgar[i]&&S.shs[i]>=0;if(t<0&&fr&&gar){const P=S.sst[i]===2?S.H[S.shs[i]].posts[S.spost[i]]:null;if(P)t=nearestZ(S.sx[i],S.sz[i],range+(S.sup[i]>=1?5:1),P.f,1.0)}
+              if(t<0&&fr&&!gar)t=nearestZ(S.sx[i],S.sz[i],range,S.sown[i]||K!==K_FUZ?S.sf[i]:S.slf[i],S.sown[i]||K!==K_FUZ?PI:1.05);
               // v65: sem infectado ao alcance, o miliciano que atira (de um pouco mais longe: a companhia responde ao fogo)
               if(t<0&&fr&&S.nP){const q=nearestMil(S.sx[i],S.sz[i],range+8);if(q>=0)t=-100-q}if(t>=0||t<=-100){S.stg[i]=t;S.ss[i]=S_AIM;S.st[i]=0}else if(st===S_GUARD&&arrival(S.sx[i],S.sz[i])>6){S.ss[i]=S_FORM;S.st[i]=0}}}
           else{// descarregado: só recarrega se der tempo antes de o primeiro infectado chegar; senão, em guarda, de frente para ele
@@ -426,7 +482,15 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     S._ht=(S._ht||0)-dt;if(S._ht<=0){S._ht=.4;for(let k=0;k<S.H.length;k++){const h=S.H[k];if(!h.open||h.looted)continue;let nin=0,nall=0;for(let i=0;i<S.nS;i++)if(S.shs[i]===k&&up(i)){nall++;if(S.sst[i]===2)nin++}if(!nall){h.lt=0;continue}
         let zn=0;for(let i=0;i<S.nZ;i++)if(S.zin[i]===k+1&&S.zs[i]<Z_DYING)zn++;if(zn||nin<nall){h.lt=0;continue}h.lt+=.4;if(h.lt<3)continue;h.looted=1;
         if(h.loot){if(h.loot[0]==='cartuchos')S.ammo+=h.loot[1];else S.food+=h.loot[1]}S.events.push([13,h.x,h.z,h.loot?(h.loot[0]==='cartuchos'?1:2):0,h.loot?h.loot[1]:0]);
-        for(let i=0;i<S.nS;i++){if(S.shs[i]===k)S.sst[i]=3;else if(S.sin[i]===k+1&&S.ss[i]===S_DOWN){const d=doorOf(h,S.sx[i],S.sz[i]);if(d){S.sx[i]=d.x+d.nx*1.6;S.sz[i]=d.z+d.nz*1.6;S.sin[i]=0}}}}}
+        for(let i=0;i<S.nS;i++){if(S.shs[i]===k){if(!S.sgar[i])S.sst[i]=3}else if(S.sin[i]===k+1&&S.ss[i]===S_DOWN){const d=doorOf(h,S.sx[i],S.sz[i]);if(d){S.sx[i]=d.x+d.nx*1.6;S.sz[i]=d.z+d.nz*1.6;S.sin[i]=0}}}}}
+    // v66: a guarnição: toda dentro (e nenhum infectado lá dentro), fecha as portas que não foram arrombadas; se a companhia
+    // se afasta mais de 75 m, sai da casa e volta para a fila
+    S._gt=(S._gt||0)-dt;if(S._gt<=0){S._gt=.5;for(let k=0;k<S.H.length;k++){const h=S.H[k];let ng=0,todos=true,sai=false;
+        for(let i=0;i<S.nS;i++){if(S.shs[i]!==k||!up(i))continue;if(!S.sgar[i]){todos=false;continue}ng++;if(S.sst[i]===3)sai=true;else if(S.sin[i]!==k+1||!inside(h,S.sx[i],S.sz[i]))todos=false}
+        if(!ng)continue;if(Math.hypot(h.x-S.ax,h.z-S.az)>75){S.ungarrison(k);continue}if(sai||!todos)continue;
+        for(let i=0;i<S.nS;i++)if(S.sin[i]===k+1&&!S.sgar[i]&&S.ss[i]<S_DEAD){todos=false;break}if(!todos)continue;
+        let zn=0;for(let i=0;i<S.nZ;i++)if(S.zin[i]===k+1&&S.zs[i]<Z_DYING){zn=1;break}if(zn)continue;
+        h.d.forEach(function(d,di){if(d.open&&!d.que&&d.busy<0){d.open=0;S.events.push([33,k,di,0])}})}}
     // rações: de tempos em tempos, um homem de pé e machucado come e recupera um ponto
     S._ft=(S._ft||0)-dt;if(S._ft<=0){S._ft=6;if(S.food>0)for(let i=0;i<S.nS;i++)if(up(i)&&S.shp[i]<CLS[S.kind[i]].hp){S.shp[i]++;S.food--;S.events.push([14,S.sx[i],S.sz[i],0]);break}}
     stepP(dt);
@@ -443,7 +507,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       if(far&&(st===Z_IDLE||st===Z_EAT)&&((i+frame)&7))continue;const k=far&&(st===Z_IDLE||st===Z_EAT)?8:1,h=dt*k;
       // pensar: um homem à vista (de pé, ou caído com lugar à mesa); senão, um corpo para comer. Prefere quem tem menos em cima
       S.zth[i]-=h;if(S.zth[i]<=0&&st!==Z_ATK&&st!==Z_EATW&&st!==Z_LEAP&&st!==Z_MOUNT){S.zth[i]=.6+rnd()*.5;const sight=st===Z_EAT?11:st===Z_CHASE?34:24;let best=-1,bd=sight*sight;
-        if(!far||st===Z_CHASE)for(let j=0;j<S.nS;j++){const sj=S.ss[j];if(sj>=S_DYING||sj===S_PIN)continue;if(sj===S_DOWN&&S.snea[j]>=4)continue;const dx=S.sx[j]-S.zx[i],dz=S.sz[j]-S.zz[i],d2=(dx*dx+dz*dz)*(sj===S_DOWN?.8:1+S.snat[j]*.9)*(S.sin[j]!==S.zin[i]?2.2:1);if(d2<bd){bd=d2;best=j}}
+        if(!far||st===Z_CHASE)for(let j=0;j<S.nS;j++){const sj=S.ss[j];if(sj>=S_DYING||sj===S_PIN||S.sup[j]>=1)continue;if(sj===S_DOWN&&S.snea[j]>=4)continue;const dx=S.sx[j]-S.zx[i],dz=S.sz[j]-S.zz[i],d2=(dx*dx+dz*dz)*(sj===S_DOWN?.8:1+S.snat[j]*.9)*(S.sin[j]!==S.zin[i]?2.2:1);if(d2<bd){bd=d2;best=j}}
         if(!S.zin[i]&&(!far||st===Z_CHASE))for(let p=0;p<S.nP;p++){const ps=S.ps[p];if(ps>=P_DYING)continue;const dx=S.px[p]-S.zx[i],dz=S.pz[p]-S.zz[i],d2=(dx*dx+dz*dz)*(ps===P_DOWN?.8:1+S.pnat[p]*.9);if(d2<bd){bd=d2;best=-100-p}}
         if(!S.zin[i]&&(!far||st===Z_CHASE))for(let w=0;w<S.W.length;w++){const W=S.W[w];if(!W.alive)continue;const dx=W.x-S.zx[i],dz=W.z-S.zz[i],d2=(dx*dx+dz*dz)*1.25;if(d2<bd){bd=d2;best=-10-w}}
         if(best>=0||best<=-10){S.ztg[i]=best;S.zs[i]=Z_CHASE;S.zc[i]=-1}
@@ -467,6 +531,10 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       if(s2===Z_EAT){S.zt[i]+=h;const c=S.zc[i];if(c<0||S.cmeat[c]<=0){S.zs[i]=Z_IDLE;S.zc[i]=-1}else S.cmeat[c]-=h*.25;continue}
       if(s2===Z_EATW){// devorando um ferido: fica até ele morrer (aí passa a comer o corpo) ou ser levado
         S.zt[i]+=dt;const j=S.ztg[i];if(j<0||S.ss[j]!==S_DOWN){S.zs[i]=Z_IDLE;S.zth[i]=.3+rnd();S.ztg[i]=-1;continue}const dx=S.sx[j]-S.zx[i],dz=S.sz[j]-S.zz[i];if(dx*dx+dz*dz>2.2){if(S.snea[j])S.snea[j]--;S.zs[i]=Z_CHASE}continue}
+      // v66: batendo na porta fechada: a cada pancada a porta perde um ponto; com zero, cede (e fica arrombada)
+      if(s2===Z_ATK&&S.ztg[i]===-1000){const q=S.zdr[i]-1,hh=q>=0?S.H[q>>3]:null,d=hh?hh.d[q&7]:null;if(!d||d.open){S.zs[i]=Z_CHASE;S.ztg[i]=-1;S.zth[i]=0;S.zdr[i]=0;continue}
+        S.zf[i]+=wrap(Math.atan2(d.x-S.zx[i],d.z-S.zz[i])-S.zf[i])*Math.min(1,dt*6);const T=1.3,t0=S.zt[i];S.zt[i]+=dt;
+        if(t0<T*.55&&S.zt[i]>=T*.55){d.hp--;S.events.push([34,d.x,d.z,q>>3]);if(d.hp<=0){d.open=1;d.que=1;hh.open=1;S.events.push([12,q>>3,q&7,2]);noise(d.x,d.z,45)}}if(S.zt[i]>=T)S.zt[i]=0;continue}
       if(s2===Z_ATK&&S.ztg[i]<=-100){const p=-100-S.ztg[i];if(p>=S.nP||S.ps[p]>=P_DYING){S.zs[i]=Z_IDLE;S.ztg[i]=-1;S.zth[i]=.3;S.zit[i]=0;continue}const dx=S.px[p]-S.zx[i],dz=S.pz[p]-S.zz[i];if(dx*dx+dz*dz>2.0){S.zs[i]=Z_CHASE;continue}S.zf[i]=Math.atan2(dx,dz);
         const T=S.zq[i]?.75:1.5,t0=S.zt[i];S.zt[i]+=dt;if(t0<T*.55&&S.zt[i]>=T*.55)hurtP(p);if(S.zt[i]>=T){S.zt[i]=0;S.zq[i]=crowd(i)>=3?1:0}continue}
       if(s2===Z_ATK&&S.ztg[i]<=-10){const wi=-10-S.ztg[i],w=S.W[wi];if(!w||!w.alive){S.zs[i]=Z_IDLE;S.ztg[i]=-1;S.zth[i]=.3;S.zit[i]=0;continue}const dx=w.x-S.zx[i],dz=w.z-S.zz[i];if(dx*dx+dz*dz>3.6){S.zs[i]=Z_CHASE;continue}S.zf[i]=Math.atan2(dx,dz);
@@ -474,7 +542,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
           // v64: o cavalo caído vira banquete (um corpo sem figura, set 255 e tipo 9, com carne para muitos)
           const sd=wi%2?1:-1,cf=Math.cos(w.f),sf=Math.sin(w.f);w.corpo=S.addCorpse(w.x-cf*sd*.3,w.z+sf*sd*.3,w.f,255,9,70,12)}}if(S.zt[i]>=T){S.zt[i]=0;S.zq[i]=crowd(i)>=3?1:0}continue}
       if(s2===Z_ATK){const j=S.ztg[i];if(j<0||!up(j)){if(j>=0&&S.snat[j])S.snat[j]--;S.zs[i]=j>=0&&S.ss[j]===S_DOWN?Z_CHASE:Z_IDLE;S.zth[i]=.4+rnd()*.6;if(S.zs[i]===Z_IDLE)S.ztg[i]=-1;continue}
-        const dx=S.sx[j]-S.zx[i],dz=S.sz[j]-S.zz[i];if(dx*dx+dz*dz>2.0||S.sin[j]!==S.zin[i]){unAtk(i);S.zs[i]=Z_CHASE;continue}S.zf[i]=Math.atan2(dx,dz);
+        const dx=S.sx[j]-S.zx[i],dz=S.sz[j]-S.zz[i];if(dx*dx+dz*dz>2.0||S.sin[j]!==S.zin[i]||S.sup[j]>=.5){unAtk(i);S.zs[i]=Z_CHASE;continue}S.zf[i]=Math.atan2(dx,dz);
         // o golpe: devagar quando está sozinho, depressa quando são muitos em volta
         const T=S.zq[i]?.75:1.5,t0=S.zt[i];S.zt[i]+=dt;if(S.sgz[j]===i)continue;if(t0<T*.55&&S.zt[i]>=T*.55){const got=hurt(j,i);if(got&&up(j)&&S.sgz[j]<0&&rnd()<(S.ss[j]===S_MELEE?.12:.25)){S.ss[j]=S_GRAB;S.st[j]=0;S.sgz[j]=i;S.events.push([6,S.sx[j],S.sz[j],0])}}
         if(S.zt[i]>=T){S.zt[i]=0;S.zq[i]=crowd(i)>=3?1:0}continue}
@@ -484,13 +552,17 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
         const d=Math.sqrt(d2),off=((i*0.6180339)%1-.5)*2*Math.min(4.5,d*.4);sp*=1.25;tx+=-dz/d*off;tz+=dx/d*off;tgt=true}
       else if(s2===Z_CHASE&&S.ztg[i]<=-10){const w=S.W[-10-S.ztg[i]];if(!w||!w.alive){S.zs[i]=Z_IDLE;S.zth[i]=0;S.ztg[i]=-1;continue}tx=w.x;tz=w.z;const dx=tx-S.zx[i],dz=tz-S.zz[i],d2=dx*dx+dz*dz;
         if(d2<2.8){S.zf[i]=Math.atan2(dx,dz);S.zs[i]=Z_ATK;S.zt[i]=rnd()*.3;S.zq[i]=crowd(i)>=3?1:0;continue}const d=Math.sqrt(d2),off=((i*0.6180339)%1-.5)*2*Math.min(3,d*.4);sp*=1.25;tx+=-dz/d*off;tz+=dx/d*off;tgt=true}
-      else if(s2===Z_CHASE){const j=S.ztg[i];if(j<0||S.ss[j]>=S_DYING){S.zs[i]=Z_IDLE;S.zth[i]=0;continue}tx=S.sx[j];tz=S.sz[j];const dx=tx-S.zx[i],dz=tz-S.zz[i],d2=dx*dx+dz*dz;
+      else if(s2===Z_CHASE){const j=S.ztg[i];if(j<0||S.ss[j]>=S_DYING||S.sup[j]>=1){S.zs[i]=Z_IDLE;S.zth[i]=0;S.ztg[i]=-1;continue}tx=S.sx[j];tz=S.sz[j];const dx=tx-S.zx[i],dz=tz-S.zz[i],d2=dx*dx+dz*dz;
         if(S.zv[i]&&d2>2.4*2.4&&d2<(3.3+((i*.6180339)%1)*2.3)**2&&up(j)&&S.ss[j]!==S_RISE&&!S.sin[j]&&!S.zin[i]&&!S.sdrv[j]){S.zs[i]=Z_LEAP;S.zt[i]=0;S.zix[i]=S.zx[i];S.ziz[i]=S.zz[i];S.zf[i]=Math.atan2(dx,dz);S.events.push([23,S.zx[i],S.zz[i],i]);continue}
         if(d2<1.0&&S.sin[j]===S.zin[i]){S.zf[i]=Math.atan2(dx,dz);if(S.ss[j]===S_DOWN){if(S.snea[j]<4&&(S.sby[j]<0||S.ss[S.sby[j]]!==S_DRAG||S.sth[S.sby[j]]<50)){S.snea[j]++;S.zs[i]=Z_EATW;S.zt[i]=0;const r=S.sby[j];if(r>=0&&S.ss[r]===S_HEAL){S.ss[r]=S_GUARD;S.st[r]=0;S.srs[r]=-1;S.sby[j]=-1}}else S.zth[i]=0;continue}
           if(S.snat[j]<3){S.snat[j]++;S.zs[i]=Z_ATK;S.zt[i]=rnd()*.3;S.zq[i]=crowd(i)>=3?1:0}else S.zth[i]=0;continue}
         // em leque: cada um aponta um pouco para o lado (a sua vez), cada vez menos conforme chega perto
         const d=Math.sqrt(d2),off=((i*0.6180339)%1-.5)*2*Math.min(4.5,d*.4);sp*=1.25;const a=S.zin[i],b=S.sin[j];
-        if(a!==b){S.zdt[i]=0;if(a>0){if(goOut(S.H[a-1],S.zx[i],S.zz[i],S.zin,i,DT)){tx=DT[0];tz=DT[1]}}else if(!goIn(S.H[b-1],S.zx[i],S.zz[i],tx,tz,S.zin,i,DT)){S.zs[i]=Z_IDLE;S.zth[i]=1;continue}else{tx=DT[0];tz=DT[1]}}
+        if(a!==b){S.zdt[i]=0;if(a>0){if(goOut(S.H[a-1],S.zx[i],S.zz[i],S.zin,i,DT)){tx=DT[0];tz=DT[1]}}else if(!goIn(S.H[b-1],S.zx[i],S.zz[i],tx,tz,S.zin,i,DT)){
+            // v66: a casa está fechada com gente dentro: vai à porta mais perto e bate nela até ceder
+            const hb=S.H[b-1];let bd=-1,be=1e9;for(let k=0;k<hb.d.length;k++){const dd=hb.d[k],e2=(dd.x-S.zx[i])*(dd.x-S.zx[i])+(dd.z-S.zz[i])*(dd.z-S.zz[i]);if(e2<be){be=e2;bd=k}}
+            if(bd<0){S.zs[i]=Z_IDLE;S.zth[i]=1;continue}const dd=hb.d[bd],fx=dd.x+dd.nx*.8,fz=dd.z+dd.nz*.8,ex=fx-S.zx[i],ez=fz-S.zz[i];
+            if(ex*ex+ez*ez<1.6){S.zs[i]=Z_ATK;S.ztg[i]=-1000;S.zdr[i]=(b-1)*8+bd+1;S.zt[i]=rnd()*.5;S.zf[i]=Math.atan2(dd.x-S.zx[i],dd.z-S.zz[i]);continue}tx=fx;tz=fz}else{tx=DT[0];tz=DT[1]}}
         else if(a>0){S.zdt[i]=0}else{tx+=-dz/d*off;tz+=dx/d*off;tgt=true}}
       else if(s2===Z_WALK){tx=S.zix[i];tz=S.ziz[i];if(S.zin[i]){if(goOut(S.H[S.zin[i]-1],S.zx[i],S.zz[i],S.zin,i,DT)){tx=DT[0];tz=DT[1]}}S.zit[i]-=dt;const dx=tx-S.zx[i],dz=tz-S.zz[i];if(dx*dx+dz*dz<.5||S.zit[i]<=0){const c=S.zc[i];S.zit[i]=0;if(c>=0&&S.cmeat[c]>0&&dx*dx+dz*dz<4){S.zs[i]=Z_EAT;S.zt[i]=0;S.zf[i]=Math.atan2(S.cx[c]-S.zx[i],S.cz[c]-S.zz[i])}else{S.zs[i]=Z_IDLE;S.zc[i]=-1}continue}sp*=.7}
       else continue;
@@ -518,7 +590,7 @@ CampSim.horde=function(S,x,z,n,r,types,fast,viral){for(let i=0;i<n;i++){const a=
 CampSim.indoors=function(S,casas,types,so){casas.forEach(function(c,k){if(so&&so.indexOf(k)<0)return;const h=S.H[k];for(let q=0;q<(c.zumbis||0);q++){const lx=(S.rnd()-.5)*(c.L-1.6),lz=(S.rnd()-.5)*(c.D-1.6),i=S.addZombie(h.x+h.c*lx+h.s*lz,h.z-h.s*lx+h.c*lz,Math.floor(S.rnd()*types),0);if(i>=0)S.zin[i]=k+1}})};
 CampSim.feast=function(S,x,z,nc,nz,types,sets){for(let c=0;c<nc;c++){const a=S.rnd()*TAU,d=S.rnd()*3.5,ci=S.addCorpse(x+Math.cos(a)*d,z+Math.sin(a)*d,S.rnd()*TAU,sets[Math.floor(S.rnd()*sets.length)],2,400);
     for(let k=0;k<nz/nc;k++){const b=S.rnd()*TAU,i=S.addZombie(S.cx[ci]+Math.cos(b)*.75,S.cz[ci]+Math.sin(b)*.75,Math.floor(S.rnd()*types),Z_EAT);if(i>=0){S.zc[i]=ci;S.zf[i]=Math.atan2(-Math.cos(b),-Math.sin(b))}}}};
-CampSim.HEAL_T=HEAL_T;CampSim.ZDT=[3.2,4.3,3.3,4.3,3.1,4.4,5.8,4.4,4.4,4.2,3.3,4.2,4.2,4.2,4.2,3.8];CampSim.FIN=null;CampSim.BUILD_T=BUILD_T;CampSim.ST={S_FORM,S_AIM,S_FIRE,S_LOAD,S_MELEE,S_GRAB,S_GUARD,S_DRAG,S_HEAL,S_RISE,S_BUILD,S_OPEN,S_PIN,S_DOWN,S_DYING,S_DEAD,Z_IDLE,Z_WALK,Z_CHASE,Z_ATK,Z_HIT,Z_EAT,Z_EATW,Z_LEAP,Z_MOUNT,Z_FIN,Z_DYING,Z_DEAD,PIN_T,P_STAND,P_RUN,P_AIM,P_FIRE,P_LOAD,P_MELEE,P_HIDE,P_DOWN,P_DYING,P_DEAD,P_CIV,P_MIL,P_FRA,REP_T};CampSim.MAXP=MAXP;
+CampSim.HEAL_T=HEAL_T;CampSim.ZDT=[3.2,4.3,3.3,4.3,3.1,4.4,5.8,4.4,4.4,4.2,3.3,4.2,4.2,4.2,4.2,3.8];CampSim.FIN=null;CampSim.BUILD_T=BUILD_T;CampSim.ST={S_FORM,S_AIM,S_FIRE,S_LOAD,S_MELEE,S_GRAB,S_GUARD,S_DRAG,S_HEAL,S_RISE,S_BUILD,S_OPEN,S_PIN,S_DOWN,S_DYING,S_DEAD,Z_IDLE,Z_WALK,Z_CHASE,Z_ATK,Z_HIT,Z_EAT,Z_EATW,Z_LEAP,Z_MOUNT,Z_FIN,Z_DYING,Z_DEAD,PIN_T,P_STAND,P_RUN,P_AIM,P_FIRE,P_LOAD,P_MELEE,P_HIDE,P_DOWN,P_DYING,P_DEAD,P_CIV,P_MIL,P_FRA,P_ALI,REP_T};CampSim.MAXP=MAXP;
 // nomes de época (escoceses, na maioria; alguns ingleses e irlandeses, como no regimento) e as terras de onde vinham
 const NOMES='Alexander,Andrew,Angus,Archibald,Arthur,Benjamin,Charles,Colin,Daniel,David,Donald,Dougal,Duncan,Edward,Ewan,Fergus,Francis,George,Gilbert,Hamish,Henry,Hugh,Ian,James,John,Joseph,Kenneth,Lachlan,Malcolm,Matthew,Michael,Murdoch,Neil,Patrick,Peter,Robert,Roderick,Samuel,Thomas,Walter,William,Adam,Allan,Bernard,Callum,Christopher,Cuthbert,Dugald,Edmund,Evan,Finlay,Gavin,Gregor,Hector,Isaac,Jacob,Jeremiah,Jonathan,Lewis,Magnus,Martin,Nathaniel,Ninian,Oliver,Philip,Ralph,Richard,Ronald,Simon,Stephen,Timothy,Torquil,Abraham,Alasdair,Ambrose,Aeneas,Bartholomew,Cornelius,Dennis,Ebenezer,Elias,Farquhar,Frederick,Godfrey,Harold,Humphrey,Josiah,Lawrence,Luke,Mark,Mungo,Nicholas,Owen,Quintin,Reuben,Rory,Sholto,Silas,Solomon,Tobias,Valentine,Zachary,Barnaby,Clement,Crispin,Eachann,Gideon,Hamilton,Ivor,Jasper,Keir,Leith,Maxwell,Niall,Osgar,Piers,Ranald,Seumas,Tavish,Wallace'.split(','),
   SOBRENOMES='MacDonald,Campbell,Stewart,Robertson,Fraser,Murray,Cameron,MacKenzie,MacLeod,Grant,Ross,Sinclair,Gordon,Graham,Douglas,Hamilton,Kerr,Scott,Wallace,Bruce,Armstrong,Elliot,Johnstone,Maxwell,Ferguson,Forbes,Munro,MacGregor,MacLean,MacKay,MacIntosh,MacPherson,MacFarlane,MacMillan,MacNeil,MacRae,Buchanan,Crawford,Cunningham,Drummond,Dunbar,Erskine,Fleming,Gillespie,Henderson,Innes,Irvine,Jardine,Keith,Lamont,Leslie,Lindsay,Livingstone,Lockhart,Menzies,Moffat,Montgomery,Morrison,Napier,Ogilvie,Paterson,Ramsay,Rattray,Rutherford,Shaw,Sutherland,Urquhart,Watson,Wemyss,Young,Anderson,Baird,Black,Boyd,Brown,Burns,Chisholm,Cochrane,Colquhoun,Dalrymple,Davidson,Dewar,Duff,Dundas,Findlay,Galbraith,Gibson,Gunn,Hay,Hunter,Kennedy,Laing,Lauder,MacAlister,MacArthur,MacAulay,MacCallum,MacDougall,MacEwan,MacInnes,MacKinnon,MacLachlan,MacNab,MacQueen,Matheson,Melville,Mitchell,Nicolson,Pringle,Reid,Rennie,Rose,Skene,Smith,Thomson,Turnbull,Walker,Wilson,Wood,Wright,Buckley'.split(','),
@@ -526,6 +598,15 @@ const NOMES='Alexander,Andrew,Angus,Archibald,Arthur,Benjamin,Charles,Colin,Dani
 // v64: o capitão é sempre o mesmo homem (é ele quem fala com o jogador): William Buckley, capitão do 3º Batalhão. Na história de
 // verdade ele morreu em Quatre-Bras; aqui sobreviveu. Sem terra natal inventada (255 = não consta)
 const CAP_N=NOMES.indexOf('William'),CAP_SN=SOBRENOMES.indexOf('Buckley'),CAP_T=255;
+// v66: os de fora. Franceses da linha (muitos do 45º, que esteve em Waterloo) e prussianos do batalhão de Lützow (o corpo
+// de voluntários veio de toda a Alemanha: Vestfália, Halberstadt, Turíngia, Silésia...)
+const NOMES_FR='Jean,Pierre,Jacques,Louis,François,Nicolas,Antoine,Joseph,Claude,Michel,Étienne,Charles,Henri,Guillaume,Philippe,Baptiste,Mathieu,Martin,Simon,Denis,Laurent,Augustin,Benoît,Gabriel,Hippolyte,Honoré,Julien,Victor,Auguste,Désiré'.split(','),
+  SOBRENOMES_FR='Martin,Bernard,Dubois,Thomas,Robert,Richard,Petit,Durand,Leroy,Moreau,Simon,Laurent,Lefebvre,Michel,Garcia,David,Bertrand,Roux,Vincent,Fournier,Morel,Girard,André,Mercier,Dupont,Lambert,Bonnet,François,Martinez,Legrand,Garnier,Faure,Rousseau,Blanc,Guérin,Muller,Henry,Roussel,Nicolas,Perrin,Morin,Mathieu,Clément,Gauthier,Dumont,Lopez,Fontaine,Chevalier,Robin,Masson,Marchand,Duval,Denis,Lemaire,Joly,Gaillard,Brun,Barbier,Arnaud,Renard'.split(','),
+  TERRAS_FR='Paris,Lyon,Normandia,Bretanha,Picardia,Champanhe,Borgonha,Lorena,Alsácia,Auvérnia,Gasconha,Provença,Flandres francesa,Artois,Anjou,Poitou,Limusino,Franco-Condado,Delfinado,Languedoc'.split(','),
+  NOMES_PR='Johann,Friedrich,Wilhelm,Karl,Heinrich,Christian,Gottfried,August,Ludwig,Georg,Ernst,Franz,Hermann,Christoph,Martin,Peter,Andreas,Jakob,Gottlieb,Joachim,Michael,Daniel,Matthias,Adam,Konrad,Otto,Theodor,Moritz,Ferdinand,Albrecht'.split(','),
+  SOBRENOMES_PR='Müller,Schmidt,Schneider,Fischer,Weber,Meyer,Wagner,Becker,Schulz,Hoffmann,Koch,Richter,Klein,Wolf,Schröder,Neumann,Schwarz,Braun,Zimmermann,Krüger,Hartmann,Lange,Werner,Krause,Lehmann,Köhler,Walter,Maier,Mayer,König,Huber,Kaiser,Fuchs,Peters,Lang,Scholz,Möller,Weiß,Jung,Hahn,Vogel,Friedrich,Keller,Günther,Frank,Berger,Winkler,Roth,Beck,Lorenz,Baumann,Franke,Albrecht,Schuster,Simon,Ludwig,Böhm,Winter,Kraus,Brandt'.split(','),
+  TERRAS_PR='Berlim,Brandemburgo,Pomerânia,Silésia,Vestfália,Halberstadt,Turíngia,Saxônia,Magdeburgo,Mecklemburgo,Hamburgo,Hanôver,Brunswick,Prússia Oriental,Breslau,Königsberg,Stettin,Potsdam,Kassel,Halle'.split(',');
+CampSim.NOMES_FR=NOMES_FR;CampSim.SOBRENOMES_FR=SOBRENOMES_FR;CampSim.TERRAS_FR=TERRAS_FR;CampSim.NOMES_PR=NOMES_PR;CampSim.SOBRENOMES_PR=SOBRENOMES_PR;CampSim.TERRAS_PR=TERRAS_PR;
 CampSim.NOMES=NOMES;CampSim.SOBRENOMES=SOBRENOMES;CampSim.TERRAS=TERRAS;CampSim.PATENTES=['Soldado','Cabo','Sargento','Alferes','Capitão','Tambor','Cirurgião-ajudante'];
 CampSim.K={FUZ:K_FUZ,CAP:K_CAP,SGT:K_SGT,PIO:K_PIO,TAM:K_TAM,CIR:K_CIR,BAN:K_BAN,BN2:K_BN2};CampSim.CLS=CLS;CampSim.NAMES=['Fuzileiro','Capitão','Sargento','Pioneiro','Tamborista','Cirurgião','Porta-bandeira','Porta-bandeira'];
 CampSim.MAXS=MAXS;CampSim.MAXZ=MAXZ;CampSim.MAXC=MAXC;

@@ -1,6 +1,6 @@
 # escreve o bloco de CSS do HUD em pixel art (v62) com o kit embutido
 import json
-K=json.load(open('kit.json'));U=K['U'];NM=len(K['mono']);NC=len(K['cor']);font=open('fonte_b64.txt').read()
+K=json.load(open('kit.json'));U=K['U'];NM=len(K['mono']);NC=len(K['cor']);font=open('fonte_b64.txt').read();titb=open('titulo_b64.txt').read().strip();titi=open('titulo_it_b64.txt').read().strip()
 mono_idx={n:i for i,n in enumerate(K['mono'])};cor_idx={n:i for i,n in enumerate(K['cor'])}
 css=r"""
 /* ===== v62: o HUD em PIXEL ART FEITO À MÃO. Tudo desenhado pixel a pixel: a fonte (Barricada Px), os ícones, as molduras
@@ -244,11 +244,70 @@ html body.camp.kfala .phase{top:calc(var(--px)*112)}
   #kload .kl-t{font-size:calc(var(--px)*20);line-height:calc(var(--px)*22)}#kload .kl-t b{display:inline;margin:0 0 0 calc(var(--px)*6)}#kload .kl-cap{margin-top:0}#kload .kl-bar{margin-top:calc(var(--px)*2)}#kload .kl-tip{min-height:calc(var(--ps)*24)}}
 /* enquanto o nome do lugar está na tela, a seta do rumo some (ficaria por cima dele) */
 html body.kavon #kdir{visibility:hidden}
+/* ===== v66: avisos limpos. Só a chegada a um lugar aparece grande: o nome em letra de título dourada (Barricada Titulo,
+   uma Charter rasterizada em pixels, sem serrilha), com contorno escuro de 1 pixel e sem caixa nem fundo. O ouro é em faixas
+   (claro em cima, bronze embaixo), como metal em pixel art. O objetivo novo e os recados do momento viram só texto com
+   contorno, sem pergaminho nem fita ===== */
+@font-face{font-family:"Barricada Titulo";src:url(data:font/woff;base64,TITULOB) format("woff");font-display:block}
+@font-face{font-family:"Barricada Titulo It";src:url(data:font/woff;base64,TITULOI) format("woff");font-display:block}
+html #kav{color:#f3d27a;text-shadow:none}
+html #kav b{font-family:"Barricada Titulo",serif!important;font-size:calc(var(--px)*18);line-height:calc(var(--px)*21);padding:0 calc(var(--px)*3);text-shadow:none;color:transparent;-webkit-text-fill-color:transparent;
+  background:linear-gradient(180deg,#fff6cf calc(var(--px)*0),#fff6cf calc(var(--px)*6),#ffdc72 calc(var(--px)*6),#ffdc72 calc(var(--px)*9),#f0b43c calc(var(--px)*9),#f0b43c calc(var(--px)*12),#c98a26 calc(var(--px)*12),#c98a26 calc(var(--px)*14),#9b5f19 calc(var(--px)*14),#9b5f19 calc(var(--px)*16),#7a4612 calc(var(--px)*16),#7a4612 calc(var(--px)*21)) 0 0/100% calc(var(--px)*21) repeat-y;-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(var(--px) 0 0 #1a0e05) drop-shadow(calc(var(--px)*-1) 0 0 #1a0e05) drop-shadow(0 var(--px) 0 #1a0e05) drop-shadow(0 calc(var(--px)*-1) 0 #1a0e05) drop-shadow(calc(var(--px)*2) calc(var(--px)*3) 0 #0009)}
+html #kav small{font-family:"Barricada Titulo",serif!important;font-size:calc(var(--ps)*18);line-height:calc(var(--ps)*20);color:#e3b84e;letter-spacing:calc(var(--ps)*2)!important;text-shadow:calc(var(--ps)*1) calc(var(--ps)*0) 0 #1a0e05,calc(var(--ps)*-1) calc(var(--ps)*0) 0 #1a0e05,calc(var(--ps)*0) calc(var(--ps)*1) 0 #1a0e05,calc(var(--ps)*0) calc(var(--ps)*-1) 0 #1a0e05,calc(var(--ps)*1) calc(var(--ps)*1) 0 #1a0e05,calc(var(--ps)*-1) calc(var(--ps)*-1) 0 #1a0e05,calc(var(--ps)*1) calc(var(--ps)*-1) 0 #1a0e05,calc(var(--ps)*-1) calc(var(--ps)*1) 0 #1a0e05,calc(var(--ps)*2) calc(var(--ps)*2) 0 #0008}
+html #kav span{font-family:"Barricada Titulo It",serif!important;font-size:calc(var(--ps)*18);line-height:calc(var(--ps)*20);color:#f2e2b4;margin-top:calc(var(--px)*2);padding-top:calc(var(--px)*4);min-width:calc(var(--px)*110);text-shadow:calc(var(--ps)*1) calc(var(--ps)*0) 0 #1a0e05,calc(var(--ps)*-1) calc(var(--ps)*0) 0 #1a0e05,calc(var(--ps)*0) calc(var(--ps)*1) 0 #1a0e05,calc(var(--ps)*0) calc(var(--ps)*-1) 0 #1a0e05,calc(var(--ps)*1) calc(var(--ps)*1) 0 #1a0e05,calc(var(--ps)*-1) calc(var(--ps)*-1) 0 #1a0e05,calc(var(--ps)*1) calc(var(--ps)*-1) 0 #1a0e05,calc(var(--ps)*-1) calc(var(--ps)*1) 0 #1a0e05,calc(var(--ps)*2) calc(var(--ps)*2) 0 #0008;
+  background:linear-gradient(90deg,transparent 0,#b9822a calc(var(--px)*14),#f3d27a 50%,#b9822a calc(100% - var(--px)*14),transparent 100%) 50% 0/100% var(--px) no-repeat}
+html #kobj{border:0;border-image:none;background:none;padding:0;filter:none;color:#f2e2b4;text-shadow:calc(var(--ps)*1) calc(var(--ps)*0) 0 #1a0e05,calc(var(--ps)*-1) calc(var(--ps)*0) 0 #1a0e05,calc(var(--ps)*0) calc(var(--ps)*1) 0 #1a0e05,calc(var(--ps)*0) calc(var(--ps)*-1) 0 #1a0e05,calc(var(--ps)*1) calc(var(--ps)*1) 0 #1a0e05,calc(var(--ps)*-1) calc(var(--ps)*-1) 0 #1a0e05,calc(var(--ps)*1) calc(var(--ps)*-1) 0 #1a0e05,calc(var(--ps)*-1) calc(var(--ps)*1) 0 #1a0e05,calc(var(--ps)*2) calc(var(--ps)*2) 0 #0008}
+html #kobj small{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*12);color:#e3b84e}
+html #kobj b{font-family:"Barricada Titulo It",serif!important;font-size:calc(var(--ps)*18);line-height:calc(var(--ps)*20)}
+html body.camp .phase{--fp:var(--px);border:0;border-image:none;background:none;box-shadow:none;padding:0 var(--px);color:#f1e0b6;text-shadow:calc(var(--fp)*1) calc(var(--fp)*0) 0 #140c06,calc(var(--fp)*-1) calc(var(--fp)*0) 0 #140c06,calc(var(--fp)*0) calc(var(--fp)*1) 0 #140c06,calc(var(--fp)*0) calc(var(--fp)*-1) 0 #140c06,calc(var(--fp)*1) calc(var(--fp)*1) 0 #140c06,calc(var(--fp)*-1) calc(var(--fp)*-1) 0 #140c06,calc(var(--fp)*1) calc(var(--fp)*-1) 0 #140c06,calc(var(--fp)*-1) calc(var(--fp)*1) 0 #140c06,calc(var(--fp)*1) calc(var(--fp)*2) 0 #0007}
+@media (orientation:portrait){html body.camp .phase{--fp:var(--ps)}}
+/* enquanto o objetivo novo está na tela, a seta do rumo some (o texto dela ficaria por baixo) */
+html body.kobjon #kdir{visibility:hidden}
+/* o nome de quem fala numa linha só (com reticências se não couber), sem passar por baixo do botão Pular */
+#kd-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* v66: Ocupar (a casa): em tela cheia fica sozinho em cima dos quatro selos das ordens */
+html body.kfull #bar-campanha:not(.more)>#kord #k-ocup{order:-1;grid-column:1/-1;justify-self:center}
+/* o vão ao lado do Ocupar não pode tapar o palco: o grupo deixa passar o toque e só os botões o recebem */
+html body.kfull #bar-campanha:not(.more)>#kord{pointer-events:none}html body.kfull #bar-campanha:not(.more)>#kord button{pointer-events:auto}
+/* ===== v66: o MENU com a cara do HUD do jogo: o título na letra dourada da chegada (cada pixel da letra vale dois pixels
+   pequenos), a linha de baixo em itálico, os botões em moldura de madeira com filete de latão e o ícone de pixel de cada um,
+   e as configurações num quadro de madeira com botões do HUD (o escolhido leva o lacre) ===== */
+html #menu{-webkit-font-smoothing:none;-moz-osx-font-smoothing:grayscale;font-synthesis:none;text-rendering:optimizeSpeed}
+html #menu h1{font-family:"Barricada Titulo",serif;font-weight:400;letter-spacing:0;font-size:calc(var(--ps)*36);line-height:calc(var(--ps)*42);margin:0;padding:0 calc(var(--ps)*4);
+  color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;background:linear-gradient(180deg,#fff6cf calc(var(--ps)*0),#fff6cf calc(var(--ps)*12),#ffdc72 calc(var(--ps)*12),#ffdc72 calc(var(--ps)*18),#f0b43c calc(var(--ps)*18),#f0b43c calc(var(--ps)*24),#c98a26 calc(var(--ps)*24),#c98a26 calc(var(--ps)*28),#9b5f19 calc(var(--ps)*28),#9b5f19 calc(var(--ps)*32),#7a4612 calc(var(--ps)*32),#7a4612 calc(var(--ps)*42)) 0 0/100% calc(var(--ps)*42) repeat-y;-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(calc(var(--ps)*2) 0 0 #1a0e05) drop-shadow(calc(var(--ps)*-2) 0 0 #1a0e05) drop-shadow(0 calc(var(--ps)*2) 0 #1a0e05) drop-shadow(0 calc(var(--ps)*-2) 0 #1a0e05) drop-shadow(calc(var(--ps)*3.0) calc(var(--ps)*4) 0 #000a)}
+html #menu .mn-rule{color:#d9a83e;shape-rendering:crispEdges;filter:drop-shadow(0 var(--ps) 0 #140c06)}
+html #menu .mn-sub{font:400 calc(var(--ps)*18)/calc(var(--ps)*20) "Barricada Titulo It",serif;letter-spacing:0;text-transform:none;color:#f2e2b4;text-shadow:calc(var(--ps)*1) calc(var(--ps)*0) 0 #140c06,calc(var(--ps)*-1) calc(var(--ps)*0) 0 #140c06,calc(var(--ps)*0) calc(var(--ps)*1) 0 #140c06,calc(var(--ps)*0) calc(var(--ps)*-1) 0 #140c06,calc(var(--ps)*1) calc(var(--ps)*1) 0 #140c06,calc(var(--ps)*-1) calc(var(--ps)*-1) 0 #140c06,calc(var(--ps)*1) calc(var(--ps)*-1) 0 #140c06,calc(var(--ps)*-1) calc(var(--ps)*1) 0 #140c06,calc(var(--ps)*2) calc(var(--ps)*2) 0 #0009;margin-top:calc(var(--px)*2)}
+html .mn-col{gap:calc(var(--px)*3)}
+html .mn-col>button{font:400 calc(var(--ps)*18)/calc(var(--ps)*20) "Barricada Titulo",serif;letter-spacing:0;color:#f1dfb0;text-shadow:calc(var(--ps)*1) calc(var(--ps)*0) 0 #140c06,calc(var(--ps)*-1) calc(var(--ps)*0) 0 #140c06,calc(var(--ps)*0) calc(var(--ps)*1) 0 #140c06,calc(var(--ps)*0) calc(var(--ps)*-1) 0 #140c06,calc(var(--ps)*1) calc(var(--ps)*1) 0 #140c06,calc(var(--ps)*-1) calc(var(--ps)*-1) 0 #140c06,calc(var(--ps)*1) calc(var(--ps)*-1) 0 #140c06,calc(var(--ps)*-1) calc(var(--ps)*1) 0 #140c06,calc(var(--ps)*2) calc(var(--ps)*2) 0 #0009;text-align:left;
+  background:none;border:0;border-radius:0;box-shadow:none;border-style:solid;border-width:calc(var(--px)*6);border-image:var(--k-mad) 6 fill/calc(var(--px)*6) round;
+  padding:var(--px) calc(var(--px)*8) var(--px) calc(var(--px)*19);min-width:calc(var(--px)*118);image-rendering:pixelated;filter:drop-shadow(0 calc(var(--px)*2) 0 #0009)}
+html .mn-col>button::before{content:"";position:absolute;left:calc(var(--px)*2);top:0;bottom:0;margin:auto 0;width:calc(var(--px)*13);height:calc(var(--px)*13);border-radius:0;box-shadow:none;
+  background:var(--k-ml) calc(var(--px)*-13*var(--i,0)) 0/calc(var(--px)*13*NMONO) calc(var(--px)*13) no-repeat;image-rendering:pixelated}
+html .mn-col>button[data-a="campanha"]{--i:IXCIA}html .mn-col>button[data-a="mapa"]{--i:IXPLACA}html .mn-col>button[data-a="oficina"]{--i:IXK3}html .mn-col>button[data-a="config"]{--i:IXMENU}html #mn-cfg>button[data-a="voltar"]{--i:IXVE}
+html .mn-col>button:hover,html .mn-col>button:focus-visible{color:#fff6d6;outline:none;filter:drop-shadow(0 calc(var(--px)*2) 0 #0009) brightness(1.12)}
+html .mn-col>button:active{transform:translateY(var(--px))}
+html #mn-cfg{background:none;border:0;border-radius:0;box-shadow:none;border-style:solid;border-width:calc(var(--px)*6);border-image:var(--k-mad) 6 fill/calc(var(--px)*6) round;padding:calc(var(--px)*2) calc(var(--px)*3);gap:calc(var(--px)*3);
+  filter:drop-shadow(0 calc(var(--px)*2) 0 #0009)}
+html #mn-cfg .grp>span{font:400 calc(var(--ps)*10)/calc(var(--ps)*12) "Barricada Px",monospace;letter-spacing:0;text-transform:none;color:#e3b84e;text-shadow:var(--ps) var(--ps) 0 #120b06}
+html #mn-cfg .grp button{font:400 calc(var(--ps)*10)/calc(var(--ps)*10) "Barricada Px",monospace;letter-spacing:0;color:#efe2c4;text-shadow:var(--ps) var(--ps) 0 #120b06;background:none;border:0;border-radius:0;box-shadow:none;
+  border-style:solid;border-width:calc(var(--px)*4);border-image:var(--k-bt) 4 fill/calc(var(--px)*4) round;padding:0 calc(var(--px)*2);min-height:0}
+html #mn-cfg .grp button[aria-pressed="true"]{background:none;border-image-source:var(--k-btla);color:#fff3d0}
+html #mn-cfg>button{padding-left:calc(var(--px)*19);min-width:0;align-self:flex-start}html #mn-cfg>button::before{display:block}
+/* em pé, o ano desce para a linha de baixo (sem a vírgula); os botões do menu com a mesma largura e o texto numa linha;
+   deitado, os quatro em duas colunas */
+html #menu h1 .mn-ano{white-space:nowrap}
+@media (orientation:portrait){html #menu h1 .mn-c{display:none}html #menu h1 .mn-ano{display:block}}
+html #mn-main{align-items:stretch;width:max-content;max-width:100%}html .mn-col>button{white-space:nowrap}
+@media (orientation:landscape){html #mn-main{display:grid;grid-template-columns:repeat(2,max-content);gap:calc(var(--px)*3) calc(var(--px)*5);width:auto}html #mn-main>button{text-align:left;min-width:calc(var(--px)*118)}}
+html #menu .mn-foot{font:400 calc(var(--ps)*10)/calc(var(--ps)*12) "Barricada Px",monospace;letter-spacing:0;color:#d9cdb0;text-shadow:var(--ps) var(--ps) 0 #000}
+html body #kdlg.pula #kd-name{padding-right:calc(var(--px)*46)}
 /* ===== fim v62 HUD ===== */
 """
-rep={'FONT':font,'MADEIRA':U['madeira'],'PERGAMINHO':U['pergaminho'],'PAPEL':U['papel'],'BTON':U['bt_on'],'BTLACRE':U['bt_lacre'],'BT':U['bt'],'ETIQUETA':U['etiqueta'],'FITA':U['fita'],
+rep={'FONT':font,'TITULOB':titb,'TITULOI':titi,'MADEIRA':U['madeira'],'PERGAMINHO':U['pergaminho'],'PAPEL':U['papel'],'BTON':U['bt_on'],'BTLACRE':U['bt_lacre'],'BT':U['bt'],'ETIQUETA':U['etiqueta'],'FITA':U['fita'],
      'SELOON':U['selo_on'],'SELO':U['selo'],'FLAMON':U['flam_on'],'FLAMLUTA':U['flam_luta'],'FLAM':U['flam'],'REION':U['rei_on'],'REI':U['rei'],'MONOL':U['mono'],'SETAS':U['setas'],'MONOD':U['mono_d'],'MONOR':U['mono_r'],'COR':U['cor'],
-     'NMONO':str(NM),'NCOR':str(NC),'ISIGN':str(cor_idx['sign']),'IXSAIR':str(mono_idx['sair']),'IFRAME':'0'}
+     'NMONO':str(NM),'IXCIA':str(mono_idx['cia']),'IXPLACA':str(mono_idx['placa']),'IXK3':str(mono_idx['k3']),'IXMENU':str(mono_idx['menu']),'IXVE':str(mono_idx['ve']),'NCOR':str(NC),'ISIGN':str(cor_idx['sign']),'IXSAIR':str(mono_idx['sair']),'IFRAME':'0'}
 import re
 css=re.sub(r'\b('+'|'.join(sorted(rep,key=len,reverse=True))+r')\b',lambda m:rep[m.group(1)],css)
 open('hud_px.css','w').write(css);json.dump({'mono':mono_idx,'cor':cor_idx},open('idx.json','w'))
