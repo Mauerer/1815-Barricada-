@@ -1,0 +1,130 @@
+# As falas do jogo (fonte única): id, quem fala, quando toca, português, inglês, direção para a voz.
+# Gera: i18n/falas.json (para o jogo: tradução e id de voz por fala) e i18n/roteiro.csv (para a planilha de gravação).
+import json, csv, os
+D = os.path.dirname(os.path.abspath(__file__))
+CAP = 'Capitão William Buckley'
+FER = 'Soldado francês ferido (45º de Linha)'
+SGT = 'Sargento francês (45º de Linha)'
+PRU = 'Soldado prussiano (batalhão de Lützow)'
+CIV = 'Civil salvo (homem ou mulher)'
+SOB = 'Sobrevivente achado numa casa (homem ou mulher)'
+# (id, quem, quando toca, PT, EN, direção)
+F = [
+ ('CAP_ABRE_1', CAP, 'Abertura: saindo do acampamento', 'Quatre-Bras foi um desastre. O front inteiro colapsou.',
+  'Quatre-Bras was a disaster. The whole front collapsed.', 'Grave, cansado, contido. Quem já viu tudo dar errado.'),
+ ('CAP_ABRE_2', CAP, 'Abertura', 'Nossa única esperança é Hougoumont. Vamos por Ophain e Braine-l’Alleud.',
+  "Our only hope is Hougoumont. We go by Ophain and Braine-l'Alleud.", 'Decidido, sem pressa. "Braine-l’Alleud": brén-lalê.'),
+ ('CAP_ABRE_3', CAP, 'Abertura', 'Protejam as carroças. Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.',
+  "Guard the wagons. We need those supplies intact if we don't want to be shot for treason.", 'Ordem firme; a última frase mais baixa, sombria.'),
+ ('CAP_C1', CAP, 'Chegada a Ophain (capítulo II)', 'Ophain. Os canibais já passaram por aqui. Fiquem de olho nas casas.',
+  'Ophain. The cannibals have already been through here. Keep an eye on the houses.', 'Atento, voz de comando baixa.'),
+ ('CAP_C2', CAP, "Chegada a Braine-l'Alleud (capítulo III)", 'Braine-l’Alleud. Se ainda tem alguém vivo, está escondido. Revistem as casas rápido e sigam.',
+  "Braine-l'Alleud. If anyone's still alive, they're hiding. Search the houses quickly and move on.", 'Seco, prático.'),
+ ('CAP_C3', CAP, 'Chegada a Merbe-Braine (capítulo IV)', 'Gente de outros regimentos, o que sobrou deles. Quem ainda anda vem com a gente.',
+  "Men from other regiments, what's left of them. Anyone who can still walk comes with us.", 'Pesaroso, mas firme.'),
+ ('CAP_C4', CAP, 'Chegada a Hougoumont (capítulo V)', 'Hougoumont ainda está de pé. Fechem a coluna e levem as carroças até o portão.',
+  'Hougoumont still stands. Close up the column and bring the wagons to the gate.', 'Alívio contido; logo volta ao comando.'),
+ ('CAP_VE', CAP, 'Os primeiros infectados aparecem', 'Canibais à frente! Esperem que cheguem perto e atirem.',
+  "Cannibals ahead! Wait till they're close, then fire.", 'Gritado para a linha, controlado.'),
+ ('CAP_VIR', CAP, 'Um infectado rápido corre para a companhia', 'Um dos rápidos vem correndo! Derrubem antes que ele salte na linha.',
+  'One of the fast ones is coming! Bring him down before he leaps on the line.', 'Urgente.'),
+ ('CAP_PIN', CAP, 'Um infectado derruba um soldado', 'Um canibal derrubou um homem! Matem a criatura antes que seja tarde.',
+  "A cannibal's got a man down! Kill the thing before it's too late.", 'Urgente, quase desesperado.'),
+ ('CAP_FER', CAP, 'O primeiro ferido', 'Homem ferido! Cirurgião, aqui!', 'Man wounded! Surgeon, here!', 'Gritado.'),
+ ('CAP_MOR', CAP, 'O primeiro morto', 'Perdemos um homem. Fechem a fileira e continuem.',
+  "We've lost a man. Close the rank and carry on.", 'Frio por fora; uma pausa curta depois de "homem".'),
+ ('CAP_MUN', CAP, 'A munição está acabando', 'Pouca munição! Revistem as casas e só atirem com alvo certo.',
+  "Ammunition's low! Search the houses, and only fire at a sure target.", 'Preocupado, firme.'),
+ ('CAP_CAV', CAP, 'Um cavalo do comboio morre', 'Mataram um cavalo! Protejam as outras carroças.',
+  "They've killed a horse! Guard the other wagons.", 'Irritado, urgente.'),
+ ('CAP_CARRO', CAP, 'Infectados em cima de uma carroça', 'Canibais em cima da carroça! Tirem eles de lá antes que matem os cavalos!',
+  'Cannibals on the wagon! Get them off before they kill the horses!', 'Gritado.'),
+ ('CAP_RODA', CAP, 'Uma carroça quebra a roda', 'Uma carroça quebrou a roda! Pioneiro, conserte. O resto, protejam a carroça até ela andar.',
+  "A wagon's broken a wheel! Pioneer, fix it. The rest of you, guard that wagon till it's moving.", 'Comando rápido, em duas partes.'),
+ ('CAP_RODAOK', CAP, 'A roda foi consertada', 'A roda está consertada. Em frente.', "The wheel's mended. Forward.", 'Curto.'),
+ ('CAP_CIVIS', CAP, 'Civis fogem de um bando em direção à companhia', 'Civis fugindo para cá com um bando atrás! Atirem nos canibais, não neles.',
+  'Civilians running this way with a pack behind them! Shoot the cannibals, not them.', 'Urgente; ênfase em "não neles".'),
+ ('CAP_FRANCESES', CAP, 'Soldados franceses caídos à beira do caminho', 'Soldados franceses caídos ali. Mandem alguém ver se algum ainda respira.',
+  'French soldiers down over there. Send someone to see if any of them still breathe.', 'Calmo.'),
+ ('CAP_MILICIA', CAP, 'Emboscada: camponeses atiram de trás de uma sebe', 'Emboscada! Camponeses armados atrás da sebe! Alto! Fogo neles!',
+  'Ambush! Armed peasants behind the hedge! Halt! Fire on them!', 'Gritado, surpresa.'),
+ ('CAP_MILICIA2', CAP, 'Emboscada: camponeses atiram deitados no campo', 'Emboscada! Camponeses armados no campo! Alto! Fogo neles!',
+  'Ambush! Armed peasants in the field! Halt! Fire on them!', 'Gritado, surpresa.'),
+ ('CAP_MILFIM', CAP, 'A emboscada acabou', 'Acabou a emboscada. Contem os feridos e voltem a marchar.',
+  'The ambush is over. Count the wounded and march on.', 'Ofegante, retomando o controle.'),
+ ('CAP_PRUS', CAP, 'Prussianos cercados numa casa', 'Prussianos cercados naquela casa! Matem os canibais em volta e eles saem para se juntar a nós.',
+  "Prussians trapped in that house! Kill the cannibals around it and they'll come out and join us.", 'Comando, apontando.'),
+ ('CAP_RESGATE', CAP, 'Franceses cercados num campo', 'Franceses cercados no campo! Matem o bando antes que chegue neles e eles vêm conosco.',
+  "Frenchmen surrounded in the field! Kill the pack before it reaches them and they'll come with us.", 'Comando, apontando.'),
+ ('CAP_TARDE', CAP, 'Os aliados morreram antes de a companhia chegar', 'Chegamos tarde.', 'We came too late.', 'Baixo, amargo.'),
+ ('CAP_PORTA', CAP, 'Os infectados arrombam a porta da casa ocupada', 'A porta cedeu! Baionetas na escada!',
+  "The door's given way! Bayonets on the stairs!", 'Gritado.'),
+ ('CAP_FIM', CAP, 'A companhia chega a Hougoumont com as carroças', 'Chegamos com os suprimentos. Ninguém vai poder nos chamar de desertores.',
+  'We made it with the supplies. No one can call us deserters now.', 'Exausto, orgulho seco.'),
+ # o francês ferido (a companhia manda alguém até ele)
+ ('FER_1', FER, 'Um soldado chega perto do francês ferido', 'Inglês… não atire. Sou do 45º de Linha. Já não existe guerra nenhuma.',
+  "Englishman… don't shoot. I'm from the 45th of the Line. There is no war any more.", 'Fraco, ferido, sotaque francês leve.'),
+ ('FER_2', FER, 'Continuação', 'Ney nos mandou atacar Quatre-Bras antes de clarear. Quando chegamos, o acampamento de vocês estava vazio… só tinha canibais.',
+  'Ney sent us to attack Quatre-Bras before dawn. When we got there, your camp was empty… nothing but cannibals.', 'Lembrança que dói; pausa nas reticências.'),
+ ('FER_3', FER, 'Continuação', 'Vocês, ingleses, foram os primeiros a fugir. Os camponeses viram tudo. É por isso que atiram em casaca vermelha.',
+  "You English were the first to run. The peasants saw everything. That's why they shoot at red coats.", 'Amargo, acusando.'),
+ ('FER_4A', FER, 'Aviso: há uma emboscada adiante', 'Tem camponeses armados de tocaia mais adiante, perto da estrada. Cuidado quando passarem.',
+  'There are armed peasants lying in wait further on, near the road. Careful when you pass.', 'Aviso sincero.'),
+ ('FER_4B_OPHAIN', FER, 'Aviso: um bando grande no próximo lugar', 'Em Ophain há centenas de canibais. Não entrem pelas ruas.',
+  "In Ophain there are hundreds of cannibals. Don't go through the streets.", 'Aviso sincero.'),
+ ('FER_4B_BRAINE', FER, 'Aviso: um bando grande no próximo lugar', 'Em Braine-l’Alleud há centenas de canibais. Não entrem pelas ruas.',
+  "In Braine-l'Alleud there are hundreds of cannibals. Don't go through the streets.", 'Aviso sincero.'),
+ ('FER_4B_MERBE', FER, 'Aviso: um bando grande no próximo lugar', 'Em Merbe-Braine há centenas de canibais. Não entrem pelas ruas.',
+  "In Merbe-Braine there are hundreds of cannibals. Don't go through the streets.", 'Aviso sincero.'),
+ ('FER_4B_HOUGOUMONT', FER, 'Aviso: um bando grande no próximo lugar', 'Em Hougoumont há centenas de canibais. Não entrem pelas ruas.',
+  "In Hougoumont there are hundreds of cannibals. Don't go through the streets.", 'Aviso sincero.'),
+ ('CAP_R_FERIDO', CAP, 'Resposta ao francês ferido', 'Não fomos os únicos a fugir. Descanse, soldado.',
+  "We weren't the only ones who ran. Rest, soldier.", 'Sem raiva; quase gentil.'),
+ # os franceses cercados no campo
+ ('SGT_GRITO', SGT, 'Os franceses cercados pedem socorro (em francês, nas duas versões)', 'À moi! Par ici, les Anglais! (Socorro! Aqui, ingleses!)',
+  'À moi! Par ici, les Anglais! (Help! Over here, English!)', 'Gritado em francês: "À moi ! Par ici, les Anglais !". O que está entre parênteses é só legenda.'),
+ ('SGT_1', SGT, 'Depois do resgate', '45º de Linha. O que sobrou dele.', "45th of the Line. What's left of it.", 'Cansado, digno, sotaque francês.'),
+ ('SGT_2', SGT, 'Continuação', 'Ontem éramos inimigos. Hoje só existem os vivos e eles.',
+  'Yesterday we were enemies. Today there are only the living, and them.', 'Grave.'),
+ ('SGT_3', SGT, 'Continuação', 'Temos pólvora e pernas. Levem-nos a Hougoumont.', 'We have powder and legs. Take us to Hougoumont.', 'Firme, quase um pedido.'),
+ ('CAP_R_FRANCESES', CAP, 'Resposta aos franceses', 'Ninguém aqui pergunta de que lado estava ontem. Para a coluna.',
+  'Nobody here asks what side you were on yesterday. Into the column.', 'Seco; aceita sem cerimônia.'),
+ # os prussianos da casa cercada
+ ('PRU_1', PRU, 'Os prussianos saem da casa', 'Danke, Engländer. Mais uma hora e entravam pelo telhado.',
+  "Danke, Engländer. Another hour and they'd have come through the roof.", '"Danke, Engländer" em alemão; sotaque alemão leve.'),
+ ('PRU_2', PRU, 'Continuação', 'Somos do batalhão de Lützow. O resto ficou em Ligny, ou no que Ligny virou.',
+  "We are Lützow's battalion. The rest stayed at Ligny, or what Ligny became.", 'Sombrio. "Lützow": lút-tsô.'),
+ ('PRU_3', PRU, 'Continuação', 'Se vão a Hougoumont, vamos junto. Sozinhos não chegamos.',
+  "If you're going to Hougoumont, we go with you. Alone, we won't make it.", 'Prático.'),
+ ('CAP_R_PRUS', CAP, 'Resposta aos prussianos', 'Entrem na coluna. Atirem quando eu mandar.', 'Fall into the column. Fire when I give the word.', 'Comando.'),
+ # os civis salvos do bando
+ ('CIV_1', CIV, 'Os civis chegam à companhia', 'Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.',
+  'God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.', 'Ofegante, em choque.'),
+ ('CIV_2', CIV, 'Continuação', 'Leve isto. Para os seus homens.', 'Take this. For your men.', 'Oferecendo.'),
+ ('CAP_R_CIVIS', CAP, 'Resposta aos civis', 'Fiquem atrás das carroças e não se afastem.', "Stay behind the wagons and don't stray.", 'Firme, protetor.'),
+ # sobreviventes achados quando os soldados revistam uma casa (cada vez, um destes pares)
+ ('SOB_1', SOB, 'Sobrevivente sai de uma casa revistada', 'Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.',
+  'I spent two days in the attic. They scratched at the door all night, and by day they went away.', 'Exausto, voz rouca.'),
+ ('CAP_R_SOB_1', CAP, 'Resposta', 'Fique atrás da coluna. Não pare.', "Stay behind the column. Don't stop.", 'Curto.'),
+ ('SOB_2', SOB, 'Sobrevivente sai de uma casa revistada', 'Os meus foram para a igreja quando o sino tocou. O sino parou primeiro.',
+  'My family went to the church when the bell rang. The bell stopped first.', 'Luto contido.'),
+ ('CAP_R_SOB_2', CAP, 'Resposta', 'Venha conosco. Ninguém fica aqui.', 'Come with us. No one stays here.', 'Firme.'),
+ ('SOB_3', SOB, 'Sobrevivente sai de uma casa revistada', 'Vi soldados ingleses passarem a correr, sem armas. Achei que vocês também corriam.',
+  'I saw English soldiers run past, without their muskets. I thought you were running too.', 'Desconfiado.'),
+ ('CAP_R_SOB_3', CAP, 'Resposta', 'Nós não. Para trás da coluna.', 'Not us. Get behind the column.', 'Ofendido, seco.'),
+ ('SOB_4', SOB, 'Sobrevivente sai de uma casa revistada', 'A adega tem pão e um pouco de vinho. Levem. Eu vou com vocês.',
+  "There's bread in the cellar and a little wine. Take it. I'm coming with you.", 'Esperançoso.'),
+ ('CAP_R_SOB_4', CAP, 'Resposta', 'Rações para os homens. Fique perto das carroças.', 'Rations for the men. Stay close to the wagons.', 'Prático.'),
+ ('SOB_5', SOB, 'Sobrevivente sai de uma casa revistada', 'Ouvi tiros para os lados de Hougoumont. Ainda há gente lá.',
+  "I heard shots over Hougoumont way. There are still people there.", 'Esperança.'),
+ ('CAP_R_SOB_5', CAP, 'Resposta', 'É para lá que vamos.', "That's where we're going.", 'Decidido.'),
+]
+ids = [f[0] for f in F]
+assert len(ids) == len(set(ids)), 'id repetido'
+json.dump([{'id': f[0], 'pt': f[3], 'en': f[4]} for f in F], open(os.path.join(D, 'falas.json'), 'w'), ensure_ascii=False, indent=0)
+with open(os.path.join(D, 'roteiro.csv'), 'w', newline='') as fh:
+    w = csv.writer(fh)
+    w.writerow(['Arquivo', 'Personagem', 'Quando toca no jogo', 'Fala (português)', 'Fala (inglês)', 'Direção', 'Gravado PT', 'Gravado EN'])
+    for f in F:
+        w.writerow([f[0], f[1], f[2], f[3], f[4], f[5], '', ''])
+print(len(F), 'falas;', sum(1 for f in F if f[1] == CAP), 'do capitão')

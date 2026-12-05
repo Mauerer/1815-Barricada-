@@ -1,0 +1,292 @@
+[
+{
+"id": "CAP_ABRE_1",
+"pt": "Quatre-Bras foi um desastre. O front inteiro colapsou.",
+"en": "Quatre-Bras was a disaster. The whole front collapsed."
+},
+{
+"id": "CAP_ABRE_2",
+"pt": "Nossa única esperança é Hougoumont. Vamos por Ophain e Braine-l’Alleud.",
+"en": "Our only hope is Hougoumont. We go by Ophain and Braine-l'Alleud."
+},
+{
+"id": "CAP_ABRE_3",
+"pt": "Protejam as carroças. Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+"en": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason."
+},
+{
+"id": "CAP_C1",
+"pt": "Ophain. Os canibais já passaram por aqui. Fiquem de olho nas casas.",
+"en": "Ophain. The cannibals have already been through here. Keep an eye on the houses."
+},
+{
+"id": "CAP_C2",
+"pt": "Braine-l’Alleud. Se ainda tem alguém vivo, está escondido. Revistem as casas rápido e sigam.",
+"en": "Braine-l'Alleud. If anyone's still alive, they're hiding. Search the houses quickly and move on."
+},
+{
+"id": "CAP_C3",
+"pt": "Gente de outros regimentos, o que sobrou deles. Quem ainda anda vem com a gente.",
+"en": "Men from other regiments, what's left of them. Anyone who can still walk comes with us."
+},
+{
+"id": "CAP_C4",
+"pt": "Hougoumont ainda está de pé. Fechem a coluna e levem as carroças até o portão.",
+"en": "Hougoumont still stands. Close up the column and bring the wagons to the gate."
+},
+{
+"id": "CAP_VE",
+"pt": "Canibais à frente! Esperem que cheguem perto e atirem.",
+"en": "Cannibals ahead! Wait till they're close, then fire."
+},
+{
+"id": "CAP_VIR",
+"pt": "Um dos rápidos vem correndo! Derrubem antes que ele salte na linha.",
+"en": "One of the fast ones is coming! Bring him down before he leaps on the line."
+},
+{
+"id": "CAP_PIN",
+"pt": "Um canibal derrubou um homem! Matem a criatura antes que seja tarde.",
+"en": "A cannibal's got a man down! Kill the thing before it's too late."
+},
+{
+"id": "CAP_FER",
+"pt": "Homem ferido! Cirurgião, aqui!",
+"en": "Man wounded! Surgeon, here!"
+},
+{
+"id": "CAP_MOR",
+"pt": "Perdemos um homem. Fechem a fileira e continuem.",
+"en": "We've lost a man. Close the rank and carry on."
+},
+{
+"id": "CAP_MUN",
+"pt": "Pouca munição! Revistem as casas e só atirem com alvo certo.",
+"en": "Ammunition's low! Search the houses, and only fire at a sure target."
+},
+{
+"id": "CAP_CAV",
+"pt": "Mataram um cavalo! Protejam as outras carroças.",
+"en": "They've killed a horse! Guard the other wagons."
+},
+{
+"id": "CAP_CARRO",
+"pt": "Canibais em cima da carroça! Tirem eles de lá antes que matem os cavalos!",
+"en": "Cannibals on the wagon! Get them off before they kill the horses!"
+},
+{
+"id": "CAP_RODA",
+"pt": "Uma carroça quebrou a roda! Pioneiro, conserte. O resto, protejam a carroça até ela andar.",
+"en": "A wagon's broken a wheel! Pioneer, fix it. The rest of you, guard that wagon till it's moving."
+},
+{
+"id": "CAP_RODAOK",
+"pt": "A roda está consertada. Em frente.",
+"en": "The wheel's mended. Forward."
+},
+{
+"id": "CAP_CIVIS",
+"pt": "Civis fugindo para cá com um bando atrás! Atirem nos canibais, não neles.",
+"en": "Civilians running this way with a pack behind them! Shoot the cannibals, not them."
+},
+{
+"id": "CAP_FRANCESES",
+"pt": "Soldados franceses caídos ali. Mandem alguém ver se algum ainda respira.",
+"en": "French soldiers down over there. Send someone to see if any of them still breathe."
+},
+{
+"id": "CAP_MILICIA",
+"pt": "Emboscada! Camponeses armados atrás da sebe! Alto! Fogo neles!",
+"en": "Ambush! Armed peasants behind the hedge! Halt! Fire on them!"
+},
+{
+"id": "CAP_MILICIA2",
+"pt": "Emboscada! Camponeses armados no campo! Alto! Fogo neles!",
+"en": "Ambush! Armed peasants in the field! Halt! Fire on them!"
+},
+{
+"id": "CAP_MILFIM",
+"pt": "Acabou a emboscada. Contem os feridos e voltem a marchar.",
+"en": "The ambush is over. Count the wounded and march on."
+},
+{
+"id": "CAP_PRUS",
+"pt": "Prussianos cercados naquela casa! Matem os canibais em volta e eles saem para se juntar a nós.",
+"en": "Prussians trapped in that house! Kill the cannibals around it and they'll come out and join us."
+},
+{
+"id": "CAP_RESGATE",
+"pt": "Franceses cercados no campo! Matem o bando antes que chegue neles e eles vêm conosco.",
+"en": "Frenchmen surrounded in the field! Kill the pack before it reaches them and they'll come with us."
+},
+{
+"id": "CAP_TARDE",
+"pt": "Chegamos tarde.",
+"en": "We came too late."
+},
+{
+"id": "CAP_PORTA",
+"pt": "A porta cedeu! Baionetas na escada!",
+"en": "The door's given way! Bayonets on the stairs!"
+},
+{
+"id": "CAP_FIM",
+"pt": "Chegamos com os suprimentos. Ninguém vai poder nos chamar de desertores.",
+"en": "We made it with the supplies. No one can call us deserters now."
+},
+{
+"id": "FER_1",
+"pt": "Inglês… não atire. Sou do 45º de Linha. Já não existe guerra nenhuma.",
+"en": "Englishman… don't shoot. I'm from the 45th of the Line. There is no war any more."
+},
+{
+"id": "FER_2",
+"pt": "Ney nos mandou atacar Quatre-Bras antes de clarear. Quando chegamos, o acampamento de vocês estava vazio… só tinha canibais.",
+"en": "Ney sent us to attack Quatre-Bras before dawn. When we got there, your camp was empty… nothing but cannibals."
+},
+{
+"id": "FER_3",
+"pt": "Vocês, ingleses, foram os primeiros a fugir. Os camponeses viram tudo. É por isso que atiram em casaca vermelha.",
+"en": "You English were the first to run. The peasants saw everything. That's why they shoot at red coats."
+},
+{
+"id": "FER_4A",
+"pt": "Tem camponeses armados de tocaia mais adiante, perto da estrada. Cuidado quando passarem.",
+"en": "There are armed peasants lying in wait further on, near the road. Careful when you pass."
+},
+{
+"id": "FER_4B_OPHAIN",
+"pt": "Em Ophain há centenas de canibais. Não entrem pelas ruas.",
+"en": "In Ophain there are hundreds of cannibals. Don't go through the streets."
+},
+{
+"id": "FER_4B_BRAINE",
+"pt": "Em Braine-l’Alleud há centenas de canibais. Não entrem pelas ruas.",
+"en": "In Braine-l'Alleud there are hundreds of cannibals. Don't go through the streets."
+},
+{
+"id": "FER_4B_MERBE",
+"pt": "Em Merbe-Braine há centenas de canibais. Não entrem pelas ruas.",
+"en": "In Merbe-Braine there are hundreds of cannibals. Don't go through the streets."
+},
+{
+"id": "FER_4B_HOUGOUMONT",
+"pt": "Em Hougoumont há centenas de canibais. Não entrem pelas ruas.",
+"en": "In Hougoumont there are hundreds of cannibals. Don't go through the streets."
+},
+{
+"id": "CAP_R_FERIDO",
+"pt": "Não fomos os únicos a fugir. Descanse, soldado.",
+"en": "We weren't the only ones who ran. Rest, soldier."
+},
+{
+"id": "SGT_GRITO",
+"pt": "À moi! Par ici, les Anglais! (Socorro! Aqui, ingleses!)",
+"en": "À moi! Par ici, les Anglais! (Help! Over here, English!)"
+},
+{
+"id": "SGT_1",
+"pt": "45º de Linha. O que sobrou dele.",
+"en": "45th of the Line. What's left of it."
+},
+{
+"id": "SGT_2",
+"pt": "Ontem éramos inimigos. Hoje só existem os vivos e eles.",
+"en": "Yesterday we were enemies. Today there are only the living, and them."
+},
+{
+"id": "SGT_3",
+"pt": "Temos pólvora e pernas. Levem-nos a Hougoumont.",
+"en": "We have powder and legs. Take us to Hougoumont."
+},
+{
+"id": "CAP_R_FRANCESES",
+"pt": "Ninguém aqui pergunta de que lado estava ontem. Para a coluna.",
+"en": "Nobody here asks what side you were on yesterday. Into the column."
+},
+{
+"id": "PRU_1",
+"pt": "Danke, Engländer. Mais uma hora e entravam pelo telhado.",
+"en": "Danke, Engländer. Another hour and they'd have come through the roof."
+},
+{
+"id": "PRU_2",
+"pt": "Somos do batalhão de Lützow. O resto ficou em Ligny, ou no que Ligny virou.",
+"en": "We are Lützow's battalion. The rest stayed at Ligny, or what Ligny became."
+},
+{
+"id": "PRU_3",
+"pt": "Se vão a Hougoumont, vamos junto. Sozinhos não chegamos.",
+"en": "If you're going to Hougoumont, we go with you. Alone, we won't make it."
+},
+{
+"id": "CAP_R_PRUS",
+"pt": "Entrem na coluna. Atirem quando eu mandar.",
+"en": "Fall into the column. Fire when I give the word."
+},
+{
+"id": "CIV_1",
+"pt": "Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.",
+"en": "God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell."
+},
+{
+"id": "CIV_2",
+"pt": "Leve isto. Para os seus homens.",
+"en": "Take this. For your men."
+},
+{
+"id": "CAP_R_CIVIS",
+"pt": "Fiquem atrás das carroças e não se afastem.",
+"en": "Stay behind the wagons and don't stray."
+},
+{
+"id": "SOB_1",
+"pt": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
+"en": "I spent two days in the attic. They scratched at the door all night, and by day they went away."
+},
+{
+"id": "CAP_R_SOB_1",
+"pt": "Fique atrás da coluna. Não pare.",
+"en": "Stay behind the column. Don't stop."
+},
+{
+"id": "SOB_2",
+"pt": "Os meus foram para a igreja quando o sino tocou. O sino parou primeiro.",
+"en": "My family went to the church when the bell rang. The bell stopped first."
+},
+{
+"id": "CAP_R_SOB_2",
+"pt": "Venha conosco. Ninguém fica aqui.",
+"en": "Come with us. No one stays here."
+},
+{
+"id": "SOB_3",
+"pt": "Vi soldados ingleses passarem a correr, sem armas. Achei que vocês também corriam.",
+"en": "I saw English soldiers run past, without their muskets. I thought you were running too."
+},
+{
+"id": "CAP_R_SOB_3",
+"pt": "Nós não. Para trás da coluna.",
+"en": "Not us. Get behind the column."
+},
+{
+"id": "SOB_4",
+"pt": "A adega tem pão e um pouco de vinho. Levem. Eu vou com vocês.",
+"en": "There's bread in the cellar and a little wine. Take it. I'm coming with you."
+},
+{
+"id": "CAP_R_SOB_4",
+"pt": "Rações para os homens. Fique perto das carroças.",
+"en": "Rations for the men. Stay close to the wagons."
+},
+{
+"id": "SOB_5",
+"pt": "Ouvi tiros para os lados de Hougoumont. Ainda há gente lá.",
+"en": "I heard shots over Hougoumont way. There are still people there."
+},
+{
+"id": "CAP_R_SOB_5",
+"pt": "É para lá que vamos.",
+"en": "That's where we're going."
+}
+]

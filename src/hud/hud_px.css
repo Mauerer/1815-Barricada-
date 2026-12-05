@@ -303,4 +303,30 @@ html #mn-main{align-items:stretch;width:max-content;max-width:100%}html .mn-col>
 @media (orientation:landscape){html #mn-main{display:grid;grid-template-columns:repeat(2,max-content);gap:calc(var(--px)*3) calc(var(--px)*5);width:auto}html #mn-main>button{text-align:left;min-width:calc(var(--px)*118)}}
 html #menu .mn-foot{font:400 calc(var(--ps)*10)/calc(var(--ps)*12) "Barricada Px",monospace;letter-spacing:0;color:#d9cdb0;text-shadow:var(--ps) var(--ps) 0 #000}
 html body #kdlg.pula #kd-name{padding-right:calc(var(--px)*46)}
+/* v69: o fim da marcha (vitória ou derrota): por cima do campo, com o que aconteceu e os botões */
+#kfim{position:absolute;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#0b0d0d99 0,#0b0d0dee 75%);color:#e8d9b8;text-align:center;opacity:0;transition:opacity 1.6s ease;-webkit-font-smoothing:none;-moz-osx-font-smoothing:grayscale;font-synthesis:none;text-rendering:optimizeSpeed;image-rendering:pixelated;touch-action:none}
+#kfim[hidden],body:not(.camp) #kfim{display:none!important}
+#kfim.on{opacity:1}
+body.kfimon #bar-campanha,body.kfimon #kcard,body.kfimon #kdlg{visibility:hidden}
+#kfim,#kfim *{font-family:"Barricada Px",monospace!important;font-weight:400!important;font-style:normal!important;letter-spacing:0!important}
+#kfim .kf-in{display:flex;flex-direction:column;align-items:center;gap:calc(var(--px)*4);padding:calc(var(--px)*8);max-width:calc(var(--px)*230);box-sizing:border-box}
+#kfim .kf-rei{display:block;width:calc(var(--px)*30);height:calc(var(--px)*33);background:var(--k-rei) 0 0/100% 100% no-repeat;filter:drop-shadow(calc(var(--px)*2) calc(var(--px)*2) 0 #0008)}
+#kfim.perdeu .kf-rei{filter:grayscale(1) brightness(.7) drop-shadow(calc(var(--px)*2) calc(var(--px)*2) 0 #0008)}
+#kfim small{font-size:calc(var(--px)*10);line-height:calc(var(--px)*12);color:#e3bd5e}
+#kfim.perdeu small{color:#c8402c}
+#kfim b{font-family:"Barricada Titulo",serif!important;font-size:calc(var(--ps)*22);line-height:calc(var(--ps)*24);color:#f2e4c3;letter-spacing:calc(var(--ps)*1)!important;text-shadow:calc(var(--ps)*2) calc(var(--ps)*2) 0 #000}
+#kfim span{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*13);color:#c9b991;max-width:calc(var(--px)*210)}
+#kfim dl{display:grid;grid-template-columns:auto auto;gap:calc(var(--ps)*3) calc(var(--ps)*14);margin:calc(var(--px)*3) 0 0;padding:calc(var(--px)*4) calc(var(--px)*6);font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*12);border-style:solid;border-width:calc(var(--px)*4);border-image:var(--k-eti) 4 fill/calc(var(--px)*4) round}
+#kfim dt{text-align:left;color:#b9a988}
+#kfim dd{margin:0;text-align:right;color:#f2e4c3}
+#kfim .kf-bt{display:flex;gap:calc(var(--px)*4);margin-top:calc(var(--px)*5)}
+#kfim button{min-width:calc(var(--px)*62);height:calc(var(--px)*20);border:0;border-style:solid;border-width:calc(var(--px)*4);border-image:var(--k-bt) 4 fill/calc(var(--px)*4) round;background:none;padding:0 calc(var(--px)*3);font-size:calc(var(--ps)*10)!important;line-height:calc(var(--ps)*10);color:#efe2c4;text-shadow:var(--ps) var(--ps) 0 #120b06;cursor:pointer}
+#kfim button:active{border-image-source:var(--k-bton);color:#2a1c10;text-shadow:none}
+@media (max-height:520px){#kfim .kf-in{gap:calc(var(--px)*2);padding:calc(var(--px)*3)}#kfim .kf-rei{display:none}#kfim dl{grid-template-columns:auto auto auto auto;margin-top:calc(var(--px)*1)}#kfim .kf-bt{margin-top:calc(var(--px)*2)}}
+/* v69: as configurações cabem em qualquer tela. Abertas, o subtítulo some (e, deitado, o título também); se ainda faltar
+   altura, a lista rola e o Voltar fica sempre à vista, embaixo */
+#menu.cfg .mn-sub,#menu.cfg .mn-rule{display:none}
+html #mn-cfg{max-height:calc(100vh - 180px);max-height:calc(100dvh - 180px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+html #mn-cfg>button[data-a="voltar"]{position:sticky;bottom:0;z-index:1}
+@media (max-height:560px){#menu.cfg>div:first-child{display:none}html #mn-cfg{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px)}}
 /* ===== fim v62 HUD ===== */

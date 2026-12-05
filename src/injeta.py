@@ -28,7 +28,7 @@ if SIM not in s:s=s.replace('// ================= ABA GAMEPLAY',sim+'\n// ======
 else:
     i=s.index(SIM);j=s.index(END,i)+len(END);s=s[:i]+sim.rstrip('\n')+s[j:]
 MN='// ================= MENU, CONFIGURAÇÕES E SOM';CP='// ================= ABA CAMPANHA (protótipo)';AB='// ================= abas, tamanho, controles'
-cp=open(os.path.join(D,'menu_page.js')).read()+open(os.path.join(D,'camp_page.js')).read()
+cp=''.join(open(os.path.join(D,f)).read() for f in ['menu_page.js','i18n_dados.js','i18n.js','camp_page.js'])
 if MN in s:
     i=s.index(MN);j=s.index(CP,i);s=s[:i]+s[j:]
 if CP not in s:s=s.replace(AB,cp+'\n'+AB,1)

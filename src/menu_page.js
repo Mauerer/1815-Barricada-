@@ -1,7 +1,8 @@
 // ================= MENU, CONFIGURAÇÕES E SOM =================
 // As configurações ficam guardadas no aparelho: volume da música e dos efeitos, resolução do desenho (altura em pontos; o
-// palco estica isso em pixel art) e tamanho das figuras da campanha (lado de cada figura na folha, em pontos).
-const MN_RES=360,CFG=(function(){const big=(navigator.deviceMemory||4)>=4,d={musica:.6,efeitos:.7,res:big?720:540,figs:big?80:64,pos:1,pix:1};try{const s=JSON.parse(localStorage.getItem('barricada-cfg2')||'{}');for(const k in d)if(typeof s[k]==='number'&&isFinite(s[k]))d[k]=s[k]}catch(e){}
+// palco estica isso em pixel art), tamanho das figuras da campanha (lado de cada figura na folha, em pontos) e, v69, o idioma
+// (0 português, 1 inglês; sem escolha guardada, o do aparelho).
+const MN_RES=360,CFG=(function(){const big=(navigator.deviceMemory||4)>=4,d={musica:.6,efeitos:.7,res:big?720:540,figs:big?80:64,pos:1,pix:1,lang:/^pt/i.test(navigator.language||'pt')?0:1};try{const s=JSON.parse(localStorage.getItem('barricada-cfg2')||'{}');for(const k in d)if(typeof s[k]==='number'&&isFinite(s[k]))d[k]=s[k]}catch(e){}
   d.figs=Math.min(96,d.figs);if(renderer.capabilities.maxTextureSize<4096)d.figs=64;return d})();
 function cfgSave(){try{localStorage.setItem('barricada-cfg2',JSON.stringify(CFG))}catch(e){}}
 // ---------- som. Os efeitos e os ambientes são gravações (BigSoundBank.com, de Joseph Sardin, em CC0), carregadas da pasta
@@ -53,7 +54,10 @@ const SND=(function(){let ac=null,mus=null,sfx=null,ambG=null,nbuf=null,on=false
     shot:function(pistol,dist){if(!ac||CFG.efeitos<=0||ac.state!=='running')return;const t=ac.currentTime,g=1/(1+(dist||0)/22);if(play(pistol?'pistola':'tiro'+(1+Math.floor(Math.random()*3)),g*(pistol?.7:.9)))return;noise(t,pistol?.16:.3,pistol?3200:2200,260,.6,g*(pistol?.5:.8),sfx,'lowpass');tone(t,.12,pistol?190:120,50,g*.5,sfx)},
     door:function(how){if(!ac||CFG.efeitos<=0||ac.state!=='running')return;const t=ac.currentTime;if(how===2&&BUF.madeira){play('madeira',1);play('porta',.6,.8);return}if(how===1&&play('porta',1))return;if(how===0&&play('ranger',.8))return;for(let q=0;q<(how===2?3:1);q++){tone(t+q*.22,.16,how===2?160:95,45,.7,sfx);noise(t+q*.22,.12,900,300,.8,.5,sfx,'lowpass')}},
     loot:function(){if(!ac||CFG.efeitos<=0||ac.state!=='running')return;const t=ac.currentTime;if(play('saque',.9,1))return;tone(t,.25,880,880,.18,sfx,'triangle');tone(t+.12,.35,1320,1320,.16,sfx,'triangle')},
-    ready:function(){return !!ac&&ac.state==='running'}}})();
+    ready:function(){return !!ac&&ac.state==='running'},
+    // v69: com o aplicativo em segundo plano, o som para (e volta quando ele volta)
+    fundo:function(h){if(!ac)return;try{if(h)ac.suspend();else if(unl)ac.resume()}catch(e){}}}})();
+document.addEventListener('visibilitychange',function(){SND.fundo(document.hidden)});
 // ---------- a cena do menu: o acampamento ao anoitecer, visto do chão. As tendas, a fogueira com o caldeirão, um pioneiro
 // sentado no banquinho a fumar cachimbo e um fuzileiro sentado no chão, sem a barretina. A cena fica parada; mexem-se o
 // fogo, as fagulhas, a fumaça (da fogueira, do caldeirão e do cachimbo) e as nuvens.
@@ -176,6 +180,9 @@ function stepMenu(dt){if(!mnReady)return;mnT+=dt;const t=mnT,fl=.75+.25*Math.sin
   window.menuMusic=function(){const want=tab==='menu'&&CFG.musica>0;SND.music(want);SND.amb(tab==='menu'?{amb_noite:.5,amb_fogo:.6,bandeira:.12,amb_assobio:.22}:tab==='campanha'?{amb_vendaval:.55,amb_assobio:.3,amb_dia:.1,amb_vento:.25}:{});foot.textContent=want&&!SND.ready()?'Toque na tela para ligar o som':'“Dumbarton’s Drums”, a marcha dos Royal Scots, em pífaro e tambor · sons gravados: BigSoundBank.com (CC0)'};
   document.addEventListener('pointerdown',function(){SND.unlock();setTimeout(window.menuMusic,60)},true);
   main.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='campanha'){location.hash='#campanha';setTimeout(function(){if(!document.body.classList.contains('kfull'))document.getElementById('k-full').click()},60)}
-    else if(a==='oficina')location.hash='#modelos';else if(a==='mapa')location.hash='#mapa';else if(a==='config'){main.hidden=true;cfg.hidden=false;sync()}});
-  cfg.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='voltar'){cfg.hidden=true;main.hidden=false;return}const k=b.closest('.grp').dataset.k,v=+b.dataset.v;CFG[k]=v;cfgSave();sync();SND.vol();
+    else if(a==='oficina')location.hash='#modelos';else if(a==='mapa')location.hash='#mapa';else if(a==='config'){main.hidden=true;cfg.hidden=false;el.classList.add('cfg');sync()}});
+  try{if(sessionStorage.getItem('barricada-cfg-aberta')){sessionStorage.removeItem('barricada-cfg-aberta');main.hidden=true;cfg.hidden=false;el.classList.add('cfg');sync()}}catch(e){}
+  cfg.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='voltar'){cfg.hidden=true;main.hidden=false;el.classList.remove('cfg');return}const k=b.closest('.grp').dataset.k,v=+b.dataset.v;if(k==='lang'&&v===CFG.lang)return;CFG[k]=v;cfgSave();sync();SND.vol();
+    // v69: o idioma vale para a página inteira: recarrega e volta às configurações
+    if(k==='lang'){try{sessionStorage.setItem('barricada-cfg-aberta','1')}catch(e2){}location.reload();return}
     if(k==='musica')window.menuMusic();else if(k==='efeitos')SND.loot();else if(k==='pos')resize();else if(k==='res'){kRes=v;resize()}else if(k==='figs'&&kRT){kBakeStart()}})})();

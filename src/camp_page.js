@@ -7,12 +7,16 @@ const kScene=new THREE.Scene();kScene.background=new THREE.Color(0x101415);kScen
 const kSun=lights(kScene,new THREE.Vector3(0,0,0),40);kSun.castShadow=false;
 const camK=new THREE.OrthographicCamera(-1,1,1,-1,1,1500),K_EL=.7,K_COLS=41,K_NSET=37,K_NPRE=17,K_HALF=1.3,K_CY=.8,K_ZT=[null,'frances','prussiano','lavrador','camponesa','dama','ferreiro'],K_ZD=[0,1,2,5,7,9,10],K_NSEC=8,
   K_KIND=[null,'capitao','sargento','pioneiro','tambor','cirurgiao','porta'],K_BIG=.65;let K_CW=CFG.figs;
-const K_VS='attribute vec3 aPos;attribute vec3 aCell;uniform vec3 uToCam;uniform float uCy;uniform float uBias;uniform float uCols;uniform vec2 uRes;uniform float uCell;varying vec2 vUv;varying float vTint;varying float vFog;varying float vRed;'+
+const K_VS='attribute vec3 aPos;attribute vec3 aCell;attribute vec4 aVar;varying vec4 vVar;uniform vec3 uToCam;uniform float uCy;uniform float uBias;uniform float uCols;uniform vec2 uRes;uniform float uCell;varying vec2 vUv;varying float vTint;varying float vFog;varying float vRed;'+
   'void main(){float bb=floor(aCell.z/100.0);float r1=aCell.z-100.0*bb;float ro=floor(r1/10.0);float r2=r1-10.0*ro;float rd=floor(r2/5.0);float bz=uBias+bb*0.9;vec4 mv=viewMatrix*vec4(aPos.x,uCy+aPos.y,aPos.z,1.0);vec4 c=projectionMatrix*mv;vec2 px=floor(c.xy/c.w*uRes*0.5+0.5)+vec2(0.0,floor(uCell+0.5)*ro);gl_Position=vec4((px+position.xy*uCell*0.5)/(uRes*0.5),0.0,1.0);'+
   'vec4 ac=projectionMatrix*(viewMatrix*vec4(aPos.x+uToCam.x*bz,aPos.y,aPos.z+uToCam.z*bz,1.0));gl_Position.z=ac.z/ac.w;'+
-  'vUv=(aCell.xy+uv)/uCols;vTint=r2-5.0*rd;vRed=rd;vFog=-mv.z;}';
-const K_FS='uniform sampler2D uMap;uniform vec3 uFogColor;uniform float uFogNear;uniform float uFogFar;varying vec2 vUv;varying float vTint;varying float vFog;varying float vRed;'+
-  'void main(){vec4 t=texture2D(uMap,vUv);if(t.a<0.4)discard;t.rgb/=t.a;vec3 c=t.rgb*vTint;float l=dot(c,vec3(.3,.59,.11));c=mix(c,vec3(l*1.32,l*.72,l*.66),vRed*.6);float f=clamp((vFog-uFogNear)/(uFogFar-uFogNear),0.0,1.0);gl_FragColor=vec4(mix(c,uFogColor,f),1.0);}';
+  'vUv=(aCell.xy+uv)/uCols;vTint=r2-5.0*rd;vRed=rd;vFog=-mv.z;vVar=aVar;}';
+const K_FS='uniform sampler2D uMap;uniform vec3 uSkin;varying vec4 vVar;uniform vec3 uFogColor;uniform float uFogNear;uniform float uFogFar;varying vec2 vUv;varying float vTint;varying float vFog;varying float vRed;'+
+  'void main(){vec4 t=texture2D(uMap,vUv);if(t.a<0.4)discard;t.rgb/=t.a;'+
+  // v69: o cabelo foi fotografado em duas cores-chave (verde: o cabelo curto, que todos têm; azul: o que só o cabelo comprido
+  // cobre); aqui ganha a cor de cada homem, e o azul vira pele em quem tem o cabelo curto
+  'if(vVar.a>0.5){if(t.g>0.02&&t.r+t.b<t.g*0.18)t.rgb=vVar.rgb*t.g;else if(t.b>0.02&&t.r+t.g<t.b*0.12)t.rgb=(vVar.a>1.5?vVar.rgb:uSkin)*t.b;}'+
+  'vec3 c=t.rgb*vTint;float l=dot(c,vec3(.3,.59,.11));c=mix(c,vec3(l*1.32,l*.72,l*.66),vRed*.6);float f=clamp((vFog-uFogNear)/(uFogFar-uFogNear),0.0,1.0);gl_FragColor=vec4(mix(c,uFogColor,f),1.0);}';
 let kWag=null,kS=null,kMap=null,kReady=false,kAz=0,kAzT=0,kHalf=15,kHalfT=15,kTx=0,kTz=0,kSlow=false,kPause=false,kRT=null,kLive=null,kDead=null,kSh=null,kRing=null,kHurt=null,kFx=null,kMark=null,kGoal=null,kDeadN=0,kDeadAz=99,kDrag=null,kBakeQ=null,kWorld=null,kWorks=null,kFps=0,kFpsT=0,kFpsN=0,kMarkT=9,kArm=null,kGroundU=null,kCrows=null,kCrowSh=null,kSmokeT=0,kBlood=null,kBloodN=0,kAim=null,kBad=[],kThT=40,kCrT=6,kFear=0,kPoseErr=[],kRes=CFG.res,kRoofs=[],kDoors=[],kToastT=0;
 const kBScene=new THREE.Scene(),kBCam=new THREE.OrthographicCamera(-K_HALF,K_HALF,K_HALF,-K_HALF,.1,40);
 (function(){const s=lights(kBScene,new THREE.Vector3(0,1,0),4);s.castShadow=false;kBCam.position.set(0,K_CY+12*Math.sin(K_EL),12*Math.cos(K_EL));kBCam.lookAt(0,K_CY,0)})();
@@ -164,7 +168,7 @@ function kPoses(set){const T2=2*Math.PI,T=kTabOf(set),FN=[],add=function(nm,fn,f
     if(set===1){add('aim',function(u,k){runOff(u,OF_PISTOL,.75+k*.27,0)},st);add('fire',function(u,k,n){runOff(u,OF_PISTOL,PIST_FIRE+k*.24/(n-1),0)},st);add('load',function(u,k,n){runOff(u,OF_PISTOL,2.3+(PIST_T-2.6)*(k+.5)/n,0)},st)}
     if(set===5){add('kn',function(u,k){runAct(u,SU_KNEEL,SU_KNEEL.T*(k+1)/6,0,{out:null})},st);add('heal',function(u,k){runAct(u,SU_CARE,SU_T*(k+.5)/12,0,{out:'joelho'})},st)}
     add('melee',function(u,k,n){kStrike(u,'golpe1',GP_H*(.25+k*.98/(n-1)))},st);add('guard',function(u){kStrike(u,'bloqueio',.5)},st);add('grab',function(u,k){kStrike(u,'agarrao1',.5+k*.35)},st);if(!ban){add('pin',function(u,k){kPinPose(u,k)},st);add('pinup',function(u,k){kPinUp(u,k)},st);mortes()}
-    return {mk:function(p){return unit(false,p,GH,cap?{kind:'capitao',officer:true}:ban?{kind:'porta',flag:set===14?'rei':'regimental'}:{kind:K})},fn:FN}}
+    return {mk:function(p){return unit(false,p,GH,cap?{kind:'capitao',officer:true,hair:'repartido',hairColor:'castanho'}:ban?{kind:'porta',flag:set===14?'rei':'regimental'}:{kind:K})},fn:FN}}
   const zi=set-7,kd=K_ZD[zi],k2=K_ZD[(zi+3)%7],KN={ry:.5,rz:0,tx:1.05,hx:-.55,hz:0,lsx:-1.3,lsz:0,lex:-.5,rsx:-1.3,rsz:0,rex:-.5,lhx:-.25,lkx:1.75,rhx:-.4,rkx:1.8,rrz:0},R=function(u){zArmReset(u)},
     EA=[{tx:1.05,hx:-.55,lex:-.5,rex:-.5},{tx:1.2,hx:-.3,lex:-.9,rex:-.2},{tx:1.05,hx:-.55,lex:-.5,rex:-.5},{tx:.95,hx:-.75,lex:-.2,rex:-.9}];
   ZDEATH.forEach(function(D,dk){add('d'+dk,function(u,k,n){R(u);kZDeath(u,dk,(D.T+1.2)*(k+1)/n)});add('zc'+dk,function(u){R(u);kZDeath(u,dk,D.T+1.5)})});
@@ -175,7 +179,19 @@ function kPoses(set){const T2=2*Math.PI,T=kTabOf(set),FN=[],add=function(nm,fn,f
 // ---- o atlas: kSlotOf[chave] = lugar (ou -1); chave = (tipo, quadro, lado)
 let kDefDead=null,kDeadRT=0,kDeadOn=null,kCols=51,kCap=0,kSlotOf=null,kKeyOf=null,kUse=null,kOk=null,kPin=null,kWantS=null,kWant=[],kWantP=[],kPend=[],kFrame=1,kClock=0,kMipT=0,kUnits=[],kDef=null,kDeadMiss=false,kBakeMs=2,kBakes=0;
 function kKey(set,fr,d){return (set*K_FMAX+fr)*K_ND+d}
-function kUnit(set,dead){if(set===15||set===16)set=set===15?6:14;const id=set*2+(dead?1:0);let U=kUnits[id];if(!U){const P=kPoses(set),piv=grp(kBScene);U=kUnits[id]={P:P,piv:piv,u:P.mk(piv)};{const u=U.u,V=[];if(u.items)for(const n in u.items)V.push([u.items[n],u.items[n].visible]);if(u.straps)V.push([u.straps,u.straps.visible]);u._v0=V}piv.visible=false}return U}
+function kUnit(set,dead){if(set===15||set===16)set=set===15?6:14;const id=set*2+(dead?1:0);let U=kUnits[id];if(!U){const P=kPoses(set),piv=grp(kBScene);U=kUnits[id]={P:P,piv:piv,u:P.mk(piv)};if(K_KEYED[set])kKeyHair(U.u);{const u=U.u,V=[];if(u.items)for(const n in u.items)V.push([u.items[n],u.items[n].visible]);if(u.straps)V.push([u.straps,u.straps.visible]);u._v0=V}piv.visible=false}return U}
+// v69: a aparência de cada homem. Os tipos de soldado (menos o capitão, que é sempre o mesmo) são fotografados com o cabelo
+// em cores-chave, e cada homem ganha a sua cor e o seu corte na hora de desenhar (sem gastar mais lugar no atlas)
+const K_KEYED=new Uint8Array(64);[0,2,3,4,5,6,14].forEach(function(k){K_KEYED[k]=1});
+const K_HK1=new THREE.MeshLambertMaterial({vertexColors:true,color:0x00ff00,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-6}),K_HK2=new THREE.MeshLambertMaterial({vertexColors:true,color:0x0000ff});
+function kKeyHair(u){if(!u.hair)return;u.hair.st='curto';u.hair.m.material=K_HK1;syncHair(u);const m2=new THREE.Mesh(geoHair('comprido',u.hair.hat),K_HK2);m2.frustumCulled=false;u.head.add(m2);u.hair2=m2}
+// cores de cabelo de uma companhia escocesa de 1815 (com o peso de cada uma) e o grisalho dos mais velhos
+const K_HAIRC=[[0x1f1a17,8],[0x3b2619,17],[0x5a3826,17],[0x7d5636,15],[0x763220,10],[0xb05a2c,12],[0x9a7746,12],[0xcfae72,9]],K_GREY=[0x6d6259,0x8f8a84,0xa9a49c];
+function kAppMake(seed,idade){let h=(seed*2654435761)>>>0;const rn=function(){h=(h^(h>>>15))>>>0;h=Math.imul(h,0x2c1b3c6d)>>>0;h=(h^(h>>>12))>>>0;h=Math.imul(h,0x297a2d39)>>>0;return ((h^(h>>>15))>>>0)/4294967296};
+  let tot=0;K_HAIRC.forEach(function(c){tot+=c[1]});let r=rn()*tot,col=K_HAIRC[0][0];for(const c of K_HAIRC){if(r<c[1]){col=c[0];break}r-=c[1]}
+  if(idade>=38&&rn()<(idade-34)/14)col=K_GREY[Math.floor(rn()*K_GREY.length)];const c=new THREE.Color(col);return new Float32Array([c.r,c.g,c.b,rn()<.45?2:1])}
+const K_PELE=[.886,.722,.588],kApps=[];function kAppOf(i){const S=kS;if(!kApps[i])kApps[i]=kAppMake(i*7919+(S.snm?S.snm[i]*131+S.ssn[i]*17:0)+1,S.sage?S.sage[i]:25);return kApps[i]}
+function kAppCorpo(c){const S=kS,src=S.csrc?S.csrc[c]:0;return src?kAppOf(src-1):kAppMake(c*104729+7,25)}
 function kNeed(key,pin){if(kWantS[key]===kFrame)return;kWantS[key]=kFrame;if(pin)kWantP.push(-key-1);else kWant.push(key)}
 // v67: na frente da fila, sem prender (o primeiro quadro de uma animação, que serve de reserva para os outros)
 function kNeedFirst(key){if(kWantS[key]===kFrame)return;kWantS[key]=kFrame;kWantP.push(key)}
@@ -204,7 +220,7 @@ function kFree(){for(let c=0;c<kCap;c++){kClock=(kClock+1)%kCap;const p=kClock;i
 function kBakeCell(key,sl,pin,semPose){if(sl<0)return;const d=key%K_ND,q=(key-d)/K_ND,fr=q%K_FMAX,set=(q-fr)/K_FMAX,T=kTabOf(set);let dead=false;for(const nm in K_DEATH){const a=T[nm];if(a&&fr>=a[0]&&fr<a[0]+a[1])dead=true}
   const U=kUnit(set,dead),u=U.u,F=U.P.fn[fr]||U.P.fn[(T.stand||T.idle)[0]],up=set===15||set===16?2*K_HALF:0;
   if(u._hid){for(const o of u._hid)o.visible=true;u._hid=null}if(u._v0)for(const q of u._v0)q[0].visible=q[1];if(u.musket&&!u.musket.visible&&!u.semArma)u.musket.visible=true;if(!semPose)try{F[0](u)}catch(e){if(kPoseErr.length<40)kPoseErr.push(set+'/'+fr+': '+e.message);try{(F[1]||function(){})(u)}catch(e2){}}
-  if(u.hair)syncHair(u);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);if(u.prop&&u.prop.fig.visible)u.prop.fig.position.copy(u.fig.position);U.piv.rotation.y=d*2*Math.PI/K_ND;
+  if(u.hair)syncHair(u);if(u.hair2)u.hair2.geometry=geoHair('comprido',u.hair.hat);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);if(u.prop&&u.prop.fig.visible)u.prop.fig.position.copy(u.fig.position);U.piv.rotation.y=d*2*Math.PI/K_ND;
   kBCam.left=-K_HALF;kBCam.right=K_HALF;kBCam.top=K_HALF+up;kBCam.bottom=-K_HALF+up;kBCam.updateProjectionMatrix();kBCam.position.set(0,K_CY+12*Math.sin(K_EL),12*Math.cos(K_EL));kBCam.lookAt(0,K_CY,0);
   const rt=kRT[0],x=(sl%kCols)*K_CW,y=Math.floor(sl/kCols)*K_CW;rt.viewport.set(x,y,K_CW,K_CW);rt.scissor.set(x,y,K_CW,K_CW);rt.scissorTest=true;U.piv.visible=true;renderer.setRenderTarget(rt);renderer.render(kBScene,kBCam);U.piv.visible=false;
   kKeyOf[sl]=key;kSlotOf[key]=sl;kOk[sl]=kPix1?1:0;kUse[sl]=kFrame;if(pin)kPin[sl]=1;kPend.push(sl);kBakes++}
@@ -243,20 +259,20 @@ function kBakeStep(){const q=kBakeQ;if(!q)return true;const set=q.i,T=kTabOf(set
   if(q.i>=K_NPRE){kMip();kBakeQ=null;busyEl.hidden=true;busyEl.textContent='Esculpindo os modelos…';return true}return false}
 // ---------- as malhas de figuras: um retângulo por unidade (aPos = lugar; aCell = coluna, linha e brilho)
 function kSprites(max,bias){const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,1,2,0,2,3]);
-  const P=new Float32Array(max*3),C=new Float32Array(max*3),aP=new THREE.InstancedBufferAttribute(P,3),aC=new THREE.InstancedBufferAttribute(C,3);aP.setUsage(THREE.DynamicDrawUsage);aC.setUsage(THREE.DynamicDrawUsage);g.setAttribute('aPos',aP);g.setAttribute('aCell',aC);g.instanceCount=0;
+  const P=new Float32Array(max*3),C=new Float32Array(max*3),V=new Float32Array(max*4),aP=new THREE.InstancedBufferAttribute(P,3),aC=new THREE.InstancedBufferAttribute(C,3),aV=new THREE.InstancedBufferAttribute(V,4);aP.setUsage(THREE.DynamicDrawUsage);aC.setUsage(THREE.DynamicDrawUsage);aV.setUsage(THREE.DynamicDrawUsage);g.setAttribute('aPos',aP);g.setAttribute('aCell',aC);g.setAttribute('aVar',aV);g.instanceCount=0;
   const U={uMap:{value:kRT[0].texture},uCols:{value:kCols},uToCam:{value:new THREE.Vector3(0,0,1)},uRes:{value:new THREE.Vector2(2,2)},uCell:{value:K_CW},uCy:{value:K_CY},uBias:{value:bias},
-    uFogColor:{value:new THREE.Color(0x9aa1a3)},uFogNear:{value:80},uFogFar:{value:240}},m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:U,vertexShader:K_VS,fragmentShader:K_FS}));m.frustumCulled=false;kScene.add(m);
-  return {m:m,g:g,P:P,C:C,aP:aP,aC:aC,U:U,n:0}}
+    uFogColor:{value:new THREE.Color(0x9aa1a3)},uFogNear:{value:80},uFogFar:{value:240},uSkin:{value:new THREE.Color(0xe2b896)}},m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:U,vertexShader:K_VS,fragmentShader:K_FS}));m.frustumCulled=false;kScene.add(m);
+  return {m:m,g:g,P:P,C:C,V:V,aP:aP,aC:aC,aV:aV,U:U,n:0}}
 function kFlat(geo,max,color,op){const A=new Float32Array(max*16),m=new THREE.InstancedMesh(geo,new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:op,depthWrite:false}),max);m.instanceMatrix=new THREE.InstancedBufferAttribute(A,16);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   for(let i=0;i<max;i++){A[i*16]=A[i*16+5]=A[i*16+10]=A[i*16+15]=1}m.count=0;m.frustumCulled=false;kScene.add(m);return {m:m,A:A}}
-function kCell(o,i,x,z,set,nm,k,face,tint,y,bb,red){y=y||0;if(set>=K_NPRE&&!kPrepd[set])kPrep(set);let big=kBan(set);if(big&&K_DEATH[nm]){set=0;big=false}const T=kTabOf(set);let q=T[nm];if(!q)q=T[K_ALT[nm]]||T.stand||T.idle;
+function kCell(o,i,x,z,set,nm,k,face,tint,y,bb,red,ap){y=y||0;if(set>=K_NPRE&&!kPrepd[set])kPrep(set);let big=kBan(set);if(big&&K_DEATH[nm]){set=0;big=false}const T=kTabOf(set);let q=T[nm];if(!q)q=T[K_ALT[nm]]||T.stand||T.idle;
   const kk=Math.min(q[1]-1,Math.max(0,k|0)),fr=q[0]+kk,cp=K_CP[nm]===1,nd=cp?8:big?8:set<7||set>=17?K_ND:K_ZND,stp=K_ND/nd,d=(((Math.round((face-kAz)/(2*Math.PI/nd))%nd)+nd)%nd)*stp,sl=kSlot(set,fr,d,q[0],cp?2:false,K_DZ[nm]===1,q[1],nm==='walk'||nm==='run');
   // encomenda já os dois quadros seguintes da mesma animação, para estarem prontos quando chegar a vez deles
   if(q[1]>1&&!cp&&!big){const k1=kKey(set,q[0]+(kk+1)%q[1],d);if(kSlotOf[k1]<0)kNeed(k1,false);const k2=kKey(set,q[0]+(kk+2)%q[1],d);if(kSlotOf[k2]<0)kNeed(k2,false)}
   if(K_MOV[nm]&&!big){const j=set*K_FMAX+fr;if(!kROk[j])kROffCalc(set,nm);const ox=kROff[j*2],oz=kROff[j*2+1],c=Math.cos(face),s=Math.sin(face);x+=ox*c+oz*s;z+=-ox*s+oz*c}
-  o.P[i*3]=x;o.P[i*3+1]=y;o.P[i*3+2]=z;o.C[i*3]=sl%kCols;o.C[i*3+1]=Math.floor(sl/kCols);o.C[i*3+2]=tint+(red?5:0)+(bb?100:0);if(!big)return 1;
+  o.P[i*3]=x;o.P[i*3+1]=y;o.P[i*3+2]=z;o.C[i*3]=sl%kCols;o.C[i*3+1]=Math.floor(sl/kCols);o.C[i*3+2]=tint+(red?5:0)+(bb?100:0);{const V=o.V,q=i*4;if(ap&&K_KEYED[set]){V[q]=ap[0];V[q+1]=ap[1];V[q+2]=ap[2];V[q+3]=ap[3]}else if(K_KEYED[set]){V[q]=.35;V[q+1]=.22;V[q+2]=.15;V[q+3]=1}else V[q+3]=0}if(!big)return 1;
   // a bandeira: a segunda célula, uma célula acima
-  const s2=kSlot(kTop(set),fr,d,q[0],false),j=i+1;o.P[j*3]=x;o.P[j*3+1]=y;o.P[j*3+2]=z;o.C[j*3]=s2%kCols;o.C[j*3+1]=Math.floor(s2/kCols);o.C[j*3+2]=tint+10;return 2}
+  const s2=kSlot(kTop(set),fr,d,q[0],false),j=i+1;o.P[j*3]=x;o.P[j*3+1]=y;o.P[j*3+2]=z;o.C[j*3]=s2%kCols;o.C[j*3+1]=Math.floor(s2/kCols);o.C[j*3+2]=tint+10;o.V[j*4+3]=0;return 2}
 // ---------- o chão: a textura pintada num quadrado, com um grão fino por cima (para não ficar borrado de perto), e um
 // plano liso em volta até a névoa
 function kGround(){const N=kMap.N||2048,E=kMap.text,D=kMap.D||kMap.pinta(N),tex=new THREE.DataTexture(D,N,N,THREE.RGBAFormat);tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;
@@ -272,8 +288,8 @@ function kGround(){const N=kMap.N||2048,E=kMap.text,D=kMap.D||kMap.pinta(N),tex=
   const det=new THREE.DataTexture(dd,dn,dn,THREE.RGBAFormat);det.wrapS=det.wrapT=THREE.RepeatWrapping;det.magFilter=THREE.LinearFilter;det.minFilter=THREE.LinearMipmapLinearFilter;det.generateMipmaps=true;det.anisotropy=tex.anisotropy;det.needsUpdate=true;
   // v68: o chão não conta mais os tons por conta própria (20 tons com pontilhado preso à tela): com a sombra das nuvens
   // andando por cima, a borda dela faiscava a cada quadro; a contagem de tons fica só no acabamento, presa ao chão
-  const mat=new THREE.MeshStandardMaterial({map:tex,roughness:.95,metalness:0});mat.onBeforeCompile=function(sh){kGroundU=sh.uniforms;sh.uniforms.uCl={value:new THREE.Vector2()};sh.uniforms.uDet={value:det};sh.uniforms.uDetRep={value:2*E/2.2};
-    sh.fragmentShader='uniform sampler2D uDet;uniform float uDetRep;uniform vec2 uCl;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n float cl=texture2D(uDet,vUv*0.55+uCl).b;diffuseColor.rgb*=mix(1.0,0.6,smoothstep(0.46,0.72,cl));vec4 dt=texture2D(uDet,vUv*uDetRep);float dl=texture2D(uDet,vUv*uDetRep*0.19).b;diffuseColor.rgb*=mix(0.66+0.68*dt.g,0.62+0.76*dt.r,texelColor.a)*(0.9+0.2*dl);diffuseColor.a=1.0;')};
+  const mat=new THREE.MeshStandardMaterial({map:tex,roughness:.95,metalness:0});mat.onBeforeCompile=function(sh){kGroundU=sh.uniforms;sh.uniforms.uCl={value:new THREE.Vector2()};sh.uniforms.uClS={value:K_LUZ.nuvem};sh.uniforms.uDet={value:det};sh.uniforms.uDetRep={value:2*E/2.2};
+    sh.fragmentShader='uniform sampler2D uDet;uniform float uDetRep;uniform vec2 uCl;uniform float uClS;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n float cl=texture2D(uDet,vUv*0.55+uCl).b;diffuseColor.rgb*=mix(1.0,1.0-uClS,smoothstep(0.46,0.72,cl));vec4 dt=texture2D(uDet,vUv*uDetRep);float dl=texture2D(uDet,vUv*uDetRep*0.19).b;diffuseColor.rgb*=mix(0.66+0.68*dt.g,0.62+0.76*dt.r,texelColor.a)*(0.9+0.2*dl);diffuseColor.a=1.0;')};
   const m=new THREE.Mesh(kGndGeo(E),mat);m.frustumCulled=false;m.scale.set(kHR?1:E,1,kHR?1:E);kGnd=m;kScene.add(m);
   if(kMap.roadX){const cn=128,cd=new Uint8Array(cn*cn*4),CB=[[125,122,114],[142,138,128],[109,106,99],[153,148,138]],hh=function(a,b){let h=(a*374761393+b*668265263)>>>0;h=((h^(h>>>13))*1274126177)>>>0;return ((h^(h>>>16))>>>0)/4294967296};
     for(let j=0;j<cn;j++)for(let i=0;i<cn;i++){const r=Math.floor(j/32),xo=(i+(r&1)*16)%cn,c=Math.floor(xo/32),fx=xo%32-16,fy=j%32-16,k=hh(c+3,r+7),col=CB[Math.floor(k*4)],e=Math.max(Math.abs(fx)-10+hh(c,r)*3,Math.abs(fy)-10+hh(r,c)*3),
@@ -310,9 +326,13 @@ function kNoiseTex(){const n=128,d=new Uint8Array(n*n*4),h=function(a,b,P){a=((a
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){let v=0,amp=.5,tot=0;for(const P of [4,8,16,32]){const L=n/P,a=i/L,b=j/L,i0=Math.floor(a),j0=Math.floor(b),fx=a-i0,fz=b-j0,u=fx*fx*(3-2*fx),w=fz*fz*(3-2*fz);
       v+=amp*(h(i0,j0,P)*(1-u)*(1-w)+h(i0+1,j0,P)*u*(1-w)+h(i0,j0+1,P)*(1-u)*w+h(i0+1,j0+1,P)*u*w);tot+=amp;amp*=.5}const o=(j*n+i)*4;d[o]=d[o+1]=d[o+2]=Math.round(v/tot*255);d[o+3]=255}
   const t=new THREE.DataTexture(d,n,n,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t}
-function kPostMat(){return new THREE.ShaderMaterial({uniforms:{tD:{value:null},tZ:{value:null},tF:{value:null},tN:{value:kNoiseTex()},uInv:{value:kPInv},uFR:{value:new THREE.Vector4()},uRes:{value:new THREE.Vector2(1,1)},uT:{value:0},uQ:{value:0},uFx:{value:1},uOff:{value:new THREE.Vector2()},uC:{value:new THREE.Vector4()},uC2:{value:new THREE.Vector2()}},depthTest:false,depthWrite:false,
+// v69: a luz do acabamento. A sombra das nuvens no chão saiu (parada, virava manchas escuras sem motivo, somadas às sombras
+// das árvores); a vinheta ficou mais leve (escurecia as bordas da tela, onde fica o HUD); o que ficou para trás na névoa
+// aparece um pouco mais (0,4 era quase preto)
+const K_LUZ={nuvem:0,vinheta:.3,memoria:.5};
+function kPostMat(){return new THREE.ShaderMaterial({uniforms:{tD:{value:null},tZ:{value:null},tF:{value:null},tN:{value:kNoiseTex()},uInv:{value:kPInv},uFR:{value:new THREE.Vector4()},uRes:{value:new THREE.Vector2(1,1)},uT:{value:0},uQ:{value:0},uFx:{value:1},uOff:{value:new THREE.Vector2()},uC:{value:new THREE.Vector4()},uC2:{value:new THREE.Vector2()},uVig:{value:K_LUZ.vinheta},uMem:{value:K_LUZ.memoria}},depthTest:false,depthWrite:false,
   vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',
-  fragmentShader:'uniform sampler2D tD;uniform sampler2D tZ;uniform sampler2D tF;uniform sampler2D tN;uniform mat4 uInv;uniform vec4 uFR;uniform vec2 uRes;uniform float uT;uniform float uQ;uniform float uFx;uniform vec2 uOff;uniform vec4 uC;uniform vec2 uC2;varying vec2 vUv;'+
+  fragmentShader:'uniform sampler2D tD;uniform sampler2D tZ;uniform sampler2D tF;uniform sampler2D tN;uniform mat4 uInv;uniform vec4 uFR;uniform vec2 uRes;uniform float uT;uniform float uQ;uniform float uFx;uniform vec2 uOff;uniform vec4 uC;uniform vec2 uC2;uniform float uVig;uniform float uMem;varying vec2 vUv;'+
     'float pB2(vec2 a){a=floor(a);return fract(a.x/2.0+a.y*a.y*0.75);}float pB4(vec2 a){return pB2(0.5*a)*0.25+pB2(a);}float hh(vec2 p){return fract(52.9829189*fract(dot(p,vec2(0.06711056,0.00583715))));}'+
     'void main(){vec2 ip=floor(vUv*uRes),uv=(ip+0.5)/uRes,px=1.0/uRes;vec3 c=texture2D(tD,uv).rgb;'+
     // brilho em volta do que é muito claro (fogo, clarões, janelas acesas)
@@ -320,7 +340,7 @@ function kPostMat(){return new THREE.ShaderMaterial({uniforms:{tD:{value:null},t
     // o lugar deste pixel no mundo e a névoa de guerra
     'float z=texture2D(tZ,uv).r;vec4 w=uInv*vec4(uv*2.0-1.0,z*2.0-1.0,1.0);w.xyz/=w.w;vec2 f=texture2D(tF,(w.xz-uFR.xy)*uFR.zw).rg;'+
     'float n=texture2D(tN,w.xz*0.012+uC.xy).r*0.6+texture2D(tN,w.xz*0.037+uC.zw).r*0.4,n2=texture2D(tN,w.xz*0.085+uC2).r;'+
-    'float lu=dot(c,vec3(0.299,0.587,0.114));vec3 mem=mix(vec3(lu),c,0.3)*0.4+vec3(0.014,0.02,0.026);'+
+    'float lu=dot(c,vec3(0.299,0.587,0.114));vec3 mem=mix(vec3(lu),c,0.3)*uMem+vec3(0.014,0.02,0.026);'+
     'vec3 mist=mix(vec3(0.066,0.078,0.083),vec3(0.2,0.218,0.222),smoothstep(0.3,0.86,n+(n2-0.5)*0.2));'+
     // a parede de bruma no limite da vista: mais clara e espessa
     'float ed=smoothstep(0.02,0.3,f.r)*(1.0-smoothstep(0.32,0.82,f.r));'+
@@ -328,7 +348,7 @@ function kPostMat(){return new THREE.ShaderMaterial({uniforms:{tD:{value:null},t
     // o acabamento sombrio
     'lu=dot(c,vec3(0.299,0.587,0.114));float red=clamp((c.r-max(c.g,c.b))*4.0,0.0,1.0);vec3 cg=mix(vec3(lu),c,mix(0.6,1.0,red*0.75))*0.86;'+
     'cg+=vec3(-0.018,-0.004,0.024)*(1.0-smoothstep(0.0,0.42,lu))+vec3(0.022,0.01,-0.016)*smoothstep(0.55,1.0,lu);cg=clamp((cg-0.022)*1.08,0.0,1.0);cg=mix(cg,cg*cg*(3.0-2.0*cg),0.22);'+
-    'vec2 q=vUv-0.5;cg*=1.0-0.58*smoothstep(0.16,0.9,dot(q,q)*2.0);cg+=(hh(ip+uOff)-0.5)*0.02;c=mix(c,cg,uFx);'+
+    'vec2 q=vUv-0.5;cg*=1.0-uVig*smoothstep(0.16,0.9,dot(q,q)*2.0);cg+=(hh(ip+uOff)-0.5)*0.02;c=mix(c,cg,uFx);'+
     'if(uQ>1.0)c=floor(c*uQ+pB4(ip+uOff))/uQ;gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);}'})}
 // a grade da névoa (células de 2 m sobre a janela): R = vê agora, G = já viu
 function kFogInit(){const FE=kMap.text,FC=2,N=Math.ceil(2*FE/FC);if(!kFog||kFog.N!==N){const D=new Uint8Array(N*N*4),tex=new THREE.DataTexture(D,N,N,THREE.RGBAFormat);tex.magFilter=tex.minFilter=THREE.LinearFilter;tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;
@@ -540,14 +560,14 @@ function kEvShift(S,dx,dz){kEvs.forEach(function(e){['x','mx','cx'].forEach(func
 // tiros, não contam: chegam sem parar e o acontecimento nunca acabaria)
 function kEvBando(S,e,r){const ST=CampSim.ST;let n=0;(e.Z||[]).forEach(function(zi){if(S.zs[zi]<ST.Z_DYING&&Math.hypot(S.zx[zi]-e.cx,S.zz[zi]-e.cz)<r)n++});return n}
 // quem é quem: o nome de um aliado (para a caixa de fala) e o do francês ferido
-function kNomeP(S,p,curto){const n=S.pnac[p]||1,r=S.prk[p],NM=n===2?CampSim.NOMES_PR:CampSim.NOMES_FR,SN=n===2?CampSim.SOBRENOMES_PR:CampSim.SOBRENOMES_FR,a=(p*7+S.pset[p]*13+(kEvG|0)*3)%NM.length,b=(p*11+S.pset[p]*5+(kEvG|0)*7+3)%SN.length,pt=n===2?(r?'Unteroffizier':'Mosqueteiro'):(r?'Sergent':'Fuzileiro');
-  return curto?pt+' '+SN[b]:pt+' '+NM[a]+' '+SN[b]+(n===2?', 25º de Infantaria':', 45º de Linha')}
+function kNomeP(S,p,curto){const n=S.pnac[p]||1,r=S.prk[p],NM=n===2?CampSim.NOMES_PR:CampSim.NOMES_FR,SN=n===2?CampSim.SOBRENOMES_PR:CampSim.SOBRENOMES_FR,a=(p*7+S.pset[p]*13+(kEvG|0)*3)%NM.length,b=(p*11+S.pset[p]*5+(kEvG|0)*7+3)%SN.length,pt=n===2?(r?'Unteroffizier':trL('Mosqueteiro','Musketeer')):(r?'Sergent':trL('Fuzileiro','Fusilier'));
+  return curto?pt+' '+SN[b]:pt+' '+NM[a]+' '+SN[b]+(n===2?trL(', 25º de Infantaria',', 25th Infantry'):trL(', 45º de Linha',', 45th of the Line'))}
 // os aliados vivos de um acontecimento entram na companhia; quem fala por eles é o graduado (ou o primeiro que sobrar)
 function kEvJunta(S,e){const ST=CampSim.ST,vivos=e.P.filter(function(p){return S.pk[p]===ST.P_ALI&&S.ps[p]<ST.P_DYING});if(!vivos.length)return 0;
   const fala=vivos.indexOf(e.uf)>=0?e.uf:vivos[0],who={n:kNomeP(S,fala,true),s:S.pset[fala]},nac=S.pnac[fala];let n=0;
-  vivos.forEach(function(p){if(S.recruitP(p)>=0)n++});e.fim=true;
+  vivos.forEach(function(p){if(S.recruitP(p)>=0)n++});e.fim=true;kRecrN+=n;
   kConversa(nac===2?[[who,'Danke, Engländer. Mais uma hora e entravam pelo telhado.'],[who,'Somos do batalhão de Lützow. O resto ficou em Ligny, ou no que Ligny virou.'],[who,'Se vão a Hougoumont, vamos junto. Sozinhos não chegamos.'],[null,'Entrem na coluna. Atirem quando eu mandar.']]
-    :[[who,kNomeP(S,fala,true)+', 45º de Linha. O que sobrou dele.'],[who,'Ontem éramos inimigos. Hoje só existem os vivos e eles.'],[who,'Temos pólvora e pernas. Levem-nos a Hougoumont.'],[null,'Ninguém aqui pergunta de que lado estava ontem. Para a coluna.']],true,function(){return [S.px[fala],S.pz[fala]]});
+    :[[who,'45º de Linha. O que sobrou dele.'],[who,'Ontem éramos inimigos. Hoje só existem os vivos e eles.'],[who,'Temos pólvora e pernas. Levem-nos a Hougoumont.'],[null,'Ninguém aqui pergunta de que lado estava ontem. Para a coluna.']],true,function(){return [S.px[fala],S.pz[fala]]});
   kToast((nac===2?'Prussianos':'Franceses')+' na companhia: +'+n);return n}
 // a tocaia: seis a nove homens atrás de uma sebe (ou muro, ou cerca) a 10-24 m do caminho, do lado de lá dela, de frente
 // para o caminho; sem sebe por perto, deitados no campo, em linha, a 12-18 m. v67: levantam-se juntos e dão a primeira salva;
@@ -591,9 +611,9 @@ function kEvEvents(S,e){const k=e[0],ST=CampSim.ST;
   else if(k===25){kEvInfo(S,e[3])}
   else if(k===26){kEvRodaOk(e[3])}
   else if(k===27){for(let q=0;q<2;q++)kSplat(e[1]+(Math.random()-.5)*1.2,e[2]+(Math.random()-.5)*1.2,.25+Math.random()*.4);if(e[4]===ST.P_CIV){SND.play('grito',kVol(e[1],e[2])*.8,1,4)}}
-  else if(k===28){if(!kEvSalvo&&!kSobP.has(e[3])){kEvSalvo=true;const p=e[3],V=CampSim.NOMES_FR,SN=CampSim.SOBRENOMES_FR,who={n:['Jan','Pieter','Joseph','Henri','Corneille'][p%5]+' '+['Peeters','Janssens','Maes','Jacobs','Mertens','Willems'][(p*3)%6]+', de '+(kNext||'Ophain'),s:S.pset[p]||17};
+  else if(k===28){if(!kEvSalvo&&!kSobP.has(e[3])){kEvSalvo=true;const p=e[3],V=CampSim.NOMES_FR,SN=CampSim.SOBRENOMES_FR,who={n:['Jan','Pieter','Joseph','Henri','Corneille'][p%5]+' '+['Peeters','Janssens','Maes','Jacobs','Mertens','Willems'][(p*3)%6]+trL(', de ',', of ')+(kNext||'Ophain'),s:S.pset[p]||17};
       kConversa([[who,'Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.'],[who,'Leve isto. Para os seus homens.'],[null,'Fiquem atrás das carroças e não se afastem.']],false,function(){return [S.px[p],S.pz[p]]})}
-    kToast('Civis na companhia: +2 rações')}
+    kCivN++;kToast('Civis na companhia: +2 rações')}
   else if(k===29){let sb=false,mx=e[1],mz=e[2];for(let q=0;q<kEvs.length;q++)if(kEvs[q].g===e[3]){kEvs[q].spoke=true;sb=!!kEvs[q].sebe;if(kEvs[q].mx!==undefined){mx=kEvs[q].mx;mz=kEvs[q].mz}}
     // v67: a companhia faz alto para responder ao fogo (o jogador manda marchar de novo quando quiser)
     {const o=S.sel;S.sel=-1;S.halt();S.sel=o}kDiz(sb?K_FALAS.milicia:K_FALAS.milicia2,false,null,[mx,mz],true)}}
@@ -620,7 +640,7 @@ const K_SOBREV=[
 function kSobrev(S,x,z){if(kAvOff||!kIntroDone||kSobN>=4||!kMap.real||Math.random()>.24)return;const hi=S.houseAt(x,z);if(hi<0)return;const h=S.H[hi],d=h.d.find(function(q){return q.open})||h.d[0];if(!d)return;
   const ST=CampSim.ST,set=K_CIVS[Math.floor(Math.random()*K_CIVS.length)],px=d.x+d.nx*1.3,pz=d.z+d.nz*1.3,p=S.addPerson(px,pz,Math.atan2(d.nx,d.nz),ST.P_CIV,set,{tx:S.ax,tz:S.az});if(p<0)return;kSobN++;kSobP.add(p);
   const L=K_SOBREV[(kSobN*3+Math.floor(Math.random()*5))%K_SOBREV.length],NM=['Marie','Anne','Catherine','Jean','Pierre','Joseph','Thérèse','Henri'],SN=['Peeters','Janssens','Maes','Jacobs','Mertens','Willems','Claes','Goossens'],
-    who={n:NM[(p+kSobN)%NM.length]+' '+SN[(p*3+kSobN)%SN.length]+', de '+(kNext||'Braine-l’Alleud'),s:set};kConversa([[who,L[0][0]],[null,L[1][0]]],false,function(){return [S.px[p],S.pz[p]]})}
+    who={n:NM[(p+kSobN)%NM.length]+' '+SN[(p*3+kSobN)%SN.length]+trL(', de ',', of ')+(kNext||'Braine-l’Alleud'),s:set};kConversa([[who,L[0][0]],[null,L[1][0]]],false,function(){return [S.px[p],S.pz[p]]})}
 // a tocaia acabou (mortos ou fugidos) e o francês à vista: falas do capitão
 function kEvVer(S){const ST=CampSim.ST;for(let k=0;k<kEvs.length;k++){const e=kEvs[k];if(!e.on||e.fim)continue;
     if(e.t==='milicia'&&e.g){let vivos=0,vistos=0;for(let p=0;p<S.nP;p++)if(S.pk[p]===ST.P_MIL&&S.pgrp[p]===e.g&&S.ps[p]<ST.P_DYING){vivos++;if(S.ps[p]!==ST.P_HIDE)vistos++}if(!vivos){e.fim=true;if(e.spoke)kDiz(K_FALAS.milfim)}}
@@ -649,7 +669,7 @@ function kGuide(dt,S){kDirT-=dt;if(!kDirEl){kDirEl=document.createElement('div')
     kDirEl.style.cssText='position:absolute;left:0;top:0;z-index:3;pointer-events:none;display:flex;align-items:center;gap:4px;white-space:nowrap;will-change:transform';stage.appendChild(kDirEl)}
   if(!kMap.real||S.over){kDirEl.hidden=true;return}
   if(kDirT<=0){kDirT=.3;const p=kWP.rotaPerto(S.ax+kOx,S.az+kOz);kProg=p[0];let k=1;while(k<kPtS.length-1&&kPtS[k]<kProg+25)k++;kNext=kWP.PT[k].n;kObjSet(k);const falta=kPtS[k]-kProg,T=kWP.rotaEm(Math.min(kWP.total,kProg+55)),fim=kWP.total-kProg<60;
-    {const gx=fim?S.goal[0]:T[0]-kOx,gz=fim?S.goal[1]:T[1]-kOz;kGoalG.position.set(gx,kHgt(gx,gz),gz)}kGoalG.visible=fim;kEvStep(S);kEvVer(S);kEvRepVer(S);kDirEl.lastChild.textContent=kNext+' · '+(falta>=1000?(falta/1000).toFixed(1).replace('.',',')+' km':Math.max(0,Math.round(falta/10)*10)+' m')}
+    {const gx=fim?S.goal[0]:T[0]-kOx,gz=fim?S.goal[1]:T[1]-kOz;kGoalG.position.set(gx,kHgt(gx,gz),gz)}kGoalG.visible=fim;kEvStep(S);kEvVer(S);kEvRepVer(S);kDirEl.lastChild.textContent=kNext+' · '+(falta>=1000?(falta/1000).toFixed(1).replace('.',trL(',','.'))+' km':Math.max(0,Math.round(falta/10)*10)+' m')}
   kBV.set(kGoalG.position.x,kGoalG.position.y+1.5,kGoalG.position.z).project(camK);const nx=kBV.x,ny=kBV.y,r=stage.getBoundingClientRect();if(Math.abs(nx)<.84&&ny<.56&&ny>-.5){kDirEl.hidden=true;return}
   const k=Math.min(.84/Math.max(1e-6,Math.abs(nx)),(ny>0?.56:.5)/Math.max(1e-6,Math.abs(ny))),ex=nx*k,ey=ny*k,ang=Math.atan2(-ny,nx),px=(ex*.5+.5)*r.width,py=(1-(ey*.5+.5))*r.height,esq=nx<-.2;
   kDirEl.hidden=false;kDirEl.lastChild.hidden=r.height<330;kDirEl.style.flexDirection=esq?'row':'row-reverse';kDirEl.style.transform='translate('+Math.round(px)+'px,'+Math.round(py)+'px) translate('+(esq?'-15px':'calc(-100% + 15px)')+',-50%)';kDirEl.firstChild.style.setProperty('--d',((Math.round(ang/(Math.PI/4))%8)+8)%8)}
@@ -684,7 +704,7 @@ function kBegin(q){if(!kCrows){
   CampSim.ZDT=ZDEATH.map(function(d){return d.T+1.2});if(!CampSim.FIN){try{CampSim.FIN=kFinTable()}catch(e){CampSim.FIN={};kPoseErr.push('fin: '+e.message)}}
   kS=CampSim({half:kMap.half,seed:1+Math.floor(Math.random()*9999),goal:kMap.goal.slice(),obst:kMap.obst.map(function(b){return Object.assign({},b)}),casas:kMap.casas});CampSim.indoors(kS,kMap.casas,K_ZT.length);kDoors.forEach(function(q){q.a=q.at=q.a0;q.m.rotation.y=q.a0;q.m.visible=true});CampSim.company(kS,st[0],st[1],Math.atan2(st[2],st[3]),K_NSEC);kS.setDiv(kDiv);kWagSel=false;kWagHold=null;if(kMap.real)kS.setForm('coluna');kWagInit();if(kWag)kWag.forEach(function(w){const j=kS.addSoldier(w.sx,w.sz,-1,0);kS.sdrv[j]=w.i+1;w.drv=j});kEvPlan();kEvSalvo=false;kEvFranOn=false;
   kBloodN=0;kBlood.m.count=0;kSeen=new Set();kRung=new Set();kProg=kS0;kDirT=0;kWins=0;if(!kMap.real){kCrows.x=kMap.roadX(30)+6;kCrows.z=30}else{kCrows.x=1e5;kCrows.z=1e5}if(kMap.real)kMap.hordes.forEach(function(h){if(Math.hypot(h[0]-st[0],h[1]-st[1])<75)kSeen.add('h'+h[5])});kSpawn();kGoalG.position.set(kMap.goal[0],kHgt(kMap.goal[0],kMap.goal[1]),kMap.goal[1]);kGoalG.visible=!kMap.real;
-  kBell=false;kDeadN=0;kDead.n=0;kDead.g.instanceCount=0;kDeadOn.fill(0);kDeadAz=99;kTx=st[0]+st[2]*6;kTz=st[1]+st[3]*6;kAz=kAzT=0;kHalf=kHalfT=15;kSlow=false;kPause=false;kArm=null;kAvReset();kReady=true;kUi()}
+  kBell=false;kDeadN=0;kDead.n=0;kDead.g.instanceCount=0;kDeadOn.fill(0);kApps.length=0;kDeadAz=99;kTx=st[0]+st[2]*6;kTz=st[1]+st[3]*6;kAz=kAzT=0;kHalf=kHalfT=15;kSlow=false;kPause=false;kArm=null;kAvReset();kReady=true;kUi()}
 function kKsel(S){const g=document.getElementById('ksel'),key=S.nSec+'/'+(kWag?1:0);if(g.dataset.k===key)return;g.dataset.k=key;g.querySelectorAll('button:not([data-s="-1"])').forEach(function(b){b.remove()});
   for(let k=0;k<S.nSec;k++){const b=document.createElement('button');b.dataset.s=k;b.textContent=K_ROM[k];b.setAttribute('aria-label',kPelNome(k));g.appendChild(b)}
   if(kWag){const b=document.createElement('button');b.dataset.s=-9;b.dataset.w=1;b.innerHTML='<span class="pc" style="--i:'+K_PC.wagon+'"></span><span class="lb">Comboio</span>';b.setAttribute('aria-label','Comboio');g.appendChild(b)}}
@@ -702,7 +722,7 @@ const K_FUNC=['Fuzileiro de linha: atira em fileira e defende-se à baioneta','C
 // v66: o nome na língua da terra de cada um (os franceses e os prussianos que se juntaram à companhia)
 function kNome(i){const n=kS.snac[i];return n===1?CampSim.NOMES_FR[kS.snm[i]]+' '+CampSim.SOBRENOMES_FR[kS.ssn[i]]:n===2?CampSim.NOMES_PR[kS.snm[i]]+' '+CampSim.SOBRENOMES_PR[kS.ssn[i]]:CampSim.NOMES[kS.snm[i]]+' '+CampSim.SOBRENOMES[kS.ssn[i]]}
 // a patente, a terra e o regimento de cada um
-function kPat(i){const n=kS.snac[i],r=kS.srk[i];return n===1?(r===2?'Sergent':r===1?'Caporal':'Fuzileiro'):n===2?(r===2?'Unteroffizier':'Mosqueteiro'):CampSim.PATENTES[r]}
+function kPat(i){const n=kS.snac[i],r=kS.srk[i];return n===1?(r===2?'Sergent':r===1?'Caporal':trL('Fuzileiro','Fusilier')):n===2?(r===2?'Unteroffizier':trL('Mosqueteiro','Musketeer')):CampSim.PATENTES[r]}
 function kTerra(i){const n=kS.snac[i];return n===1?(CampSim.TERRAS_FR[kS.sor[i]]||'França')+' · 45º de Linha':n===2?(CampSim.TERRAS_PR[kS.sor[i]]||'Prússia')+' · 25º de Infantaria (Lützow)':CampSim.TERRAS[kS.sor[i]]||'não consta'}
 let kPull={},kFaceRT=null,kRos=[],kRosN=-1,kRosW=-1,kWagSel=false,kWagHold=null,kDiv=2;
 try{const v=+localStorage.getItem('barricada-div');if(v>=1&&v<=3)kDiv=v}catch(e){}
@@ -712,13 +732,15 @@ function kSelCia(){if(!kS||kS.over)return;kS.sel=-1;kS.man=-1;kWagSel=false;kArm
 function kSelPel(k){if(!kS||kS.over)return;kS.sel=(kS.sel===k&&kS.man<0&&!kWagSel)?-1:k;kS.man=-1;kWagSel=false;kArm=null;kUi()}
 function kSelWag(){if(!kS||kS.over||!kWag)return;kWagSel=!kWagSel;if(kWagSel){kS.sel=-1;kS.man=-1;kArm=null;kToast('Comboio: toque na estrada para mandar as carroças até lá; Reunir faz voltarem a seguir')}kUi()}
 function kPelNome(k){return (kS&&kS.nSec<=3?['1º','2º','3º'][k]+' pelotão':K_ROM[k]+' seção')}
-function kFace(set){kFaceTo(set,document.getElementById('kc-face'),112)}
+function kFace(set,ap){kFaceTo(set,document.getElementById('kc-face'),112,undefined,undefined,undefined,undefined,ap)}
 // v63: o rosto de um tipo de homem, num canvas qualquer, em N x N pixels; hh = meia altura do quadro (m), cy = altura do centro
-function kFaceTo(set,cvs,N,hh,cy0,rot,el){if(kFaceRT&&kFaceRT.width!==N){kFaceRT.dispose();kFaceRT=null}if(!kFaceRT)kFaceRT=new THREE.WebGLRenderTarget(N,N,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});
+function kFaceTo(set,cvs,N,hh,cy0,rot,el,ap){if(K_KEYED[set]&&!ap)ap=[.35,.22,.15,1];if(!K_KEYED[set])ap=null;if(kFaceRT&&kFaceRT.width!==N){kFaceRT.dispose();kFaceRT=null}if(!kFaceRT)kFaceRT=new THREE.WebGLRenderTarget(N,N,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});
   const U=kUnit(set,false),u=U.u,T=kTabOf(set),F=U.P.fn[T.stand[0]],oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha(),h=hh||(kBan(set)?.4:.33),cy=cy0||1.73;try{F[0](u)}catch(e){}if(u.hair)syncHair(u);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);U.piv.rotation.y=rot===undefined?.42:rot;
   kBCam.left=-h;kBCam.right=h;kBCam.top=h;kBCam.bottom=-h;kBCam.updateProjectionMatrix();{const e=el===undefined?.1:el;kBCam.position.set(0,cy+12*Math.sin(e),12*Math.cos(e))}kBCam.lookAt(0,cy,0);renderer.setClearColor(0x000000,0);U.piv.visible=true;renderer.setRenderTarget(kFaceRT);renderer.render(kBScene,kBCam);U.piv.visible=false;
   const b=new Uint8Array(N*N*4);try{renderer.readRenderTargetPixels(kFaceRT,0,0,N,N,b)}catch(e){}renderer.setRenderTarget(null);renderer.setClearColor(oc,oa);cvs.width=N;cvs.height=N;const cx=cvs.getContext('2d'),im=cx.createImageData(N,N);
-  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const sI=((N-1-y)*N+x)*4,d=(y*N+x)*4,a=b[sI+3];if(a<100){im.data[d+3]=0;continue}im.data[d]=Math.min(255,b[sI]*255/a);im.data[d+1]=Math.min(255,b[sI+1]*255/a);im.data[d+2]=Math.min(255,b[sI+2]*255/a);im.data[d+3]=255}cx.putImageData(im,0,0)}
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const sI=((N-1-y)*N+x)*4,d=(y*N+x)*4,a=b[sI+3];if(a<100){im.data[d+3]=0;continue}let r=b[sI]*255/a,g=b[sI+1]*255/a,bl=b[sI+2]*255/a;
+    if(ap){if(g>5&&r+bl<g*.18){r=ap[0]*g;bl=ap[2]*g;g=ap[1]*g}else if(bl>5&&r+g<bl*.12){const c=ap[3]>1.5?ap:K_PELE;r=c[0]*bl;g=c[1]*bl;bl=c[2]*bl}}
+    im.data[d]=Math.min(255,r);im.data[d+1]=Math.min(255,g);im.data[d+2]=Math.min(255,bl);im.data[d+3]=255}cx.putImageData(im,0,0)}
 // a ordem de batalha no alto da tela (v64): a bandeira do Rei (a companhia inteira, com o comboio), uma flâmula por pelotão,
 // com a força que lhe resta (amarelo), feridos (vermelho) e se está em combate (a flâmula escurece), e a do comboio
 function kRosBuild(S){const box=document.getElementById('kros');box.textContent='';kRos=[];kRosN=S.nSec;kRosW=kWag?1:0;
@@ -730,7 +752,7 @@ function kRosBuild(S){const box=document.getElementById('kros');box.textContent=
 function kRoster(S){const ST=CampSim.ST,n=S.nSec;if(kRosN!==n||kRosW!==(kWag?1:0)){kRosBuild(S);kUi()}
   const N=new Int16Array(n),Fg=new Int16Array(n),D=new Int16Array(n),T=new Int16Array(n);for(let i=0;i<S.nS;i++){const k=S.sec[i],st=S.ss[i];if(k<0||k>=n)continue;T[k]++;if(st>=ST.S_DYING)continue;if(st===ST.S_DOWN||st===ST.S_PIN){D[k]++;continue}N[k]++;if(st===ST.S_MELEE||st===ST.S_GRAB||st===ST.S_GUARD||st===ST.S_AIM||st===ST.S_FIRE)Fg[k]++}
   for(let k=0;k<n;k++){const q=kRos[k],c='pel '+(N[k]===0?'fora':(Fg[k]>N[k]*.3?'luta':'')+(D[k]?' baixa':''));if(q.n!==N[k]){q.n=N[k];q.bar.style.width=Math.round(N[k]*100/Math.max(1,T[k]))+'%'}if(q.c!==c){q.c=c;q.b.className=c}}}
-function kCard(){const S=kS,i=S?S.man:-1,el=document.getElementById('kcard');if(S)kRoster(S);if(i<0||!S){if(!el.hidden)el.hidden=true;return}el.hidden=false;const K=S.kind[i],sec=S.sec[i],st=S.ss[i],fs=S.sset[i]||(K===7?14:K);if(kFaceOf!==fs){kFaceOf=fs;kFace(fs)}
+function kCard(){const S=kS,i=S?S.man:-1,el=document.getElementById('kcard');if(S)kRoster(S);if(i<0||!S){if(!el.hidden)el.hidden=true;return}el.hidden=false;const K=S.kind[i],sec=S.sec[i],st=S.ss[i],fs=S.sset[i]||(K===7?14:K);if(kFaceOf!==fs+':'+i){kFaceOf=fs+':'+i;kFace(fs,kAppOf(i))}
   kHudSet('kc-rank',kPat(i));kHudSet('kc-name',kNome(i));kHudSet('kc-role',(S.snac[i]===1?'Francês':S.snac[i]===2?'Prussiano':CampSim.NAMES[K])+(S.sdrv[i]?' · condutor':sec>=0?' · '+kPelNome(sec):' · estado-maior'));
   const hp=Math.max(0,S.shp[i]),mx=CampSim.CLS[K].hp;let pips='';for(let q=0;q<mx;q++)pips+=q<hp?'◆':'◇';kHudSet('kc-hp',pips);kHudSet('kc-kills',S.skl[i]===1?'1 abate':S.skl[i]+' abates');kHudSet('kc-state',S.sgar[i]&&S.shs[i]>=0&&st<CampSim.ST.S_PIN&&(st===0||st===6)?(S.sst[i]===2?(S.sup[i]>=1?'janela de cima':'na janela'):S.sst[i]===3?'saindo da casa':'indo para a casa'):st===0&&S.smv[i]?'marchando':st===4&&K===3?'a machado':K_EST[st]||'');
   document.getElementById('kc-det').hidden=!kMore;kLabel(document.getElementById('kc-more'),kMore?'Ver menos':'Ver mais');
@@ -898,6 +920,12 @@ const K_CAPIT=[['I','A Manhã Seguinte'],['II','A Aldeia Silenciosa'],['III','Ni
     'Roda quebrada: o pioneiro conserta. Proteja a carroça até ele terminar.'];
 // v66: quem fala (nome e tipo de figura, para o rosto); o capitão é o de sempre
 const K_CAPW={n:'Capitão William Buckley',s:1};
+// v69: vozes gravadas. Cada fala tem um nome de arquivo (a coluna "Arquivo" da planilha de vozes, K_VOZ_ID); quando o áudio
+// dela existir, o nome entra em K_VOZES e ela toca de sons/vozes/pt/ ou sons/vozes/en/ junto com a caixa de fala (a caixa
+// espera o fim da voz para passar sozinha à próxima). Ainda não há nenhuma gravada
+const K_VOZES=new Set([]);let kVozA=null;
+function kVozPara(){if(kVozA){try{kVozA.pause()}catch(e){}kVozA=null}}
+function kVoz(pt){kVozPara();const id=K_VOZ_ID[pt];if(!id||!K_VOZES.has(id)||CFG.efeitos<=0)return;try{const a=new Audio('sons/vozes/'+(I18N_ON?'en':'pt')+'/'+id+'.mp3');a.volume=Math.min(1,CFG.efeitos);const q=a.play();if(q&&q.catch)q.catch(function(){});kVozA=a}catch(e){kVozA=null}}
 let kAvQ=[],kAvT=0,kObjQ=[],kObjT=0,kDlgQ=[],kDlgC=null,kDlgN=0,kDlgT=0,kDlgW=0,kDlgPause=false,kSaid={},kLugL=null,kLugSeen=null,kAvChk=0,kObjK=-1,kFaceCap=-1,
   kIntroDone=true,kIntroAbre=false,kAvOff=false,kAvUi=false,kAmmo0=0,kLoadOn=false,kLoadP=0,kLoadHold=0,kLoadEnd=0,kLoadTipT=0,kLoadTipI=0;
 let kRdt=0,kUiLast=0;function kRealDt(){const n=performance.now(),d=kUiLast&&!window.kAvHold?Math.min(.5,(n-kUiLast)/1000):0;kUiLast=n;return d}
@@ -908,7 +936,8 @@ function kFala(k,p,at,foco){if(kAvOff||kSaid[k])return;kSaid[k]=1;(K_FALAS[k]||[
 const kEl=function(id){return document.getElementById(id)};
 // toque na caixa: completa a fala, ou passa à próxima; "Pular" salta o resto da abertura. Nada disso chega ao chão como ordem
 function kAvUiInit(){if(kAvUi)return;kAvUi=true;const stop=function(ev){ev.stopPropagation()};
-  ['kdlg','kload'].forEach(function(id){const e=kEl(id);if(!e)return;['pointerdown','pointerup','pointermove'].forEach(function(n){e.addEventListener(n,stop)})});
+  ['kdlg','kload','kfim'].forEach(function(id){const e=kEl(id);if(!e)return;['pointerdown','pointerup','pointermove'].forEach(function(n){e.addEventListener(n,stop)})});
+  kEl('kfim').addEventListener('click',function(ev){const b=ev.target.closest('button');if(!b)return;ev.stopPropagation();if(b.dataset.o==='novo'){kFimReset();kStart()}else if(b.dataset.o==='menu')location.hash='#menu'});
   kEl('kdlg').addEventListener('click',function(){kDlgNext(false)});kEl('kd-pula').addEventListener('click',function(ev){ev.stopPropagation();kDlgNext(true)})}
 // os lugares que se anunciam: os cinco da rota (capítulos), as igrejas e capelas junto do caminho e os lugares com nome a
 // menos de 450 m dele. Cada um, uma vez, quando o capitão (ou o meio da companhia) chega perto
@@ -927,7 +956,7 @@ function kLugShow(L){if(L.cap!==undefined){const C=K_CAPIT[L.cap]||['',''];kAvis
 // o objetivo da marcha muda quando a companhia passa um dos pontos da rota (é o mesmo próximo lugar da seta)
 function kObjSet(k){if(k===kObjK||!kWP)return;kObjK=k;kObjetivo(k>=kWP.PT.length-1?'Chegar a Hougoumont com as carroças':'Marchar até '+kWP.PT[k].n)}
 // começo de cada jogo: limpa os avisos; com a abertura, o jogo já começa parado (a fala do capitão solta)
-function kAvReset(){kAvUiInit();kAvQ.length=0;kObjQ.length=0;kDlgQ.length=0;kDlgC=null;kSaid={};kObjK=-1;kAvChk=0;kAvT=0;kObjT=0;kDlgW=0;kDlgPause=false;
+function kAvReset(){kAvUiInit();kFimReset();kAvQ.length=0;kObjQ.length=0;kDlgQ.length=0;kDlgC=null;kSaid={};kObjK=-1;kAvChk=0;kAvT=0;kObjT=0;kDlgW=0;kDlgPause=false;
   ['kav','kobj','kdlg'].forEach(function(id){const e=kEl(id);if(e){e.hidden=true;e.classList.remove('on','fim')}});document.body.classList.remove('kfala','kavon','kobjon');
   kAvOff=!!(window.K_TESTE&&!/intro/.test(location.search));kLugInit();kAmmo0=kS.ammo;kIntroDone=false;
   kIntroAbre=!kAvOff&&(!kMap.real||!kWP||kS0<=kWP.camp.s+60);if(kIntroAbre){kS.step(1/60);kPause=true;kDlgPause=true}}
@@ -944,6 +973,24 @@ function kAvVer(S){if(S.won){kFala('fim');return}if(S.over)return;
   if(!kSaid.mun&&kAmmo0>=200&&S.ammo<kAmmo0*.25){kFala('mun');kObjetivo('Revistar as casas: cartuchos e rações')}}
 // e o que acontece na hora: um homem derrubado por um viral, o primeiro ferido, o primeiro morto, o primeiro cavalo
 function kAvEv(S){if(kAvOff||!kIntroDone)return;for(let q=0;q<S.events.length;q++){const e=S.events[q],k=e[0],at=[e[1],e[2]];if(k===19)kFala('pin',false,at);else if(k===10)kFala('fer',false,at);else if(k===3||k===21)kFala('mor',false,at);else if(k===17)kFala('cav',false,at);else if(k===16)kFala('carro',false,at)}}
+// v69: o fim da marcha. Quando a companhia chega a Hougoumont (depois da fala do capitão) ou cai, um quadro com o que
+// aconteceu: os homens de pé, os mortos, os infectados abatidos, quem se juntou à companhia, as carroças e o tempo de
+// marcha (ou quanto faltava); e os botões para recomeçar ou voltar ao menu. Os textos já saem no idioma escolhido
+let kFimT=-1,kFimOn=false,kRecrN=0,kCivN=0,kNovoT=0;   // kNovoT: Recomeçar no meio da marcha pede um segundo toque (não há como salvar)
+// v69: o aplicativo foi para segundo plano (outra tela, telefone tocando) com a marcha correndo: o jogo fica em pausa
+document.addEventListener('visibilitychange',function(){if(document.hidden&&tab==='campanha'&&kS&&!kS.over&&!kPause){kPause=true;kUi()}});
+function kFimReset(){kFimT=-1;kFimOn=false;kRecrN=0;kCivN=0;document.body.classList.remove('kfimon');const e=kEl('kfim');if(e){e.hidden=true;e.classList.remove('on','perdeu')}}
+function kFimStep(dt,S){if(kFimOn||!S||!S.over||kAvOff)return;if(kFimT<0)kFimT=S.won?2.2:3.2;if(kDlgC||kDlgQ.length)return;kFimT-=dt;if(kFimT<=0){kFimOn=true;kFimShow(S)}}
+function kFimShow(S){const e=kEl('kfim');if(!e)return;const L=trL,nw=kWag?kWag.filter(function(w){return w.alive}).length:0,tw=kWag?kWag.length:0,t=Math.round(S.time||0),
+    tm=Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),cm=S.cap<0||S.ss[S.cap]>=CampSim.ST.S_DYING;
+  let falta='';if(kWP&&kPtS&&!S.won){const f=Math.max(0,kWP.total-kProg)/1000;if(f>=.05)falta=f.toFixed(1).replace('.',L(',','.'))+' km'}
+  kEl('kf-k').textContent=S.won?L('Vitória','Victory'):L('Derrota','Defeat');kEl('kf-t').textContent=S.won?'Hougoumont':L('A companhia caiu','The company has fallen');
+  kEl('kf-s').textContent=S.won?(tw?L('A companhia chegou com '+nw+' de '+tw+' carroças. ','The company arrived with '+nw+' of '+tw+' wagons. '):'')+L('Ninguém vai poder chamá-los de desertores.','No one can call them deserters now.')
+    :(cm?L('O capitão William Buckley caiu','Captain William Buckley fell')+(kNext?L(' a caminho de ',' on the way to ')+kNext:'')+'.':L('Não sobrou ninguém de pé.','No one is left standing.'))+(falta?L(' Faltavam '+falta+' para Hougoumont.',' '+falta+' short of Hougoumont.'):'');
+  const R=[[L('Homens de pé','Men standing'),S.alive+'/'+S.nS],[L('Mortos','Dead'),S.lost],[L('Infectados abatidos','Infected killed'),S.kills]];
+  if(kRecrN)R.push([L('Aliados que se juntaram','Allies who joined'),kRecrN]);if(kCivN)R.push([L('Civis salvos','Civilians saved'),kCivN]);if(tw)R.push([L('Carroças','Wagons'),nw+'/'+tw]);R.push([L('Tempo de marcha','Time on the march'),tm]);
+  const dl=kEl('kf-l');dl.textContent='';R.forEach(function(r){const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=r[0];b.textContent=String(r[1]);dl.appendChild(a);dl.appendChild(b)});
+  e.classList.toggle('perdeu',!S.won);e.hidden=false;void e.offsetWidth;e.classList.add('on');document.body.classList.add('kfimon')}
 function kAvStep(dt,S){if(!kIntroDone){if(!kLoadOn)kIntroGo();return}
   kAvChk-=dt;if(kAvChk<=0){kAvChk=.5;kLugStep(S);if(!kAvOff)kAvVer(S)}
   const av=kEl('kav'),ob=kEl('kobj');
@@ -951,26 +998,26 @@ function kAvStep(dt,S){if(!kIntroDone){if(!kLoadOn)kIntroGo();return}
   if(kAvT<=0&&kAvQ.length&&!kLoadOn){const q=kAvQ.shift();kEl('kav-a').textContent=q.a;kEl('kav-b').textContent=q.b;kEl('kav-c').textContent=q.c;av.hidden=false;void av.offsetWidth;av.classList.add('on');document.body.classList.add('kavon');kAvT=q.dur+1;kSom(q.som)}
   if(kObjT>0){kObjT-=dt;if(kObjT<=.7&&ob.classList.contains('on'))ob.classList.remove('on');if(kObjT<=0){ob.hidden=true;document.body.classList.remove('kobjon')}}
   if(kObjT<=0&&kObjQ.length&&kAvT<=0&&!kLoadOn&&!(kDlgC&&kDlgC.p)&&!kDlgQ.some(function(q){return q.p})){kEl('kobj-b').textContent=kObjQ.shift();ob.hidden=false;void ob.offsetWidth;ob.classList.add('on');document.body.classList.add('kobjon');kObjT=4.6;kSom('obj')}
-  kDlgStep(dt,S);kFocoStep(dt)}
+  kDlgStep(dt,S);kFocoStep(dt);kFimStep(dt,S)}
 function kDlgStep(dt,S){const el=kEl('kdlg'),tx=kEl('kd-txt'),fc=kEl('kd-face');
   // se o capitão cai no meio da fala, a caixa fecha
   if(kDlgC&&(S.cap<0||S.ss[S.cap]>=CampSim.ST.S_PIN)){kDlgQ.length=0;kDlgC=null;kDlgEnd(true);return}
   if(!kDlgC){if(kDlgW>0){kDlgW-=dt;return}if(!kDlgQ.length||kLoadOn)return;
     // o capitão tem de estar de pé para falar
     if(S.cap<0||S.ss[S.cap]>=CampSim.ST.S_PIN){kDlgQ.length=0;kDlgEnd(true);return}
-    kDlgC=kDlgQ.shift();kDlgN=0;kDlgT=0;if(kDlgC.p&&!kPause){kPause=true;kDlgPause=true;kUi()}
+    kDlgC=kDlgQ.shift();kDlgN=0;kDlgT=0;kDlgC.tt=tr(kDlgC.t);kVoz(kDlgC.t);if(kDlgC.p&&!kPause){kPause=true;kDlgPause=true;kUi()}
     kFocoAt=kDlgC.at||null;if(kFocoAt&&(kDlgC.p||kDlgC.foco)){const q=kFocoPos();if(q)kPan=[q[0],q[1]]}
     {const W=kDlgC.who||K_CAPW,cap=W===K_CAPW;if(kFaceCap!==W.s){kFaceCap=W.s;try{kFaceTo(W.s,fc,34,cap?.29:.34,W.cy||(cap?1.69:1.6),W.r,cap?.1:-.2)}catch(e){kPoseErr.push('rosto: '+e.message)}}kEl('kd-name').textContent=W.n}
     tx.textContent='';kEl('kd-pula').hidden=!(kDlgC.p&&kDlgQ.length);el.classList.toggle('pula',!!(kDlgC.p&&kDlgQ.length));const was=!el.hidden&&el.classList.contains('on');el.hidden=false;el.classList.remove('fim');
     if(!was){void el.offsetWidth;el.classList.add('on')}document.body.classList.add('kfala');fc.classList.add('fala');kSom('fala')}
-  const C=kDlgC,L=C.t.length;
-  if(kDlgN<L){const n0=kDlgN|0;kDlgN=Math.min(L,kDlgN+dt*42);if((kDlgN|0)!==n0)tx.textContent=C.t.slice(0,kDlgN|0);if(kDlgN>=L){el.classList.add('fim');fc.classList.remove('fala')}return}
-  kDlgT+=dt;if(!C.p&&kDlgT>Math.min(10,3.2+L*.06))kDlgNext(false)}
+  const C=kDlgC,T=C.tt||C.t,L=T.length;
+  if(kDlgN<L){const n0=kDlgN|0;kDlgN=Math.min(L,kDlgN+dt*42);if((kDlgN|0)!==n0)tx.textContent=T.slice(0,kDlgN|0);if(kDlgN>=L){el.classList.add('fim');fc.classList.remove('fala')}return}
+  kDlgT+=dt;if(!C.p&&kDlgT>Math.min(10,3.2+L*.06)&&!(kVozA&&!kVozA.ended))kDlgNext(false)}
 function kDlgNext(all){if(!kDlgC)return;const el=kEl('kdlg'),C=kDlgC;
-  if(!all&&kDlgN<C.t.length){kDlgN=C.t.length;kEl('kd-txt').textContent=C.t;el.classList.add('fim');kEl('kd-face').classList.remove('fala');return}
+  const T=C.tt||C.t;if(!all&&kDlgN<T.length){kDlgN=T.length;kEl('kd-txt').textContent=T;el.classList.add('fim');kEl('kd-face').classList.remove('fala');return}
   if(all)while(kDlgQ.length&&kDlgQ[0].p)kDlgQ.shift();
-  kDlgC=null;if(kDlgQ.length&&kDlgQ[0].p)return;kDlgEnd(!kDlgQ.length)}
-function kDlgEnd(hide){if(kDlgPause){kDlgPause=false;kPause=false;kUi()}if(!hide)return;const el=kEl('kdlg');el.classList.remove('on','fim');document.body.classList.remove('kfala');setTimeout(function(){if(!kDlgC)el.hidden=true},260)}
+  kDlgC=null;kVozPara();if(kDlgQ.length&&kDlgQ[0].p)return;kDlgEnd(!kDlgQ.length)}
+function kDlgEnd(hide){if(kDlgPause){kDlgPause=false;kPause=false;kUi()}if(!hide)return;kVozPara();const el=kEl('kdlg');el.classList.remove('on','fim');document.body.classList.remove('kfala');setTimeout(function(){if(!kDlgC)el.hidden=true},260)}
 // ---------- v63: a tela de carregamento. Cobre o palco do começo da campanha até o mundo, a companhia e as figuras estarem
 // prontos; a barra segue as etapas (o mapa, a janela do mundo, as figuras) e depois a tela some devagar sobre o jogo
 function kLoadShow(){const el=kEl('kload');if(!el)return;kAvUiInit();if(!kLoadOn){kLoadP=0;kLoadTipT=0;kLoadTipI=Math.floor(Math.random()*K_DICAS.length);['kl-ca','kl-cb','kl-cc'].forEach(function(id){kEl(id).textContent=''})}kLoadOn=true;kLoadHold=0;el.hidden=false;el.classList.remove('sai');document.body.classList.add('kload')}
@@ -1037,7 +1084,7 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);if(!kReady||kCtxLost)return
     const drv=S.sdrv[i]&&st<ST.S_GRAB;if(drv){nm='sit';k=S.time%3<.4?1:0;face=S.sf[i]}
     // v64: o condutor arrancado do banco: cai do alto da carroça até o chão, ao lado do infectado, em pouco mais de meio segundo
     let px=S.sx[i],pz=S.sz[i],py=drv?1.05:0;const pu=kPull[i];if(pu){pu.t+=dt;const u=Math.min(1,pu.t/.6);if(u>=1)delete kPull[i];else{px=pu.x0+(S.sx[i]-pu.x0)*u;pz=pu.z0+(S.sz[i]-pu.z0)*u;py=1.05*(1-u*u)+.25*Math.sin(u*Math.PI);nm='f1';k=u*7}}
-    const sel=i===man||(man<0&&S.sel>=0&&S.sec[i]===S.sel);const hin=S.sin[i]?kHin(S.sin[i])+S.sup[i]*K_ANDAR:undefined,gy=py+(hin===undefined?kHgt(px,pz):hin);if(kInView(px,gy,pz)){const nc=kCell(L,n,px,pz,S.sset[i]||(K===7?14:K),nm,k,face,S.shu[i]>0?1.7:sel?1.12:1,gy);kOnGnd(SA,n*16,px,pz,py>.2?-60:.03,hin);n++;if(nc>1){kOnGnd(SA,n*16,px,pz,-60,hin);n++}}
+    const sel=i===man||(man<0&&S.sel>=0&&S.sec[i]===S.sel);const hin=S.sin[i]?kHin(S.sin[i])+S.sup[i]*K_ANDAR:undefined,gy=py+(hin===undefined?kHgt(px,pz):hin);if(kInView(px,gy,pz)){const nc=kCell(L,n,px,pz,S.sset[i]||(K===7?14:K),nm,k,face,S.shu[i]>0?1.7:sel?1.12:1,gy,0,0,kAppOf(i));kOnGnd(SA,n*16,px,pz,py>.2?-60:.03,hin);n++;if(nc>1){kOnGnd(SA,n*16,px,pz,-60,hin);n++}}
     if(sel||K===1){const b=i===man?1.5:1;RA[nr*16]=RA[nr*16+10]=b;kOnGnd(RA,nr*16,S.sx[i],S.sz[i],.04);nr++}}
   if(kWagSel&&kWag)kWag.forEach(function(w){RA[nr*16]=RA[nr*16+10]=2.4;kOnGnd(RA,nr*16,w.bx,w.bz2,.04);nr++});
   kVisZ=0;for(let i=0;i<S.nZ;i++){const st=S.zs[i];if(st===ST.Z_DEAD)continue;if((S.zin[i]&&!S.H[S.zin[i]-1].open)||kFogVis(S.zx[i],S.zz[i])<.05)continue;if(st<ST.Z_DYING&&kFogAt(S.zx[i],S.zz[i])>=.3)kVisZ++;const t=S.zt[i],q=S.zq[i];let nm='idle',k=Math.floor(t*2+i)%6,zy=0,zb=0;
@@ -1054,7 +1101,7 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);if(!kReady||kCtxLost)return
     else if(st===ST.P_AIM){nm='aim';k=t/.075}else if(st===ST.P_FIRE){nm='fire';k=t/.03125}else if(st===ST.P_LOAD){nm='load';k=Math.min(63,t/9*64)}else if(st===ST.P_MELEE){nm='melee';k=t*16}
     else if(S.pmv[p]){if(S.pvl[p]>2.05){nm='run';k=Math.floor(S.pph[p]/2.05*12)%12}else{nm='walk';k=Math.floor(S.pph[p]/1.392*16)%16}}
     kCell(L,n,S.px[p],S.pz[p],S.pset[p],nm,k,S.pf[p],1,gp);kOnGnd(SA,n*16,S.px[p],S.pz[p],.03);n++}
-  L.g.instanceCount=n;L.aP.needsUpdate=true;L.aC.needsUpdate=true;kSh.m.count=n;kSh.m.instanceMatrix.needsUpdate=true;kRing.m.count=nr;kRing.m.instanceMatrix.needsUpdate=true;kHurt.m.count=nh;kHurt.m.instanceMatrix.needsUpdate=true;
+  L.g.instanceCount=n;L.aP.needsUpdate=true;L.aC.needsUpdate=true;L.aV.needsUpdate=true;kSh.m.count=n;kSh.m.instanceMatrix.needsUpdate=true;kRing.m.count=nr;kRing.m.instanceMatrix.needsUpdate=true;kHurt.m.count=nh;kHurt.m.instanceMatrix.needsUpdate=true;
   // v68: corpos. Só os que estão perto da vista têm célula no atlas, refeita a cada 6 quadros (e na hora, quando a câmera gira
   // ou cai alguém); os longe saem do desenho e não guardam lugar. Antes cada corpo do mundo inteiro, em cada lado para onde a
   // câmera já tinha girado, prendia uma célula para sempre: numa campanha longa o atlas enchia e as figuras piscavam ou sumiam
@@ -1062,8 +1109,8 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);if(!kReady||kCtxLost)return
     if(gira||S.nC!==kDeadN||!(kFrame%6)){const Rv=kHalf*2.8+16,R2=Rv*Rv,P=kDead.P;let mud=false;
       for(let i=kDeadN;i<S.nC;i++){kDeadOn[i]=0;P[i*3+1]=-9999;mud=true}
       for(let i=0;i<S.nC;i++){const dx=S.cx[i]-kTx,dz=S.cz[i]-kTz;if(dx*dx+dz*dz>R2||S.ckind[i]===9){if(kDeadOn[i]){kDeadOn[i]=0;P[i*3+1]=-9999;mud=true}continue}
-        kDeadOn[i]=1;mud=true;const cp=S.cpose[i];kCell(kDead,i,S.cx[i],S.cz[i],S.cset[i],cp>=50&&cp<66?'zc'+(cp-50):cp===16&&S.cset[i]>=7?'corpse2':cp>20&&cp<24?'c'+(cp-20):cp>30&&cp<34?'ae'+(cp-30):cp===40?'pc':'corpse',0,S.cf[i],S.ckind[i]===0?.92:1,kHgt(S.cx[i],S.cz[i]))}
-      kDeadN=S.nC;kDead.g.instanceCount=S.nC;if(mud){kDead.aP.needsUpdate=true;kDead.aC.needsUpdate=true}}}
+        kDeadOn[i]=1;mud=true;const cp=S.cpose[i];kCell(kDead,i,S.cx[i],S.cz[i],S.cset[i],cp>=50&&cp<66?'zc'+(cp-50):cp===16&&S.cset[i]>=7?'corpse2':cp>20&&cp<24?'c'+(cp-20):cp>30&&cp<34?'ae'+(cp-30):cp===40?'pc':'corpse',0,S.cf[i],S.ckind[i]===0?.92:1,kHgt(S.cx[i],S.cz[i]),0,0,S.ckind[i]===0?null:kAppCorpo(i))}
+      kDeadN=S.nC;kDead.g.instanceCount=S.nC;if(mud){kDead.aP.needsUpdate=true;kDead.aC.needsUpdate=true;kDead.aV.needsUpdate=true}}}
   // fotografa as figuras encomendadas neste quadro (até 5 ms; mais folgado se o jogo está parado)
   {const muita=kWant.length+kWantP.length>40&&kFps>45;kBakeSome(kPause?12:muita?9:5,kPause?40:muita?26:14)}
   // v68: o telhado some devagar (e volta devagar) quando há homens dentro, e só se a câmera está perto o bastante para ver o
@@ -1140,4 +1187,4 @@ function kDeco(b,key){const t=b.textContent;b.setAttribute('aria-label',b.getAtt
   document.getElementById('kman').addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS||kS.man<0)return;const o=b.dataset.o,S=kS;
     if(o==='fila'){S.release(S.man);S.man=-1;kArm=null}else if(o==='barricada'||o==='trincheira')kArm=kArm===o?null:o;else if(o==='ver'){kTx=S.sx[S.man];kTz=S.sz[S.man]}kUi()});
   document.getElementById('ktempo').addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS)return;const o=b.dataset.o;
-    if(o==='lento')kSlow=!kSlow;else if(o==='pausa')kPause=!kPause;else if(o==='ce')kAzT+=Math.PI/4;else if(o==='cd')kAzT-=Math.PI/4;else if(o==='cap'&&kS.cap>=0){kTx=kS.sx[kS.cap];kTz=kS.sz[kS.cap]}else if(o==='novo')kStart();else if(o==='menu'){location.hash='#menu';return}kUi()})})();
+    if(o==='lento')kSlow=!kSlow;else if(o==='pausa')kPause=!kPause;else if(o==='ce')kAzT+=Math.PI/4;else if(o==='cd')kAzT-=Math.PI/4;else if(o==='cap'&&kS.cap>=0){kTx=kS.sx[kS.cap];kTz=kS.sz[kS.cap]}else if(o==='novo'){const n=performance.now();if(kS&&!kS.over&&n-kNovoT>3500){kNovoT=n;kToast('Toque de novo em Recomeçar para começar a marcha do zero');return}kNovoT=0;kStart()}else if(o==='menu'){location.hash='#menu';return}kUi()})})();
