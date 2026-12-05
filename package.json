@@ -1,6 +1,6 @@
 {
   "name": "barricada-1815",
-  "version": "0.67.0",
+  "version": "0.68.0",
   "private": true,
   "description": "Barricada 1815 - RTS de companhia (Royal Scots) contra os infectados, Flandres 1815",
   "dependencies": {

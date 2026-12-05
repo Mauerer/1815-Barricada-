@@ -508,7 +508,7 @@ html body #kdlg.pula #kd-name{padding-right:calc(var(--px)*46)}
       <div class="grp" data-k="res"><span>Resolução</span><button data-v="360">360p</button><button data-v="540">540p</button><button data-v="720">720p</button><button data-v="1080">1080p</button></div>
       <div class="grp" data-k="pos"><span>Acabamento</span><button data-v="1">Ligado</button><button data-v="0">Desligado</button></div>
       <div class="grp" data-k="pix"><span>Cenário</span><button data-v="1">Pixelado</button><button data-v="0">Liso</button></div>
-      <div class="grp" data-k="figs"><span>Figuras</span><button data-v="64">Leves</button><button data-v="80">Nítidas</button><button data-v="96">Muito nítidas</button></div>
+      <div class="grp" data-k="figs"><span>Figuras</span><button data-v="64">Leves</button><button data-v="80">Nítidas</button></div>
       <button data-a="voltar">Voltar</button>
     </div>
     <p class="mn-foot" id="mn-foot">Toque na tela para ligar o som</p>
@@ -7929,7 +7929,7 @@ function kPoses(set){const T2=2*Math.PI,T=kTabOf(set),FN=[],add=function(nm,fn,f
   add('fall2',function(u,k){R(u);zDeath(u,k2,ZDEATH[k2].T*(.12+k*.1))});add('corpse2',function(u){zDeath(u,k2,ZDEATH[k2].T+1.5)});add('fall',function(u,k){R(u);zDeath(u,kd,ZDEATH[kd].T*(.1+k*.085))});add('corpse',function(u){zDeath(u,kd,ZDEATH[kd].T+1.5)});
   return {mk:function(p){const u=unit(true,p,GH,K_ZT[zi]?{zvar:K_ZT[zi],zcor:zi%3}:{zShako:true});u.ph=0;return u},fn:FN}}
 // ---- o atlas: kSlotOf[chave] = lugar (ou -1); chave = (tipo, quadro, lado)
-let kDefDead=null,kDeadRT=0,kCols=51,kCap=0,kSlotOf=null,kKeyOf=null,kUse=null,kOk=null,kPin=null,kWantS=null,kWant=[],kWantP=[],kPend=[],kFrame=1,kClock=0,kMipT=0,kUnits=[],kDef=null,kDeadMiss=false,kBakeMs=2,kBakes=0;
+let kDefDead=null,kDeadRT=0,kDeadOn=null,kCols=51,kCap=0,kSlotOf=null,kKeyOf=null,kUse=null,kOk=null,kPin=null,kWantS=null,kWant=[],kWantP=[],kPend=[],kFrame=1,kClock=0,kMipT=0,kUnits=[],kDef=null,kDeadMiss=false,kBakeMs=2,kBakes=0;
 function kKey(set,fr,d){return (set*K_FMAX+fr)*K_ND+d}
 function kUnit(set,dead){if(set===15||set===16)set=set===15?6:14;const id=set*2+(dead?1:0);let U=kUnits[id];if(!U){const P=kPoses(set),piv=grp(kBScene);U=kUnits[id]={P:P,piv:piv,u:P.mk(piv)};{const u=U.u,V=[];if(u.items)for(const n in u.items)V.push([u.items[n],u.items[n].visible]);if(u.straps)V.push([u.straps,u.straps.visible]);u._v0=V}piv.visible=false}return U}
 function kNeed(key,pin){if(kWantS[key]===kFrame)return;kWantS[key]=kFrame;if(pin)kWantP.push(-key-1);else kWant.push(key)}
@@ -7938,7 +7938,7 @@ function kNeedFirst(key){if(kWantS[key]===kFrame)return;kWantS[key]=kFrame;kWant
 // o lugar de uma célula; se ainda não existe, encomenda-a e devolve a mais parecida que houver (outro lado do mesmo quadro,
 // um quadro anterior da mesma animação, ou a figura parada)
 function kSlot(set,fr,d,a0,pin,dz,na,loco){const key=kKey(set,fr,d);let sl=kSlotOf[key];if(sl>=0&&kOk[sl]){kUse[sl]=kFrame;return sl}
-  if(sl<0)kNeed(key,pin);kMiss=true;const base=(set*K_FMAX+fr)*K_ND;
+  if(sl<0){if(pin===2)kNeedFirst(key);else kNeed(key,pin)}kMiss=true;const base=(set*K_FMAX+fr)*K_ND;
   for(let e=1;e<=5;e++){sl=kSlotOf[base+(d+e)%K_ND];if(sl>=0&&kOk[sl]){kUse[sl]=kFrame;return sl}sl=kSlotOf[base+(d-e+K_ND)%K_ND];if(sl>=0&&kOk[sl]){kUse[sl]=kFrame;return sl}}
   for(let f=fr-1;f>=a0&&f>fr-6;f--){const b2=(set*K_FMAX+f)*K_ND;for(let e=0;e<=2;e++){sl=kSlotOf[b2+(d+e)%K_ND];if(sl>=0&&kOk[sl]){kUse[sl]=kFrame;return sl}sl=kSlotOf[b2+(d-e+K_ND)%K_ND];if(sl>=0&&kOk[sl]){kUse[sl]=kFrame;return sl}}}
   // v67: fora de uma morte, o primeiro quadro da mesma animação, do lado mais perto dos oito (encomendado na frente da fila):
@@ -7953,8 +7953,11 @@ function kSlot(set,fr,d,a0,pin,dz,na,loco){const key=kKey(set,fr,d);let sl=kSlot
 // o corpo padrão de um tipo, de um dos oito lados (para a falta de célula numa morte)
 function kDeadDef(set,d8){const T=kTabOf(set);if(!T.corpse||kBan(set))return;const key=kKey(set,T.corpse[0],d8*3);let sl=kSlotOf[key];if(sl<0){sl=kFree();if(sl<0)return;kBakeCell(key,sl,true)}kDefDead[set*8+d8]=sl}
 let kMiss=false,kPixW=2,kPixH=2,kPix1=false,kPpm=30;
+// v68: o que a câmera vê (para não fotografar nem desenhar quem está fora da tela) e o deslocamento dela em pixels
+const kCamPix=[0,0],kVw={px:0,py:0,pz:0,rx:1,rz:0,ux:0,uy:1,uz:0,hw:60,hh:60};
+function kInView(x,y,z){const V=kVw,dx=x-V.px,dy=y-V.py,dz=z-V.pz,sx=dx*V.rx+dz*V.rz,sy=dx*V.ux+dy*V.uy+dz*V.uz;return sx>-V.hw-2.5&&sx<V.hw+2.5&&sy>-V.hh-5&&sy<V.hh+1.5}
 function kFree(){for(let c=0;c<kCap;c++){kClock=(kClock+1)%kCap;const p=kClock;if(kPin[p])continue;if(kKeyOf[p]<0)return p;if(kUse[p]<kFrame-50){kSlotOf[kKeyOf[p]]=-1;kKeyOf[p]=-1;return p}}return -1}
-function kBakeCell(key,sl,pin,semPose){const d=key%K_ND,q=(key-d)/K_ND,fr=q%K_FMAX,set=(q-fr)/K_FMAX,T=kTabOf(set);let dead=false;for(const nm in K_DEATH){const a=T[nm];if(a&&fr>=a[0]&&fr<a[0]+a[1])dead=true}
+function kBakeCell(key,sl,pin,semPose){if(sl<0)return;const d=key%K_ND,q=(key-d)/K_ND,fr=q%K_FMAX,set=(q-fr)/K_FMAX,T=kTabOf(set);let dead=false;for(const nm in K_DEATH){const a=T[nm];if(a&&fr>=a[0]&&fr<a[0]+a[1])dead=true}
   const U=kUnit(set,dead),u=U.u,F=U.P.fn[fr]||U.P.fn[(T.stand||T.idle)[0]],up=set===15||set===16?2*K_HALF:0;
   if(u._hid){for(const o of u._hid)o.visible=true;u._hid=null}if(u._v0)for(const q of u._v0)q[0].visible=q[1];if(u.musket&&!u.musket.visible&&!u.semArma)u.musket.visible=true;if(!semPose)try{F[0](u)}catch(e){if(kPoseErr.length<40)kPoseErr.push(set+'/'+fr+': '+e.message);try{(F[1]||function(){})(u)}catch(e2){}}
   if(u.hair)syncHair(u);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);if(u.prop&&u.prop.fig.visible)u.prop.fig.position.copy(u.fig.position);U.piv.rotation.y=d*2*Math.PI/K_ND;
@@ -7968,21 +7971,25 @@ function kBakeSome(ms,max){const L=kWantP.length?kWantP.concat(kWant):kWant;if(L
     renderer.setRenderTarget(null);renderer.setClearColor(oc,oa);if(n)kBakeMs+=((performance.now()-t0)/n-kBakeMs)*.1}
   kWant.length=0;kWantP.length=0;if(kPend.length&&performance.now()-kMipT>200)kMip()}
 function kMip(){try{const gl=renderer.getContext(),tx=renderer.properties.get(kRT[0].texture).__webglTexture;if(tx){renderer.state.bindTexture(gl.TEXTURE_2D,tx);gl.generateMipmap(gl.TEXTURE_2D)}}catch(e){}
-  for(let i=0;i<kPend.length;i++)kOk[kPend[i]]=1;kPend.length=0;kMipT=performance.now();if(kDeadMiss){kDeadN=0;kDeadMiss=false}}
+  for(let i=0;i<kPend.length;i++)kOk[kPend[i]]=1;kPend.length=0;kMipT=performance.now()}
 // v67: quando o celular toma a placa de vídeo do jogo (troca de aplicativo, falta de memória), o WebGL perde tudo o que
 // estava desenhado nela, e o atlas das figuras volta vazio (homens invisíveis, ou lixo no lugar deles). O three.js recria o
 // resto sozinho; o atlas é refeito aqui, como na carga, e o jogo fica parado enquanto a placa não volta
 let kCtxLost=false;
 renderer.domElement.addEventListener('webglcontextlost',function(e){e.preventDefault();kCtxLost=true;try{busyEl.hidden=false;busyEl.textContent='Restaurando os gráficos…'}catch(e2){}},false);
-renderer.domElement.addEventListener('webglcontextrestored',function(){kCtxLost=false;try{busyEl.hidden=true}catch(e2){}if(kRT){kBakeStart();kDeadN=0;kDeadAz=99}},false);
-function kBakeStart(){if(kRT)kRT.forEach(function(r){r.dispose()});K_CW=CFG.figs;const big=(navigator.deviceMemory||4)>=4,size=Math.min(big?4096:3072,renderer.capabilities.maxTextureSize||2048);kCols=Math.floor(size/K_CW);kCap=kCols*kCols;
+renderer.domElement.addEventListener('webglcontextrestored',function(){kCtxLost=false;try{busyEl.hidden=true}catch(e2){}if(kRT){kBakeStart();kDeadAz=99}},false);
+function kBakeStart(){if(kRT)kRT.forEach(function(r){r.dispose()});K_CW=CFG.figs;const big=(navigator.deviceMemory||4)>=4,size=Math.min(big?4096:3072,renderer.capabilities.maxTextureSize||2048);
+  // v68: o atlas tem de caber as figuras presas (umas 1500 numa campanha longa) e uma folga para as que se fazem durante a luta;
+  // se a figura pedida é grande demais para o atlas deste aparelho, desce até caber (senão o atlas vive cheio e tudo pisca)
+  while(K_CW>40&&Math.floor(size/K_CW)*Math.floor(size/K_CW)<2300)K_CW-=8;
+  kCols=Math.floor(size/K_CW);kCap=kCols*kCols;
   const r=new THREE.WebGLRenderTarget(kCols*K_CW,kCols*K_CW,{minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});r.texture.generateMipmaps=false;kRT=[r];
   const oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha();renderer.setClearColor(0x000000,0);renderer.setRenderTarget(r);renderer.clear();renderer.setRenderTarget(null);renderer.setClearColor(oc,oa);
   kPrepd.fill(0);const NK=K_NSET*K_FMAX*K_ND;kSlotOf=new Int32Array(NK).fill(-1);kWantS=new Uint32Array(NK);kKeyOf=new Int32Array(kCap).fill(-1);kUse=new Uint32Array(kCap);kOk=new Uint8Array(kCap);kPin=new Uint8Array(kCap);kDef=new Int32Array(K_NSET*8);kDefDead=new Int32Array(K_NSET*8).fill(-1);kWant.length=0;kWantP.length=0;kPend.length=0;kClock=0;kFrame=60;kBakes=0;
   kBakeQ={i:0};kPoseErr.length=0;if(kLive)[kLive,kDead].forEach(function(o){o.U.uMap.value=r.texture;o.U.uCols.value=kCols})}
 // carga: cria os bonecos de cada tipo e fotografa o mínimo que nunca sai do atlas (parado e primeiro passo, de oito lados)
 function kBakeStep(){const q=kBakeQ;if(!q)return true;const set=q.i,T=kTabOf(set),oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha();renderer.setClearColor(0x000000,0);kUnit(set,false);if(!kBan(set))kUnit(set,true);
-  for(let d8=0;d8<8;d8++){const st=(T.stand||T.idle)[0];let sl=kFree();kBakeCell(kKey(set,st,d8*3),sl,true);kDef[set*8+d8]=sl;sl=kFree();kBakeCell(kKey(set,T.walk[0],d8*3),sl,true);kDeadDef(set,d8)}
+  for(let d8=0;d8<8;d8++){const st=(T.stand||T.idle)[0];let sl=kFree();if(sl>=0){kBakeCell(kKey(set,st,d8*3),sl,true);kDef[set*8+d8]=sl}sl=kFree();kBakeCell(kKey(set,T.walk[0],d8*3),sl,true);kDeadDef(set,d8)}
   // as bandeiras: o pano é simulado de verdade, por isso os quadros de parado e de marcha são fotografados em sequência, com
   // o pano a correr entre um e outro, e ficam guardados para sempre. v67: 8 de parado e 12 de marcha, de oito lados (eram 12 e 16
   // de doze lados): as duas bandeiras ocupavam mais da metade do atlas e faltava lugar para as outras figuras numa luta
@@ -7999,7 +8006,7 @@ function kSprites(max,bias){const g=new THREE.InstancedBufferGeometry();g.setAtt
 function kFlat(geo,max,color,op){const A=new Float32Array(max*16),m=new THREE.InstancedMesh(geo,new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:op,depthWrite:false}),max);m.instanceMatrix=new THREE.InstancedBufferAttribute(A,16);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   for(let i=0;i<max;i++){A[i*16]=A[i*16+5]=A[i*16+10]=A[i*16+15]=1}m.count=0;m.frustumCulled=false;kScene.add(m);return {m:m,A:A}}
 function kCell(o,i,x,z,set,nm,k,face,tint,y,bb,red){y=y||0;if(set>=K_NPRE&&!kPrepd[set])kPrep(set);let big=kBan(set);if(big&&K_DEATH[nm]){set=0;big=false}const T=kTabOf(set);let q=T[nm];if(!q)q=T[K_ALT[nm]]||T.stand||T.idle;
-  const kk=Math.min(q[1]-1,Math.max(0,k|0)),fr=q[0]+kk,cp=K_CP[nm]===1,nd=cp?8:big?8:set<7||set>=17?K_ND:K_ZND,stp=K_ND/nd,d=(((Math.round((face-kAz)/(2*Math.PI/nd))%nd)+nd)%nd)*stp,sl=kSlot(set,fr,d,q[0],cp,K_DZ[nm]===1,q[1],nm==='walk'||nm==='run');
+  const kk=Math.min(q[1]-1,Math.max(0,k|0)),fr=q[0]+kk,cp=K_CP[nm]===1,nd=cp?8:big?8:set<7||set>=17?K_ND:K_ZND,stp=K_ND/nd,d=(((Math.round((face-kAz)/(2*Math.PI/nd))%nd)+nd)%nd)*stp,sl=kSlot(set,fr,d,q[0],cp?2:false,K_DZ[nm]===1,q[1],nm==='walk'||nm==='run');
   // encomenda já os dois quadros seguintes da mesma animação, para estarem prontos quando chegar a vez deles
   if(q[1]>1&&!cp&&!big){const k1=kKey(set,q[0]+(kk+1)%q[1],d);if(kSlotOf[k1]<0)kNeed(k1,false);const k2=kKey(set,q[0]+(kk+2)%q[1],d);if(kSlotOf[k2]<0)kNeed(k2,false)}
   if(K_MOV[nm]&&!big){const j=set*K_FMAX+fr;if(!kROk[j])kROffCalc(set,nm);const ox=kROff[j*2],oz=kROff[j*2+1],c=Math.cos(face),s=Math.sin(face);x+=ox*c+oz*s;z+=-ox*s+oz*c}
@@ -8019,8 +8026,10 @@ function kGround(){const N=kMap.N||2048,E=kMap.text,D=kMap.D||kMap.pinta(N),tex=
   for(let j=0;j<dn;j++)for(let i=0;i<dn;i++){const P=8,L=dn/P,a=i/L,b=j/L,i0=Math.floor(a),j0=Math.floor(b),fx=a-i0,fz=b-j0,u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz),h=function(p,q){let t=(((p%P+P)%P)*374761393+((q%P+P)%P)*668265263)>>>0;t=((t^(t>>>13))*1274126177)>>>0;return ((t^(t>>>16))>>>0)/4294967296},o=(j*dn+i)*4;
       dd[o]=fr[j*dn+i]*255;dd[o+1]=fs[j*dn+i]*255;dd[o+2]=(h(i0,j0)*(1-u)*(1-v)+h(i0+1,j0)*u*(1-v)+h(i0,j0+1)*(1-u)*v+h(i0+1,j0+1)*u*v)*255;dd[o+3]=255}
   const det=new THREE.DataTexture(dd,dn,dn,THREE.RGBAFormat);det.wrapS=det.wrapT=THREE.RepeatWrapping;det.magFilter=THREE.LinearFilter;det.minFilter=THREE.LinearMipmapLinearFilter;det.generateMipmaps=true;det.anisotropy=tex.anisotropy;det.needsUpdate=true;
+  // v68: o chão não conta mais os tons por conta própria (20 tons com pontilhado preso à tela): com a sombra das nuvens
+  // andando por cima, a borda dela faiscava a cada quadro; a contagem de tons fica só no acabamento, presa ao chão
   const mat=new THREE.MeshStandardMaterial({map:tex,roughness:.95,metalness:0});mat.onBeforeCompile=function(sh){kGroundU=sh.uniforms;sh.uniforms.uCl={value:new THREE.Vector2()};sh.uniforms.uDet={value:det};sh.uniforms.uDetRep={value:2*E/2.2};
-    sh.fragmentShader='uniform sampler2D uDet;uniform float uDetRep;uniform vec2 uCl;float kB2(vec2 a){a=floor(a);return fract(a.x/2.0+a.y*a.y*0.75);}float kB4(vec2 a){return kB2(0.5*a)*0.25+kB2(a);}\n'+sh.fragmentShader.replace('#include <dithering_fragment>','gl_FragColor.rgb=floor(gl_FragColor.rgb*20.0+kB4(gl_FragCoord.xy))/20.0;\n#include <dithering_fragment>').replace('#include <map_fragment>','#include <map_fragment>\n float cl=texture2D(uDet,vUv*0.55+uCl).b;diffuseColor.rgb*=mix(1.0,0.6,smoothstep(0.46,0.72,cl));vec4 dt=texture2D(uDet,vUv*uDetRep);float dl=texture2D(uDet,vUv*uDetRep*0.19).b;diffuseColor.rgb*=mix(0.66+0.68*dt.g,0.62+0.76*dt.r,texelColor.a)*(0.9+0.2*dl);diffuseColor.a=1.0;')};
+    sh.fragmentShader='uniform sampler2D uDet;uniform float uDetRep;uniform vec2 uCl;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n float cl=texture2D(uDet,vUv*0.55+uCl).b;diffuseColor.rgb*=mix(1.0,0.6,smoothstep(0.46,0.72,cl));vec4 dt=texture2D(uDet,vUv*uDetRep);float dl=texture2D(uDet,vUv*uDetRep*0.19).b;diffuseColor.rgb*=mix(0.66+0.68*dt.g,0.62+0.76*dt.r,texelColor.a)*(0.9+0.2*dl);diffuseColor.a=1.0;')};
   const m=new THREE.Mesh(kGndGeo(E),mat);m.frustumCulled=false;m.scale.set(kHR?1:E,1,kHR?1:E);kGnd=m;kScene.add(m);
   if(kMap.roadX){const cn=128,cd=new Uint8Array(cn*cn*4),CB=[[125,122,114],[142,138,128],[109,106,99],[153,148,138]],hh=function(a,b){let h=(a*374761393+b*668265263)>>>0;h=((h^(h>>>13))*1274126177)>>>0;return ((h^(h>>>16))>>>0)/4294967296};
     for(let j=0;j<cn;j++)for(let i=0;i<cn;i++){const r=Math.floor(j/32),xo=(i+(r&1)*16)%cn,c=Math.floor(xo/32),fx=xo%32-16,fy=j%32-16,k=hh(c+3,r+7),col=CB[Math.floor(k*4)],e=Math.max(Math.abs(fx)-10+hh(c,r)*3,Math.abs(fy)-10+hh(r,c)*3),
@@ -8057,16 +8066,16 @@ function kNoiseTex(){const n=128,d=new Uint8Array(n*n*4),h=function(a,b,P){a=((a
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){let v=0,amp=.5,tot=0;for(const P of [4,8,16,32]){const L=n/P,a=i/L,b=j/L,i0=Math.floor(a),j0=Math.floor(b),fx=a-i0,fz=b-j0,u=fx*fx*(3-2*fx),w=fz*fz*(3-2*fz);
       v+=amp*(h(i0,j0,P)*(1-u)*(1-w)+h(i0+1,j0,P)*u*(1-w)+h(i0,j0+1,P)*(1-u)*w+h(i0+1,j0+1,P)*u*w);tot+=amp;amp*=.5}const o=(j*n+i)*4;d[o]=d[o+1]=d[o+2]=Math.round(v/tot*255);d[o+3]=255}
   const t=new THREE.DataTexture(d,n,n,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t}
-function kPostMat(){return new THREE.ShaderMaterial({uniforms:{tD:{value:null},tZ:{value:null},tF:{value:null},tN:{value:kNoiseTex()},uInv:{value:kPInv},uFR:{value:new THREE.Vector4()},uRes:{value:new THREE.Vector2(1,1)},uT:{value:0},uQ:{value:0},uFx:{value:1}},depthTest:false,depthWrite:false,
+function kPostMat(){return new THREE.ShaderMaterial({uniforms:{tD:{value:null},tZ:{value:null},tF:{value:null},tN:{value:kNoiseTex()},uInv:{value:kPInv},uFR:{value:new THREE.Vector4()},uRes:{value:new THREE.Vector2(1,1)},uT:{value:0},uQ:{value:0},uFx:{value:1},uOff:{value:new THREE.Vector2()},uC:{value:new THREE.Vector4()},uC2:{value:new THREE.Vector2()}},depthTest:false,depthWrite:false,
   vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',
-  fragmentShader:'uniform sampler2D tD;uniform sampler2D tZ;uniform sampler2D tF;uniform sampler2D tN;uniform mat4 uInv;uniform vec4 uFR;uniform vec2 uRes;uniform float uT;uniform float uQ;uniform float uFx;varying vec2 vUv;'+
-    'float pB2(vec2 a){a=floor(a);return fract(a.x/2.0+a.y*a.y*0.75);}float pB4(vec2 a){return pB2(0.5*a)*0.25+pB2(a);}float hh(vec2 p){return fract(52.9829189*fract(dot(p+mod(uT,10.0)*61.0,vec2(0.06711056,0.00583715))));}'+
+  fragmentShader:'uniform sampler2D tD;uniform sampler2D tZ;uniform sampler2D tF;uniform sampler2D tN;uniform mat4 uInv;uniform vec4 uFR;uniform vec2 uRes;uniform float uT;uniform float uQ;uniform float uFx;uniform vec2 uOff;uniform vec4 uC;uniform vec2 uC2;varying vec2 vUv;'+
+    'float pB2(vec2 a){a=floor(a);return fract(a.x/2.0+a.y*a.y*0.75);}float pB4(vec2 a){return pB2(0.5*a)*0.25+pB2(a);}float hh(vec2 p){return fract(52.9829189*fract(dot(p,vec2(0.06711056,0.00583715))));}'+
     'void main(){vec2 ip=floor(vUv*uRes),uv=(ip+0.5)/uRes,px=1.0/uRes;vec3 c=texture2D(tD,uv).rgb;'+
     // brilho em volta do que é muito claro (fogo, clarões, janelas acesas)
     'vec3 g=vec3(0.0);for(int i=0;i<6;i++){float a=float(i)*1.0472+0.4;vec2 o=vec2(cos(a),sin(a));vec3 s=texture2D(tD,uv+o*px*3.5).rgb+texture2D(tD,uv+o*px*8.0).rgb*0.6;g+=max(s-vec3(0.8),0.0);}c=clamp(c+min(g*0.04*uFx,vec3(0.5)),0.0,1.0);'+
     // o lugar deste pixel no mundo e a névoa de guerra
     'float z=texture2D(tZ,uv).r;vec4 w=uInv*vec4(uv*2.0-1.0,z*2.0-1.0,1.0);w.xyz/=w.w;vec2 f=texture2D(tF,(w.xz-uFR.xy)*uFR.zw).rg;'+
-    'float n=texture2D(tN,w.xz*0.012+vec2(uT*0.0042,uT*0.0016)).r*0.6+texture2D(tN,w.xz*0.037+vec2(-uT*0.0085,uT*0.0047)).r*0.4,n2=texture2D(tN,w.xz*0.085+vec2(uT*0.019,-uT*0.011)).r;'+
+    'float n=texture2D(tN,w.xz*0.012+uC.xy).r*0.6+texture2D(tN,w.xz*0.037+uC.zw).r*0.4,n2=texture2D(tN,w.xz*0.085+uC2).r;'+
     'float lu=dot(c,vec3(0.299,0.587,0.114));vec3 mem=mix(vec3(lu),c,0.3)*0.4+vec3(0.014,0.02,0.026);'+
     'vec3 mist=mix(vec3(0.066,0.078,0.083),vec3(0.2,0.218,0.222),smoothstep(0.3,0.86,n+(n2-0.5)*0.2));'+
     // a parede de bruma no limite da vista: mais clara e espessa
@@ -8075,8 +8084,8 @@ function kPostMat(){return new THREE.ShaderMaterial({uniforms:{tD:{value:null},t
     // o acabamento sombrio
     'lu=dot(c,vec3(0.299,0.587,0.114));float red=clamp((c.r-max(c.g,c.b))*4.0,0.0,1.0);vec3 cg=mix(vec3(lu),c,mix(0.6,1.0,red*0.75))*0.86;'+
     'cg+=vec3(-0.018,-0.004,0.024)*(1.0-smoothstep(0.0,0.42,lu))+vec3(0.022,0.01,-0.016)*smoothstep(0.55,1.0,lu);cg=clamp((cg-0.022)*1.08,0.0,1.0);cg=mix(cg,cg*cg*(3.0-2.0*cg),0.22);'+
-    'vec2 q=vUv-0.5;cg*=1.0-0.58*smoothstep(0.16,0.9,dot(q,q)*2.0);cg+=(hh(ip)-0.5)*0.026;c=mix(c,cg,uFx);'+
-    'if(uQ>1.0)c=floor(c*uQ+pB4(ip))/uQ;gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);}'})}
+    'vec2 q=vUv-0.5;cg*=1.0-0.58*smoothstep(0.16,0.9,dot(q,q)*2.0);cg+=(hh(ip+uOff)-0.5)*0.02;c=mix(c,cg,uFx);'+
+    'if(uQ>1.0)c=floor(c*uQ+pB4(ip+uOff))/uQ;gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);}'})}
 // a grade da névoa (células de 2 m sobre a janela): R = vê agora, G = já viu
 function kFogInit(){const FE=kMap.text,FC=2,N=Math.ceil(2*FE/FC);if(!kFog||kFog.N!==N){const D=new Uint8Array(N*N*4),tex=new THREE.DataTexture(D,N,N,THREE.RGBAFormat);tex.magFilter=tex.minFilter=THREE.LinearFilter;tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;
     const hh=function(a,b){let h=(a*374761393+b*668265263)>>>0;h=((h^(h>>>13))*1274126177)>>>0;return ((h^(h>>>16))>>>0)/4294967296},ns=new Float32Array(64*64);for(let j=0;j<64;j++)for(let i=0;i<64;i++){let v=0;for(let q=0;q<9;q++){const a=i+(q%3)-1,b=j+Math.floor(q/3)-1;v+=hh((a+64)&63,(b+64)&63)}ns[j*64+i]=v/9}
@@ -8084,6 +8093,10 @@ function kFogInit(){const FE=kMap.text,FC=2,N=Math.ceil(2*FE/FC);if(!kFog||kFog.
   kFog.FE=FE;kFog.tgt.fill(0);kFog.vis.fill(0);kFog.exp.fill(0);kFog.t=0}
 // a janela andou: a névoa anda junto (o que já foi visto continua visto)
 function kFogShift(dx,dz){const F=kFog;if(!F)return;const N=F.N,si=Math.round(dx/F.FC),sj=Math.round(dz/F.FC),mv=function(A,B){const T=new A.constructor(N*N);for(let j=0;j<N;j++){const j2=j+sj;if(j2<0||j2>=N)continue;for(let i=0;i<N;i++){const i2=i+si;if(i2>=0&&i2<N)T[j*N+i]=A[j2*N+i2]}}A.set(T)};mv(F.exp);mv(F.vis);mv(F.tgt);F.t=0}
+// v68: para o desenho: a visão já suavizada (a mesma que a tela usa para escurecer), interpolada entre as células. Antes o
+// desenho usava a visão crua, refeita a cada 0,16 s, com corte seco em 0,3: quem andava na borda da vista piscava, e quem
+// saía dela sumia de repente com o lugar ainda claro
+function kFogVis(x,z){const F=kFog;if(!F)return 1;const N=F.N,fx=(x+F.FE)/F.FC-.5,fz=(z+F.FE)/F.FC-.5,i=Math.floor(fx),j=Math.floor(fz);if(i<0||j<0||i>=N-1||j>=N-1)return 0;const u=fx-i,v=fz-j,V=F.vis,o=j*N+i;return (V[o]*(1-u)+V[o+1]*u)*(1-v)+(V[o+N]*(1-u)+V[o+N+1]*u)*v}
 function kFogAt(x,z){const F=kFog;if(!F)return 1;const i=Math.floor((x+F.FE)/F.FC),j=Math.floor((z+F.FE)/F.FC);return i<0||j<0||i>=F.N||j>=F.N?0:F.tgt[j*F.N+i]}
 // cada peça (pedaço de 50 m) guarda as células da névoa que cobre, para sumir enquanto ninguém viu aquele lugar
 function kChunkReg(m){if(!m)return;m.geometry.computeBoundingBox();const b=m.geometry.boundingBox,F=kFog,FE=kMap.text,FC=2,N=Math.ceil(2*FE/FC),c=function(v){return Math.max(0,Math.min(N-1,Math.floor((v+FE)/FC)))};m.userData.bb=[c(b.min.x),c(b.max.x),c(b.min.z),c(b.max.z)];kChunks.push(m)}
@@ -8101,7 +8114,7 @@ function kRender(){const W=kPixW,H=kPixH;if(!kFog||!(renderer.capabilities.isWeb
   if(!kPRT||kPRT.width!==W||kPRT.height!==H){if(kPRT){kPRT.depthTexture.dispose();kPRT.dispose()}const dt=new THREE.DepthTexture(W,H);dt.type=THREE.UnsignedIntType;dt.minFilter=dt.magFilter=THREE.NearestFilter;
     kPRT=new THREE.WebGLRenderTarget(W,H,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});kPRT.depthTexture=dt}
   renderer.setRenderTarget(kPRT);renderer.render(kScene,camK);renderer.setRenderTarget(null);kPInv.multiplyMatrices(camK.projectionMatrix,camK.matrixWorldInverse).invert();
-  const U=kPMat.uniforms,F=kFog;U.tD.value=kPRT.texture;U.tZ.value=kPRT.depthTexture;U.tF.value=F.tex;U.uFR.value.set(-F.FE,-F.FE,1/(2*F.FE),1/(2*F.FE));U.uRes.value.set(W,H);U.uT.value=(performance.now()*.001)%1000;U.uQ.value=CFG.pix?30:0;U.uFx.value=CFG.pos?1:0;
+  const U=kPMat.uniforms,F=kFog;U.tD.value=kPRT.texture;U.tZ.value=kPRT.depthTexture;U.tF.value=F.tex;U.uFR.value.set(-F.FE,-F.FE,1/(2*F.FE),1/(2*F.FE));U.uRes.value.set(W,H);U.uT.value=(performance.now()*.001)%1000;{const t=performance.now()*.001,fr=function(v){return v-Math.floor(v)};U.uC.value.set(fr(t*.0042),fr(t*.0016),fr(-t*.0085),fr(t*.0047));U.uC2.value.set(fr(t*.019),fr(-t*.011));U.uOff.value.set(((kCamPix[0]%4096)+4096)%4096,((kCamPix[1]%4096)+4096)%4096)}U.uQ.value=CFG.pix?30:0;U.uFx.value=CFG.pos?1:0;
   renderer.render(kPScene,kPCam)}
 // ---------- v61: o comboio. Três carroças de suprimentos, cada uma com o seu cavalo e um fuzileiro nas rédeas, saem do parque
 // do acampamento e seguem pelo caminho da marcha atrás da companhia; param quando ela para e não passam umas às outras. O
@@ -8209,7 +8222,7 @@ function kMesh(parent,P,C){if(!P||!P.length)return null;const g=new THREE.Buffer
 const K_ANDAR=2.42;
 function kHouseMeshes(G,map,k,roofs,doors){const c=map.casas[k];roofs.push(kMesh(G,c.roof.P,c.roof.C));if(c.piso){const m=kMesh(G,c.piso.P,c.piso.C);m.visible=false;roofs[roofs.length-1].userData.piso=m}c.portas.forEach(function(q,di){if(q.sem)return;const g=Cenario.Geo();Cenario.folhaPorta(g,q.w,q.h,q.cor);const o=g.out(),m=kMesh(G,o.P,o.C),a0=Math.atan2(-q.tz,q.tx);let a1=a0+1.9;if(Math.cos(a1)*q.nx-Math.sin(a1)*q.nz<0)a1=a0-1.9;
     m.position.set(q.hx,c.h0||0,q.hz);m.rotation.y=a0;doors.push({m:m,h:k,d:di,a0:a0,a1:a1,a:a0,at:a0})})}
-function kDispose(G){if(!G)return;kScene.remove(G);G.traverse(function(o){if(o.geometry)o.geometry.dispose()})}
+function kDispose(G){if(!G)return;kScene.remove(G);G.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.userData&&o.userData.mt)o.userData.mt.dispose()})}
 // monta o mundo de uma vez (no começo); as trocas de janela usam kBuildStep, aos poucos
 function kWorldBuild(map){kWagClear();kDispose(kWorld);kMap=map;kWorld=grp(kScene);kRoofs=[];kDoors=[];kChunks=[];kOx=map.real?map.real.cx:0;kOz=map.real?map.real.cz:0;kGround();kFogInit();map.chunks.forEach(function(c){kChunkReg(kMesh(kWorld,c.P,c.C))});for(let k=0;k<map.casas.length;k++)kHouseMeshes(kWorld,map,k,kRoofs,kDoors)}
 function kDoorSync(){kDoors.forEach(function(q){const h=kS.H[q.h],d=h&&h.d[q.d];q.a=q.at=d&&d.open?q.a1:q.a0;q.m.rotation.y=q.a;q.m.visible=true})}
@@ -8414,7 +8427,7 @@ function kBegin(q){if(!kCrows){
       cg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(NV*3),3));cg.setAttribute('color',new THREE.BufferAttribute(col,3));const cm=new THREE.Mesh(cg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));cm.frustumCulled=false;kScene.add(cm);kCrows={g:cg,x:0,z:0}}
     kGoalG=grp(kScene);const gm=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,7,6),M(0x3a3530));gm.position.set(0,3.5,0);kGoalG.add(gm);const fl=new THREE.Mesh(new THREE.BoxGeometry(2.2,1.3,.05),M(0xb5312b));fl.position.set(1.15,6.2,0);kGoalG.add(fl);kGoal=fl;kFxG=grp(kScene);kFx=FX(kFxG,kHgt)}
   if(!kRT)kBakeStart();
-  if(!kLive){kLive=kSprites(CampSim.MAXS+CampSim.MAXZ+56,.45);kDead=kSprites(CampSim.MAXC,1.1);const c=new THREE.CircleGeometry(.3,8);c.rotateX(-Math.PI/2);kSh=kFlat(c,CampSim.MAXS+CampSim.MAXZ+56,0x000000,.24);
+  if(!kLive){kLive=kSprites(CampSim.MAXS+CampSim.MAXZ+56,.45);kDead=kSprites(CampSim.MAXC,1.1);kDeadOn=new Uint8Array(CampSim.MAXC);const c=new THREE.CircleGeometry(.3,8);c.rotateX(-Math.PI/2);kSh=kFlat(c,CampSim.MAXS+CampSim.MAXZ+56,0x000000,.24);
     const r=new THREE.RingGeometry(.36,.46,10);r.rotateX(-Math.PI/2);kRing=kFlat(r,CampSim.MAXS,0xe8c860,.9);const r2=new THREE.RingGeometry(.5,.62,12);r2.rotateX(-Math.PI/2);kHurt=kFlat(r2,CampSim.MAXS,0xd23a2a,.9);
     const mk=new THREE.RingGeometry(.8,1.0,16);mk.rotateX(-Math.PI/2);kMark=new THREE.Mesh(mk,new THREE.MeshBasicMaterial({color:0xe8c860,transparent:true,opacity:.9,depthWrite:false}));kMark.visible=false;kScene.add(kMark);{const g=new THREE.RingGeometry(1.05,1.35,20);g.rotateX(-Math.PI/2);kFoco=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xffd257,transparent:true,opacity:.95,depthWrite:false,depthTest:false}));kFoco.renderOrder=5;kFoco.visible=false;kScene.add(kFoco)}kSmokeInit();
     // sangue no chão: manchas que ficam (as mais antigas somem quando passam de 900)
@@ -8427,7 +8440,7 @@ function kBegin(q){if(!kCrows){
   CampSim.ZDT=ZDEATH.map(function(d){return d.T+1.2});if(!CampSim.FIN){try{CampSim.FIN=kFinTable()}catch(e){CampSim.FIN={};kPoseErr.push('fin: '+e.message)}}
   kS=CampSim({half:kMap.half,seed:1+Math.floor(Math.random()*9999),goal:kMap.goal.slice(),obst:kMap.obst.map(function(b){return Object.assign({},b)}),casas:kMap.casas});CampSim.indoors(kS,kMap.casas,K_ZT.length);kDoors.forEach(function(q){q.a=q.at=q.a0;q.m.rotation.y=q.a0;q.m.visible=true});CampSim.company(kS,st[0],st[1],Math.atan2(st[2],st[3]),K_NSEC);kS.setDiv(kDiv);kWagSel=false;kWagHold=null;if(kMap.real)kS.setForm('coluna');kWagInit();if(kWag)kWag.forEach(function(w){const j=kS.addSoldier(w.sx,w.sz,-1,0);kS.sdrv[j]=w.i+1;w.drv=j});kEvPlan();kEvSalvo=false;kEvFranOn=false;
   kBloodN=0;kBlood.m.count=0;kSeen=new Set();kRung=new Set();kProg=kS0;kDirT=0;kWins=0;if(!kMap.real){kCrows.x=kMap.roadX(30)+6;kCrows.z=30}else{kCrows.x=1e5;kCrows.z=1e5}if(kMap.real)kMap.hordes.forEach(function(h){if(Math.hypot(h[0]-st[0],h[1]-st[1])<75)kSeen.add('h'+h[5])});kSpawn();kGoalG.position.set(kMap.goal[0],kHgt(kMap.goal[0],kMap.goal[1]),kMap.goal[1]);kGoalG.visible=!kMap.real;
-  kBell=false;kDeadN=0;kDead.n=0;kDead.g.instanceCount=0;kDeadAz=99;kTx=st[0]+st[2]*6;kTz=st[1]+st[3]*6;kAz=kAzT=0;kHalf=kHalfT=15;kSlow=false;kPause=false;kArm=null;kAvReset();kReady=true;kUi()}
+  kBell=false;kDeadN=0;kDead.n=0;kDead.g.instanceCount=0;kDeadOn.fill(0);kDeadAz=99;kTx=st[0]+st[2]*6;kTz=st[1]+st[3]*6;kAz=kAzT=0;kHalf=kHalfT=15;kSlow=false;kPause=false;kArm=null;kAvReset();kReady=true;kUi()}
 function kKsel(S){const g=document.getElementById('ksel'),key=S.nSec+'/'+(kWag?1:0);if(g.dataset.k===key)return;g.dataset.k=key;g.querySelectorAll('button:not([data-s="-1"])').forEach(function(b){b.remove()});
   for(let k=0;k<S.nSec;k++){const b=document.createElement('button');b.dataset.s=k;b.textContent=K_ROM[k];b.setAttribute('aria-label',kPelNome(k));g.appendChild(b)}
   if(kWag){const b=document.createElement('button');b.dataset.s=-9;b.dataset.w=1;b.innerHTML='<span class="pc" style="--i:'+K_PC.wagon+'"></span><span class="lb">Comboio</span>';b.setAttribute('aria-label','Comboio');g.appendChild(b)}}
@@ -8760,7 +8773,7 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);if(!kReady||kCtxLost)return
     if(CFG.pix){const rows=2*kHalf*PPM;H=Math.max(64,Math.round(Math.min(rows,rmax)/2)*2);hh=rows<=rmax?H/(2*PPM):kHalf}else{H=cv.height&~1;hh=kHalf}
     const W=Math.max(64,Math.round(H*asp/2)*2),hw=hh*W/H,ppm=H/(2*hh);kPixW=W;kPixH=H;kPix1=Math.abs(ppm-PPM)<PPM*.01;camK.left=-hw;camK.right=hw;camK.top=hh;camK.bottom=-hh;camK.updateProjectionMatrix();
     kTy=kHgt(kTx,kTz);let px=kTx+DR*sa*ce,py=kTy+DR*se,pz=kTz+DR*ca*ce;const ux=-sa*se,uy=ce,uz=-ca*se,s1=1/ppm,a=px*ca-pz*sa,b=px*ux+py*uy+pz*uz,da=a-Math.round(a/s1)*s1,db=b-Math.round(b/s1)*s1;px-=ca*da+ux*db;py-=uy*db;pz-=-sa*da+uz*db;
-    camK.position.set(px,py,pz);camK.lookAt(px-sa*ce,py-se,pz-ca*ce);camK.updateMatrixWorld();kScene.fog.near=DR+70;kScene.fog.far=DR+260;
+    camK.position.set(px,py,pz);camK.lookAt(px-sa*ce,py-se,pz-ca*ce);camK.updateMatrixWorld();kCamPix[0]=Math.round((a-da)*ppm);kCamPix[1]=Math.round((b-db)*ppm);kVw.px=px;kVw.py=py;kVw.pz=pz;kVw.rx=ca;kVw.rz=-sa;kVw.ux=ux;kVw.uy=uy;kVw.uz=uz;kVw.hw=hw;kVw.hh=hh;kScene.fog.near=DR+70;kScene.fog.far=DR+260;
     [kLive,kDead].forEach(function(o){o.U.uToCam.value.set(sa,0,ca);o.U.uFogNear.value=DR+70;o.U.uFogFar.value=DR+260;o.U.uRes.value.set(W,H);o.U.uCell.value=2*K_HALF*ppm});kPpm=ppm}
   // vivos: soldados e infectados
   kFrame++;let n=0,nr=0,nh=0;const L=kLive,SA=kSh.A,RA=kRing.A,HA=kHurt.A,man=S.man;
@@ -8780,33 +8793,47 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);if(!kReady||kCtxLost)return
     const drv=S.sdrv[i]&&st<ST.S_GRAB;if(drv){nm='sit';k=S.time%3<.4?1:0;face=S.sf[i]}
     // v64: o condutor arrancado do banco: cai do alto da carroça até o chão, ao lado do infectado, em pouco mais de meio segundo
     let px=S.sx[i],pz=S.sz[i],py=drv?1.05:0;const pu=kPull[i];if(pu){pu.t+=dt;const u=Math.min(1,pu.t/.6);if(u>=1)delete kPull[i];else{px=pu.x0+(S.sx[i]-pu.x0)*u;pz=pu.z0+(S.sz[i]-pu.z0)*u;py=1.05*(1-u*u)+.25*Math.sin(u*Math.PI);nm='f1';k=u*7}}
-    const sel=i===man||(man<0&&S.sel>=0&&S.sec[i]===S.sel);const hin=S.sin[i]?kHin(S.sin[i])+S.sup[i]*K_ANDAR:undefined,nc=kCell(L,n,px,pz,S.sset[i]||(K===7?14:K),nm,k,face,S.shu[i]>0?1.7:sel?1.12:1,py+(hin===undefined?kHgt(px,pz):hin));kOnGnd(SA,n*16,px,pz,py>.2?-60:.03,hin);n++;if(nc>1){kOnGnd(SA,n*16,px,pz,-60,hin);n++}
+    const sel=i===man||(man<0&&S.sel>=0&&S.sec[i]===S.sel);const hin=S.sin[i]?kHin(S.sin[i])+S.sup[i]*K_ANDAR:undefined,gy=py+(hin===undefined?kHgt(px,pz):hin);if(kInView(px,gy,pz)){const nc=kCell(L,n,px,pz,S.sset[i]||(K===7?14:K),nm,k,face,S.shu[i]>0?1.7:sel?1.12:1,gy);kOnGnd(SA,n*16,px,pz,py>.2?-60:.03,hin);n++;if(nc>1){kOnGnd(SA,n*16,px,pz,-60,hin);n++}}
     if(sel||K===1){const b=i===man?1.5:1;RA[nr*16]=RA[nr*16+10]=b;kOnGnd(RA,nr*16,S.sx[i],S.sz[i],.04);nr++}}
   if(kWagSel&&kWag)kWag.forEach(function(w){RA[nr*16]=RA[nr*16+10]=2.4;kOnGnd(RA,nr*16,w.bx,w.bz2,.04);nr++});
-  kVisZ=0;for(let i=0;i<S.nZ;i++){const st=S.zs[i];if(st===ST.Z_DEAD)continue;if(kFogAt(S.zx[i],S.zz[i])<.3||(S.zin[i]&&!S.H[S.zin[i]-1].open))continue;if(st<ST.Z_DYING)kVisZ++;const t=S.zt[i],q=S.zq[i];let nm='idle',k=Math.floor(t*2+i)%6,zy=0,zb=0;
+  kVisZ=0;for(let i=0;i<S.nZ;i++){const st=S.zs[i];if(st===ST.Z_DEAD)continue;if((S.zin[i]&&!S.H[S.zin[i]-1].open)||kFogVis(S.zx[i],S.zz[i])<.05)continue;if(st<ST.Z_DYING&&kFogAt(S.zx[i],S.zz[i])>=.3)kVisZ++;const t=S.zt[i],q=S.zq[i];let nm='idle',k=Math.floor(t*2+i)%6,zy=0,zb=0;
     if(st===ST.Z_DYING){const dk=S.zdk[i],dur=CampSim.ZDT[dk]*(q?.55:.9),nf=kTabOf(7)['d'+dk][1];if(t<dur){nm='d'+dk;k=t/dur*nf}else nm='zc'+dk}else if(st===ST.Z_HIT){nm='hit';k=t/.6*6}
     else if(st===ST.Z_FIN){nm='claw';k=(t/1.5*12)%12}
     else if(st===ST.Z_ATK){if(q){nm='swipe';k=(t/.75*10)%10}else{nm='claw';k=(t/1.5*12)%12}}else if(st===ST.Z_EAT||st===ST.Z_EATW){nm='eat';k=Math.floor(t*4+i)%8}
     else if(st===ST.Z_LEAP){const u=t/.5;nm='leap';k=u<.12?0:u<.24?1:u<.52?2:u<.8?3:u<.92?4:5;zy=S.zly[i]}else if(st===ST.Z_MOUNT){nm='mount';k=Math.floor(t*10)%8;zb=1}
     else if(st!==ST.Z_IDLE){if(S.zv[i]||S.zsp[i]>2.1){nm='run';k=Math.floor(S.zph[i]/8.3*12)%12}else{nm='walk';k=Math.floor(S.zph[i]/(Math.PI/6))%12}}
-    const zin=S.zin[i]?kHin(S.zin[i]):undefined;kCell(L,n,S.zx[i],S.zz[i],7+S.ztype[i],nm,k,S.zf[i],1,zy+(zin===undefined?kHgt(S.zx[i],S.zz[i]):zin),zb,S.zv[i]);kOnGnd(SA,n*16,S.zx[i],S.zz[i],.03,zin);n++}
+    const zin=S.zin[i]?kHin(S.zin[i]):undefined,gy=zy+(zin===undefined?kHgt(S.zx[i],S.zz[i]):zin);if(!kInView(S.zx[i],gy,S.zz[i]))continue;kCell(L,n,S.zx[i],S.zz[i],7+S.ztype[i],nm,k,S.zf[i],1,gy,zb,S.zv[i]);kOnGnd(SA,n*16,S.zx[i],S.zz[i],.03,zin);n++}
   // v65: a gente da estrada (os de tocaia só aparecem quando se mostram, ou quando o francês avisou deles)
-  for(let p=0;p<S.nP;p++){const st=S.ps[p];if(st===ST.P_DEAD||(st===ST.P_HIDE&&!S.pinfo[p])||(st===ST.P_LOAD&&S.pcob[p]&&S.pk[p]===ST.P_MIL))continue;if(kFogAt(S.px[p],S.pz[p])<.3)continue;const t=S.pt[p],w=S.pdk[p]||1;let nm='stand',k=0;
+  for(let p=0;p<S.nP;p++){const st=S.ps[p];if(st===ST.P_DEAD||(st===ST.P_HIDE&&!S.pinfo[p])||(st===ST.P_LOAD&&S.pcob[p]&&S.pk[p]===ST.P_MIL))continue;if(kFogVis(S.px[p],S.pz[p])<.05)continue;const gp=kHgt(S.px[p],S.pz[p]);if(!kInView(S.px[p],gp,S.pz[p]))continue;const t=S.pt[p],w=S.pdk[p]||1;let nm='stand',k=0;
     if(st===ST.P_DYING){if(S.pk[p]===ST.P_FRA)nm='ae'+w;else{const FT=K_FT[w];if(t<FT){nm='f'+w;k=t/FT*10}else nm='c'+w}}
     else if(st===ST.P_DOWN){nm='a'+w;k=12+(Math.sin(S.time*1.1+p)*.5+.5)*7}
     else if(st===ST.P_AIM){nm='aim';k=t/.075}else if(st===ST.P_FIRE){nm='fire';k=t/.03125}else if(st===ST.P_LOAD){nm='load';k=Math.min(63,t/9*64)}else if(st===ST.P_MELEE){nm='melee';k=t*16}
     else if(S.pmv[p]){if(S.pvl[p]>2.05){nm='run';k=Math.floor(S.pph[p]/2.05*12)%12}else{nm='walk';k=Math.floor(S.pph[p]/1.392*16)%16}}
-    kCell(L,n,S.px[p],S.pz[p],S.pset[p],nm,k,S.pf[p],1,kHgt(S.px[p],S.pz[p]));kOnGnd(SA,n*16,S.px[p],S.pz[p],.03);n++}
+    kCell(L,n,S.px[p],S.pz[p],S.pset[p],nm,k,S.pf[p],1,gp);kOnGnd(SA,n*16,S.px[p],S.pz[p],.03);n++}
   L.g.instanceCount=n;L.aP.needsUpdate=true;L.aC.needsUpdate=true;kSh.m.count=n;kSh.m.instanceMatrix.needsUpdate=true;kRing.m.count=nr;kRing.m.instanceMatrix.needsUpdate=true;kHurt.m.count=nh;kHurt.m.instanceMatrix.needsUpdate=true;
-  // corpos: só entram os novos; se a câmera girou, refaz o lado de todos
-  if(Math.abs(kAz-kDeadAz)>.01){kDeadN=0;kDeadAz=kAz}
-  if(S.nC>kDeadN){kMiss=false;for(let i=kDeadN;i<S.nC;i++){const cp=S.cpose[i];if(S.ckind[i]===9){kCell(kDead,i,S.cx[i],S.cz[i],0,'corpse',0,S.cf[i],1,kHgt(S.cx[i],S.cz[i])-80);continue}kCell(kDead,i,S.cx[i],S.cz[i],S.cset[i],cp>=50&&cp<66?'zc'+(cp-50):cp===16&&S.cset[i]>=7?'corpse2':cp>20&&cp<24?'c'+(cp-20):cp>30&&cp<34?'ae'+(cp-30):cp===40?'pc':'corpse',0,S.cf[i],S.ckind[i]===0?.92:1,kHgt(S.cx[i],S.cz[i]))}kDeadN=S.nC;kDead.g.instanceCount=S.nC;kDead.aP.needsUpdate=true;kDead.aC.needsUpdate=true;if(kMiss)kDeadMiss=true}
+  // v68: corpos. Só os que estão perto da vista têm célula no atlas, refeita a cada 6 quadros (e na hora, quando a câmera gira
+  // ou cai alguém); os longe saem do desenho e não guardam lugar. Antes cada corpo do mundo inteiro, em cada lado para onde a
+  // câmera já tinha girado, prendia uma célula para sempre: numa campanha longa o atlas enchia e as figuras piscavam ou sumiam
+  {const gira=Math.abs(kAz-kDeadAz)>.01;if(gira)kDeadAz=kAz;
+    if(gira||S.nC!==kDeadN||!(kFrame%6)){const Rv=kHalf*2.8+16,R2=Rv*Rv,P=kDead.P;let mud=false;
+      for(let i=kDeadN;i<S.nC;i++){kDeadOn[i]=0;P[i*3+1]=-9999;mud=true}
+      for(let i=0;i<S.nC;i++){const dx=S.cx[i]-kTx,dz=S.cz[i]-kTz;if(dx*dx+dz*dz>R2||S.ckind[i]===9){if(kDeadOn[i]){kDeadOn[i]=0;P[i*3+1]=-9999;mud=true}continue}
+        kDeadOn[i]=1;mud=true;const cp=S.cpose[i];kCell(kDead,i,S.cx[i],S.cz[i],S.cset[i],cp>=50&&cp<66?'zc'+(cp-50):cp===16&&S.cset[i]>=7?'corpse2':cp>20&&cp<24?'c'+(cp-20):cp>30&&cp<34?'ae'+(cp-30):cp===40?'pc':'corpse',0,S.cf[i],S.ckind[i]===0?.92:1,kHgt(S.cx[i],S.cz[i]))}
+      kDeadN=S.nC;kDead.g.instanceCount=S.nC;if(mud){kDead.aP.needsUpdate=true;kDead.aC.needsUpdate=true}}}
   // fotografa as figuras encomendadas neste quadro (até 5 ms; mais folgado se o jogo está parado)
-  {const muita=kWant.length+kWantP.length>40&&kFps>45;kBakeSome(kPause?12:muita?9:5,kPause?40:muita?26:14)}if(kDeadMiss&&performance.now()-kDeadRT>500){kDeadRT=performance.now();kDeadN=0;kDeadMiss=false}
-  for(let k=0;k<kRoofs.length;k++){const h=S.H[k];let on=true;for(let i=0;i<S.nS&&on;i++)if(S.sin[i]===k+1&&S.ss[i]<ST.S_DYING)on=false;if(on&&kHalf<11&&h.open){const dx=kTx-h.x,dz=kTz-h.z;if(Math.abs(dx*h.c-dz*h.s)<h.hx+1.5&&Math.abs(dx*h.s+dz*h.c)<h.hz+1.5)on=false}kRoofs[k].visible=on;
-    const pz=kRoofs[k].userData.piso;if(pz){let cima=false;if(!on)for(let i=0;i<S.nS&&!cima;i++)if(S.sin[i]===k+1&&S.sup[i]>.5&&S.ss[i]<ST.S_DYING)cima=true;pz.visible=cima}}
+  {const muita=kWant.length+kWantP.length>40&&kFps>45;kBakeSome(kPause?12:muita?9:5,kPause?40:muita?26:14)}
+  // v68: o telhado some devagar (e volta devagar) quando há homens dentro, e só se a câmera está perto o bastante para ver o
+  // interior; de longe fica no lugar. Antes sumia e voltava de uma vez a cada homem que entrava ou saía para revistar a casa
+  for(let k=0;k<kRoofs.length;k++){const h=S.H[k],R=kRoofs[k],ud=R.userData;let dentro=false;for(let i=0;i<S.nS&&!dentro;i++)if(S.sin[i]===k+1&&S.ss[i]<ST.S_DYING)dentro=true;
+    let tira=dentro&&kHalf<20;if(!tira&&kHalf<11&&h.open){const dx=kTx-h.x,dz=kTz-h.z;if(Math.abs(dx*h.c-dz*h.s)<h.hx+1.5&&Math.abs(dx*h.s+dz*h.c)<h.hz+1.5)tira=true}
+    if(tira)ud.hold=1.4;else if(ud.hold>0){ud.hold-=dt;tira=true}
+    const a0=ud.a===undefined?1:ud.a,alvo=tira?0:1;let a=a0+(alvo-a0)*Math.min(1,dt*6);if(Math.abs(a-alvo)<.03)a=alvo;ud.a=a;
+    if(a>=1){if(R.material!==CEN_MAT)R.material=CEN_MAT;R.visible=true}else if(a<=0){R.visible=false}else{if(!ud.mt){ud.mt=CEN_MAT.clone();ud.mt.transparent=true;ud.mt.depthWrite=false}ud.mt.opacity=a;R.material=ud.mt;R.visible=true}
+    const pz=ud.piso;if(pz){let cima=false;if(a<.5)for(let i=0;i<S.nS&&!cima;i++)if(S.sin[i]===k+1&&S.sup[i]>.5&&S.ss[i]<ST.S_DYING)cima=true;pz.visible=cima}}
   kDoors.forEach(function(q){if(q.a!==q.at){q.a+=(q.at-q.a)*Math.min(1,dt*9);if(Math.abs(q.at-q.a)<.01)q.a=q.at;q.m.rotation.y=q.a}});if(kToastT>0){kToastT-=dt;if(kToastT<=0)phaseEl.hidden=true}
-  if(kGroundU)kGroundU.uCl.value.set(S.time*.0035+performance.now()*1e-6,S.time*.0016);
+  // v68: a sombra das nuvens no chão fica parada: andando, a borda dela (com o pontilhado dos tons) faiscava pelo chão todo,
+  // um tanto a cada quadro, mesmo com o jogo parado
+  if(kGroundU)kGroundU.uCl.value.set(.37,.61);
   if(kCrows){const P=kCrows.g.attributes.position.array,tt=performance.now()*.001,SA=kCrowSh.A;let o=0;const V=function(x,y,z){P[o++]=x;P[o++]=y;P[o++]=z};
     for(let b=0;b<9;b++){const a=tt*(.3+b*.028)+b*2.1,r=7+b*1.7,x=kCrows.x+Math.cos(a)*r,z=kCrows.z+Math.sin(a)*r*.8,gl=Math.sin(tt*.35+b*1.3)>.55,y=9+b*.8+Math.sin(tt*.5+b)*1.5,fx=-Math.sin(a),fz=Math.cos(a)*.8,fl=Math.hypot(fx,fz),dx=fx/fl,dz=fz/fl,rx=dz,rz=-dx,
         w=gl?.12:Math.sin(tt*8.5+b*1.7),Q=function(f,s,h){return [x+dx*f+rx*s,y+h,z+dz*f+rz*s]},T=function(p,q,u){V(p[0],p[1],p[2]);V(q[0],q[1],q[2]);V(u[0],u[1],u[2])},
