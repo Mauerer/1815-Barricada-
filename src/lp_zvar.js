@@ -5,7 +5,7 @@
 // quadris e nos joelhos; chapéus e cabelos vão presos à cabeça. Tudo sujo, rasgado e manchado de sangue.
 const ZVARS=[{id:'frances',nome:'Soldado francês'},{id:'prussiano',nome:'Soldado prussiano'},
   // v66: a linha francesa de 1815 e o batalhão Lützow, das pranchas de Alexis Cabaret (mont-saint-jean.com)
-  {id:'frances_capote',nome:'Soldado francês de capote'},{id:'frances_sgt',nome:'Sargento francês'},{id:'lutzow',nome:'Mosqueteiro prussiano'},{id:'lutzow_uffz',nome:'Unteroffizier prussiano'},{id:'lavrador',nome:'Lavrador'},{id:'cavalheiro',nome:'Cavalheiro'},{id:'ferreiro',nome:'Ferreiro'},
+  {id:'frances_sgt',nome:'Sargento francês'},{id:'lutzow',nome:'Mosqueteiro prussiano'},{id:'lutzow_uffz',nome:'Unteroffizier prussiano'},{id:'lavrador',nome:'Lavrador'},{id:'cavalheiro',nome:'Cavalheiro'},{id:'ferreiro',nome:'Ferreiro'},
   {id:'padre',nome:'Padre'},{id:'dorminhoco',nome:'Homem de camisolão'},
   {id:'carroceiro',nome:'Carroceiro'},
   {id:'camponesa',nome:'Camponesa',fem:1},{id:'dama',nome:'Dama',fem:1},{id:'criada',nome:'Criada',fem:1},{id:'freira',nome:'Freira',fem:1},{id:'vivandeira',nome:'Vivandeira',fem:1},
@@ -16,9 +16,10 @@ const ZVARS=[{id:'frances',nome:'Soldado francês'},{id:'prussiano',nome:'Soldad
 // O cabelo também varia. No jogo cada infectado sorteia uma; na vitrine, o botão "Roupa" passa de uma para a outra.
 const ZPAL={
   // v66: o francês: pompom da companhia (1ª verde-escuro, 2ª celeste, 3ª aurora, 4ª violeta), placa (águia de 1812 ou losango
-  // de 1810) ou a capa de pano cinzento na barretina (cv); o de capote: a calça (tr) e as duas divisas do caporal (cab)
-  frances:[{pom:0x5b8fd0,pl:'aguia',hr:'castanho'},{pom:0x5b8fd0,cv:1,hr:'preto'},{pom:0x2e5a2e,pl:'losango',hr:'loiroEscuro'},{pom:0xe8862e,pl:'aguia',hr:'preto'},{pom:0x8e5a9e,cv:1,hr:'castanho'}],
-  frances_capote:[{pom:0x5b8fd0,cv:1,tr:0xb0b0ae,hr:'castanho'},{pom:0x2e5a2e,cv:1,tr:0xe0dbd0,cab:1,hr:'loiroEscuro'}],
+  // de 1810) ou a capa de pano cinzento na barretina (cv); cab = as duas divisas do caporal. v67: o capote bege saiu (o jogador
+  // quer os franceses só de casaca azul); a barretina coberta virou a variante: 5 e 6, cabo de verde e soldado de aurora
+  frances:[{pom:0x5b8fd0,pl:'aguia',hr:'castanho'},{pom:0x5b8fd0,cv:1,hr:'preto'},{pom:0x2e5a2e,pl:'losango',hr:'loiroEscuro'},{pom:0xe8862e,pl:'aguia',hr:'preto'},{pom:0x8e5a9e,cv:1,hr:'castanho'},
+    {pom:0x2e5a2e,cv:1,cab:1,hr:'loiroEscuro'},{pom:0xe8862e,cv:1,hr:'castanho'}],
   frances_sgt:[{pom:0x5b8fd0,pl:'aguia',hr:'preto'}],
   // o prussiano de Lützow: mochila (pk) ou capote enrolado a tiracolo (rl); barretina na capa (capa), boné (mutze) ou descoberta (nua)
   lutzow:[{pk:1,hd:'capa',hr:'loiro'},{rl:1,hd:'capa',hr:'castanho'},{pk:1,hd:'mutze',hr:'loiroEscuro'}],
@@ -207,7 +208,7 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
     const CAP=vn==='frances_capote',SGT=vn==='frances_sgt',BL=D(0x2a3378),RD=D(0xb81c18),GA=D(0x82836f),BEG=D(0xbab183),BEG2=D(0x9c9468),GT=D(0xd9a232,.98),
       LE=D(0x2a2a2e),CALF=D(0x8a6646,.9),POM=D(Q.pom||0x5b8fd0,.95),TRC=D(Q.tr||0xe0dbd0);
     holes=H(CAP?[[-.1,1.18,.1,.045]]:[[-.12,1.3,-.09,.05],[.165,1.12,.02,.04]]);
-    const stripe=(t,c)=>t.part==='arm'&&((SGT&&t.i===8)||(CAP&&Q.cab&&(t.i===7||t.i===9)));
+    const stripe=(t,c)=>t.part==='arm'&&((SGT&&t.i===8)||(Q.cab&&(t.i===7||t.i===9)));
     let coat,trou;
     if(CAP){coat=upper('capote',{i0:2,sl:10,torn:VIVO?undefined:[1,7],holes,cuff:1,offA:.016,col:t=>stripe(t)?GT:BEG});neck('gola',1,BEG,.021);
       for(let i=0;i<6;i++){const y=1.0+i*.066;for(const sd of [1,-1])btn(coat,sd*(.048+.022*sm(1.0,1.36,y)),y,BR,.0058)}

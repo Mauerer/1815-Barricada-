@@ -15,7 +15,10 @@ const mid='const S=kS;let x=0,z=0,n=0;for(let p=0;p<S.nP;p++)if(S.ps[p]<8&&S.pk[
 await ev('kEvs=[{s:kProg-1,t:"'+(T==='franceses2'?'franceses':T)+'",on:false},{s:kProg+600,t:"milicia",on:false}];kDirT=0;1');await p.waitForTimeout(1200);
 console.log(T,'nasceu:',await st());
 if(T==='civis'){for(let k=0;k<12;k++){await run(20);const d=await ev('(function(){const S=kS;let m=1e9;for(let p=0;p<S.nP;p++)if(S.ps[p]<8&&S.pk[p]===1)m=Math.min(m,Math.hypot(S.px[p]-S.ax,S.pz[p]-S.az));return m})()');if(d<42)break}
-  await cam(mid,13);await shot('civis_a');await run(30);await cam(mid,13);await shot('civis_b');await run(240);console.log('  depois:',await st())}
+  await cam(mid,13);await shot('civis_a');await run(30);await cam(mid,13);await shot('civis_b');await run(240);console.log('  depois:',await st());
+  // v67: os civis salvos seguem atrás da última carroça
+  for(let k=0;k<3;k++){await run(120);console.log('  civis (distância à carroça de trás):',await ev('(function(){const S=kS,W=S.W||[],F=[Math.sin(S.gf),Math.cos(S.gf)];let w=null,bb=1e9;for(const q of W){if(!q.alive)continue;const pr=(q.x-S.ax)*F[0]+(q.z-S.az)*F[1];if(pr<bb){bb=pr;w=q}}const r=[];for(let p=0;p<S.nP;p++)if(S.pk[p]===1&&S.ps[p]<8)r.push(w?Math.hypot(S.px[p]-w.x,S.pz[p]-w.z).toFixed(0):Math.hypot(S.px[p]-S.ax,S.pz[p]-S.az).toFixed(0)+"a");return r.join(" ")})()'))}
+  await cam('const S=kS;let x=0,z=0,n=0;for(let p=0;p<S.nP;p++)if(S.ps[p]<8&&S.pk[p]===1){x+=S.px[p];z+=S.pz[p];n++}if(n){kTx=x/n;kTz=z/n}',12);await shot('civis_c')}
 if(T==='franceses'){await ev('(function(){const e=kEvs[0];kS.order(kS.px[e.p]+1.5,kS.pz[e.p]+3);return 1})()');for(let k=0;k<40;k++){await run(30);if(+(await ev("kS.pinfo[kEvs[0].p]")))break}
   await cam('const e=kEvs[0];kTx=kS.px[e.p];kTz=kS.pz[e.p]',9);await shot('fran_a');console.log('  o ferido falou:',await ev('kS.pinfo[kEvs[0].p]'),'| avisado:',await ev('JSON.stringify(kEvs.filter(q=>q.avisado).map(q=>q.t))'),'| fala:',await ev('JSON.stringify(kDlgQ.map(q=>q.t).concat(kDlgC?[kDlgC.t]:[]))'));
   await run(240);await cam('const e=kEvs[0];kTx=kS.px[e.p];kTz=kS.pz[e.p]',9);await shot('fran_b');console.log('  depois:',await st())}
