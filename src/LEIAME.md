@@ -8,4 +8,5 @@ O jogo publicado é `game/index.html` (página única). Estes arquivos são as p
 - `camp_sim.js` - a simulação da campanha (sem gráficos; roda também no Node).
 - `menu_page.js` - menu, configurações e som (a música é sintetizada).
 - `camp_page.js` - a aba Campanha (folha de figuras, desenho, controles).
-- `injeta.py` - cola as partes dentro do HTML.
+- `hud/` - o HUD em pixel art feito à mão: `fonte.py` (a fonte Barricada Px, glifo por glifo), `icones.py` (os ícones), `fazhud.py` (molduras, selos, flâmulas, a bandeira do Rei), `fazcss.py` (monta `hud_px.css` com tudo embutido). Para refazer: `python3 fazfonte.py && python3 fazhud.py && python3 fazcss.py`.
+- `injeta.py` - cola as partes dentro do HTML (e o `hud/hud_px.css` no fim do estilo).

@@ -34,4 +34,11 @@ if MN in s:
 if CP not in s:s=s.replace(AB,cp+'\n'+AB,1)
 else:
     i=s.index(CP);j=s.index(AB,i);s=s[:i]+cp+'\n'+s[j:]
+HC='/* ===== v62: o HUD em PIXEL ART';HF='/* ===== fim v62 HUD ===== */'
+HP=os.path.join(D,'hud','hud_px.css')
+if not os.path.exists(HP):HP=os.path.join(D,'..','hud','hud_px.css')
+css=open(HP).read().strip('\n')
+if HC in s:
+    i=s.index(HC);j=s.index(HF,i)+len(HF);s=s[:i]+css[css.index(HC):]+s[j:]
+else:s=s.replace('</style>',css[css.index(HC):]+'\n</style>',1)
 open(H,'w').write(s);print('injetado',len(s))
