@@ -73,15 +73,15 @@ html .kfs button[aria-pressed="true"]{border-image-source:var(--k-btla);color:#f
 html .kfs button svg{display:none}
 html .kfs button:active{transform:translateY(var(--px))}
 /* ---- a placa das formações: madeira escura com filete de latão e quatro rebites ---- */
-html body.kfull #bar-campanha:not(.more)>#kform,html body.kfull #bar-campanha:not(.more)>#kfil{background:none;box-shadow:none;border-radius:0;border-style:solid;border-width:calc(var(--px)*6);border-image:var(--k-mad) 6 fill/calc(var(--px)*6) round;padding:0;gap:calc(var(--px)*1)}
+html body.kfull #bar-campanha:not(.more)>#kform,html body.kfull #bar-campanha:not(.more)>#kfil,html body.kfull #bar-campanha:not(.more)>#kpel{background:none;box-shadow:none;border-radius:0;border-style:solid;border-width:calc(var(--px)*6);border-image:var(--k-mad) 6 fill/calc(var(--px)*6) round;padding:0;gap:calc(var(--px)*1)}
 html body.kfull #bar-campanha:not(.more)>#kform{bottom:calc(var(--px)*30 + env(safe-area-inset-bottom));left:calc(var(--px)*4 + env(safe-area-inset-left))}
 html body.kfull #bar-campanha:not(.more)>#kfil{bottom:calc(var(--px)*4 + env(safe-area-inset-bottom));left:calc(var(--px)*4 + env(safe-area-inset-left));border-top-width:calc(var(--px)*6)}
-html body.kfull #bar-campanha:not(.more)>#kform button,html body.kfull #bar-campanha:not(.more)>#kfil button{width:calc(var(--px)*21);min-width:0;height:calc(var(--px)*17);min-height:0;padding:0;border-radius:0;box-shadow:none;background:none;
+html body.kfull #bar-campanha:not(.more)>#kform button,html body.kfull #bar-campanha:not(.more)>#kfil button,html body.kfull #bar-campanha:not(.more)>#kpel button{width:calc(var(--px)*21);min-width:0;height:calc(var(--px)*17);min-height:0;padding:0;border-radius:0;box-shadow:none;background:none;
   border-style:solid;border-width:calc(var(--px)*4);border-image:var(--k-bt) 4 fill/calc(var(--px)*4) round;color:#efe2c4;display:flex;align-items:center;justify-content:center}
 html body.kfull #bar-campanha:not(.more)>#kfil button{height:calc(var(--px)*15)}
-html body.kfull #bar-campanha:not(.more)>#kform button[aria-pressed="true"],html body.kfull #bar-campanha:not(.more)>#kfil button[aria-pressed="true"]{border-image-source:var(--k-bton);background:none;box-shadow:none}
+html body.kfull #bar-campanha:not(.more)>#kform button[aria-pressed="true"],html body.kfull #bar-campanha:not(.more)>#kfil button[aria-pressed="true"],html body.kfull #bar-campanha:not(.more)>#kpel button[aria-pressed="true"]{border-image-source:var(--k-bton);background:none;box-shadow:none}
 html #bar-campanha button[aria-pressed="true"] .pi{background-image:var(--k-md)}
-html body.kfull #bar-campanha:not(.more)>#kform button:active,html body.kfull #bar-campanha:not(.more)>#kfil button:active{transform:translateY(var(--px))}
+html body.kfull #bar-campanha:not(.more)>#kform button:active,html body.kfull #bar-campanha:not(.more)>#kfil button:active,html body.kfull #bar-campanha:not(.more)>#kpel button:active{transform:translateY(var(--px))}
 /* ---- os selos das ordens: botão de farda com a borda serrilhada (madeira) ou de lacre (ordem ligada) ---- */
 html body.kfull #bar-campanha:not(.more)>#kord{grid-template-columns:repeat(2,calc(var(--px)*30));gap:calc(var(--px)*3);right:calc(var(--px)*4 + env(safe-area-inset-right));bottom:calc(var(--px)*4 + env(safe-area-inset-bottom))}
 html body.kfull #bar-campanha:not(.more)>#kord button{width:calc(var(--px)*30);min-width:0;height:calc(var(--px)*30);min-height:0;padding:calc(var(--px)*4) 0 0;border:0;border-radius:50%;box-shadow:none;gap:0;
@@ -144,7 +144,9 @@ html body.kfull #bar-campanha:not(.more)>#kord button{padding-top:calc(var(--px)
 html body.kfull #bar-campanha:not(.more)>#kord button .lb{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:0;font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*10);color:#efe2c4;text-shadow:var(--ps) var(--ps) 0 #000,calc(var(--ps)*-1) 0 0 #000,0 calc(var(--ps)*-1) 0 #000}
 html #kcard{box-sizing:border-box}
 html body.kfull #bar-campanha:not(.more)>#kord{bottom:calc(var(--px)*10 + env(safe-area-inset-bottom))}
-@media (orientation:portrait){html body.kfull #kcard{bottom:calc(var(--px)*82 + env(safe-area-inset-bottom))}}
+@media (orientation:portrait){html body.kfull #kcard{bottom:calc(var(--px)*90 + env(safe-area-inset-bottom))}}
+/* v64: deitado, a ficha fica ao lado dos painéis da esquerda (que agora são três); enquanto o capitão fala ali, ela some */
+@media (orientation:landscape){html body.kfull #kcard{bottom:calc(var(--px)*4 + env(safe-area-inset-bottom));left:calc(var(--px)*84 + env(safe-area-inset-left));width:min(calc(var(--px)*170),calc(100% - var(--px)*158))}html body.kfull.kfala #kcard{display:none}}
 html #bar-campanha:not(.more) button{min-width:0}
 html body.kfull #bar-campanha.more button,html #bar-campanha button{padding-right:calc(var(--px)*3)}
 /* fora da tela cheia o palco é pequeno: a ficha fica mais estreita, com o nome em letra menor */
@@ -155,6 +157,19 @@ html #khud .kh-place{max-width:100%;min-width:0;overflow:hidden}
 /* a seta do rumo: desenhada em 8 lados, com o nome do lugar em letra de pixel */
 #kdir .kseta{display:block;width:calc(var(--px)*13);height:calc(var(--px)*13);background:var(--k-seta) calc(var(--px)*-13*var(--d,0)) 0/calc(var(--px)*104) calc(var(--px)*13) no-repeat;image-rendering:pixelated;filter:drop-shadow(var(--px) var(--px) 0 #000b)}
 #kdir span{font-size:calc(var(--px)*10)!important;line-height:1;color:#efe2c4;text-shadow:var(--px) var(--px) 0 #000,calc(var(--px)*-1) 0 0 #000a!important}
+/* ---- v64: o painel dos pelotões (tela cheia) e a ordem de batalha com a companhia e o comboio ---- */
+html body.kfull #bar-campanha:not(.more)>#kpel{bottom:calc(var(--px)*57 + env(safe-area-inset-bottom));left:calc(var(--px)*4 + env(safe-area-inset-left))}
+html body.kfull #bar-campanha:not(.more)>#kpel button .lb{display:none}
+html body.kfull #bar-campanha:not(.more)>#kpel button{height:calc(var(--px)*15)}
+html #kros{align-items:flex-start}
+html #kros button.cia{width:calc(var(--px)*20);height:calc(var(--px)*22);padding:0;margin-right:calc(var(--px)*2);background:var(--k-rei) 0 0/100% 100% no-repeat;font-size:0;color:transparent;text-shadow:none}
+html #kros button.cia[aria-pressed="true"]{background-image:var(--k-reion)}
+html #kros button.cia .lb{display:none}
+html #kros button.com{margin-left:calc(var(--px)*2);padding:calc(var(--px)*2) 0 0;display:flex;flex-direction:column;align-items:center}
+html #kros button.com .pc{margin:0 auto;width:calc(var(--px)*12);height:calc(var(--px)*12)}
+html #kros button.com.so{background-image:var(--k-flon)}
+html #kros button.com.para::after{content:"";position:absolute;left:calc(var(--px)*3);right:calc(var(--px)*3);bottom:calc(var(--px)*7);height:calc(var(--px)*2);background:#c8402c}
+html #bar-campanha #ksel button[data-w]{display:inline-flex;align-items:center;gap:calc(var(--px)*1)}
 /* ---- v63: os avisos da marcha, a fala do capitão e a tela de carregamento ---- */
 body:not(.camp) #kav,body:not(.camp) #kobj,body:not(.camp) #kdlg,body:not(.camp) #kload{display:none!important}
 html body.kload #busy{display:none!important}

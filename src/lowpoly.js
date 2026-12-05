@@ -891,13 +891,15 @@ const ZPAL={
     {ca:0x6a5a3e,sk:0x5a4a3a,sk2:0xb8ab8e,ap:0x6d7ea0,sc:0xb8923e,hr:'ruivo'},{ca:0x4a5a3a,sk:0x4a4a4a,sk2:0xc8c0a8,ap:0xd3ccb9,sc:0x3a4f7a,hr:'preto'}]};
 // cor suja e apagada (o pano de quem morreu há dias)
 const zdirt=(h,k)=>{const c=typeof h==='number'?HEX(h):h,g=(c[0]+c[1]+c[2])/3;k=k||.8;return [(c[0]*.82+g*.18)*k+.022,(c[1]*.82+g*.18)*k+.03,(c[2]*.82+g*.18)*k+.02]};
-function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FEM=!!V.fem,info=vinfo(M),ysL=M.ref.ysL,nB=M.P.length/3,D=zdirt;vn=V.id;
+// v65: a mesma roupa em gente viva (civis, milicianos, o francês ferido): só gasta do uso, sem a sujeira da morte
+const vdirt=(h,k)=>{const c=typeof h==='number'?HEX(h):h,g=(c[0]+c[1]+c[2])/3;k=k?Math.min(1,k*1.12):.93;return [(c[0]*.92+g*.08)*k+.008,(c[1]*.92+g*.08)*k+.01,(c[2]*.92+g*.08)*k+.006]};
+function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FEM=!!V.fem,info=vinfo(M),ysL=M.ref.ysL,nB=M.P.length/3,VIVO=!!(opt&&opt.vivo),D=VIVO?vdirt:zdirt;vn=V.id;
   const PL=ZPAL[vn]||[{}],Q=PL[(((opt&&opt.cor)|0)%PL.length+PL.length)%PL.length],HC=k=>typeof k==='number'?k:HAIR_COLORS[k];
   const armT=p=>{const k=p[0]>0?'L':'R';return dot(sub(p,J['sh'+k]),J['dir'+k])},isArm=p=>Math.abs(p[0])>.21&&armT(p)>.1;
   const bodyTris=[];for(let f=0;f<nB;f++){const t=M.T[f];if((t.part==='torso'||t.part==='leg')&&!t.cap)bodyTris.push([M.P[3*f],M.P[3*f+1],M.P[3*f+2]])}
   const WH=D(0xe8e3d4),BK=D(0x1c1c20,.9),BR=D(0xc9a04a,.9),SHOE=D(0x3a2a1e),WOUND=PAL.wound;
   const sec=c=>Math.min(7,Math.floor(Math.abs(Math.atan2(c[0],c[2]+.003))/(Math.PI/8)));
-  const H=list=>c=>list.some(h=>Math.hypot(c[0]-h[0],c[1]-h[1],c[2]-h[2])<h[3]);
+  const H=list=>VIVO?null:c=>list.some(h=>Math.hypot(c[0]-h[0],c[1]-h[1],c[2]-h[2])<h[3]);
   const wUp=y=>y<.94?wb(B.root,1):y<1.08?wb(B.root,1-sm(.94,1.08,y),B.torso,sm(.94,1.08,y)):wb(B.torso,1);
   // ---------- cascas
   const bust=p=>FEM&&p[2]>0?.027*Math.exp(-(Math.pow(Math.abs(p[0])-.075,2)+Math.pow(p[1]-1.275,2))/.0026):0;
@@ -1186,13 +1188,13 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
   // ---------- feridas (o corpo nos rasgos), sangue na boca e no queixo, manchas na roupa
   for(let f=0;f<nB;f++){const t=M.T[f],c=avg([M.P[3*f],M.P[3*f+1],M.P[3*f+2]]);
     if(t.part==='torso'&&holes&&holes(c))M.C[3*f]=M.C[3*f+1]=M.C[3*f+2]=WOUND;
-    if(t.part==='head'&&c[2]>hc[2]+.045&&c[1]<hc[1]-.035)M.C[3*f]=M.C[3*f+1]=M.C[3*f+2]=lerp(PAL.zskin,WOUND,.7)}
-  for(let f=nB;f<M.P.length/3;f++){const t=M.T[f];if(!t.g||t.g==='chapeu'||t.g==='cabelo'||t.g==='botao')continue;const c=avg([M.P[3*f],M.P[3*f+1],M.P[3*f+2]]);
+    if(!VIVO&&t.part==='head'&&c[2]>hc[2]+.045&&c[1]<hc[1]-.035)M.C[3*f]=M.C[3*f+1]=M.C[3*f+2]=lerp(PAL.zskin,WOUND,.7)}
+  if(!VIVO)for(let f=nB;f<M.P.length/3;f++){const t=M.T[f];if(!t.g||t.g==='chapeu'||t.g==='cabelo'||t.g==='botao')continue;const c=avg([M.P[3*f],M.P[3*f+1],M.P[3*f+2]]);
     let k=0;for(const s of stains){const d=Math.hypot(c[0]-s[0],c[1]-s[1],c[2]-s[2]);k=Math.max(k,1-sm(s[3]*.55,s[3],d))}
     if(k>0){const o=M.C[3*f];M.C[3*f]=M.C[3*f+1]=M.C[3*f+2]=lerp(o,lerp(WOUND,o,.25),k*.85)}}}
 // ZVAR>>
-function build(kind,opts){opts=opts||{};kind=kind||'nu';const Z=kind==='infectado';
-  const M=bodyMesh(Object.assign({},opts,kind==='nu'?{}:{gaunt:Z?.008:0,col:Z?PAL.zskin:PAL.skin}));relax(M,opts.relax===undefined?4:opts.relax,1.5);
+function build(kind,opts){opts=opts||{};kind=kind||'nu';const Z=kind==='infectado',ZM=Z&&!opts.vivo;   // vivo (v65): a roupa das variantes num corpo vivo
+  const M=bodyMesh(Object.assign({},opts,kind==='nu'?{}:{gaunt:ZM?.008:0,col:ZM?PAL.zskin:PAL.skin}));relax(M,opts.relax===undefined?4:opts.relax,1.5);
   if(kind!=='nu'){if(Z&&opts.variant)dressZ(M,opts.variant,opts);else dress(M,kind,opts);if(opts.hairMesh!==false)sinkScalp(M);
     if(kind==='soldado'&&opts.shako!==false)shakoMesh(M,headVerts(M));
     // corpo escondido debaixo da roupa sai (o infectado mantém: aparece pelos rasgos)
