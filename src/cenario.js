@@ -712,7 +712,7 @@ function poste(g){prism(g,[0,0,0],[0,2.5,0],.07,.06,6,MADF[0]);g.at(0,2.15,0,.5,
 // cima de tudo, a estrada com a calçada de pedra no meio. Devolve RGBA (Uint8Array); o ponto (i, j) é x = -text + i*S, z = -text + j*S
 const FT={centeio:{c:[HEX(0x8a8250),HEX(0x7b7444)],p:.55,k:.7,g:.7},trigo:{c:[HEX(0x74803f),HEX(0x667338)],p:.55,k:.7,g:.85},arado:{c:[HEX(0x66523b),HEX(0x4b3b2b)],p:.9,k:1},
   horta:{c:[HEX(0x594834),HEX(0x4a6a30)],p:1.1,k:1,rows:1},feno:{c:[HEX(0x8f8c55),HEX(0x7a7a46)],p:2.6,k:.8,g:.85},trevo:{c:[HEX(0x50663a),HEX(0x5a6f3c)],p:0,g:1},pisado:{c:[HEX(0x574732),HEX(0x6f6142)],p:0},pomar:{c:[HEX(0x566a38),HEX(0x4c6032)],p:0,g:1}};
-function pintaChao(MP,N){const EXT=MP.text,S=2*EXT/N,D=new Uint8Array(N*N*4),T=256,g1=new Float32Array(T*T),g2=new Float32Array(T*T),rx=MP.roadX,G=PAL.grass;
+function pintaChao(MP,N){const EXT=MP.text,S=2*EXT/N,D=new Uint8Array(N*N*4),T=256,g1=new Float32Array(T*T),g2=new Float32Array(T*T),rx=MP.roadX,G=PAL.grass,RLp=MP.real||null;
   for(let i=0;i<T*T;i++)g1[i]=hash2(i%T,(i/T|0)+911);
   {const P=32,L=T/P,h=(p,q)=>hash2((p%P+P)%P,(q%P+P)%P+77);for(let j=0;j<T;j++)for(let i=0;i<T;i++){const a=i/L,b=j/L,i0=Math.floor(a),j0=Math.floor(b),fx=a-i0,fz=b-j0,u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz);
       g2[j*T+i]=h(i0,j0)*(1-u)*(1-v)+h(i0+1,j0)*u*(1-v)+h(i0,j0+1)*(1-u)*v+h(i0+1,j0+1)*u*v}}
@@ -728,6 +728,10 @@ function pintaChao(MP,N){const EXT=MP.text,S=2*EXT/N,D=new Uint8Array(N*N*4),T=2
   // pintar por cima, só dentro da caixa de cada coisa: fn(x, z, i, j) devolve [cor, quanto] ou nada
   const paint=(x0,x1,z0,z1,fn)=>{const i0=Math.max(0,Math.floor((x0+EXT)/S)),i1=Math.min(N-1,Math.ceil((x1+EXT)/S)),j0=Math.max(0,Math.floor((z0+EXT)/S)),j1=Math.min(N-1,Math.ceil((z1+EXT)/S));
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const r=fn(-EXT+i*S,-EXT+j*S,i,j);if(!r)continue;const o=(j*N+i)*4,a=r[1],c=r[0];for(let q=0;q<3;q++)D[o+q]=Math.round(D[o+q]*(1-a)+255*Math.min(1,c[q])*a);D[o+3]=Math.round(D[o+3]*(1-a)+255*(r[2]||0)*a)}};
+  // v58: o chão dos bosques (folhada escura) por baixo de tudo o mais
+  const cvr=RLp?(x,z,w)=>{const CN=RLp.CN,cov=RLp.cov,a=(x+EXT)/2,b=(z+EXT)/2,i=Math.max(0,Math.min(CN-2,a|0)),j=Math.max(0,Math.min(CN-2,b|0)),fx=a-i,fz=b-j,k=j*CN+i;return ((cov[k]===w?1:0)*(1-fx)+(cov[k+1]===w?1:0)*fx)*(1-fz)+((cov[k+CN]===w?1:0)*(1-fx)+(cov[k+CN+1]===w?1:0)*fx)*fz}:null,
+    cbox=w=>{const CN=RLp.CN,cov=RLp.cov;let i0=CN,i1=-1,j0=CN,j1=-1;for(let j=0;j<CN;j++)for(let i=0;i<CN;i++)if(cov[j*CN+i]===w){if(i<i0)i0=i;if(i>i1)i1=i;if(j<j0)j0=j;if(j>j1)j1=j}return i1<0?null:[-EXT+i0*2-3,-EXT+i1*2+3,-EXT+j0*2-3,-EXT+j1*2+3]};
+  if(RLp){const b=cbox(1),WF=[HEX(0x3b4429),HEX(0x4a4630),HEX(0x33391f)];if(b)paint(b[0],b[1],b[2],b[3],(x,z,i,j)=>{const c=cvr(x,z,1)+(G2(i,j)-.5)*.5;if(c<.35)return null;return [K(mix(mix(WF[0],WF[1],G2(i>>1,j>>1)),WF[2],sm(.5,.8,G2(i>>3,j>>3))),GK*(.86+.26*G1(i,j))),Math.min(1,(c-.35)/.3)*.9,.55]})}
   for(const f of MP.fields){const F=FT[f.tipo]||FT.trevo,rr=Math.hypot(f.hx,f.hz)+1.5;paint(f.x-rr,f.x+rr,f.z-rr,f.z+rr,(x,z,i,j)=>{const dx=x-f.x,dz=z-f.z,lx=dx*f.c-dz*f.s,lz=dx*f.s+dz*f.c,e=(G2(i,j)-.5)*.9,a=Math.min(f.hx-Math.abs(lx),f.hz-Math.abs(lz))+e;if(a<=0)return null;
       let t;if(F.p){const v=lx/F.p,fr=v-Math.floor(v);t=(fr<.45?1:0)*F.k;if(F.rows&&(fr>=.45||hash2(Math.floor(lz/.45),Math.floor(v)+f.x|0)>.82))t=0;else if(F.rows)t=1}else t=sm(.3,.7,G2(i>>1,j>>1));
       if(f.tipo==='pisado')t=sm(.35,.65,G2(i>>2,j>>2)*.6+G2(i,j)*.4);
@@ -739,7 +743,20 @@ function pintaChao(MP,N){const EXT=MP.text,S=2*EXT/N,D=new Uint8Array(N*N*4),T=2
       if(s.rim&&d>s.r*.62)return [K(s.rim,GK*(.9+.2*G1(i,j))),sm(s.r,s.r*.75,d)*.8];return [K(s.c,GK*(.88+.24*G1(i,j))),sm(s.r,s.r*.45,d)*(s.a||.85),s.g||0]});
   // a estrada: calçada (1,5 m para cada lado), terra batida com os sulcos das rodas e a borda comida pelo capim
   const RUT=HEX(0x4a3d2e);
-  for(let j=0;j<N;j++){const z=-EXT+j*S,r0=rx(z),sl=rx(z+.5)-rx(z-.5),cs=1/Math.sqrt(1+sl*sl),i0=Math.max(0,Math.floor((r0-7+EXT)/S)),i1=Math.min(N-1,Math.ceil((r0+7+EXT)/S));
+  if(RLp){const AG=[HEX(0x2a3833),HEX(0x35463e)],LAMA=HEX(0x4a4433),pc=(x0,z0,x1,z1,m,fn)=>{const L=Math.hypot(x1-x0,z1-z0)||1,n=Math.max(1,Math.ceil(L/22)),ux=(x1-x0)/L,uz=(z1-z0)/L;for(let q=0;q<n;q++){const a=L*q/n,b=L*(q+1)/n,ax=x0+ux*a,az=z0+uz*a,bx=x0+ux*b,bz=z0+uz*b;if(Math.max(ax,bx)<-EXT-m||Math.min(ax,bx)>EXT+m||Math.max(az,bz)<-EXT-m||Math.min(az,bz)>EXT+m)continue;
+        paint(Math.min(ax,bx)-m,Math.max(ax,bx)+m,Math.min(az,bz)-m,Math.max(az,bz)+m,(x,z,i,j)=>{const w=(x-ax)*ux+(z-az)*uz,t=Math.max(0,Math.min(b-a,w)),px=x-ax-ux*t,pz=z-az-uz*t;return fn(Math.hypot(px,pz),px*uz-pz*ux,a+w,i,j,(q>0||w>=0)&&(q<n-1||w<=b-a))})}};
+    // ribeiros e lagos
+    for(const s of MP.aguas){const w=s[4];pc(s[0],s[1],s[2],s[3],w/2+2,(d,u,v,i,j)=>{const e=G2(i,j),a=sm(w/2+.9+(e-.5)*1.2,w/2+.1,d);if(a<.02)return null;return [K(d>w/2-.15+(e-.5)*.5?LAMA:mix(AG[0],AG[1],G2(i>>1,j>>1)),GK*(.9+.2*G1(i,j))),a*.95,0]})}
+    {const b=cbox(2);if(b)paint(b[0],b[1],b[2],b[3],(x,z,i,j)=>{const c=cvr(x,z,2)+(G2(i,j)-.5)*.3;if(c<.3)return null;return [K(c<.55?LAMA:mix(AG[0],AG[1],G2(i>>2,j>>2)),GK*(.9+.2*G1(i,j))),Math.min(1,(c-.3)/.2),0]})}
+    // as vias: primeiro os carreiros, depois os caminhos de terra, por cima as calçadas
+    const sg=RLp.segs.slice().sort((a,b)=>(a[5]===2?0:a[5]===0?1:2)-(b[5]===2?0:b[5]===0?1:2));
+    for(const s of sg){const w=s[4],k=s[5],ri=s[6];pc(s[0],s[1],s[2],s[3],w/2+2,(d,u,v,i,j,inn)=>{const e=G2(i,j);
+        if(k===2){const a=sm(w/2+.3+(e-.5)*.8,w/2-.3,d)*(inn&&Math.abs(Math.abs(u)-.75)<.4+(e-.5)*.3?.85:.28);return a>.02?[K(mix(PAL.road[0],PAL.road[2],G2(i>>1,j>>1)),GK*(.9+.2*G1(i,j))),a,.35]:null}
+        if(k===1&&d<w/2-1.3+(e-.5)*.25){const sx=Math.floor(u/.42),sz=Math.floor(v/.42+(sx&1)*.5),h=hash2(sx+500,sz+ri);return [K(PAL.cob[Math.floor(h*4)],GK*(.84+.22*hash2(sz,sx+9))*(G1(i,j)<.12?.72:1)),1,0]}
+        const a=sm(w/2+.5+(e-.5)*1.5,w/2-.15+(e-.5)*1.0,d);if(a<.01)return null;let c=K(mix(PAL.road[0],PAL.road[2],G2(i>>1,j>>1)),GK*(.9+.2*G1(i,j)));if(w>=4&&inn&&Math.abs(Math.abs(u)-w*.27)<.13+(G2(j,i)-.5)*.12)c=K(RUT,GK*(.9+.2*G1(i,j)));return [c,a,0]})}
+    // a luz do relevo
+    {const CN=RLp.CN,lz=RLp.luz;for(let j=0;j<N;j++){const b=j*S/2,j0=Math.min(CN-2,b|0),fz=b-j0;for(let i=0;i<N;i++){const a=i*S/2,i0=Math.min(CN-2,a|0),fx=a-i0,k=j0*CN+i0,l=(lz[k]*(1-fx)+lz[k+1]*fx)*(1-fz)+(lz[k+CN]*(1-fx)+lz[k+CN+1]*fx)*fz,o=(j*N+i)*4;D[o]=Math.min(255,D[o]*l);D[o+1]=Math.min(255,D[o+1]*l);D[o+2]=Math.min(255,D[o+2]*l)}}}}
+  if(rx)for(let j=0;j<N;j++){const z=-EXT+j*S,r0=rx(z),sl=rx(z+.5)-rx(z-.5),cs=1/Math.sqrt(1+sl*sl),i0=Math.max(0,Math.floor((r0-7+EXT)/S)),i1=Math.min(N-1,Math.ceil((r0+7+EXT)/S));
     for(let i=i0;i<=i1;i++){const x=-EXT+i*S,u=(x-r0)*cs,d=Math.abs(u),e=G2(i,j),o=(j*N+i)*4;let c,a;
       if(d<1.5+(e-.5)*.25){const sx=Math.floor(u/.42),sz=Math.floor(z/.42+(sx&1)*.5),h=hash2(sx+500,sz);c=K(PAL.cob[Math.floor(h*4)],GK*(.84+.22*hash2(sz,sx+9))*(G1(i,j)<.12?.72:1));a=1}
       else{a=sm(3.5+(e-.5)*1.6,2.9+(e-.5)*1.2,d);if(a<.01)continue;c=K(mix(PAL.road[0],PAL.road[2],G2(i>>1,j>>1)),GK*(.9+.2*G1(i,j)));if(Math.abs(d-2.3)<.13+(G2(j,i)-.5)*.12)c=K(RUT,GK*(.9+.2*G1(i,j)))}
@@ -762,25 +779,91 @@ function sombraChao(D,N,EXT,pecas,L,forca){const S=2*EXT/N,M=new Uint8Array(N*N)
   // amacia (média de 3 x 3) e aplica
   const B=new Uint8Array(N*N);for(let z=1;z<N-1;z++)for(let x=1;x<N-1;x++){const o=z*N+x;B[o]=(M[o-N-1]+M[o-N]+M[o-N+1]+M[o-1]+M[o]*2+M[o+1]+M[o+N-1]+M[o+N]+M[o+N+1])/10}
   const f=forca||.4;for(let o=0;o<N*N;o++){const m=B[o];if(!m)continue;const k=1-f*m/255,q=o*4;D[q]=D[q]*k*.97;D[q+1]=D[q+1]*k;D[q+2]=D[q+2]*(k*.94+.06)}}
+// ================= v58: O MUNDO REAL =================
+// mundoPrep(W) arruma os dados de mapa/mundo.json (metros; x para leste, y para norte) para o jogo, que usa x para leste e
+// z para SUL (z = -y): vias com largura e tipo, bosques, água, pomares, os núcleos das povoações, igrejas, capelas e quintas,
+// a rota da marcha com o comprimento acumulado, o relevo e o acampamento. Tudo fica em caixas de 250 m para a janela achar
+// depressa o que lhe toca. mapaCampanha({real:{wp,cx,cz}}) monta depois a janela em volta de (cx, cz).
+// igreja de aldeia: nave caiada de 8,5 x 17 m com contrafortes, telhado de ardósia e a torre de pedra a poente (z+)
+function igreja(g,seed){const L=8.5,D=17,H=6.2,yr=H+4.6,C0=[0,H/2,0],PD={top:PEDRA[2],side:PEDRA[0],bot:PEDRA[1]},T=2.4,TH=13.5,tz=D/2+T-.4;
+  g.at(0,0,0,Math.PI/2,()=>{parede(g,-D/2,D/2,L/2,H,C0,{seed:12+seed,tar:.5});parede(g,-D/2,D/2,-L/2,H,C0,{seed:13+seed,tar:.5});telhado(g,D,L,H,yr,.35,ARDOSIA,{rows:9,seed:9+seed})});
+  parede(g,-L/2,L/2,D/2,H,C0,{seed:14,tar:.5});parede(g,-L/2,L/2,-D/2,H,C0,{seed:15,tar:.5});g.tri([-L/2,H,D/2],[L/2,H,D/2],[0,yr,D/2],CAL,C0);g.tri([-L/2,H,-D/2],[L/2,H,-D/2],[0,yr,-D/2],CAL,C0);
+  for(const s of [-1,1]){for(let i=0;i<4;i++){const z=-D/2+2.6+i*3.7,x=s*(L/2+.03);g.quad([x,2.3,z-.4],[x,2.3,z+.4],[x,4.5,z+.4],[x,4.5,z-.4],VIDRO,[0,3,z]);g.tri([x,4.5,z-.4],[x,4.5,z+.4],[x,5.0,z],VIDRO,[0,3,z])}
+    for(let i=0;i<5;i++)box(g,[s*(L/2+.32),H*.42,-D/2+.75+i*3.7],[.32,H*.42,.36],PD)}
+  // a cabeceira (três panos) a nascente
+  box(g,[0,H*.45,-D/2-1.2],[L*.3,H*.45,1.2],{top:ARDOSIA[1],side:CAL2,bot:CAL2});
+  // a torre: corpo de pedra, as frestas dos sinos, o coruchéu de ardósia e a cruz
+  box(g,[0,TH/2,tz],[T,TH/2,T],PD);box(g,[0,TH+.12,tz],[T+.18,.12,T+.18],PEDRA[2]);
+  for(const q of [[0,1],[0,-1],[1,0],[-1,0]]){const x=q[0]*(T+.03),z=tz+q[1]*(T+.03),a=q[0]?[0,.5]:[.5,0];g.quad([x-a[0],TH-3.2,z-a[1]],[x+a[0],TH-3.2,z+a[1]],[x+a[0],TH-1.1,z+a[1]],[x-a[0],TH-1.1,z-a[1]],VIDRO,[0,TH-2,tz])}
+  for(let i=0;i<4;i++){const a0=Math.PI/4+i*Math.PI/2,a1=a0+Math.PI/2,r=T*1.5,c=ARDOSIA[i%3];g.tri([Math.cos(a0)*r,TH+.24,tz+Math.sin(a0)*r],[Math.cos(a1)*r,TH+.24,tz+Math.sin(a1)*r],[0,TH+7.2,tz],c,[0,TH,tz])}
+  box(g,[0,TH+7.7,tz],[.06,.55,.06],HEX(0x2a2a2c));box(g,[0,TH+7.9,tz],[.3,.06,.06],HEX(0x2a2a2c));
+  // a porta em arco, na torre
+  const z=tz+T+.04;g.quad([-.8,0,z],[.8,0,z],[.8,2.3,z],[-.8,2.3,z],MAD,[0,1,tz]);for(let i=0;i<5;i++){const a0=Math.PI*i/5,a1=Math.PI*(i+1)/5;g.tri([0,2.3,z],[Math.cos(a0)*.8,2.3+Math.sin(a0)*.7,z],[Math.cos(a1)*.8,2.3+Math.sin(a1)*.7,z],MAD,[0,1,tz])}}
+function mundoPrep(W){const B=250,key=(i,j)=>(i+512)*4096+(j+512),
+    add=(m,bb,v)=>{for(let j=Math.floor(bb[1]/B);j<=Math.floor(bb[3]/B);j++)for(let i=Math.floor(bb[0]/B);i<=Math.floor(bb[2]/B);i++){const k=key(i,j);let a=m.get(k);if(!a)m.set(k,a=[]);a.push(v)}},
+    near=(m,x0,z0,x1,z1)=>{const s=new Set();for(let j=Math.floor(z0/B);j<=Math.floor(z1/B);j++)for(let i=Math.floor(x0/B);i<=Math.floor(x1/B);i++){const a=m.get(key(i,j));if(a)for(const v of a)s.add(v)}return Array.from(s).sort((a,b)=>a-b)},
+    cv=p=>{const a=new Float32Array(p.length);for(let i=0;i<p.length;i+=2){a[i]=p[i];a[i+1]=-p[i+1]}return a},
+    bbx=a=>{let x0=1e9,z0=1e9,x1=-1e9,z1=-1e9;for(let i=0;i<a.length;i+=2){x0=Math.min(x0,a[i]);x1=Math.max(x1,a[i]);z0=Math.min(z0,a[i+1]);z1=Math.max(z1,a[i+1])}return [x0,z0,x1,z1]},
+    pip=(p,x,z)=>{let c=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){const xi=p[i],zi=p[i+1],xj=p[j],zj=p[j+1];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c}return c},
+    cen=a=>{let x=0,z=0;for(let i=0;i<a.length;i+=2){x+=a[i];z+=a[i+1]}return [x/(a.length/2),z/(a.length/2)]};
+  const PT=W.pontos.map(p=>({k:p.k,n:p.n,cap:p.cap,x:p.p[0],z:-p.p[1]})),V=PT[PT.length-1];
+  // núcleos: raio e densidade (as casas de 1815 ficam ao longo dos caminhos, mais juntas perto do centro)
+  const NR={I:[250,.5],II:[320,.68],III:[500,.8],IV:[200,.5],V:[0,0]},nuc=[];PT.forEach(p=>{if(NR[p.k][0])nuc.push({x:p.x,z:p.z,r:NR[p.k][0],p:NR[p.k][1],n:p.n})});
+  W.lugares.forEach(l=>{if(l.t!=='village'&&l.t!=='hamlet'&&l.t!=='town')return;const x=l.p[0],z=-l.p[1];if(PT.some(p=>Math.hypot(p.x-x,p.z-z)<450))return;nuc.push({x,z,r:l.t==='hamlet'?170:300,p:l.t==='hamlet'?.45:.6,n:l.n})});
+  const nucAt=(x,z)=>{let v=0;if(Math.hypot(x-V.x,z-V.z)<330)return 0;for(const n of nuc){const d=Math.hypot(x-n.x,z-n.z);if(d<n.r)v=Math.max(v,n.p*Math.pow(1-d/n.r,.55))}return v};
+  // a rota: as quatro pernas numa linha só, com o comprimento acumulado
+  const rp=[];W.pernas.forEach(l=>{for(let i=0;i<l.p.length;i+=2){const x=l.p[i],z=-l.p[i+1];if(rp.length&&Math.hypot(rp[rp.length-2]-x,rp[rp.length-1]-z)<.5)continue;rp.push(x,z)}});
+  while(rp.length>4&&Math.hypot(rp[rp.length-2]-V.x,rp[rp.length-1]-V.z)<78){rp.pop();rp.pop()}rp.push(V.x-6.9,V.z-62,V.x-6.9,V.z-33);
+  const rota=new Float32Array(rp),rcum=new Float32Array(rota.length/2);for(let i=1;i<rcum.length;i++)rcum[i]=rcum[i-1]+Math.hypot(rota[2*i]-rota[2*i-2],rota[2*i+1]-rota[2*i-1]);
+  const rotaEm=s=>{s=Math.max(0,Math.min(rcum[rcum.length-1]-.01,s));let i=1;while(i<rcum.length-1&&rcum[i]<s)i++;const L=rcum[i]-rcum[i-1]||1,t=(s-rcum[i-1])/L,ax=rota[2*i-2],az=rota[2*i-1],bx=rota[2*i],bz=rota[2*i+1];return [ax+(bx-ax)*t,az+(bz-az)*t,(bx-ax)/L,(bz-az)/L]},
+    rotaPerto=(x,z)=>{let bd=1e18,bs=0;for(let i=1;i<rcum.length;i++){const ax=rota[2*i-2],az=rota[2*i-1],ex=rota[2*i]-ax,ez=rota[2*i+1]-az,L2=ex*ex+ez*ez||1,t=Math.max(0,Math.min(1,((x-ax)*ex+(z-az)*ez)/L2)),d=(x-ax-ex*t)*(x-ax-ex*t)+(z-az-ez*t)*(z-az-ez*t);if(d<bd){bd=d;bs=rcum[i-1]+Math.sqrt(L2)*t}}return [bs,Math.sqrt(bd)]};
+  // vias: 1 = calçada real (as estradas principais de hoje seguem as de então), 2 = caminho de terra, 3 = rua (só nas povoações),
+  // 4 = carreiro de carro. As autoestradas ficam de fora. k: 0 terra batida, 1 calçada, 2 carreiro
+  const roads=[],rb=new Map(),addRoad=(c,a,n,rt)=>{const w=c===1?6.4:c===2?4.4:c===3?3.4:2.4,k=c===1?1:c===4?2:0,bb=bbx(a);roads.push({c,w,k,p:a,bb,n,rota:rt?1:0});add(rb,bb,roads.length-1)};
+  W.vias.forEach(v=>{if(v.c===0||v.p.length<4)return;const a=cv(v.p);if(v.c===3){const b=bbx(a);if(nucAt((b[0]+b[2])/2,(b[1]+b[3])/2)<=0)return}addRoad(v.c,a,v.n)});addRoad(2,rota,'rota',1);
+  // bosques (mais o bosque de Hougoumont, que em 1815 cobria o sul da quinta e hoje já não existe), água e pomares
+  const woods=[],wb=new Map(),ponds=[],pb=new Map(),rios=[],ib=new Map(),orch=[],ob=new Map(),prados=[],mb=new Map();
+  const addW=a=>{const bb=bbx(a);woods.push({p:a,bb});add(wb,bb,woods.length-1)};W.mato.forEach(m=>{if(m.p.length>=8)addW(cv(m.p))});
+  {const q=[];for(let i=0;i<14;i++){const a=i/14*6.283,r=1+.16*Math.sin(i*2.4)+.1*Math.cos(i*4.1);q.push(V.x-25+Math.cos(a)*150*r,V.z+208+Math.sin(a)*145*r)}addW(new Float32Array(q))}
+  (W.agua||[]).forEach(a=>{const p=cv(a.p);if(a.f){if(p.length>=8){const bb=bbx(p);ponds.push({p,bb});add(pb,bb,ponds.length-1)}}else if(p.length>=4){const bb=bbx(p);rios.push({p,bb,w:a.t==='river'?5:a.t==='stream'?2.2:1.3});add(ib,bb,rios.length-1)}});
+  const quintas=[];(W.uso||[]).forEach(u=>{const p=cv(u.p);if(p.length<8)return;const bb=bbx(p);if(u.t==='o'){orch.push({p,bb});add(ob,bb,orch.length-1)}else if(u.t==='m'){prados.push({p,bb});add(mb,bb,prados.length-1)}else if(u.t==='f')quintas.push(cen(p))});
+  // marcos: igrejas, capelas, solares e quintas (as de hoje que já existiam, pelo nome, e os terreiros de quinta do mapa)
+  const pt=n=>n.replace(/^Église /,'Igreja de ').replace(/^Chapelle (du |de la |des )?/,'Capela de ').replace(/^Abbaye de /,'Abadia de ').replace(/^Château-ferme de /,'Quinta de ').replace(/^Château de /,'Castelo de ').replace(/^Ferme (de |du |des )?/,'Quinta de ').replace(/ de de /,' de ');
+  const marcos=[],mk=new Map(),addM=(t,x,z,n)=>{n=pt(n);if(Math.hypot(x-V.x,z-V.z)<330)return;if(marcos.some(m=>Math.hypot(m.x-x,m.z-z)<(t==='quinta'?130:40)))return;marcos.push({t,x,z,n,id:marcos.length+1});add(mk,[x,z,x,z],marcos.length-1)};
+  W.historico.forEach(h=>{const n=h.n,x=h.p[0],z=-h.p[1];if(/^Église (Saint|Sainte|Saints|Notre)/.test(n)&&!/Sainte-Anne/.test(n))addM('igreja',x,z,n);else if(/^Chapelle/.test(n))addM('capela',x,z,n);else if(/^(Abbaye|Château) de Bois-Seigneur-Isaac/.test(n)||/^Abbaye de Nizelles/.test(n))addM('solar',x,z,n)});
+  W.historico.forEach(h=>{if(/^(Ferme|Château-ferme)/.test(h.n)&&!/Hou?goumont/.test(h.n))addM('quinta',h.p[0],-h.p[1],h.n)});quintas.forEach((q,i)=>addM('quinta',q[0],q[1],'Quinta'));
+  // relevo (grade de ~60 m): altura em metros
+  const RZ=W.relevo,bb=W.bbox,alt=(x,z)=>{const u=Math.max(0,Math.min(RZ.nc-1.001,(x-bb[0])/(bb[2]-bb[0])*(RZ.nc-1))),v=Math.max(0,Math.min(RZ.nr-1.001,(bb[3]+z)/(bb[3]-bb[1])*(RZ.nr-1))),i=u|0,j=v|0,fu=u-i,fv=v-j,Z=RZ.z2;return ((Z[j][i]*(1-fu)+Z[j][i+1]*fu)*(1-fv)+(Z[j+1][i]*(1-fu)+Z[j+1][i+1]*fu)*fv)/2};
+  // o acampamento do batalhão: a 70 m do começo da rota, do lado mais desimpedido do caminho
+  const segD=(x,z,skipRota)=>{let m=1e9;for(const ri of near(rb,x-120,z-120,x+120,z+120)){const r=roads[ri];if(skipRota&&r.rota)continue;const p=r.p;for(let i=0;i+3<p.length;i+=2){const ex=p[i+2]-p[i],ez=p[i+3]-p[i+1],L2=ex*ex+ez*ez||1,t=Math.max(0,Math.min(1,((x-p[i])*ex+(z-p[i+1])*ez)/L2));m=Math.min(m,Math.hypot(x-p[i]-ex*t,z-p[i+1]-ez*t))}}return m};
+  let camp=null;for(let s=70;s<400&&!camp;s+=15){const q=rotaEm(s);for(const sd of [-1,1]){const cx=q[0]-q[3]*sd*19,cz=q[1]+q[2]*sd*19,fx=q[0]-q[3]*sd*40,fz=q[1]+q[2]*sd*40;
+      if(segD(fx,fz)>24&&segD(cx,cz)>15&&!woods.some(w=>pip(w.p,cx,cz))&&!marcos.some(m=>Math.hypot(m.x-cx,m.z-cz)<60)){camp={x:cx,z:cz,rx:q[0],rz:q[1],tx:q[2],tz:q[3],s};break}}}
+  if(!camp){const q=rotaEm(70);camp={x:q[0]-q[3]*19,z:q[1]+q[2]*19,rx:q[0],rz:q[1],tx:q[2],tz:q[3],s:70}}
+  // os nomes para a placa do lugar
+  const lug=[];PT.forEach(p=>lug.push([p.n,p.x,p.z]));marcos.forEach(m=>{if(m.t!=='quinta'||m.n!=='Quinta')lug.push([m.n,m.x,m.z])});W.lugares.forEach(l=>lug.push([l.n,l.p[0],-l.p[1]]));lug.push(['Acampamento do 3º Batalhão',camp.x,camp.z]);
+  return {W,B,near,pip,PT,V,nuc,nucAt,rota,rcum,total:rcum[rcum.length-1],rotaEm,rotaPerto,roads,rb,woods,wb,ponds,pb,rios,ib,orch,ob,prados,mb,marcos,mk,alt,camp,lug}}
 // ---------- o mapa da campanha: 300 m de campo do Brabante, do acampamento do batalhão (sul) ao portão de Hougoumont (norte).
 // O chão é uma textura pintada (pintaChao); as peças vão em pedaços de 50 m (a placa só desenha os que estão à vista).
 // Nada fica em cima da estrada: cada construção é posta ao lado dela, de frente para ela, e conferida (as falhas vêm em 'erros').
 // A estrada conta o que aconteceu: o acampamento abandonado, a quinta, o campo da batalha com a bateria perdida, a vila com a
 // barricada rompida e o cemitério, o bosque, a fazenda queimada e, no fim, o pomar e o muro de Hougoumont cercado de infectados.
-function mapaCampanha(o){o=o||{};const HALF=o.half||150,EXT=HALF+50,TEXT=HALF+22,CH=50,NC=Math.ceil(2*EXT/CH),R=rng(o.seed||41),E=Math.PI/2,
+function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,CX=REAL?REAL.cx:0,CZ=REAL?REAL.cz:0,HALF=o.half||150,EXT=HALF+50,TEXT=HALF+22,CH=50,NC=Math.ceil(2*EXT/CH),E=Math.PI/2,
     roadX=z=>14*Math.sin(z*.017+.4)+4*Math.sin(z*.041+1),rx=roadX,th=z=>Math.atan(roadX(z+.5)-roadX(z-.5)),
-    obst=[],G=[],hordes=[],feasts=[],occ=[],fields=[],yards=[],paths=[],stains=[],erros=[],lugares=[],depois=[],casas=[];
+    obst=[],G=[],hordes=[],feasts=[],occ=[],fields=[],yards=[],paths=[],stains=[],erros=[],lugares=[],depois=[],casas=[],aguas=[],sinos=[];
   for(let i=0;i<NC*NC;i++)G.push(Geo());const gc=(x,z)=>G[Math.min(NC-1,Math.max(0,Math.floor((z+EXT)/CH)))*NC+Math.min(NC-1,Math.max(0,Math.floor((x+EXT)/CH)))];
   // caixas giradas {x, z, hx, hz, c, s}: se duas se tocam (eixos separadores) e quanto falta de cada uma até a estrada
   const frame=(x,z,ry,hx,hz)=>({x,z,hx,hz,c:Math.cos(ry),s:Math.sin(ry)});
   const hit=(a,b,m)=>{const dx=b.x-a.x,dz=b.z-a.z,U=[[a.c,-a.s],[a.s,a.c],[b.c,-b.s],[b.s,b.c]];for(const u of U){const d=Math.abs(dx*u[0]+dz*u[1]),ra=a.hx*Math.abs(a.c*u[0]-a.s*u[1])+a.hz*Math.abs(a.s*u[0]+a.c*u[1]),rb=b.hx*Math.abs(b.c*u[0]-b.s*u[1])+b.hz*Math.abs(b.s*u[0]+b.c*u[1]);if(d>ra+rb+m)return false}return true};
-  const roadGap=f=>{let m=1e9;const n=Math.max(2,Math.ceil(Math.max(f.hx,f.hz)));for(let i=-n;i<=n;i++)for(const q of [[i/n,-1],[i/n,1],[-1,i/n],[1,i/n],[i/n,0],[0,i/n]]){const lx=q[0]*f.hx,lz=q[1]*f.hz,wx=f.x+f.c*lx+f.s*lz,wz=f.z-f.s*lx+f.c*lz;m=Math.min(m,Math.abs(wx-rx(wz))*Math.cos(th(wz)))}return m};
+  // as caixas já postas, numa grade de 12 m (para não comparar cada peça nova com todas as outras)
+  const OG=12,OGN=Math.ceil(2*(EXT+48)/OG),ogr=[],ocel=v=>Math.max(0,Math.min(OGN-1,Math.floor((v+EXT+48)/OG)));{const push=occ.push.bind(occ);occ.push=function(){for(let a=0;a<arguments.length;a++){const f=arguments[a],r=Math.hypot(f.hx,f.hz);push(f);for(let j=ocel(f.z-r);j<=ocel(f.z+r);j++)for(let i=ocel(f.x-r);i<=ocel(f.x+r);i++){const k=j*OGN+i;(ogr[k]||(ogr[k]=[])).push(f)}}return occ.length}}
+  const occHit=(f,m)=>{const r=Math.hypot(f.hx,f.hz)+Math.max(0,m||0)+.5;for(let j=ocel(f.z-r);j<=ocel(f.z+r);j++)for(let i=ocel(f.x-r);i<=ocel(f.x+r);i++){const L=ogr[j*OGN+i];if(L)for(let k=0;k<L.length;k++)if(hit(f,L[k],m||0))return L[k]}return null};
+  let roadGap=f=>{let m=1e9;const n=Math.max(2,Math.ceil(Math.max(f.hx,f.hz)));for(let i=-n;i<=n;i++)for(const q of [[i/n,-1],[i/n,1],[-1,i/n],[1,i/n],[i/n,0],[0,i/n]]){const lx=q[0]*f.hx,lz=q[1]*f.hz,wx=f.x+f.c*lx+f.s*lz,wz=f.z-f.s*lx+f.c*lz;m=Math.min(m,Math.abs(wx-rx(wz))*Math.cos(th(wz)))}return m};
   const inField=(x,z,m)=>fields.some(f=>{const dx=x-f.x,dz=z-f.z;return Math.abs(dx*f.c-dz*f.s)<f.hx+(m||0)&&Math.abs(dx*f.s+dz*f.c)<f.hz+(m||0)});
-  const free=(f,m,road)=>roadGap(f)>=(road||4.8)&&!occ.some(q=>hit(f,q,m||0));
+  const free=(f,m,road)=>roadGap(f)>=(road||4.8)&&!occHit(f,m||0);
   // põe uma peça: ob = {hx, hz} ou {r} (o que ocupa), passa (não barra ninguém), naEstrada (pode ficar nela), nome
   const put=(x,z,ry,fn,ob)=>{ob=ob||{};const g=gc(x,z);let m;g.at(x,0,z,ry,()=>{if(ob.gr)ob.gr.at(x,0,z,ry,()=>{m=fn(g,ob.gr)});else m=fn(g)});let hx=ob.hx,hz=ob.hz;if(ob.r)hx=hz=ob.r;else if(hx===undefined&&m&&m.L){hx=m.L/2+.15;hz=m.D/2+.15}
     if(hx!==undefined){const f=frame(x,z,ry,hx,hz);f.nome=ob.nome||'?';if(!ob.naEstrada&&roadGap(f)<3.7)erros.push('na estrada: '+f.nome+' '+x.toFixed(0)+','+z.toFixed(0));
-      const q=occ.find(q=>hit(f,q,-.15));if(q&&!ob.junto)erros.push('sobreposto: '+f.nome+' '+x.toFixed(0)+','+z.toFixed(0)+' x '+q.nome);occ.push(f);
+      const q=occHit(f,-.15);if(q&&!ob.junto)erros.push('sobreposto: '+f.nome+' '+x.toFixed(0)+','+z.toFixed(0)+' x '+q.nome);occ.push(f);
       if(!ob.passa){if(ob.r)obst.push({x,z,r:ob.r});else obst.push({x,z,hx,hz,ry})}if(ob.casa)ob.casa.ob=obst.length-1}return m};
   // ao lado da estrada: o ponto a d metros do eixo (s = -1 oeste, +1 leste) na altura zc, e o giro de quem olha para a estrada
   const lado=(zc,s,d)=>{const t=th(zc),c=Math.cos(t),sn=Math.sin(t);return {x:rx(zc)+s*d*c,z:zc-s*d*sn,ry:Math.atan2(-s*c,s*sn)}};
@@ -794,7 +877,7 @@ function mapaCampanha(o){o=o||{};const HALF=o.half||150,EXT=HALF+50,TEXT=HALF+22
   // peça solta no quadro de outra (um terreiro, uma casa): lx para a direita de quem olha de frente, lz para a frente
   const junto=(P,lx,lz,gy,fn,ob)=>{const q=loc(P,lx,lz);return put(q[0],q[1],P.ry+(gy||0),fn,ob)};
   // plantação ao lado da estrada: afasta-se até não tocar nela nem nas construções; devolve a caixa (para as sebes e árvores)
-  const campoAo=(zc,s,hx,hz,tipo,d0,op)=>{op=op||{};for(let d=d0||(7+hx);d<d0+60;d+=1.5){const P=lado(zc,s,d),f=frame(P.x,P.z,th(zc)+(op.giro||0),hx,hz);if(roadGap(f)<5.6||occ.some(q=>hit(f,q,1.2))||fields.some(q=>hit(f,q,1.6)))continue;f.tipo=tipo;f.ry=th(zc)+(op.giro||0);fields.push(f);return f}erros.push('sem lugar: campo '+tipo+' '+zc);return null};
+  const campoAo=(zc,s,hx,hz,tipo,d0,op)=>{op=op||{};for(let d=d0||(7+hx);d<d0+60;d+=1.5){const P=lado(zc,s,d),f=frame(P.x,P.z,th(zc)+(op.giro||0),hx,hz);if(roadGap(f)<5.6||occHit(f,1.2)||fields.some(q=>hit(f,q,1.6)))continue;f.tipo=tipo;f.ry=th(zc)+(op.giro||0);fields.push(f);return f}erros.push('sem lugar: campo '+tipo+' '+zc);return null};
   // linha de árvores leves (ou de outra peça) de um ponto a outro, uma a cada 'passo' metros, onde houver lugar
   const linha=(x0,z0,x1,z1,passo,tipo,sd)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/passo));for(let i=0;i<=n;i++){const t=i/n,x=x0+(x1-x0)*t+(R()-.5)*passo*.3,z=z0+(z1-z0)*t+(R()-.5)*passo*.3,f=frame(x,z,0,.35,.35);
       if(!free(f,.6,5.2)||inField(x,z,-1.2))continue;const tp=typeof tipo==='function'?tipo(i):tipo;f.nome='árvore';occ.push(f);obst.push({x,z,r:.32});gc(x,z).at(x,0,z,R()*6,()=>arvoreLeve(gc(x,z),(sd||1)*31+i,tp),.9+R()*.25)}};
@@ -803,6 +886,102 @@ function mapaCampanha(o){o=o||{};const HALF=o.half||150,EXT=HALF+50,TEXT=HALF+22
   const sebeEm=(x0,z0,x1,z1,sd,vao)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/9)),ry=Math.atan2(-(z1-z0),x1-x0);for(let i=0;i<n;i++){if(vao!==undefined&&i===vao)continue;const t=(i+.5)/n,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t,len=L/n-1.6,f=frame(x,z,ry,len/2,.55);
       if(!free(f,.2,5))continue;put(x,z,ry,g=>sebe(g,len,(sd||1)*17+i),{hx:len/2,hz:.5,nome:'sebe'})}};
 
+  // ===== v58: a janela do mundo real. Tudo o que aqui se põe depende só das coordenadas do mundo (nunca da ordem nem do
+  // centro da janela), para que duas janelas vizinhas mostrem as mesmas casas, árvores e talhões onde se sobrepõem.
+  let RL=null;
+  if(REAL){const WP=REAL.wp,GEN=EXT-6,inW=(x,z,m)=>Math.abs(x)<GEN-(m||0)&&Math.abs(z)<GEN-(m||0),hw=(a,b,k)=>hash2(Math.round(a)*3+(k||0)*7919+11,Math.round(b)*5+(k||0)*104729+17),
+      wid=(wx,wz)=>1+Math.floor(hw(wx,wz,3)*9000),X0=CX-EXT-40,Z0=CZ-EXT-40,X1=CX+EXT+40,Z1=CZ+EXT+40;
+    // as vias da janela, em coordenadas da janela: [x0, z0, x1, z1, largura, tipo, via]
+    const segs=[],rids=WP.near(WP.rb,X0,Z0,X1,Z1);rids.forEach(ri=>{const r=WP.roads[ri],p=r.p;for(let i=0;i+3<p.length;i+=2){const x0=p[i]-CX,z0=p[i+1]-CZ,x1=p[i+2]-CX,z1=p[i+3]-CZ;if(Math.max(x0,x1)<-EXT-40||Math.min(x0,x1)>EXT+40||Math.max(z0,z1)<-EXT-40||Math.min(z0,z1)>EXT+40)continue;segs.push([x0,z0,x1,z1,r.w,r.k,ri])}});
+    // campo de distâncias às vias (grade de 2 m): a distância ao eixo menos o que a via tem de mais larga que a estrada-padrão
+    const FC=2,F0=-(EXT+14),FN=Math.ceil(2*(EXT+14)/FC)+2,FD=new Float32Array(FN*FN).fill(40);
+    segs.forEach(s=>{const m=30,i0=Math.max(0,Math.floor((Math.min(s[0],s[2])-m-F0)/FC)),i1=Math.min(FN-1,Math.ceil((Math.max(s[0],s[2])+m-F0)/FC)),j0=Math.max(0,Math.floor((Math.min(s[1],s[3])-m-F0)/FC)),j1=Math.min(FN-1,Math.ceil((Math.max(s[1],s[3])+m-F0)/FC)),ex=s[2]-s[0],ez=s[3]-s[1],L2=ex*ex+ez*ez||1,off=s[4]/2-2.1;
+      for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const x=F0+i*FC,z=F0+j*FC,t=Math.max(0,Math.min(1,((x-s[0])*ex+(z-s[1])*ez)/L2)),d=Math.hypot(x-s[0]-ex*t,z-s[1]-ez*t)-off,k=j*FN+i;if(d<FD[k])FD[k]=d}});
+    const rd=(x,z)=>{const a=(x-F0)/FC,b=(z-F0)/FC;if(a<0||b<0||a>=FN-1||b>=FN-1)return 40;const i=a|0,j=b|0,fx=a-i,fz=b-j,k=j*FN+i;return (FD[k]*(1-fx)+FD[k+1]*fx)*(1-fz)+(FD[k+FN]*(1-fx)+FD[k+FN+1]*fx)*fz};
+    roadGap=f=>{let m=1e9;const n=Math.max(2,Math.ceil(Math.max(f.hx,f.hz)/1.5));for(let i=-n;i<=n;i++)for(const q of [[i/n,-1],[i/n,1],[-1,i/n],[1,i/n],[i/n,0],[0,i/n]]){const lx=q[0]*f.hx,lz=q[1]*f.hz;m=Math.min(m,rd(f.x+f.c*lx+f.s*lz,f.z-f.s*lx+f.c*lz))}return m};
+    const nearSeg=(x,z,max,rota)=>{let b=null,bd=max||1e9;for(const s of segs){if(s[5]===2&&!rota)continue;if(rota&&!WP.roads[s[6]].rota)continue;const ex=s[2]-s[0],ez=s[3]-s[1],L=Math.hypot(ex,ez)||1,t=Math.max(0,Math.min(1,((x-s[0])*ex+(z-s[1])*ez)/(L*L))),px=s[0]+ex*t,pz=s[1]+ez*t,d=Math.hypot(x-px,z-pz);if(d<bd){bd=d;b={d,px,pz,tx:ex/L,tz:ez/L,w:s[4]}}}return b};
+    // bosques, lagos, pomares e prados que tocam a janela
+    const pol=(L,M)=>WP.near(M,X0,Z0,X1,Z1).map(i=>L[i]),woods=pol(WP.woods,WP.wb),ponds=pol(WP.ponds,WP.pb),orch=pol(WP.orch,WP.ob),prados=pol(WP.prados,WP.mb),
+      dentro=(L,x,z)=>{const wx=x+CX,wz=z+CZ;for(const w of L){const b=w.bb;if(wx<b[0]||wx>b[2]||wz<b[1]||wz>b[3])continue;if(WP.pip(w.p,wx,wz))return true}return false},
+      inWood=(x,z)=>dentro(woods,x,z),inPond=(x,z)=>dentro(ponds,x,z),molhado=(x,z)=>inPond(x,z)||inPond(x+3,z)||inPond(x-3,z)||inPond(x,z+3)||inPond(x,z-3);
+    WP.near(WP.ib,X0,Z0,X1,Z1).forEach(i=>{const r=WP.rios[i],p=r.p;for(let k=0;k+3<p.length;k+=2)aguas.push([p[k]-CX,p[k+1]-CZ,p[k+2]-CX,p[k+3]-CZ,r.w])});
+    const perdoRio=(x,z,m)=>aguas.some(s=>{const ex=s[2]-s[0],ez=s[3]-s[1],L2=ex*ex+ez*ez||1,t=Math.max(0,Math.min(1,((x-s[0])*ex+(z-s[1])*ez)/L2));return Math.hypot(x-s[0]-ex*t,z-s[1]-ez*t)<s[4]/2+m});
+    // cobertura para a pintura (grade de 2 m): 1 bosque, 2 lago; e a luz do relevo (encostas viradas ao sol mais claras)
+    const CN=Math.ceil(2*TEXT/2)+2,cov=new Uint8Array(CN*CN),luz=new Float32Array(CN*CN);
+    if(woods.length||ponds.length)for(let j=0;j<CN;j++)for(let i=0;i<CN;i++){const x=-TEXT+i*2,z=-TEXT+j*2;cov[j*CN+i]=inPond(x,z)?2:inWood(x,z)?1:0}
+    {const LN=Math.ceil(2*TEXT/16)+2,lz=new Float32Array(LN*LN);for(let j=0;j<LN;j++)for(let i=0;i<LN;i++){const x=CX-TEXT+i*16,z=CZ-TEXT+j*16,gx=(WP.alt(x+30,z)-WP.alt(x-30,z))/60,gz=(WP.alt(x,z+30)-WP.alt(x,z-30))/60;lz[j*LN+i]=Math.max(.8,Math.min(1.2,1+2.6*(gx*.52+gz*-.22)))}
+      for(let j=0;j<CN;j++)for(let i=0;i<CN;i++){const a=i/8,b=j/8,i0=Math.min(LN-2,a|0),j0=Math.min(LN-2,b|0),fx=a-i0,fz=b-j0,k=j0*LN+i0;luz[j*CN+i]=(lz[k]*(1-fx)+lz[k+1]*fx)*(1-fz)+(lz[k+LN]*(1-fx)+lz[k+LN+1]*fx)*fz}}
+    RL={segs,cov,luz,CN,rd,inWood,inPond};
+    // lugar livre perto de um ponto: o próprio, ou o mais próximo de uns anéis em volta
+    const acha=(x,z,ry,hx,hz,m,road)=>{for(let r=0;r<=30;r+=6)for(let k=0;k<(r?8:1);k++){const a=k*.785+r*.31,px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r,f=frame(px,pz,ry,hx,hz);if(free(f,m,road)&&!inWood(px,pz)&&!molhado(px,pz))return [px,pz]}return null};
+    const olha=(x,z,max)=>{const s=nearSeg(x,z,max||90);return s?{ry:Math.atan2(s.px-x,s.pz-z),s}:{ry:hw(x+CX,z+CZ,5)*6.28,s:null}};
+    // casa onde se entra: tipo, variação e recheio saem do número do lugar (wid)
+    const casaR=(x,z,ry,tipo,nome,sp,op)=>{const wx=x+CX,wz=z+CZ,id=wid(wx,wz),C=Object.assign({},CASAS[tipo],{seed:1+id%89},op||{});R=rng(id);const m=casaEm(x,z,ry,C,nome||tipo),H=casas[casas.length-1];H.wid=id;H.key=Math.round(wx*2)+'_'+Math.round(wz*2);
+      if(Math.hypot(wx-WP.camp.x,wz-WP.camp.z)<170)H.zumbis=0;yards.push({x,z,r:Math.max(C.L,C.D)*.72});if(sp){const dr=loc({x,z,ry},0,C.D/2+.6);paths.push([dr[0],dr[1],sp.px,sp.pz,1.3])}return H};
+    // --- o acampamento
+    {const c=WP.camp,x=c.x-CX,z=c.z-CZ;if(inW(x,z,26)){const A={x,z,ry:Math.atan2(c.rx-c.x,c.rz-c.z)};yards.push({x,z,r:13},{x:A.x-Math.sin(A.ry)*9,z:A.z-Math.cos(A.ry)*9,r:9});
+        for(let i=0;i<8;i++)junto(A,-6+(i%4)*4,-3+Math.floor(i/4)*5.5,E,g=>barraca(g,i+1),{hx:1.3,hz:1,nome:'barraca'});
+        junto(A,-2,-8.5,0,g=>fogueira(g,3),{r:.55,nome:'fogueira'});junto(A,5,-8,0,g=>fogueira(g,5),{r:.55,nome:'fogueira'});junto(A,9.5,-4,.3,g=>{ensarilhadas(g,[0,0,0]);ensarilhadas(g,[1.3,0,.4])},{r:1.1,nome:'ensarilhadas'});
+        const T=(lx,lz,gy,fn,ob)=>{const q=loc(A,lx,lz),f=frame(q[0],q[1],A.ry+gy,ob.r,ob.r);if(free(f,.4,4.4))put(q[0],q[1],A.ry+gy,fn,ob)};
+        T(-13,28,E+.15,g=>carrocao(g,{}),{r:1.7,nome:'carroção'});T(-22,27.5,E-.2,g=>carroMunicao(g,{}),{r:1.6,nome:'carro de munição'});T(-5,29,.4,g=>pilhaMunicao(g),{r:1.2,nome:'munição'});T(8,13.2,0,g=>poste(g),{r:.2,nome:'poste'});
+        const d=loc(A,-5,29);stains.push({x:d[0],z:d[1],r:4,c:PAL.dirt[2],a:.6});paths.push([x,z,c.rx-CX,c.rz-CZ,2.2])}}
+    const longeCamp=(x,z,m)=>Math.hypot(x+CX-WP.camp.x,z+CZ-WP.camp.z)>m;
+    // --- Hougoumont: o pátio murado com o portão norte e o do sul, o castelo e a capela, o celeiro grande, a casa do
+    // jardineiro; a nascente o jardim murado e o pomar; a sul o bosque (provisório: a planta certa fica para o traçado de 1815)
+    {const V=WP.V,x=V.x-CX,z=V.z-CZ;if(inW(x,z,-70)){const A={x,z,ry:0},P=(lx,lz,gy,fn,ob)=>{const q=[x+lx,z+lz];if(Math.abs(q[0])>GEN-8||Math.abs(q[1])>GEN-8)return;put(q[0],q[1],gy,fn,ob)};
+        lugares.push(['Hougoumont',x,z]);yards.push({x,z,r:30},{x:x-14,z:z+10,r:16},{x:x+12,z:z-10,r:16});
+        for(let k=0;k<4;k++){const lx=-26.25+k*17.5;if(k!==1)P(lx,-24,0,g=>muro(g,17.5,{seteira:1,seed:k+3}),{hx:8.75,hz:.3,nome:'muro de Hougoumont',junto:1,naEstrada:1});if(k!==2)P(lx,24,0,g=>muro(g,17.5,{seteira:1,seed:k+9}),{hx:8.75,hz:.3,nome:'muro de Hougoumont',junto:1,naEstrada:1})}
+        P(-13.6,-24,0,g=>muro(g,7.8,{seed:21}),{hx:3.9,hz:.3,nome:'muro',junto:1,naEstrada:1});P(-6.9,-24,0,g=>portao(g,{W:4.2,aberto:1.3}),{passa:1,hx:.2,hz:.2,naEstrada:1,junto:1,nome:'portão norte'});P(-2.05,-24,0,g=>muro(g,4.1,{seed:22}),{hx:2.05,hz:.3,nome:'muro',junto:1,naEstrada:1});
+        P(2.05,24,0,g=>muro(g,4.1,{seed:23}),{hx:2.05,hz:.3,nome:'muro',junto:1,naEstrada:1});P(6.9,24,0,g=>portao(g,{W:4.2,aberto:.2}),{passa:1,hx:.2,hz:.2,naEstrada:1,junto:1,nome:'portão sul'});P(13.6,24,0,g=>muro(g,7.8,{seed:24}),{hx:3.9,hz:.3,nome:'muro',junto:1,naEstrada:1});
+        for(let k=0;k<3;k++)for(const s of [-1,1])P(s*35,-16+k*16,E,g=>muro(g,16,{seteira:s>0?0:1,seed:k+30+s}),{hx:8,hz:.3,nome:'muro de Hougoumont',junto:1,naEstrada:1});
+        if(inW(x+10,z-2,12)){R=rng(4711);casaEm(x+12,z-3,0,CASAS.estalagem,'castelo de Hougoumont');casas[casas.length-1].wid=4711;casas[casas.length-1].key='hg1'}
+        P(12,8.5,E,g=>capelaF(g,{},g),{hx:2.5,hz:4.4,nome:'capela de Hougoumont',junto:1,naEstrada:1});P(-23,-4,E,g=>celeiroF(g,{},g),{nome:'celeiro grande',hx:6.1,hz:3.9,naEstrada:1});P(24,-15,0,g=>celeiroF(g,{mat:'telha'},g),{nome:'estábulo',hx:6.1,hz:3.9,naEstrada:1});
+        if(inW(x-18,z+15,10)){R=rng(4712);casaEm(x-18,z+15.5,Math.PI,CASAS.casa,'casa do jardineiro');casas[casas.length-1].wid=4712;casas[casas.length-1].key='hg2'}
+        P(-4,6,0,g=>poco(g),{r:1,nome:'poço',naEstrada:1});P(-8,-12,.6,g=>carrocaF(g,{carga:'feno'}),{r:1.4,nome:'carroça',naEstrada:1});
+        // o jardim murado e o pomar, a nascente
+        const J=frame(x+62,z+2,0,24,20);J.tipo='horta';J.ry=0;fields.push(J);for(let k=0;k<3;k++){P(46+k*16,22.6,0,g=>muroTijolo(g,16,k+40,2),{hx:8,hz:.25,nome:'muro do jardim',junto:1,naEstrada:1})}for(let k=0;k<3;k++)P(86.6,-12+k*14,E,g=>muroTijolo(g,14,k+44,2),{hx:7,hz:.25,nome:'muro do jardim',junto:1,naEstrada:1});
+        const O=frame(x+122,z+2,0,30,24);O.tipo='pomar';O.ry=0;fields.push(O);for(let i=0;i<48;i++){const lx=96+(i%8)*7.2,lz=-17+Math.floor(i/8)*7.4;P(lx,lz,hash2(i,5)*6,g=>macieira(g,640+i),{r:.3,nome:'macieira',junto:1,naEstrada:1})}
+        paths.push([x-6.9,z-24,x-6.9,z-60,3.2],[x-6.9,z-20,x+6.9,z+22,2.4],[x+6.9,z+24,x+6.9,z+62,2.6])}}
+    // --- igrejas, capelas, solares e quintas
+    WP.near(WP.mk,X0,Z0,X1,Z1).forEach(mi=>{const L=WP.marcos[mi],x=L.x-CX,z=L.z-CZ;if(!inW(x,z,24)||!longeCamp(x,z,48))return;const sd=7000+L.id*13;
+      if(L.t==='igreja'){const q=acha(x,z,-E,5.1,12.2,.6,5);if(!q)return;put(q[0],q[1],-E,g=>g.at(0,0,-1,0,()=>igreja(g,L.id)),{hx:4.9,hz:11.9,nome:L.n});yards.push({x:q[0],z:q[1],r:15});lugares.push([L.n,q[0],q[1]]);sinos.push([q[0],q[1],L.id]);
+        // o cemitério murado ao lado: cruzes em fiadas
+        const c=acha(q[0],q[1]+19,0,7.4,7.4,.6,5.6);if(c){const f=Object.assign(frame(c[0],c[1],0,6.6,6.6),{tipo:'trevo',ry:0});fields.push(f);R=rng(sd);for(let i=0;i<16;i++){const a=c[0]-4.6+(i%4)*3,b=c[1]-4.6+Math.floor(i/4)*3+(R()-.5)*.5;put(a,b,-E+(R()-.5)*.3,g=>cruz(g,i+1),{passa:1,hx:.3,hz:.3,nome:'cruz',junto:1,naEstrada:1})}
+          for(const k of [0,1,2]){const b=borda(f,k),Lm=Math.hypot(b[2]-b[0],b[3]-b[1]);put((b[0]+b[2])/2,(b[1]+b[3])/2,Math.atan2(-(b[3]-b[1]),b[2]-b[0]),g=>muroPedra(g,Lm,7+k),{hx:Lm/2,hz:.3,nome:'muro do cemitério',junto:1,naEstrada:1})}}
+        const s=nearSeg(q[0]-13,q[1],70);if(s)paths.push([q[0]-13,q[1],s.px,s.pz,2])}
+      else if(L.t==='capela'){const o=olha(x,z,60),q=acha(x,z,o.ry-E,2.9,4.8,.5,4.6);if(!q)return;put(q[0],q[1],o.ry-E,g=>capelaF(g,{},g),{hx:2.5,hz:4.4,nome:L.n});yards.push({x:q[0],z:q[1],r:6});lugares.push([L.n,q[0],q[1]]);if(o.s)paths.push([q[0],q[1],o.s.px,o.s.pz,1.5])}
+      else{const solar=L.t==='solar',o=olha(x,z,110),C=CASAS[solar?'estalagem':hw(L.x,L.z,2)<.5?'tijolo':'casa'],q=acha(x,z,o.ry,C.L/2+.8,C.D/2+.8,1,4.8);if(!q)return;const s=nearSeg(q[0],q[1],110),P=casaR(q[0],q[1],o.ry,solar?'estalagem':C===CASAS.tijolo?'tijolo':'casa',solar?L.n:'casa da quinta',s,solar?null:{L:C.L+1.2});
+        if(L.n!=='Quinta')lugares.push([L.n,q[0],q[1]]);const A={x:q[0],z:q[1],ry:o.ry},T=(lx,lz,gy,fn,ob)=>{const p=loc(A,lx,lz),f=frame(p[0],p[1],A.ry+gy,ob.r||ob.hx,ob.r||ob.hz);if(inW(p[0],p[1],8)&&free(f,.5,4.6)&&!inWood(p[0],p[1])&&!molhado(p[0],p[1])){put(p[0],p[1],A.ry+gy,fn,ob);return p}return null};
+        const sg=hw(L.x,L.z,4)<.5?-1:1,b=T(sg*15.5,-2,sg*E,g=>celeiroF(g,hw(L.x,L.z,6)<.4?{mat:'telha'}:{},g),{nome:'celeiro',hx:6.1,hz:3.9});if(b)yards.push({x:b[0],z:b[1],r:8});
+        T(-sg*8.5,8.5,0,g=>poco(g),{r:1,nome:'poço'});T(-sg*9,-7,0,g=>meda(g,L.id+3),{r:1.8,nome:'meda'});T(sg*6,9.5,E,g=>bebedouro(g),{hx:.5,hz:1.1,nome:'bebedouro'});if(solar)T(-sg*17,-1,-sg*E,g=>celeiroF(g,{mat:'telha'},g),{nome:'cavalariça',hx:6.1,hz:3.9});
+        if(hw(L.x,L.z,8)<.6)T(-sg*13,4,.7,g=>carrocaF(g,{carga:hw(L.x,L.z,9)<.5?'feno':'armas'}),{r:1.4,nome:'carroça'});yards.push({x:q[0],z:q[1],r:14})}});
+    // --- as casas das povoações, ao longo das vias: a cada 15 m de cada lado, mais juntas perto do centro
+    const TIPOS=['casa','casa','casebre','casebre','tijolo','tijolo','casa','ruina','casebre','estalagem'];
+    rids.forEach(ri=>{const r=WP.roads[ri];if(r.k===2)return;const p=r.p;let acc=0,nx=6+hash2(ri,3)*9,k=0;
+      for(let i=0;i+3<p.length;i+=2){const ax=p[i],az=p[i+1],L=Math.hypot(p[i+2]-ax,p[i+3]-az)||1,tx=(p[i+2]-ax)/L,tz=(p[i+3]-az)/L;
+        for(;nx<=acc+L;nx+=15.5,k++){const t=nx-acc,wx=ax+tx*t,wz=az+tz*t;if(Math.abs(wx-CX)>GEN+16||Math.abs(wz-CZ)>GEN+16)continue;const v=WP.nucAt(wx,wz);if(v<=0)continue;
+          for(const sd of [-1,1]){const h=hash2(ri*131+k,sd+5);if(h>v)continue;let tipo=TIPOS[Math.floor(hash2(ri*17+k,sd+31)*10)];if(tipo==='estalagem'&&v<.45)tipo='casa';const cel=hash2(ri*23+k,sd+77)<.09,C=CASAS[tipo],D=cel?7:C.D,Lh=cel?11.5:C.L,d=r.w/2+2.8+D/2+hash2(ri+k,sd+9)*2.8,
+              x=wx-tz*sd*d-CX,z=wz+tx*sd*d-CZ,ry=Math.atan2(tz*sd,-tx*sd)+(hash2(ri+k*3,sd+2)-.5)*.16;if(!inW(x,z,12)||!longeCamp(x,z,44))continue;const f=frame(x,z,ry,Lh/2+.7,D/2+.7);if(!free(f,1.3,4.7)||inWood(x,z)||molhado(x,z))continue;
+            if(cel){put(x,z,ry,g=>celeiroF(g,hash2(ri+k,sd+41)<.5?{mat:'telha'}:{},g),{nome:'celeiro',hx:6.1,hz:3.9});yards.push({x,z,r:8})}else casaR(x,z,ry,tipo,tipo==='estalagem'?'estalagem':null,{px:wx-CX,pz:wz-CZ})}}
+        acc+=L}});
+    // --- a manta de retalhos, alinhada ao mundo: talhões de 38 x 32 m; fora ficam os bosques, a água, os prados e as ruas
+    {const TP=['trigo','centeio','feno','trevo','arado','trigo','trevo','centeio'],SX=38,SZ=32,a0=Math.floor((CX-EXT)/SX),a1=Math.ceil((CX+EXT)/SX),b0=Math.floor((CZ-EXT)/SZ),b1=Math.ceil((CZ+EXT)/SZ),V=WP.V;
+      for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1;b++){const h=hash2(a*7+50,b*13+90),wx=a*SX+(hash2(a,b)-.5)*5,wz=b*SZ+(hash2(b,a+40)-.5)*5,x=wx-CX,z=wz-CZ;if(h<.24||!inW(x,z,-8))continue;if(WP.nucAt(wx,wz)>.42||Math.hypot(wx-V.x,wz-V.z)<56||!longeCamp(x,z,46))continue;
+        const f=frame(x,z,(hash2(a+9,b)-.5)*.12,13.5+hash2(a,b+7)*3.5,11+hash2(a+3,b)*3.5);if(roadGap(f)<5.2||occHit(f,2.5)||fields.some(q=>hit(f,q,2)))continue;if([[0,0],[-10,-8],[10,-8],[-10,8],[10,8]].some(q=>inWood(x+q[0],z+q[1])||inPond(x+q[0],z+q[1])||perdoRio(x+q[0],z+q[1],1.5)))continue;
+        if(dentro(prados,x,z)&&h<.8)continue;f.tipo=dentro(orch,x,z)?'pomar':TP[Math.floor(h*97)%8];f.ry=Math.atan2(f.s,f.c);f.wk=a*1000+b;fields.push(f)}
+      for(let a=a0;a<=a1+1;a++)for(let b=b0;b<=b1;b++){const x=(a-.5)*SX-CX,z=b*SZ-CZ,h=hash2(a*3+11,b*5+2);if(!inW(x,z,20))continue;if(h<.27)depois.push(()=>{R=rng(a*911+b*13+5);linha(x,z-SZ/2,x,z+SZ/2,4.5,j=>(j+a)%5===0?2:(j+b)%3?0:1,60+a*11+b)});
+        else if(h<.42)depois.push(()=>sebeEm(x,z-SZ/2+2,x,z+SZ/2-2,70+a*5+b,1))}
+      for(let a=a0;a<=a1;a++)for(let b=b0;b<=b1+1;b++){const x=a*SX-CX,z=(b-.5)*SZ-CZ,h=hash2(a*5+31,b*3+8);if(!inW(x,z,24))continue;if(h<.24)depois.push(()=>{R=rng(a*577+b*29+9);linha(x-SX/2,z,x+SX/2,z,4.5,j=>(j+b)%4===0?2:(j+a)%3?0:1,90+a*7+b*3)})}}
+    // --- depois das divisas: as árvores dos bosques (grade de 6,4 m com folga), dos pomares e as da beira dos caminhos
+    depois.push(()=>{const ST=6.4,i0=Math.floor((CX-GEN)/ST),i1=Math.ceil((CX+GEN)/ST),j0=Math.floor((CZ-GEN)/ST),j1=Math.ceil((CZ+GEN)/ST);
+      if(woods.length)for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const h=hash2(i*3+1,j*7+2);if(h<.1)continue;const x=i*ST+(hash2(i,j+50)-.5)*4.4-CX,z=j*ST+(hash2(j,i+90)-.5)*4.4-CZ;if(!inW(x,z,0)||!inWood(x,z)||rd(x,z)<3.1)continue;const f=frame(x,z,0,.4,.4);if(occHit(f,.5))continue;
+          obst.push({x,z,r:.34});const g=gc(x,z),sd=900+((i*31+j*17)&1023),big=h>.93;g.at(x,0,z,h*40,()=>big?(h>.965?carvalho:olmo)(g,sd):arvoreLeve(g,sd,h<.7?2:h<.85?0:1),big?1:.9+h*.35)}
+      if(orch.length){const SO=7;for(let j=Math.floor((CZ-GEN)/SO);j<=Math.ceil((CZ+GEN)/SO);j++)for(let i=Math.floor((CX-GEN)/SO);i<=Math.ceil((CX+GEN)/SO);i++){const x=i*SO-CX,z=j*SO-CZ;if(!inW(x,z,0)||!dentro(orch,x,z)||rd(x,z)<3.4)continue;const f=frame(x,z,0,.4,.4);if(occHit(f,.6))continue;occ.push(Object.assign(f,{nome:'macieira'}));obst.push({x,z,r:.3});const g=gc(x,z);g.at(x,0,z,hash2(i,j)*6,()=>macieira(g,600+((i*7+j*3)&255)))}}
+      // choupos e olmos à beira das estradas e caminhos: por troços de 96 m, uns arborizados e outros não
+      rids.forEach(ri=>{const r=WP.roads[ri];if(r.k===2)return;const p=r.p;let acc=0,nx=4+hash2(ri,8)*8,k=0;for(let i=0;i+3<p.length;i+=2){const ax=p[i],az=p[i+1],L=Math.hypot(p[i+2]-ax,p[i+3]-az)||1,tx=(p[i+2]-ax)/L,tz=(p[i+3]-az)/L;
+          for(;nx<=acc+L;nx+=12,k++){if(hash2(ri*7+3,Math.floor(nx/96))>(r.k===1?.75:.4))continue;const t=nx-acc,sd=k%2?1:-1,d=r.w/2+2.3,x=ax+tx*t-tz*sd*d-CX,z=az+tz*t+tx*sd*d-CZ;if(!inW(x,z,2)||inWood(x,z))continue;const f=frame(x,z,0,.5,.5);if(!free(f,2,3.9)||inField(x,z,-.5))continue;
+            f.nome='choupo';occ.push(f);obst.push({x,z,r:.4});const g=gc(x,z),big=(k&3)===0;g.at(x,0,z,hash2(ri,k)*6,()=>big?choupo(g,ri*3+k+2):arvoreLeve(g,ri*5+k,1))}acc+=L}})});
+  }else{
   // ===== 1. o acampamento do batalhão (z = 150 a 108): onde a companhia começa
   {lugares.push(['Acampamento do 3º Batalhão',rx(128),128]);const A=lado(134,-1,17);yards.push({x:A.x,z:A.z,r:13},{x:A.x-2,z:A.z+9,r:9});
     for(let i=0;i<8;i++)junto(A,-6+(i%4)*4,-3+Math.floor(i/4)*5.5,E,g=>barraca(g,i+1),{hx:1.3,hz:1,nome:'barraca'});
@@ -875,10 +1054,11 @@ function mapaCampanha(o){o=o||{};const HALF=o.half||150,EXT=HALF+50,TEXT=HALF+22
     const pm=campoAo(-134,1,13,6,'pomar',20,{giro:-th(-134)});if(pm)for(let i=0;i<15;i++){const q=loc({x:pm.x,z:pm.z,ry:pm.ry},-10.5+(i%5)*5.2,-3.6+Math.floor(i/5)*3.6);put(q[0],q[1],R()*6,g=>macieira(g,640+i),{r:.3,nome:'macieira',junto:1})}
     const bq=campoAo(-134,-1,12,6,'trevo',19,{giro:-th(-134)});if(bq){const b=borda(bq,0);linha(b[0],b[1],b[2],b[3],5,2,13);const c=borda(bq,2);sebeEm(c[0],c[1],c[2],c[3],9)}
     hordes.push([x,z+12,70,13],[x-26,z+9,26,9],[x+28,z+10,26,9]);feasts.push([x+5,z+7,3,9],[x-8,z+10,2,6]);}
+  }
   // a manta de retalhos do Brabante: o resto do mapa é dividido em talhões (trigo, centeio, feno, trevo, terra arada; um em
   // cada três fica em pasto), com linhas de árvores e sebes nas divisas
-  {const TP=['trigo','centeio','feno','trevo','arado','trigo','trevo'],SX=38,SZ=32;for(let a=-4;a<=4;a++)for(let b=-5;b<=5;b++){const h=hash2(a*7+50,b*13+90),x=a*SX+(hash2(a,b)-.5)*5,z=b*SZ+(hash2(b,a+40)-.5)*5;if(h<.3)continue;
-      const f=frame(x,z,(hash2(a+9,b)-.5)*.12,13.5+hash2(a,b+7)*3.5,11+hash2(a+3,b)*3.5);if(roadGap(f)<9||occ.some(q=>hit(f,q,2.5))||fields.some(q=>hit(f,q,2)))continue;f.tipo=TP[Math.floor(h*97)%7];f.ry=Math.atan2(f.s,f.c);fields.push(f)}
+  if(!REAL){const TP=['trigo','centeio','feno','trevo','arado','trigo','trevo'],SX=38,SZ=32;for(let a=-4;a<=4;a++)for(let b=-5;b<=5;b++){const h=hash2(a*7+50,b*13+90),x=a*SX+(hash2(a,b)-.5)*5,z=b*SZ+(hash2(b,a+40)-.5)*5;if(h<.3)continue;
+      const f=frame(x,z,(hash2(a+9,b)-.5)*.12,13.5+hash2(a,b+7)*3.5,11+hash2(a+3,b)*3.5);if(roadGap(f)<9||occHit(f,2.5)||fields.some(q=>hit(f,q,2)))continue;f.tipo=TP[Math.floor(h*97)%7];f.ry=Math.atan2(f.s,f.c);fields.push(f)}
     for(let a=-4;a<=5;a++)for(let b=-5;b<=5;b++){const x=(a-.5)*SX,z=b*SZ,h=hash2(a*3+11,b*5+2);if(h<.45)depois.push(()=>linha(x,z-SZ/2,x,z+SZ/2,4.5,j=>(j+a)%5===0?2:(j+b)%3?0:1,60+a*11+b));
       else if(h<.6)depois.push(()=>sebeEm(x,z-SZ/2+2,x,z+SZ/2-2,70+a*5+b,1))}
     for(let a=-4;a<=4;a++)for(let b=-5;b<=6;b++){const x=a*SX,z=(b-.5)*SZ,h=hash2(a*5+31,b*3+8);if(h<.4)depois.push(()=>linha(x-SX/2,z,x+SX/2,z,4.5,j=>(j+b)%4===0?2:(j+a)%3?0:1,90+a*7+b*3))}}
@@ -890,7 +1070,7 @@ function mapaCampanha(o){o=o||{};const HALF=o.half||150,EXT=HALF+50,TEXT=HALF+22
     const tenta=(x,z,ry,fn,ob,m)=>{const f=frame(x,z,ry,ob.r||ob.hx,ob.r||ob.hz);if(!free(f,m===undefined?.2:m,4.6)||inField(x,z,-.3)||(!ob.passa&&diante.some(q=>hit(f,q,.1))))return false;put(x,z,ry,fn,ob);return true},
       CERCAS=[['varas',cercaVaras,.12],['tábuas',cercaTabuas,.1],['vime',cercaVime,.1],['pedra',muroPedra,.24],['tijolo',muroTijolo,.2],['caiado',muroCaiado,.2],['estacas',palicada,.14],['ruína',muroRuina,.3],['grade',gradeFerro,.14]],
       cercaEm=(x0,z0,x1,z1,k,sd,vao)=>{const L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.round(L/4)),ry=Math.atan2(-(z1-z0),x1-x0),T=CERCAS[k%CERCAS.length];let ok=0;for(let i=0;i<n;i++){if(i===vao)continue;const t=(i+.5)/n,len=L/n-.06;if(tenta(x0+(x1-x0)*t,z0+(z1-z0)*t,ry,g=>T[1](g,len,sd*13+i),{hx:len/2,hz:T[2],nome:'cerca de '+T[0]},-.07))ok++}return ok};
-    casas.forEach((H,i)=>{if(H.ruina)return;const P={x:H.x,z:H.z,ry:H.ry},L=H.L,D=H.D,w=L/2+1.3,dep=5.5+hash2(i,3)*2.2,h=k=>hash2(i*7+k,k*3+1),at=(lx,lz)=>loc(P,lx,lz),b=-(D/2);
+    casas.forEach((H,i)=>{if(H.ruina)return;if(REAL)i=H.wid;const P={x:H.x,z:H.z,ry:H.ry},L=H.L,D=H.D,w=L/2+1.3,dep=5.5+hash2(i,3)*2.2,h=k=>hash2(i*7+k,k*3+1),at=(lx,lz)=>loc(P,lx,lz),b=-(D/2);
       if(h(1)<.8){const k=Math.floor(h(2)*8),a=at(-w,b-dep),c=at(w,b-dep),e=at(-w,b-.6),f=at(w,b-.6),a2=at(-w,b-dep+.4),c2=at(w,b-dep+.4);cercaEm(a[0],a[1],c[0],c[1],k,i+1,h(3)<.5?1:-1);cercaEm(e[0],e[1],a2[0],a2[1],k,i+20,-1);cercaEm(c2[0],c2[1],f[0],f[1],k,i+40,h(4)<.4?0:-1)}
       const Q=[[.75,-w+1.4,b-1.0,0,g=>lenha(g,i+3),{hx:1.1,hz:.5,nome:'lenha'}],[.6,w-1.0,b-1.3,0,g=>tina(g),{r:.5,nome:'tina'}],[.55,L*.18,b-2.6,h(11)*6,g=>carrinhoMao(g),{r:.6,nome:'carrinho de mão'}],
         [.6,0,b-3.9,(h(12)-.5)*.5,g=>varal(g,3.4,i+5),{hx:1.75,hz:.2,passa:1,nome:'varal'}],[.45,w-1.2,b-dep+1.1,Math.PI,g=>colmeias(g,i),{hx:.9,hz:.35,nome:'colmeias'}],[.6,-w+1.0,b-dep+1.1,0,g=>latrina(g),{hx:.62,hz:.62,nome:'latrina'}],
@@ -899,26 +1079,36 @@ function mapaCampanha(o){o=o||{};const HALF=o.half||150,EXT=HALF+50,TEXT=HALF+22
       Q.forEach((q,k)=>{if(h(20+k)>q[0])return;const p=at(q[1],q[2]);tenta(p[0],p[1],P.ry+q[3],q[4],q[5])});
       if(h(31)<.6){const p=at(-L*.22,b-.02);put(p[0],p[1],P.ry+Math.PI,g=>escada(g,Math.min(3.2,(H.h||2.6)+.5)),{r:.3,passa:1,junto:1,nome:'escada'})}
       if(h(32)<.55){const p=at(L*.3,b-.05);put(p[0],p[1],P.ry+Math.PI,g=>ferramentas(g),{r:.3,passa:1,junto:1,nome:'ferramentas'})}});
-    for(let z=140;z>-135;z-=55){const P=lado(z,z%2?1:-1,5.1);tenta(P.x,P.z,P.ry,g=>marco(g),{r:.25,nome:'marco'},.3)}
-    for(const q of [[93,-1],[-50,1],[-96,-1]]){const P=lado(q[0],q[1],6.4);tenta(P.x,P.z,P.ry,g=>oratorio(g),{hx:.55,hz:.5,nome:'oratório'},.4)}
+    if(!REAL)for(let z=140;z>-135;z-=55){const P=lado(z,z%2?1:-1,5.1);tenta(P.x,P.z,P.ry,g=>marco(g),{r:.25,nome:'marco'},.3)}
+    if(!REAL)for(const q of [[93,-1],[-50,1],[-96,-1]]){const P=lado(q[0],q[1],6.4);tenta(P.x,P.z,P.ry,g=>oratorio(g),{hx:.55,hz:.5,nome:'oratório'},.4)}
     fields.forEach((f,i)=>{const hh=hash2(i*5+2,i+9);if((f.tipo==='trigo'||f.tipo==='centeio'||f.tipo==='arado')&&hh<.55)put(f.x+(hh-.3)*6,f.z+(hash2(i,4)-.5)*6,hash2(i,8)*6,g=>espantalho(g,i+2),{r:.25,passa:1,nome:'espantalho'});
       if(hash2(i+3,i*2)<.4){const e=borda(f,Math.floor(hash2(i,6)*4));cercaEm(e[0],e[1],e[2],e[3],0,100+i,Math.floor(hash2(i,9)*5))}});
-    const SG=[HEX(0x4a0f0e),HEX(0x5a1412),HEX(0x3a0b0b)];feasts.forEach(f=>{for(let k=0;k<10;k++){const a=R()*6.28,d=R()*(f[3]||5)*.6;stains.push({x:f[0]+Math.cos(a)*d,z:f[1]+Math.sin(a)*d,r:.35+R()*.9,c:SG[k%3],a:.6+R()*.25})}
+    const SG=[HEX(0x4a0f0e),HEX(0x5a1412),HEX(0x3a0b0b)];feasts.forEach(f=>{if(REAL)R=rng(f[4]||1);for(let k=0;k<10;k++){const a=R()*6.28,d=R()*(f[3]||5)*.6;stains.push({x:f[0]+Math.cos(a)*d,z:f[1]+Math.sin(a)*d,r:.35+R()*.9,c:SG[k%3],a:.6+R()*.25})}
       const a=R()*6.28;for(let k=0;k<16;k++)stains.push({x:f[0]+Math.cos(a)*k*.45+(R()-.5)*.25,z:f[1]+Math.sin(a)*k*.45+(R()-.5)*.25,r:.2+R()*.16,c:SG[2],a:.6})});
-    for(let i=0;i<90;i++){const z=-128+R()*250,x=rx(z)+(R()-.5)*(R()<.5?9:44);stains.push({x,z,r:.3+R()*.8,c:SG[i%3],a:.5+R()*.3})}
-    casas.forEach((H,i)=>{if(hash2(i,77)<.6){const d=H.portas&&H.portas[0];if(d)for(let k=0;k<7;k++)stains.push({x:d.x+d.nx*(.4+k*.45)+(R()-.5)*.3,z:d.z+d.nz*(.4+k*.45)+(R()-.5)*.3,r:.22+R()*.3,c:SG[k%3],a:.6})}})}
+    if(!REAL)for(let i=0;i<90;i++){const z=-128+R()*250,x=rx(z)+(R()-.5)*(R()<.5?9:44);stains.push({x,z,r:.3+R()*.8,c:SG[i%3],a:.5+R()*.3})}
+    casas.forEach((H,i)=>{if(REAL){i=H.wid;R=rng(i+7)}if(hash2(i,77)<.6){const d=H.portas&&H.portas[0];if(d)for(let k=0;k<7;k++)stains.push({x:d.x+d.nx*(.4+k*.45)+(R()-.5)*.3,z:d.z+d.nz*(.4+k*.45)+(R()-.5)*.3,r:.22+R()*.3,c:SG[k%3],a:.6})}})}
   // ===== choupos à beira da estrada (onde não há casas), linhas de árvores a dividir os pastos, árvores soltas
-  for(let z=146;z>-126;z-=11)for(const s of [-1,1]){const P=lado(z+(s>0?5:0),s,6.3),f=frame(P.x,P.z,0,.5,.5);if(z<-56&&z>-96)continue;if(!free(f,2.2,5))continue;f.nome='choupo';occ.push(f);obst.push({x:P.x,z:P.z,r:.4});const g=gc(P.x,P.z),big=(Math.round(z/11)&3)===0;
+  if(!REAL)for(let z=146;z>-126;z-=11)for(const s of [-1,1]){const P=lado(z+(s>0?5:0),s,6.3),f=frame(P.x,P.z,0,.5,.5);if(z<-56&&z>-96)continue;if(!free(f,2.2,5))continue;f.nome='choupo';occ.push(f);obst.push({x:P.x,z:P.z,r:.4});const g=gc(P.x,P.z),big=(Math.round(z/11)&3)===0;
       g.at(P.x,0,P.z,R()*6,()=>big?choupo(g,Math.abs(Math.round(z*3))+s+2):arvoreLeve(g,Math.round(z*7)+s,1))}
-  for(let i=0,t=0;i<16&&t<600;t++){const x=(R()-.5)*2*(HALF+15),z=(R()-.5)*2*(HALF+15),f=frame(x,z,0,1.6,1.6);if(!free(f,3,9)||inField(x,z,2))continue;put(x,z,R()*6,g=>(i%4===0?olmo:i%4===1?salgueiro:carvalho)(g,100+i),{r:.45,nome:'árvore'});i++}
-  for(let i=0,t=0;i<40&&t<900;t++){const x=(R()-.5)*2*(HALF+15),z=(R()-.5)*2*(HALF+15),f=frame(x,z,0,.8,.8);if(!free(f,1.5,6)||inField(x,z,1))continue;put(x,z,R()*6,g=>arbusto(g,330+i),{passa:1,r:.6,nome:'arbusto'});i++}
+  if(!REAL)for(let i=0,t=0;i<16&&t<600;t++){const x=(R()-.5)*2*(HALF+15),z=(R()-.5)*2*(HALF+15),f=frame(x,z,0,1.6,1.6);if(!free(f,3,9)||inField(x,z,2))continue;put(x,z,R()*6,g=>(i%4===0?olmo:i%4===1?salgueiro:carvalho)(g,100+i),{r:.45,nome:'árvore'});i++}
+  if(!REAL)for(let i=0,t=0;i<40&&t<900;t++){const x=(R()-.5)*2*(HALF+15),z=(R()-.5)*2*(HALF+15),f=frame(x,z,0,.8,.8);if(!free(f,1.5,6)||inField(x,z,1))continue;put(x,z,R()*6,g=>arbusto(g,330+i),{passa:1,r:.6,nome:'arbusto'});i++}
+  // ===== v58: por pedaço de 50 m do mundo — árvores e arbustos soltos, os bandos, os banquetes e o sangue nas estradas
+  if(REAL){const WP=REAL.wp,rd=RL.rd,SG=[HEX(0x4a0f0e),HEX(0x5a1412),HEX(0x3a0b0b)];
+    for(let cz=0;cz<NC;cz++)for(let cx=0;cx<NC;cx++){const x0=-EXT+cx*CH,z0=-EXT+cz*CH,tx=Math.round((CX+x0)/CH),tz=Math.round((CZ+z0)/CH),ts=1+Math.floor(hash2(tx+300,tz+700)*1e6),wx=tx*CH+CH/2,wz=tz*CH+CH/2,v=WP.nucAt(wx,wz),dc=Math.hypot(wx-WP.camp.x,wz-WP.camp.z);R=rng(ts);
+      const nt=v>.2?1:2+Math.floor(R()*2);for(let i=0,t=0;i<nt&&t<8;t++){const x=x0+R()*CH,z=z0+R()*CH,k=Math.floor(R()*4),ry=R()*6,f=frame(x,z,0,1.6,1.6);if(!free(f,3,7)||inField(x,z,2)||RL.inWood(x,z)||RL.inPond(x,z))continue;put(x,z,ry,g=>(k===0?olmo:k===1?salgueiro:carvalho)(g,100+ts%500+i),{r:.45,nome:'árvore'});i++}
+      for(let i=0,t=0;i<3&&t<9;t++){const x=x0+R()*CH,z=z0+R()*CH,ry=R()*6,f=frame(x,z,0,.8,.8);if(!free(f,1.5,5)||inField(x,z,1)||RL.inPond(x,z))continue;put(x,z,ry,g=>arbusto(g,330+ts%400+i),{passa:1,r:.6,nome:'arbusto'});i++}
+      const Rh=rng(ts+77),key=tx+'_'+tz,mata=RL.inWood(x0+25,z0+25);
+      if(dc>170&&Rh()<.3+.5*v){const n=4+Math.floor(Rh()*(9+22*v)),x=x0+5+Rh()*40,z=z0+5+Rh()*40,r=4+Rh()*7,fast=Rh()<(mata?.6:.2)?1:0;if(!RL.inPond(x,z))hordes.push([x,z,n,r,fast,key])}
+      if(dc>150&&Rh()<.14+.22*v){for(let t=0;t<8;t++){const x=x0+Rh()*CH,z=z0+Rh()*CH;if(rd(x,z)<1.6){feasts.push([x,z,1+Math.floor(Rh()*3),3+Math.floor(Rh()*6),ts,key]);break}}}
+      if(dc>120)for(let i=0;i<4;i++){const x=x0+Rh()*CH,z=z0+Rh()*CH,q=Rh();if(rd(x,z)<4&&q<.6)stains.push({x,z,r:.3+q*1.2,c:SG[i%3],a:.5+q*.4})}}
+    WP.lug.forEach(l=>{const x=l[1]-CX,z=l[2]-CZ;if(Math.abs(x)<EXT&&Math.abs(z)<EXT&&!lugares.some(q=>q[0]===l[0]))lugares.push([l[0],x,z])})}
   // capim: tufos só onde é pasto
-  const chao=(x,z)=>Math.abs(x-rx(z))<4.2?'road':inField(x,z,.5)?'field':yards.some(y=>Math.hypot(x-y.x,z-y.z)<y.r*.8)?'yard':'grass';
-  for(let cz=0;cz<NC;cz++)for(let cx=0;cx<NC;cx++){const x0=-EXT+cx*CH,z0=-EXT+cz*CH;if(Math.abs(x0+CH/2)>HALF+20||Math.abs(z0+CH/2)>HALF+20)continue;capim(G[cz*NC+cx],{mat:()=>'grass',h:()=>0},[x0,x0+CH,z0,z0+CH],o.capim||420,cz*7+cx,{avoid:(x,z)=>chao(x,z)!=='grass'});miudezas(G[cz*NC+cx],[x0,x0+CH,z0,z0+CH],o.flores||190,cz*11+cx+3,(x,z)=>chao(x,z)!=='grass')}
+  const chao=REAL?(x,z)=>RL.rd(x,z)<2.4?'road':inField(x,z,.5)?'field':yards.some(y=>Math.hypot(x-y.x,z-y.z)<y.r*.8)?'yard':RL.inWood(x,z)?'wood':RL.inPond(x,z)?'water':'grass':(x,z)=>Math.abs(x-rx(z))<4.2?'road':inField(x,z,.5)?'field':yards.some(y=>Math.hypot(x-y.x,z-y.z)<y.r*.8)?'yard':'grass';
+  for(let cz=0;cz<NC;cz++)for(let cx=0;cx<NC;cx++){const x0=-EXT+cx*CH,z0=-EXT+cz*CH;if(Math.abs(x0+CH/2)>HALF+20||Math.abs(z0+CH/2)>HALF+20)continue;capim(G[cz*NC+cx],{mat:()=>'grass',h:()=>0},[x0,x0+CH,z0,z0+CH],o.capim||420,REAL?Math.floor(hash2(Math.round((CX+x0)/CH)+31,Math.round((CZ+z0)/CH)+57)*1e5):cz*7+cx,{avoid:(x,z)=>chao(x,z)!=='grass'});miudezas(G[cz*NC+cx],[x0,x0+CH,z0,z0+CH],o.flores||190,REAL?Math.floor(hash2(Math.round((CX+x0)/CH)+71,Math.round((CZ+z0)/CH)+13)*1e5):cz*11+cx+3,(x,z)=>chao(x,z)!=='grass')}
   // bandos soltos nos pastos
-  for(let i=0;i<34;i++){const x=(R()-.5)*270,z=-130+R()*225;if(Math.abs(x-rx(z))<10&&z>100)continue;hordes.push([x,z,6+Math.floor(R()*16),4+R()*7,R()<.25?1:0])}
-  const MP={text:TEXT,roadX,fields,yards,paths,stains};
-  return {chunks:G.map(g=>g.out()).filter(c=>c.n>0),obst,half:HALF,start:[rx(126),126],goal:[rx(-140),-140,7],hordes,feasts,roadX,erros,lugares,casas,text:TEXT,fundo:K(mix(PAL.grass[0],PAL.grass[2],.5),GK),chao,pinta:function(N){N=N||2048;const D=pintaChao(MP,N);sombraChao(D,N,TEXT,this.chunks.concat(casas.map(h=>h.roof)),nrm([-7,11,3]),.42);return D},fields,yards}}
+  if(!REAL)for(let i=0;i<34;i++){const x=(R()-.5)*270,z=-130+R()*225;if(Math.abs(x-rx(z))<10&&z>100)continue;hordes.push([x,z,6+Math.floor(R()*16),4+R()*7,R()<.25?1:0])}
+  const MP={text:TEXT,roadX:REAL?null:roadX,fields,yards,paths,stains,real:RL,aguas};
+  return {chunks:G.map(g=>g.out()).filter(c=>c.n>0),obst,half:HALF,start:REAL?[REAL.wp.camp.rx-CX,REAL.wp.camp.rz-CZ,REAL.wp.camp.tx,REAL.wp.camp.tz]:[rx(126),126],goal:REAL?[REAL.wp.V.x-6.9-CX,REAL.wp.V.z-33-CZ,12]:[rx(-140),-140,7],real:REAL?{cx:CX,cz:CZ}:null,sinos,hordes,feasts,roadX:REAL?null:roadX,erros,lugares,casas,text:TEXT,fundo:K(mix(PAL.grass[0],PAL.grass[2],.5),GK),chao,pinta:function(N){N=N||2048;const D=pintaChao(MP,N);sombraChao(D,N,TEXT,this.chunks.concat(casas.map(h=>h.roof)),nrm([-7,11,3]),.42);return D},fields,yards}}
 // ================= v54: mais cercas e muros, adereços de quintal e de estrada, mobília =================
 // cerca de mourões com duas varas roliças
 function cercaVaras(g,len,seed){const R=rng(seed||5),n=Math.max(1,Math.round(len/1.8));for(let i=0;i<=n;i++){const x=-len/2+len*i/n;prism(g,[x,-.1,0],[x+(R()-.5)*.06,1.05+R()*.08,0],.07,.055,5,MADF[i%3])}
@@ -1014,7 +1204,7 @@ const VIT=[['terreno','Chão',6.5,0,9],['casa','Casa de fazenda',5,1.8,8],['case
   ['carroca','Carroça flamenga',3.4,.9,5],['pilha','Depósito de munição',2.8,.7,3.5],['destrocos','Destroços',3.6,.7,5],['obras','Obras do pioneiro',3.2,.6,4.5],['acampamento','Acampamento e miudezas',3.6,.8,5],['mata','Árvores de mata',6.5,4,5.5],
   ['carvalho','Carvalho',5,3,6],['olmo','Olmo',6,4,6],['choupo','Choupo',6,4.4,4],['salgueiro','Salgueiro podado',3.6,2,4.5],['macieira','Macieira',3,1.6,4],['centeio','Centeio alto',3.4,.9,4.5],
   ['morta','Árvore partida',4,1.8,5],['arbusto','Arbustos',3,.8,4],['meda','Meda e lenha',3.2,1.4,4.5]];
-const api={cercaVaras,palicada,muroTijolo,muroCaiado,gradeFerro,muroRuina,tina,carrinhoMao,escada,varal,colmeias,espantalho,caixotes,cesto,marco,oratorio,latrina,ferramentas,galinheiro,bau,relogio,berco,roca,comoda,mapaCampanha,pintaChao,sombraChao,calcada:calcada,moinho,capelaF,celeiroF2:celeiroF,folhaPorta,caldeirao,banquinho,tronco,cadeira,tapete,prateleira,mesaPosta,ensarilhadas,miudezas,barricadaP,trincheira,barraca,fogueira,cruz,poste,arvoreLeve,Geo,Mapa,terreno,calcada,sulcos,pocas,barricada,capim,carvalho,choupo,arvoreMorta,arbusto,sebe,casa,celeiro,capela,muro,portao,poco,cerca,meda,carroca,pedra,campo,vitrine,HEX,noise,fbm,
+const api={mundoPrep,igreja,cercaVaras,palicada,muroTijolo,muroCaiado,gradeFerro,muroRuina,tina,carrinhoMao,escada,varal,colmeias,espantalho,caixotes,cesto,marco,oratorio,latrina,ferramentas,galinheiro,bau,relogio,berco,roca,comoda,mapaCampanha,pintaChao,sombraChao,calcada:calcada,moinho,capelaF,celeiroF2:celeiroF,folhaPorta,caldeirao,banquinho,tronco,cadeira,tapete,prateleira,mesaPosta,ensarilhadas,miudezas,barricadaP,trincheira,barraca,fogueira,cruz,poste,arvoreLeve,Geo,Mapa,terreno,calcada,sulcos,pocas,barricada,capim,carvalho,choupo,arvoreMorta,arbusto,sebe,casa,celeiro,capela,muro,portao,poco,cerca,meda,carroca,pedra,campo,vitrine,HEX,noise,fbm,
   casaF,casaV,CASAS,celeiroF,capelaF,cercaVime,cercaTabuas,muroPedra,cancela,lenha,bebedouro,olmo,copa,carrocaF,carrocao,carroMunicao,canhao,pilhaMunicao,destrocos,salgueiro,macieira,centeio,rodaF,telhadoF,paredeF,VITRINES:VIT};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Cenario=api;
 })(typeof window!=='undefined'?window:this);

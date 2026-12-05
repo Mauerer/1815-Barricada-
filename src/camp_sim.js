@@ -59,12 +59,28 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   const DT=[0,0];
   // ---------- casas onde se pode entrar: por fora valem como um bloco (o obstáculo 'ob'); quem tem a marca da casa (sin, zin)
   // passa pela porta aberta e, lá dentro, esbarra nas paredes (retângulos no quadro da casa, com os vãos das portas)
-  (o.casas||[]).forEach(function(c,id){const h={id:id,x:c.x,z:c.z,c:Math.cos(c.ry),s:Math.sin(c.ry),hx:c.L/2,hz:c.D/2,E:c.E||.28,ob:c.ob,open:c.ruina?1:0,looted:0,lt:0,loot:c.loot,nome:c.nome,d:[],walls:[],slots:[]};
+  function mkHouse(c,id){const h={id:id,key:c.key,x:c.x,z:c.z,c:Math.cos(c.ry),s:Math.sin(c.ry),hx:c.L/2,hz:c.D/2,E:c.E||.28,ob:c.ob,open:c.ruina?1:0,looted:0,lt:0,loot:c.loot,nome:c.nome,d:[],walls:[],slots:[]};
     const e=h.E/2;c.portas.forEach(function(q){const lx=(q.x-h.x)*h.c-(q.z-h.z)*h.s,lz=(q.x-h.x)*h.s+(q.z-h.z)*h.c,nlx=q.nx*h.c-q.nz*h.s,nlz=q.nx*h.s+q.nz*h.c;h.d.push({x:q.x,z:q.z,nx:q.nx,nz:q.nz,w:q.w,lx:lx,lz:lz,ax:Math.abs(nlx)>.5?1:0,sg:(Math.abs(nlx)>.5?nlx:nlz)>0?1:-1,open:c.ruina||q.sem?1:0,busy:-1})});
     // as quatro paredes: eixo (0 = ao longo de x, na frente e atrás; 1 = ao longo de z, nas pontas), lado e os pedaços entre as portas
     [[0,1],[0,-1],[1,1],[1,-1]].forEach(function(w){const len=w[0]?h.hz:h.hx,pos=w[1]*((w[0]?h.hx:h.hz)-e),cuts=[-len];h.d.forEach(function(d,k){if(d.ax===(w[0]?1:0)&&d.sg===w[1]){const u=w[0]?d.lz:d.lx;cuts.push(u-d.w/2,u+d.w/2);d.wall={a:w[0],p:pos,u0:u-d.w/2,u1:u+d.w/2}}});cuts.push(len);cuts.sort(function(a,b){return a-b});
       for(let k=0;k<cuts.length;k+=2)if(cuts[k+1]-cuts[k]>.02)h.walls.push({a:w[0],p:pos,u0:cuts[k],u1:cuts[k+1]})});
-    [[-.22,.14],[.22,.14],[-.22,-.18],[.22,-.18]].forEach(function(q){const lx=q[0]*c.L,lz=q[1]*c.D;h.slots.push([h.x+h.c*lx+h.s*lz,h.z-h.s*lx+h.c*lz])});S.H.push(h)});
+    [[-.22,.14],[.22,.14],[-.22,-.18],[.22,-.18]].forEach(function(q){const lx=q[0]*c.L,lz=q[1]*c.D;h.slots.push([h.x+h.c*lx+h.s*lz,h.z-h.s*lx+h.c*lz])});return h}
+  const hmem=new Map();(o.casas||[]).forEach(function(c,id){S.H.push(mkHouse(c,id))});
+  // v58: a janela do mundo andou (dx, dz): tudo o que tem posição recua isso, entram os obstáculos e as casas da janela nova
+  // (já nas coordenadas novas). As casas já vistas guardam o estado (portas abertas, revistada); as obras da companhia ficam;
+  // os infectados que ficaram para trás saem de cena. Devolve os números das casas que aparecem pela primeira vez.
+  S.janela=function(dx,dz,ob,casas){const sh=function(A,d){for(let i=0;i<A.length;i++)A[i]-=d};
+    [[S.sx,S.sz],[S.slx,S.slz],[S.sbx,S.sbz],[S.zx,S.zz],[S.zix,S.ziz],[S.cx,S.cz],[S.secx,S.secz],[S.sax,S.saz]].forEach(function(p){if(p[0]){sh(p[0],dx);sh(p[1],dz)}});S.sdt.fill(0);S.zdt.fill(0);
+    S.gx-=dx;S.gz-=dz;S.ax-=dx;S.az-=dz;if(S.ccx!==undefined){S.ccx-=dx;S.ccz-=dz}if(S.goal){S.goal[0]-=dx;S.goal[1]-=dz}S.works.forEach(function(w){w[0]-=dx;w[1]-=dz});S.slow.forEach(function(b){b.x-=dx;b.z-=dz});
+    obst.length=0;for(let k=0;k<ob.length;k++)obst.push(ob[k]);for(let k=0;k<S.works.length;k++){const w=S.works[k];if(w[3]===0)obst.push({x:w[0],z:w[1],hx:1.55,hz:.5,ry:w[2]})}
+    for(let i=0;i<ogrid.length;i++)ogrid[i]=null;for(let k=0;k<obst.length;k++)oAdd(k);
+    const old=S.H,aqui=new Map(),map=new Int16Array(old.length+1),novas=[];old.forEach(function(h,i){if(!h.key)return;aqui.set(h.key,i);hmem.set(h.key,{open:h.open,looted:h.looted,lt:h.lt,d:h.d.map(function(d){return [d.open,d.busy]})})});S.H=[];
+    casas.forEach(function(c,id){const h=mkHouse(c,id),m=c.key?hmem.get(c.key):null,fica=m&&aqui.has(c.key);if(m){h.open=m.open;h.looted=m.looted;h.lt=m.lt;h.d.forEach(function(d,k){if(m.d[k]){d.open=m.d[k][0];d.busy=fica?m.d[k][1]:-1}});if(fica)map[aqui.get(c.key)+1]=id+1}else novas.push(id);S.H.push(h)});
+    for(let i=0;i<S.nS;i++){if(S.sin[i])S.sin[i]=map[S.sin[i]];if(S.shs[i]>=0){const k=map[S.shs[i]+1]-1;S.shs[i]=k;if(k<0)S.sown[i]=0}}
+    const lim=HALF+72;for(let i=0;i<S.nZ;i++){if(S.zs[i]>=Z_DEAD)continue;let out=Math.abs(S.zx[i])>lim||Math.abs(S.zz[i])>lim;if(S.zin[i]){const k=map[S.zin[i]];if(k)S.zin[i]=k;else out=true}
+      if(out){S.zs[i]=Z_DEAD;S.zin[i]=0;S.zfree.push(i)}}
+    for(let i=0;i<S.nS;i++){if(S.stg[i]>=0&&S.zs[S.stg[i]]>=Z_DEAD)S.stg[i]=-1;if(S.sgz[i]>=0&&S.zs[S.sgz[i]]>=Z_DEAD)S.sgz[i]=-1}
+    return novas};
   let LX=0,LZ=0;const loc=function(h,x,z){LX=(x-h.x)*h.c-(z-h.z)*h.s;LZ=(x-h.x)*h.s+(z-h.z)*h.c};
   const inside=function(h,x,z){loc(h,x,z);return Math.abs(LX)<h.hx-h.E-.02&&Math.abs(LZ)<h.hz-h.E-.02};
   function pushWalls(h,X,Z,i,rad){loc(h,X[i],Z[i]);let lx=LX,lz=LZ,hit=false;const e=h.E/2;const one=function(w){const cu=(w.u0+w.u1)/2,hu=(w.u1-w.u0)/2,du=(w.a?lz:lx)-cu,dp=(w.a?lx:lz)-w.p,ou=hu+rad-Math.abs(du),op=e+rad-Math.abs(dp);if(ou<=0||op<=0)return;hit=true;
@@ -340,7 +356,7 @@ CampSim.company=function(S,x,z,f,nSec){for(let s=0;s<nSec;s++){for(let m=0;m<9;m
 // espalha um bando de n infectados em volta de (x, z); banquete: corpos de antes no chão e infectados comendo
 CampSim.horde=function(S,x,z,n,r,types,fast){for(let i=0;i<n;i++){const a=S.rnd()*TAU,d=Math.sqrt(S.rnd())*r;S.addZombie(x+Math.cos(a)*d,z+Math.sin(a)*d,Math.floor(S.rnd()*types),Z_IDLE,fast)}};
 // os infectados fechados em cada casa (dormem até a porta abrir)
-CampSim.indoors=function(S,casas,types){casas.forEach(function(c,k){const h=S.H[k];for(let q=0;q<(c.zumbis||0);q++){const lx=(S.rnd()-.5)*(c.L-1.6),lz=(S.rnd()-.5)*(c.D-1.6),i=S.addZombie(h.x+h.c*lx+h.s*lz,h.z-h.s*lx+h.c*lz,Math.floor(S.rnd()*types),0);if(i>=0)S.zin[i]=k+1}})};
+CampSim.indoors=function(S,casas,types,so){casas.forEach(function(c,k){if(so&&so.indexOf(k)<0)return;const h=S.H[k];for(let q=0;q<(c.zumbis||0);q++){const lx=(S.rnd()-.5)*(c.L-1.6),lz=(S.rnd()-.5)*(c.D-1.6),i=S.addZombie(h.x+h.c*lx+h.s*lz,h.z-h.s*lx+h.c*lz,Math.floor(S.rnd()*types),0);if(i>=0)S.zin[i]=k+1}})};
 CampSim.feast=function(S,x,z,nc,nz,types,sets){for(let c=0;c<nc;c++){const a=S.rnd()*TAU,d=S.rnd()*3.5,ci=S.addCorpse(x+Math.cos(a)*d,z+Math.sin(a)*d,S.rnd()*TAU,sets[Math.floor(S.rnd()*sets.length)],2,400);
     for(let k=0;k<nz/nc;k++){const b=S.rnd()*TAU,i=S.addZombie(S.cx[ci]+Math.cos(b)*.75,S.cz[ci]+Math.sin(b)*.75,Math.floor(S.rnd()*types),Z_EAT);if(i>=0){S.zc[i]=ci;S.zf[i]=Math.atan2(-Math.cos(b),-Math.sin(b))}}}};
 CampSim.ST={S_FORM,S_AIM,S_FIRE,S_LOAD,S_MELEE,S_GRAB,S_GUARD,S_DRAG,S_HEAL,S_RISE,S_BUILD,S_OPEN,S_DOWN,S_DYING,S_DEAD,Z_IDLE,Z_WALK,Z_CHASE,Z_ATK,Z_HIT,Z_EAT,Z_EATW,Z_DYING,Z_DEAD};

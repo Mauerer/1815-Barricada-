@@ -26,7 +26,7 @@
     if(lay.vias){const ST=[['#8e1f1a',2.2,[6,5]],['#3a2412',2.4,null],['#4a3018',1.6,null],['#5a4028',1,null],['#5a4028',.8,[3,3]]];for(let c=4;c>=0;c--){if(c>=3&&sc<.06*u)continue;cx.strokeStyle=ST[c][0];cx.lineWidth=ST[c][1]*u;cx.setLineDash(ST[c][2]?ST[c][2].map(function(v){return v*u}):[]);cx.globalAlpha=lay.ferraris?.55:.9;cx.beginPath();
         W.vias.forEach(function(v){if(v.c!==c)return;const p=v.p;for(let i=0;i<p.length;i+=2){const x=SX(p[i]),y=SY(p[i+1]);if(i)cx.lineTo(x,y);else cx.moveTo(x,y)}});cx.stroke()}cx.setLineDash([]);cx.globalAlpha=1}
     // o tamanho do mapa atual do jogo, para comparar
-    {const P=W.pontos[4].p,x=SX(P[0]-150),y=SY(P[1]+450),s=300*sc;cx.strokeStyle='#1c3a6e';cx.lineWidth=1.5*u;cx.setLineDash([4*u,3*u]);cx.strokeRect(x,y,s,s);cx.setLineDash([]);if(s>26*u)label('mapa atual do jogo',x+s/2,y-4*u,'italic '+Math.round(10*u)+'px Georgia,serif','#1c3a6e')}
+    {const kp=window.kPos&&window.kPos();if(kp){const x=SX(kp[0]),y=SY(kp[1]),s=300*sc;cx.strokeStyle='#1c3a6e';cx.lineWidth=1.5*u;cx.setLineDash([4*u,3*u]);cx.strokeRect(x-s/2,y-s/2,s,s);cx.setLineDash([]);cx.beginPath();cx.arc(x,y,5*u,0,7);cx.fillStyle='#1c3a6e';cx.fill();cx.strokeStyle='#efe3c8';cx.lineWidth=1.5*u;cx.stroke();label('a companhia',x,y-9*u,'italic 600 '+Math.round(11*u)+'px Georgia,serif','#1c3a6e')}}
     // a rota
     cx.lineCap='round';cx.lineJoin='round';W.pernas.forEach(function(L){if(!L.p.length)return;line(L.p);cx.strokeStyle='#efe3c8';cx.lineWidth=6*u;cx.stroke();line(L.p);cx.strokeStyle='#b9362e';cx.lineWidth=3*u;cx.setLineDash([9*u,6*u]);cx.stroke();cx.setLineDash([]);
       const m=Math.floor(L.p.length/4)*2;label(km(L.m),SX(L.p[m]),SY(L.p[m+1])-7*u,'600 '+Math.round(11*u)+'px Georgia,serif','#7c1a16')});
@@ -37,7 +37,8 @@
       const nx=w-22*u,ny=h-22*u;cx.beginPath();cx.moveTo(nx,ny-16*u);cx.lineTo(nx-6*u,ny);cx.lineTo(nx,ny-4*u);cx.lineTo(nx+6*u,ny);cx.closePath();cx.fillStyle='#2a1c10';cx.fill();label('N',nx,ny+12*u,'600 '+Math.round(11*u)+'px Georgia,serif')}}
   function side(){const P=W.pontos;let s='<b>'+km(W.total)+'</b> pelos caminhos de hoje · cerca de <b>'+Math.round(W.total/4000*60)+' min</b> de marcha a 4 km/h<ol>';
     W.pernas.forEach(function(L,i){s+='<li><b>'+P[i].k+' → '+P[i+1].k+'</b> '+P[i].n+' a '+P[i+1].n+': '+km(L.m)+' <i>(em linha reta '+km(L.reta)+')</i></li>'});
-    info.innerHTML=s+'</ol><p>Altitudes: '+P.map(function(p){return p.k+' '+Math.round(p.alt)+' m'}).join(' · ')+'. As vias e os edifícios são os de hoje e servem só de régua; o traçado de 1815 sai da carta de Ferraris.</p>'}
+    let acc=0;const go=P.slice(0,4).map(function(p,i){const b='<button type="button" data-s="'+acc+'">'+p.k+' · '+p.n+'</button>';acc+=W.pernas[i].m;return b}).join('');
+    info.innerHTML=s+'</ol><p class="mp-go">Marchar a partir de: '+go+'</p><p>Altitudes: '+P.map(function(p){return p.k+' '+Math.round(p.alt)+' m'}).join(' · ')+'. A campanha já corre sobre este mapa, em escala real: as vias, os bosques e a água são os de hoje (as autoestradas ficam de fora); o traçado de 1815 sai da carta de Ferraris.</p>'}
   // perfil de altitude ao longo da rota
   function prof(){const d=Math.min(2,window.devicePixelRatio||1),r=pf.getBoundingClientRect();pf.width=Math.max(2,Math.round(r.width*d));pf.height=Math.max(2,Math.round(r.height*d));const g=pf.getContext('2d'),w=pf.width,h=pf.height,Q=W.perfil;let a0=1e9,a1=-1e9;Q.forEach(function(q){a0=Math.min(a0,q[1]);a1=Math.max(a1,q[1])});a0-=4;a1+=6;
     const X=function(m){return 6*d+m/W.total*(w-12*d)},Y=function(a){return h-14*d-(a-a0)/(a1-a0)*(h-30*d)};g.clearRect(0,0,w,h);g.beginPath();g.moveTo(X(0),h-14*d);Q.forEach(function(q){g.lineTo(X(q[0]),Y(q[1]))});g.lineTo(X(W.total),h-14*d);g.closePath();g.fillStyle='#8a755055';g.fill();
@@ -49,6 +50,7 @@
   cv.addEventListener('pointermove',function(e){const o=PT[e.pointerId];if(!o||!W)return;const p=pos(e),k=Object.keys(PT);if(k.length>=2&&pin){PT[e.pointerId]=p;const a=PT[k[0]],b=PT[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1])||1;zoom(d/pin,(a[0]+b[0])/2,(a[1]+b[1])/2);pin=d}else{vx-=(p[0]-o[0])/sc;vy+=(p[1]-o[1])/sc;PT[e.pointerId]=p;need=true}});
   ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(e){delete PT[e.pointerId];if(Object.keys(PT).length<2)pin=null})});
   cv.addEventListener('wheel',function(e){if(!W)return;e.preventDefault();const p=pos(e);zoom(Math.exp(-e.deltaY*.0015),p[0],p[1])},{passive:false});
+  info.addEventListener('click',function(e){const b=e.target.closest('button[data-s]');if(b&&window.kMarchar)window.kMarchar(+b.dataset.s)});
   document.getElementById('mp-lay').addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;const k=b.dataset.l;if(k==='enq'){if(W){fit();need=true}return}lay[k]=lay[k]?0:1;b.setAttribute('aria-pressed',lay[k]?'true':'false');need=true});
   document.getElementById('mp-volta').addEventListener('click',function(){location.hash='#menu'});
   function tick(){raf=0;if(el.hidden)return;if(need&&W)draw();raf=requestAnimationFrame(tick)}

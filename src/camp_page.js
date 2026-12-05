@@ -112,8 +112,9 @@ function kCell(o,i,x,z,set,nm,k,face,tint){let big=kBan(set);if(big&&K_DEATH[nm]
   const s2=kSlot(kTop(set),fr,d,q[0],false),j=i+1;o.P[j*3]=x;o.P[j*3+1]=1;o.P[j*3+2]=z;o.C[j*3]=s2%kCols;o.C[j*3+1]=Math.floor(s2/kCols);o.C[j*3+2]=tint;return 2}
 // ---------- o chão: a textura pintada num quadrado, com um grão fino por cima (para não ficar borrado de perto), e um
 // plano liso em volta até a névoa
-function kGround(){const N=2048,E=kMap.text,D=kMap.pinta(N),tex=new THREE.DataTexture(D,N,N,THREE.RGBAFormat);tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;
+function kGround(){const N=kMap.N||2048,E=kMap.text,D=kMap.D||kMap.pinta(N),tex=new THREE.DataTexture(D,N,N,THREE.RGBAFormat);tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.generateMipmaps=true;
   tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():1);tex.needsUpdate=true;
+  if(kGnd){const old=kGnd.material.map;kGnd.material.map=tex;if(old)old.dispose();kGnd.scale.set(E,1,E);if(kGroundU)kGroundU.uDetRep.value=2*E/2.2;const f=kMap.fundo;kBg.material.color.setRGB(f[0],f[1],f[2]);return}
   // ladrilho de detalhe (256 pontos sobre 2,2 m): R = folhas de capim, G = grão de terra e pedrinhas, B = manchas largas
   const dn=256,dd=new Uint8Array(dn*dn*4),fr=new Float32Array(dn*dn).fill(.5),fs=new Float32Array(dn*dn);let sd=12345;const rn=function(){sd=(sd*1103515245+12345)>>>0;return (sd>>>8)/16777216};
   for(let k=0;k<3400;k++){let x=rn()*dn,y=rn()*dn;const a=(rn()-.5)*1.5+(rn()<.5?0:Math.PI),len=5+rn()*11,v=(rn()<.5?-1:1)*(.16+rn()*.3),cx=Math.sin(a),cy=Math.cos(a);for(let q=0;q<len;q++){const i=((x|0)%dn+dn)%dn,j=((y|0)%dn+dn)%dn;fr[j*dn+i]=Math.max(0,Math.min(1,fr[j*dn+i]+v*(1-q/len*.6)));x+=cx;y+=cy}}
@@ -123,9 +124,9 @@ function kGround(){const N=2048,E=kMap.text,D=kMap.pinta(N),tex=new THREE.DataTe
   const det=new THREE.DataTexture(dd,dn,dn,THREE.RGBAFormat);det.wrapS=det.wrapT=THREE.RepeatWrapping;det.magFilter=THREE.LinearFilter;det.minFilter=THREE.LinearMipmapLinearFilter;det.generateMipmaps=true;det.anisotropy=tex.anisotropy;det.needsUpdate=true;
   const mat=new THREE.MeshStandardMaterial({map:tex,roughness:.95,metalness:0});mat.onBeforeCompile=function(sh){kGroundU=sh.uniforms;sh.uniforms.uCl={value:new THREE.Vector2()};sh.uniforms.uDet={value:det};sh.uniforms.uDetRep={value:2*E/2.2};
     sh.fragmentShader='uniform sampler2D uDet;uniform float uDetRep;uniform vec2 uCl;float kB2(vec2 a){a=floor(a);return fract(a.x/2.0+a.y*a.y*0.75);}float kB4(vec2 a){return kB2(0.5*a)*0.25+kB2(a);}\n'+sh.fragmentShader.replace('#include <dithering_fragment>','gl_FragColor.rgb=floor(gl_FragColor.rgb*20.0+kB4(gl_FragCoord.xy))/20.0;\n#include <dithering_fragment>').replace('#include <map_fragment>','#include <map_fragment>\n float cl=texture2D(uDet,vUv*0.55+uCl).b;diffuseColor.rgb*=mix(1.0,0.6,smoothstep(0.46,0.72,cl));vec4 dt=texture2D(uDet,vUv*uDetRep);float dl=texture2D(uDet,vUv*uDetRep*0.19).b;diffuseColor.rgb*=mix(0.66+0.68*dt.g,0.62+0.76*dt.r,texelColor.a)*(0.9+0.2*dl);diffuseColor.a=1.0;')};
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-E,0,-E,E,0,-E,E,0,E,-E,0,E],3));g.setAttribute('normal',new THREE.Float32BufferAttribute([0,1,0,0,1,0,0,1,0,0,1,0],3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,3,2,0,2,1]);
-  const m=new THREE.Mesh(g,mat);m.frustumCulled=false;kScene.add(m);
-  {const cn=128,cd=new Uint8Array(cn*cn*4),CB=[[125,122,114],[142,138,128],[109,106,99],[153,148,138]],hh=function(a,b){let h=(a*374761393+b*668265263)>>>0;h=((h^(h>>>13))*1274126177)>>>0;return ((h^(h>>>16))>>>0)/4294967296};
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-1,0,-1,1,0,-1,1,0,1,-1,0,1],3));g.setAttribute('normal',new THREE.Float32BufferAttribute([0,1,0,0,1,0,0,1,0,0,1,0],3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,3,2,0,2,1]);
+  const m=new THREE.Mesh(g,mat);m.frustumCulled=false;m.scale.set(E,1,E);kGnd=m;kScene.add(m);
+  if(kMap.roadX){const cn=128,cd=new Uint8Array(cn*cn*4),CB=[[125,122,114],[142,138,128],[109,106,99],[153,148,138]],hh=function(a,b){let h=(a*374761393+b*668265263)>>>0;h=((h^(h>>>13))*1274126177)>>>0;return ((h^(h>>>16))>>>0)/4294967296};
     for(let j=0;j<cn;j++)for(let i=0;i<cn;i++){const r=Math.floor(j/32),xo=(i+(r&1)*16)%cn,c=Math.floor(xo/32),fx=xo%32-16,fy=j%32-16,k=hh(c+3,r+7),col=CB[Math.floor(k*4)],e=Math.max(Math.abs(fx)-10+hh(c,r)*3,Math.abs(fy)-10+hh(r,c)*3),
         v=(e>4.2?.5:e>2.8?.74:1)*(.8+.22*hh(r*5+1,c*3))*(.95+.1*hh(i,j))*.86,o=(j*cn+i)*4;cd[o]=col[0]*v;cd[o+1]=col[1]*v;cd[o+2]=col[2]*v;cd[o+3]=255}
     const ct=new THREE.DataTexture(cd,cn,cn,THREE.RGBAFormat);ct.wrapS=ct.wrapT=THREE.RepeatWrapping;ct.magFilter=THREE.LinearFilter;ct.minFilter=THREE.LinearMipmapLinearFilter;ct.generateMipmaps=true;ct.anisotropy=tex.anisotropy;ct.needsUpdate=true;
@@ -133,16 +134,75 @@ function kGround(){const N=2048,E=kMap.text,D=kMap.pinta(N),tex=new THREE.DataTe
       if(nv){I.push(nv-2,nv,nv+1,nv-2,nv+1,nv-1)}nv+=2}
     const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(P,3));rg.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));rg.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));rg.setIndex(I);
     const rm=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({map:ct,roughness:.95,metalness:0,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));rm.frustumCulled=false;kScene.add(rm)}
-  const f=kMap.fundo,g2=new THREE.PlaneGeometry(2400,2400);g2.rotateX(-Math.PI/2);const m2=new THREE.Mesh(g2,new THREE.MeshStandardMaterial({color:new THREE.Color(f[0],f[1],f[2]),roughness:.95,metalness:0}));m2.position.y=-.03;kScene.add(m2)}
+  const f=kMap.fundo,g2=new THREE.PlaneGeometry(2400,2400);g2.rotateX(-Math.PI/2);const m2=new THREE.Mesh(g2,new THREE.MeshStandardMaterial({color:new THREE.Color(f[0],f[1],f[2]),roughness:.95,metalness:0}));m2.position.y=-.03;kBg=m2;kScene.add(m2)}
 // ---------- começar (ou recomeçar) a campanha
-function kStart(){if(!kMap){kMap=Cenario.mapaCampanha();kWorld=grp(kScene);kGround();kMap.chunks.forEach(function(c){cenMesh(kWorld,c.P,c.C,CEN_MAT,false)});
+// ---------- v58: o mundo real. A companhia marcha pelo mapa verdadeiro (mapa/mundo.json) numa janela de 300 m que anda com
+// ela: quando a âncora da formação se afasta 40 m do centro, a janela seguinte é gerada em segundo plano (Web Worker), as
+// peças entram aos poucos e, na troca, tudo o que tem posição recua o mesmo tanto (a simulação e o desenho ficam sempre
+// perto da origem, para os pixels não tremerem). kOx, kOz = onde a origem da janela está no mundo.
+let kReal=null,kW=null,kWP=null,kWk=null,kWkCb={},kWkPend={},kGenId=0,kGenBusy=false,kTok=0,kSeen=null,kGnd=null,kBg=null,kGoalG=null,kRung=null,kS0=0,kOx=0,kOz=0,kBuildQ=null,kFxG=null,kDirEl=null,kDirT=0,kProg=0,kNext='',kLoading=false,kPtS=null,kWins=0,kGenMs=0,kSwapMs=0,kSliceMs=0,kGenT=0;
+const K_RH=100,K_RN=1536,kSnap=function(v){return Math.round(v/50)*50};
+function kWait(on){busyN+=on?1:-1;busyEl.hidden=busyN<=0}
+function kLoadWorld(cb){const x=new XMLHttpRequest();x.open('GET','mapa/mundo.json');x.onload=function(){try{kW=JSON.parse(x.responseText);kWP=Cenario.mundoPrep(kW);kPtS=kWP.PT.map(function(p){return kWP.rotaPerto(p.x,p.z)[0]});kPtS[0]=0;kPtS[kPtS.length-1]=kWP.total}catch(e){kW=null;kWP=null}cb(!!kWP)};x.onerror=function(){cb(false)};x.send()}
+// gera uma janela e empacota o que a página precisa (corre igual no Worker e, se ele faltar, aqui mesmo)
+function kGenPack(C,WP,d){const M=C.mapaCampanha({real:{wp:WP,cx:d.cx,cz:d.cz},half:d.half}),D=M.pinta(d.N),tr=[D.buffer],u8=function(a){const b=new Uint8Array(a.length);for(let i=0;i<a.length;i++)b[i]=Math.max(0,Math.min(255,a[i]*255+.5));tr.push(b.buffer);return b};
+  const out={id:d.id,real:M.real,text:M.text,half:M.half,D:D,N:d.N,fundo:M.fundo,obst:M.obst,hordes:M.hordes,feasts:M.feasts,lugares:M.lugares,sinos:M.sinos,start:M.start,goal:M.goal,erros:M.erros,
+    chunks:M.chunks.map(function(c){tr.push(c.P.buffer);return {P:c.P,C:u8(c.C)}}),
+    casas:M.casas.map(function(c){tr.push(c.roof.P.buffer);return {key:c.key,wid:c.wid,x:c.x,z:c.z,ry:c.ry,L:c.L,D:c.D,E:c.E,h:c.h,nome:c.nome,ruina:c.ruina,ob:c.ob,zumbis:c.zumbis,loot:c.loot,portas:c.portas,roof:{P:c.roof.P,C:u8(c.roof.C)}}})};return [out,tr]}
+function kGen(cx,cz,cb){const d={id:++kGenId,cx:cx,cz:cz,half:K_RH,N:K_RN},local=function(q,f){setTimeout(function(){f(kGenPack(Cenario,kWP,q)[0])},0)};
+  if(kWk===null){try{const sc=document.scripts,A='// ================= CENÁRIO: terreno',E="})(typeof window!=='undefined'?window:this);";let src='';for(let i=0;i<sc.length&&!src;i++){const t=sc[i].textContent,a=t.indexOf(A);if(a>=0)src=t.slice(a,t.indexOf(E,a)+E.length)}
+      if(!src||typeof Worker==='undefined')throw 0;kWk=new Worker(URL.createObjectURL(new Blob([src+'\n'+kGenPack.toString()+'\nlet WP=null;self.onmessage=function(e){const d=e.data;if(d.W){WP=Cenario.mundoPrep(d.W);return}const r=kGenPack(Cenario,WP,d);self.postMessage(r[0],r[1])};'],{type:'text/javascript'})));
+      kWk.onmessage=function(e){const f=kWkCb[e.data.id];delete kWkCb[e.data.id];delete kWkPend[e.data.id];if(f)f(e.data)};
+      kWk.onerror=function(){const P=kWkPend,F=kWkCb;kWk=0;kWkPend={};kWkCb={};Object.keys(P).forEach(function(k){local(P[k],F[k])})};kWk.postMessage({W:kW})}catch(e){kWk=0}}
+  if(kWk){kWkCb[d.id]=cb;kWkPend[d.id]=d;kWk.postMessage(d)}else local(d,cb)}
+// malha de cenário das janelas reais: sem normais (o material é de faces chapadas) e com a cor em bytes
+function kMesh(parent,P,C){if(!P||!P.length)return null;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('color',C instanceof Uint8Array?new THREE.BufferAttribute(C,3,true):new THREE.BufferAttribute(C,3));if(!(C instanceof Uint8Array))g.computeVertexNormals();
+  const m=new THREE.Mesh(g,CEN_MAT);m.frustumCulled=false;parent.add(m);return m}
+function kHouseMeshes(G,map,k,roofs,doors){const c=map.casas[k];roofs.push(kMesh(G,c.roof.P,c.roof.C));c.portas.forEach(function(q,di){if(q.sem)return;const g=Cenario.Geo();Cenario.folhaPorta(g,q.w,q.h,q.cor);const o=g.out(),m=kMesh(G,o.P,o.C),a0=Math.atan2(-q.tz,q.tx);let a1=a0+1.9;if(Math.cos(a1)*q.nx-Math.sin(a1)*q.nz<0)a1=a0-1.9;
+    m.position.set(q.hx,0,q.hz);m.rotation.y=a0;doors.push({m:m,h:k,d:di,a0:a0,a1:a1,a:a0,at:a0})})}
+function kDispose(G){if(!G)return;kScene.remove(G);G.traverse(function(o){if(o.geometry)o.geometry.dispose()})}
+// monta o mundo de uma vez (no começo); as trocas de janela usam kBuildStep, aos poucos
+function kWorldBuild(map){kDispose(kWorld);kMap=map;kWorld=grp(kScene);kRoofs=[];kDoors=[];kOx=map.real?map.real.cx:0;kOz=map.real?map.real.cz:0;kGround();map.chunks.forEach(function(c){kMesh(kWorld,c.P,c.C)});for(let k=0;k<map.casas.length;k++)kHouseMeshes(kWorld,map,k,kRoofs,kDoors)}
+function kDoorSync(){kDoors.forEach(function(q){const h=kS.H[q.h],d=h&&h.d[q.d];q.a=q.at=d&&d.open?q.a1:q.a0;q.m.rotation.y=q.a;q.m.visible=true})}
+function kSpawn(){const S=kS,c0=S.nC;kMap.hordes.forEach(function(h){if(h[5]!==undefined){if(kSeen.has('h'+h[5]))return;kSeen.add('h'+h[5])}CampSim.horde(S,h[0],h[1],h[2],h[3],K_ZT.length,h[4])});
+  kMap.feasts.forEach(function(f){if(f[5]!==undefined){if(kSeen.has('f'+f[5]))return;kSeen.add('f'+f[5]);if(kCrows){kCrows.x=f[0];kCrows.z=f[1]}}CampSim.feast(S,f[0],f[1],f[2],f[3],K_ZT.length,[0])});
+  for(let i=c0;i<S.nC;i++)for(let q=0;q<3;q++)kSplat(S.cx[i]+(Math.random()-.5)*1.2,S.cz[i]+(Math.random()-.5)*1.2,.25+Math.random()*.55)}
+// troca de janela, aos poucos: as peças novas entram (no lugar certo, por cima das antigas) uns milissegundos por quadro;
+// quando estão todas, o mundo antigo sai e a simulação e os efeitos recuam o que o centro andou
+function kBuildStep(){const Q=kBuildQ,m=Q.m,t0=performance.now(),fat=function(){kSliceMs=Math.max(kSliceMs,performance.now()-t0)};if(!Q.g){Q.g=grp(kScene);Q.g.position.set(m.real.cx-kOx,0,m.real.cz-kOz);Q.roofs=[];Q.doors=[];Q.j=0}
+  while(Q.i<m.chunks.length&&performance.now()-t0<5){const c=m.chunks[Q.i++];kMesh(Q.g,c.P,c.C)}if(Q.i<m.chunks.length){fat();return}
+  while(Q.j<m.casas.length&&performance.now()-t0<5)kHouseMeshes(Q.g,m,Q.j++,Q.roofs,Q.doors);if(Q.j<m.casas.length){fat();return}
+  const dx=m.real.cx-kOx,dz=m.real.cz-kOz,S=kS;kDispose(kWorld);kWorld=Q.g;kWorld.position.set(0,0,0);kRoofs=Q.roofs;kDoors=Q.doors;kMap=m;kOx=m.real.cx;kOz=m.real.cz;kGround();
+  const nv=S.janela(dx,dz,m.obst,m.casas);CampSim.indoors(S,m.casas,K_ZT.length,nv);
+  kTx-=dx;kTz-=dz;{const A=kBlood.A;for(let k=0;k<900;k++){A[k*16+12]-=dx;A[k*16+14]-=dz}kBlood.m.instanceMatrix.needsUpdate=true}
+  [kWorks,kFxG].forEach(function(G){if(G)G.children.forEach(function(o){o.position.x-=dx;o.position.z-=dz})});if(kSm){const P=kSm.P;for(let k=0;k<K_SMAX;k++){P[k*3]-=dx;P[k*3+2]-=dz}kSm.aP.needsUpdate=true}
+  kMark.position.x-=dx;kMark.position.z-=dz;if(kCrows){kCrows.x-=dx;kCrows.z-=dz}kDeadAz=99;kDrag=null;kAim.visible=false;kSpawn();kDoorSync();kBuildQ=null;kGenBusy=false;kWins++;kSwapMs=Math.max(kSwapMs,performance.now()-t0)}
+// a guia da marcha: a flâmula fica 55 m adiante na rota e, se sair da tela, uma seta na borda aponta para ela
+function kGuide(dt,S){kDirT-=dt;if(!kDirEl){kDirEl=document.createElement('div');kDirEl.id='kdir';kDirEl.hidden=true;kDirEl.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30"><path d="M3 12h13M11 5l8 7-8 7" fill="none" stroke="#efe3c8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12h13M11 5l8 7-8 7" fill="none" stroke="#8e1f1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>';
+    kDirEl.style.cssText='position:absolute;left:0;top:0;z-index:3;pointer-events:none;display:flex;align-items:center;gap:4px;font:600 12px Georgia,serif;color:#efe3c8;text-shadow:0 1px 2px #000,0 0 3px #000;white-space:nowrap;will-change:transform';stage.appendChild(kDirEl)}
+  if(!kMap.real||S.over){kDirEl.hidden=true;return}
+  if(kDirT<=0){kDirT=.3;const p=kWP.rotaPerto(S.ax+kOx,S.az+kOz);kProg=p[0];let k=1;while(k<kPtS.length-1&&kPtS[k]<kProg+25)k++;kNext=kWP.PT[k].n;const falta=kPtS[k]-kProg,T=kWP.rotaEm(Math.min(kWP.total,kProg+55)),fim=kWP.total-kProg<60;
+    kGoalG.position.set(fim?S.goal[0]:T[0]-kOx,0,fim?S.goal[1]:T[1]-kOz);kDirEl.lastChild.textContent=kNext+' · '+(falta>=1000?(falta/1000).toFixed(1).replace('.',',')+' km':Math.max(0,Math.round(falta/10)*10)+' m')}
+  kBV.set(kGoalG.position.x,1.5,kGoalG.position.z).project(camK);const nx=kBV.x,ny=kBV.y,r=stage.getBoundingClientRect();if(Math.abs(nx)<.84&&ny<.56&&ny>-.5){kDirEl.hidden=true;return}
+  const k=Math.min(.84/Math.max(1e-6,Math.abs(nx)),(ny>0?.56:.5)/Math.max(1e-6,Math.abs(ny))),ex=nx*k,ey=ny*k,ang=Math.atan2(-ny,nx),px=(ex*.5+.5)*r.width,py=(1-(ey*.5+.5))*r.height,esq=nx<-.2;
+  kDirEl.hidden=false;kDirEl.lastChild.hidden=r.height<430;kDirEl.style.flexDirection=esq?'row':'row-reverse';kDirEl.style.transform='translate('+Math.round(px)+'px,'+Math.round(py)+'px) translate('+(esq?'-15px':'calc(-100% + 15px)')+',-50%)';kDirEl.firstChild.style.transform='rotate('+ang.toFixed(3)+'rad)'}
+window.kPos=function(){return kS&&kReady&&kMap&&kMap.real?[kS.ax+kOx,-(kS.az+kOz),kProg]:null};
+window.kMarchar=function(s){kS0=s;if(location.hash!=='#campanha')location.hash='#campanha';if(kS||kLoading)setTimeout(function(){kStart({s:s})},60)};
+window.kDbg=function(){return {real:kReal,ox:kOx,oz:kOz,prog:kProg,next:kNext,wins:kWins,genMs:Math.round(kGenMs),swapMs:Math.round(kSwapMs),sliceMs:Math.round(kSliceMs),wk:kWk?1:kWk===0?0:-1,busy:kGenBusy,casas:kMap?kMap.casas.length:0,chunks:kMap?kMap.chunks.length:0,erros:kMap&&kMap.erros,nZ:kS?kS.zAlive:0}};
+// ---------- começar (ou recomeçar) a campanha. Com o mapa real: carrega os dados, gera a janela do ponto de partida (o
+// acampamento, ou um ponto da rota escolhido no mapa) e só então põe a companhia; sem os dados, fica o mapa antigo.
+function kStart(o){o=o||{};if(o.s!==undefined)kS0=o.s;if(kReal===null&&window.K_FIC)kReal=0;if(kReal===null){if(kLoading)return;kLoading=true;kWait(true);kLoadWorld(function(ok){kReal=ok?1:0;kLoading=false;kWait(false);kStart()});return}
+  kTok++;if(kBuildQ&&kBuildQ.g)kDispose(kBuildQ.g);kBuildQ=null;kGenBusy=false;
+  if(kReal){const q=kS0>0?kWP.rotaEm(kS0):[kWP.camp.rx,kWP.camp.rz,kWP.camp.tx,kWP.camp.tz],cx=kSnap(q[0]),cz=kSnap(q[1]),tok=kTok;
+    if(!kMap||!kMap.real||kMap.real.cx!==cx||kMap.real.cz!==cz){kReady=false;kLoading=true;kWait(true);kGen(cx,cz,function(m){kLoading=false;kWait(false);if(tok!==kTok)return;kWorldBuild(m);kBegin(q)});return}
+    kBegin(q);return}
+  if(!kMap){kWorldBuild(Cenario.mapaCampanha())}kBegin(null)}
+function kBegin(q){if(!kCrows){
     // os corvos sobre o campo da batalha: corpo, cabeça e bico, cauda em leque e asas de dois segmentos que batem
     {const cg=new THREE.BufferGeometry(),NV=9*10*3,col=new Float32Array(NV*3),CC=[[.075,.075,.09],[.075,.075,.09],[.06,.06,.07],[.3,.29,.27],[.1,.1,.125],[.085,.085,.1],[.055,.055,.065],[.1,.1,.125],[.085,.085,.1],[.055,.055,.065]];
       for(let b=0;b<9;b++)for(let t=0;t<10;t++)for(let v=0;v<3;v++){const o=((b*10+t)*3+v)*3,k=.85+.3*((b*7+t*3)%5)/5;col[o]=CC[t][0]*k;col[o+1]=CC[t][1]*k;col[o+2]=CC[t][2]*k}
-      cg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(NV*3),3));cg.setAttribute('color',new THREE.BufferAttribute(col,3));const cm=new THREE.Mesh(cg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));cm.frustumCulled=false;kScene.add(cm);kCrows={g:cg,x:kMap.roadX(30)+6,z:30}}
-    kMap.casas.forEach(function(c){kRoofs.push(cenMesh(kWorld,c.roof.P,c.roof.C,CEN_MAT,false));c.portas.forEach(function(q,di){if(q.sem)return;const g=Cenario.Geo();Cenario.folhaPorta(g,q.w,q.h,q.cor);const o=g.out(),m=cenMesh(kWorld,o.P,o.C,CEN_MAT,false),a0=Math.atan2(-q.tz,q.tx);let a1=a0+1.9;if(Math.cos(a1)*q.nx-Math.sin(a1)*q.nz<0)a1=a0-1.9;
-        m.position.set(q.hx,0,q.hz);m.rotation.y=a0;kDoors.push({m:m,h:kMap.casas.indexOf(c),d:di,a0:a0,a1:a1,a:a0,at:a0})})});
-    const gm=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,7,6),M(0x3a3530));gm.position.set(kMap.goal[0],3.5,kMap.goal[1]);kScene.add(gm);const fl=new THREE.Mesh(new THREE.BoxGeometry(2.2,1.3,.05),M(0xb5312b));fl.position.set(kMap.goal[0]+1.15,6.2,kMap.goal[1]);kScene.add(fl);kGoal=fl;kFx=FX(kScene)}
+      cg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(NV*3),3));cg.setAttribute('color',new THREE.BufferAttribute(col,3));const cm=new THREE.Mesh(cg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));cm.frustumCulled=false;kScene.add(cm);kCrows={g:cg,x:0,z:0}}
+    kGoalG=grp(kScene);const gm=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,7,6),M(0x3a3530));gm.position.set(0,3.5,0);kGoalG.add(gm);const fl=new THREE.Mesh(new THREE.BoxGeometry(2.2,1.3,.05),M(0xb5312b));fl.position.set(1.15,6.2,0);kGoalG.add(fl);kGoal=fl;kFxG=grp(kScene);kFx=FX(kFxG)}
   if(!kRT)kBakeStart();
   if(!kLive){kLive=kSprites(CampSim.MAXS+CampSim.MAXZ+8,.45);kDead=kSprites(CampSim.MAXC,1.1);const c=new THREE.CircleGeometry(.3,8);c.rotateX(-Math.PI/2);kSh=kFlat(c,CampSim.MAXS+CampSim.MAXZ+8,0x000000,.24);
     const r=new THREE.RingGeometry(.36,.46,10);r.rotateX(-Math.PI/2);kRing=kFlat(r,CampSim.MAXS,0xe8c860,.9);const r2=new THREE.RingGeometry(.5,.62,12);r2.rotateX(-Math.PI/2);kHurt=kFlat(r2,CampSim.MAXS,0xd23a2a,.9);
@@ -153,10 +213,10 @@ function kStart(){if(!kMap){kMap=Cenario.mapaCampanha();kWorld=grp(kScene);kGrou
     kAim=new THREE.Group();const am=new THREE.MeshBasicMaterial({color:0xe8c860,transparent:true,opacity:.8,depthWrite:false,depthTest:false,side:THREE.DoubleSide}),bar=new THREE.Mesh(new THREE.PlaneGeometry(1,.45),am);bar.rotation.x=-Math.PI/2;kAim.add(bar);kAim.bar=bar;
     const ag=new THREE.BufferGeometry();ag.setAttribute('position',new THREE.Float32BufferAttribute([-.75,0,1.0,.75,0,1.0,0,0,2.6,-.26,0,.25,.26,0,.25,.26,0,1.0,-.26,0,.25,.26,0,1.0,-.26,0,1.0],3));kAim.add(new THREE.Mesh(ag,am));kAim.visible=false;kAim.position.y=.1;kAim.renderOrder=9;kScene.add(kAim)}
   if(kWorks)kScene.remove(kWorks);kWorks=grp(kScene);
-  kS=CampSim({half:kMap.half,seed:1+Math.floor(Math.random()*9999),goal:kMap.goal,obst:kMap.obst,casas:kMap.casas});CampSim.indoors(kS,kMap.casas,K_ZT.length);kDoors.forEach(function(q){q.a=q.at=q.a0;q.m.rotation.y=q.a0;q.m.visible=true});CampSim.company(kS,kMap.start[0],kMap.start[1],Math.PI,K_NSEC);
-  kMap.hordes.forEach(function(h){CampSim.horde(kS,h[0],h[1],h[2],h[3],K_ZT.length,h[4])});kMap.feasts.forEach(function(f){CampSim.feast(kS,f[0],f[1],f[2],f[3],K_ZT.length,[0])});
-  kBloodN=0;kBlood.m.count=0;for(let i=0;i<kS.nC;i++)for(let q=0;q<3;q++)kSplat(kS.cx[i]+(Math.random()-.5)*1.2,kS.cz[i]+(Math.random()-.5)*1.2,.25+Math.random()*.55);
-  kBell=false;kDeadN=0;kDead.n=0;kDead.g.instanceCount=0;kDeadAz=99;kTx=kMap.start[0];kTz=kMap.start[1]-6;kAz=kAzT=0;kHalf=kHalfT=15;kSlow=false;kPause=false;kArm=null;kReady=true;kUi()}
+  const st=q?[q[0]-kOx,q[1]-kOz,q[2],q[3]]:[kMap.start[0],kMap.start[1],0,-1];kFxG.children.slice().forEach(function(o){kFxG.remove(o)});
+  kS=CampSim({half:kMap.half,seed:1+Math.floor(Math.random()*9999),goal:kMap.goal.slice(),obst:kMap.obst.map(function(b){return Object.assign({},b)}),casas:kMap.casas});CampSim.indoors(kS,kMap.casas,K_ZT.length);kDoors.forEach(function(q){q.a=q.at=q.a0;q.m.rotation.y=q.a0;q.m.visible=true});CampSim.company(kS,st[0],st[1],Math.atan2(st[2],st[3]),K_NSEC);
+  kBloodN=0;kBlood.m.count=0;kSeen=new Set();kRung=new Set();kProg=kS0;kDirT=0;kWins=0;if(!kMap.real){kCrows.x=kMap.roadX(30)+6;kCrows.z=30}else{kCrows.x=1e5;kCrows.z=1e5}if(kMap.real)kMap.hordes.forEach(function(h){if(Math.hypot(h[0]-st[0],h[1]-st[1])<75)kSeen.add('h'+h[5])});kSpawn();kGoalG.position.set(kMap.goal[0],0,kMap.goal[1]);
+  kBell=false;kDeadN=0;kDead.n=0;kDead.g.instanceCount=0;kDeadAz=99;kTx=st[0]+st[2]*6;kTz=st[1]+st[3]*6;kAz=kAzT=0;kHalf=kHalfT=15;kSlow=false;kPause=false;kArm=null;kReady=true;kUi()}
 function kUi(){if(!kS)return;const S=kS,man=S.man;kCardT=0;press(document.getElementById('kform'),document.querySelector('#kform button[data-f="'+S.form+'"]'));document.querySelectorAll('#ksel button').forEach(function(b){b.setAttribute('aria-pressed',(man<0&&+b.dataset.s===S.sel)?'true':'false')});kBad.forEach(function(q){q.b.setAttribute('aria-pressed',(man<0&&+q.b.dataset.s===S.sel)?'true':'false')});kRos.forEach(function(q){q.b.setAttribute('aria-pressed',(man<0&&+q.b.dataset.s===S.sel)?'true':'false')});document.querySelectorAll('#kfil button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.n===S.ranks?'true':'false')});
   document.getElementById('k-fogo').setAttribute('aria-pressed',S.fire);document.getElementById('k-correr').setAttribute('aria-pressed',S.run);document.getElementById('k-lento').setAttribute('aria-pressed',kSlow);const p=document.getElementById('k-pausa');p.setAttribute('aria-pressed',kPause);kLabel(p,kPause?'Continuar':'Pausar');
   const km=document.getElementById('kman');km.hidden=man<0;if(man>=0){const K=S.kind[man],pio=K===CampSim.K.PIO;document.getElementById('kman-t').textContent=CampSim.NAMES[K]+' · vida '+Math.max(0,S.shp[man])+'/'+CampSim.CLS[K].hp;document.getElementById('k-barr').hidden=!pio;document.getElementById('k-trin').hidden=!pio;
@@ -246,9 +306,10 @@ let kSndT=0,kDrumT=0,kStepV=0,kBell=false;
 // sons de fundo da campanha: gemidos dos infectados perto, o tambor e os passos da marcha, os corvos no campo da batalha, o sino da vila
 function kSounds(dt,S){kSndT-=dt;if(kSndT<=0){kSndT=1.1+Math.random()*2.2;let n=0,bx=0,bz=0,bd=1e9;for(let i=0;i<S.nZ;i+=3){const st=S.zs[i];if(st>=CampSim.ST.Z_DYING||(S.zin[i]&&!S.H[S.zin[i]-1].open))continue;const d=Math.hypot(S.zx[i]-kTx,S.zz[i]-kTz);if(d<40){n++;if(d<bd){bd=d;bx=S.zx[i];bz=S.zz[i]}}}
     if(n)SND.play('zumbi'+(1+Math.floor(Math.random()*5)),kVol(bx,bz)*Math.min(1,.35+n*.06),.8+Math.random()*.35);
-    const cb=Math.hypot(kTx-kMap.roadX(30)-8,kTz-30);if(cb<60&&Math.random()<.5)SND.play('corvos',.5*Math.max(0,1-cb/60),0,24);
+    const cb=Math.hypot(kTx-kCrows.x,kTz-kCrows.z);if(cb<60&&Math.random()<.5)SND.play('corvos',.5*Math.max(0,1-cb/60),0,24);
     if(Math.random()<.12)SND.play('rangido',.16+Math.random()*.12,.8+Math.random()*.3,30);
-    if(!kBell&&S.cap>=0&&Math.hypot(S.sx[S.cap]-kMap.roadX(-14),S.sz[S.cap]+14)<40){kBell=true;SND.play('sino',.5,1)}}
+    if(kMap.real){if(S.cap>=0)kMap.sinos.forEach(function(b){if(!kRung.has(b[2])&&Math.hypot(S.sx[S.cap]-b[0],S.sz[S.cap]-b[1])<75){kRung.add(b[2]);SND.play('sino',.5,1)}})}
+    else if(!kBell&&S.cap>=0&&Math.hypot(S.sx[S.cap]-kMap.roadX(-14),S.sz[S.cap]+14)<40){kBell=true;SND.play('sino',.5,1)}}
   // a marcha: quantos andam; o tambor bate o passo se o tamborista estiver de pé
   let mv=0,dr=false;for(let i=0;i<S.nS;i++){if(S.ss[i]>=CampSim.ST.S_DOWN)continue;if(S.smv[i])mv++;if(S.kind[i]===4)dr=true}const vz=Math.max(.3,Math.min(1.2,14/kHalf))*kVol(S.ccx||0,S.ccz||0);
   kDrumT-=dt;if(mv>20&&dr&&kDrumT<=0){kDrumT=S.run?.3:.555;kDrumN=(kDrumN+1)%8;const k=kDrumN;if(k===7)SND.play('rufo',.35*vz,1.2);else SND.play(k%2?'caixa2':'caixa1',(k%4===0?.6:.32)*vz,1)}
@@ -265,6 +326,8 @@ function kWork(x,z,f,t){const g=Cenario.Geo();g.at(x,0,z,f,function(){if(t===0)C
 function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
   kFpsT+=dt;kFpsN++;if(kFpsT>.5){kFps=Math.round(kFpsN/kFpsT);kFpsT=0;kFpsN=0}
   const S=kS,ST=CampSim.ST,sim=kPause?0:Math.min(dt,.05)*(kSlow?.15:1);if(sim>0)S.step(sim);
+  if(kMap.real&&!kGenBusy&&!S.over&&Math.max(Math.abs(S.ax),Math.abs(S.az))>40){kGenBusy=true;kGenT=performance.now();const tok=kTok;kGen(kSnap(S.ax+kOx),kSnap(S.az+kOz),function(m){if(tok!==kTok)return;kGenMs=Math.max(kGenMs,performance.now()-kGenT);kBuildQ={m:m,i:0,g:null}})}
+  if(kBuildQ)kBuildStep();kGuide(dt,S);
   let nsh=0;S.events.forEach(function(e){const k=e[0];if(k===1||k===9){if(nsh++<3)SND.shot(k===9,Math.hypot(e[1]-kTx,e[2]-kTz));kShot(e[1],e[2],e[3],k===9)}
     else if(k===2){kFx.puff(new THREE.Vector3(e[1],1.1,e[2]),0x8a1414,5,1.2,.9,.05,9);kSplat(e[1],e[2],.4+Math.random()*.35);for(let q=0;q<3;q++)kSplat(e[1]+(Math.random()-.5)*1.6,e[2]+(Math.random()-.5)*1.6,.08+Math.random()*.16);if(e[3]===1&&Math.random()<.5)SND.play('ossos'+(1+Math.floor(Math.random()*2)),kVol(e[1],e[2])*.7,0,.12);if(e[3]===1)SND.play('corte',kVol(e[1],e[2])*.8,0,.07);if(Math.random()<.3)SND.play('queda',kVol(e[1],e[2])*.5,0,.25)}
     else if(k===5){kFx.puff(new THREE.Vector3(e[1],1.2,e[2]),0xa01818,3,1.0,.7,.04,9);for(let q=0;q<2;q++)kSplat(e[1]+(Math.random()-.5)*.8,e[2]+(Math.random()-.5)*.8,.1+Math.random()*.18);if(Math.random()<.35)SND.play('dor',kVol(e[1],e[2])*.7,.9+Math.random()*.2,.6);SND.play('soco'+(1+Math.floor(Math.random()*3)),kVol(e[1],e[2])*.8,0,.08)}else if(k===6)SND.play('zumbi'+(1+Math.floor(Math.random()*3)),kVol(e[1],e[2]),0,.4)
@@ -317,7 +380,7 @@ function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
       const q=b*16;SA[q]=SA[q+5]=SA[q+10]=1;SA[q+12]=x-y*.5;SA[q+13]=.05;SA[q+14]=z+y*.22}
     kCrows.g.attributes.position.needsUpdate=true;kCrowSh.m.count=9;kCrowSh.m.instanceMatrix.needsUpdate=true}
   // a fazenda que ainda arde (fumaça escura e brasas), os destroços a fumegar no campo da batalha
-  kSmokeT-=dt;if(kSmokeT<=0){kSmokeT=.22;const bx=kMap.casas[13].x,bz=kMap.casas[13].z,R=Math.random;if(Math.hypot(bx-kTx,bz-kTz)<95){for(const q of [[-1.5,0,4.4],[2,-1,3.8],[6,-9,.6]]){kPuff(bx+q[0]+(R()-.5),q[2],bz+q[1]+(R()-.5),(R()-.5)*.3,1.1+R()*.6,(R()-.5)*.3,7+R()*5,.5,2.6+R()*1.6,.7,.16+R()*.14,0)}
+  kSmokeT-=dt;if(kSmokeT<=0&&!kMap.real){kSmokeT=.22;const bx=kMap.casas[13].x,bz=kMap.casas[13].z,R=Math.random;if(Math.hypot(bx-kTx,bz-kTz)<95){for(const q of [[-1.5,0,4.4],[2,-1,3.8],[6,-9,.6]]){kPuff(bx+q[0]+(R()-.5),q[2],bz+q[1]+(R()-.5),(R()-.5)*.3,1.1+R()*.6,(R()-.5)*.3,7+R()*5,.5,2.6+R()*1.6,.7,.16+R()*.14,0)}
       if(R()<.7)kPuff(bx+(R()-.5)*4,2.2+R(),bz+(R()-.5)*3,(R()-.5)*1.2,1.5+R()*2,(R()-.5)*1.2,.9+R()*.8,.09,.03,1,1,1)}
     if(R()<.5)for(const q of [[kMap.roadX(34)+9,33],[kMap.roadX(26)+20,24],[kMap.roadX(30)-12,29]])if(Math.hypot(q[0]-kTx,q[1]-kTz)<80)kPuff(q[0]+(R()-.5),.4,q[1]+(R()-.5),0,.5+R()*.3,0,5+R()*3,.25,1.5,.5,.55+R()*.2,0)}
   kSmokeStep(dt,kPpm);
@@ -325,7 +388,7 @@ function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
   kMarkT+=dt;if(kMark.visible){const s=1+kMarkT*.6;kMark.scale.set(s,1,s);kMark.material.opacity=Math.max(0,.9-kMarkT*.6);if(kMarkT>1.5)kMark.visible=false}
   if(kGoal)kGoal.rotation.y=Math.sin(performance.now()*.002)*.2;kFx.step(dt);if(man!==hadMan||(man>=0&&S.ss[man]>=ST.S_DOWN)){if(man>=0&&S.ss[man]>=ST.S_DOWN)S.man=-1;kUi()}
   // onde a companhia está (o lugar do mapa mais perto do capitão)
-  let lug='';if(S.cap>=0){let bd=45*45;kMap.lugares.forEach(function(q){const dx=q[1]-S.sx[S.cap],dz=q[2]-S.sz[S.cap],d2=dx*dx+dz*dz;if(d2<bd){bd=d2;lug=q[0]+' · '}})}
+  let lug='';if(S.cap>=0){let bd=45*45;kMap.lugares.forEach(function(q){const dx=q[1]-S.sx[S.cap],dz=q[2]-S.sz[S.cap],d2=dx*dx+dz*dz;if(d2<bd){bd=d2;lug=q[0]+' · '}});if(!lug&&kMap.real&&kNext)lug='A caminho de '+kNext+' · '}
   kHudSet('kh-place',S.won?'Vitória: Hougoumont':S.over?'A companhia caiu':lug.replace(' · ',''));kHudSet('kh-men',S.alive+'/'+S.nS);kHudSet('kh-wound',S.down,'kh-c-wound');kHudSet('kh-ammo',S.ammo);kHudSet('kh-food',S.food,'kh-c-food');kHudSet('kh-z',S.zAlive);kHudSet('kh-fps',kFps+' qps');
   hud.textContent=(S.won?'Vitória: a companhia chegou a Hougoumont. ':S.over?'A companhia caiu. ':'')+lug+'Homens '+S.alive+'/'+S.nS+(S.down?' · Feridos '+S.down:'')+' · Cartuchos '+S.ammo+(S.food?' · Rações '+S.food:'')+' · Infectados '+S.zAlive+' · '+kFps+' qps'}
 // ---------- ícones (traço de gravura) e os rótulos dos botões
