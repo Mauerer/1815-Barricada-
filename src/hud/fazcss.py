@@ -132,7 +132,9 @@ html body.camp .phase{top:calc(var(--px)*48)}
   html body.kfull #khud{padding-right:calc(var(--px)*36)}
   html #khud .kh-place{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*11)}
   html #kros{top:calc(var(--px)*45)}html body.camp .phase{top:calc(var(--px)*68);font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*11)}
-  html body.kfull #kcard{bottom:calc(var(--px)*70 + env(safe-area-inset-bottom));width:calc(100% - var(--px)*8);left:calc(var(--px)*4)}}
+  html body.kfull #kcard{bottom:calc(var(--px)*70 + env(safe-area-inset-bottom));width:calc(100% - var(--px)*8);left:calc(var(--px)*4)}
+  html #khud .kh-chips{flex-wrap:nowrap;gap:calc(var(--px)*4)}html #khud .chip{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*10);gap:var(--px)}
+  html #khud .chip .pc{width:calc(var(--ps)*12);height:calc(var(--ps)*12);background-size:calc(var(--ps)*12*NCOR) calc(var(--ps)*12);background-position:calc(var(--ps)*-12*var(--i)) 0}}
 html body.kfull #kcard{left:calc(var(--px)*4)}
 @media (orientation:landscape){html body.kfull #kcard{bottom:calc(var(--px)*60 + env(safe-area-inset-bottom))}}
 html #kros button,html #kbad button:not(.cia){display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
@@ -153,6 +155,80 @@ html #khud .kh-place{max-width:100%;min-width:0;overflow:hidden}
 /* a seta do rumo: desenhada em 8 lados, com o nome do lugar em letra de pixel */
 #kdir .kseta{display:block;width:calc(var(--px)*13);height:calc(var(--px)*13);background:var(--k-seta) calc(var(--px)*-13*var(--d,0)) 0/calc(var(--px)*104) calc(var(--px)*13) no-repeat;image-rendering:pixelated;filter:drop-shadow(var(--px) var(--px) 0 #000b)}
 #kdir span{font-size:calc(var(--px)*10)!important;line-height:1;color:#efe2c4;text-shadow:var(--px) var(--px) 0 #000,calc(var(--px)*-1) 0 0 #000a!important}
+/* ---- v63: os avisos da marcha, a fala do capitão e a tela de carregamento ---- */
+body:not(.camp) #kav,body:not(.camp) #kobj,body:not(.camp) #kdlg,body:not(.camp) #kload{display:none!important}
+html body.kload #busy{display:none!important}
+#kav,#kobj,#kdlg,#kload{-webkit-font-smoothing:none;-moz-osx-font-smoothing:grayscale;font-synthesis:none;letter-spacing:0;text-rendering:optimizeSpeed;image-rendering:pixelated}
+#kav,#kav *,#kobj,#kobj *,#kdlg,#kdlg *,#kload,#kload *{font-family:"Barricada Px",monospace!important;font-weight:400!important;font-style:normal!important;letter-spacing:0!important}
+/* o nome do lugar: letras grandes (o dobro do pixel), contorno escuro, e a linha de baixo sobre um filete dourado */
+#kav{position:absolute;left:calc(var(--px)*4);right:calc(var(--px)*4);bottom:51%;z-index:7;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;opacity:0;transition:opacity .9s steps(5,end);color:#f2e4c3;
+  text-shadow:var(--px) 0 0 #140c06,calc(var(--px)*-1) 0 0 #140c06,0 var(--px) 0 #140c06,0 calc(var(--px)*-1) 0 #140c06,calc(var(--px)*2) calc(var(--px)*2) 0 #0009}
+#kav.on{opacity:1}
+#kav small{font-size:calc(var(--px)*10);line-height:calc(var(--px)*12);color:#e3bd5e}
+#kav b{font-size:calc(var(--px)*20);line-height:calc(var(--px)*22);max-width:100%;
+  text-shadow:calc(var(--px)*2) 0 0 #140c06,calc(var(--px)*-2) 0 0 #140c06,0 calc(var(--px)*2) 0 #140c06,0 calc(var(--px)*-2) 0 #140c06,calc(var(--px)*2) calc(var(--px)*2) 0 #140c06,calc(var(--px)*-2) calc(var(--px)*-2) 0 #140c06,calc(var(--px)*2) calc(var(--px)*-2) 0 #140c06,calc(var(--px)*-2) calc(var(--px)*2) 0 #140c06,calc(var(--px)*3) calc(var(--px)*4) 0 #000a}
+#kav span{margin-top:calc(var(--px)*3);padding-top:calc(var(--px)*3);min-width:calc(var(--px)*96);font-size:calc(var(--px)*10);line-height:calc(var(--px)*12);color:#eadbb9;
+  background:linear-gradient(90deg,transparent 0,#e3bd5e calc(var(--px)*10),#e3bd5e calc(100% - var(--px)*10),transparent 100%) 0 0/100% var(--px) no-repeat}
+#kav small:empty,#kav span:empty{display:none}
+/* o novo objetivo: uma fita de pergaminho com rabo de andorinha */
+#kobj{position:absolute;left:50%;top:calc(49% + var(--px)*6);transform:translateX(-50%);z-index:7;pointer-events:none;opacity:0;transition:opacity .6s steps(4,end);box-sizing:border-box;width:max-content;max-width:min(94%,calc(var(--px)*250));
+  border-style:solid;border-width:calc(var(--px)*3) calc(var(--px)*10);border-image:var(--k-fita) 3 10 fill/calc(var(--px)*3) calc(var(--px)*10) round;padding:calc(var(--px)*2) calc(var(--px)*2) calc(var(--px)*1);
+  display:flex;flex-direction:column;align-items:center;text-align:center;color:#2a1c10;filter:drop-shadow(0 var(--px) 0 #0009)}
+#kobj.on{opacity:1}
+#kobj small{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*11);color:#8e2a18}
+#kobj b{font-size:calc(var(--px)*10);line-height:calc(var(--px)*12)}
+/* o capitão fala: caixa de madeira com o rosto dele (o boneco do jogo, de perto), o nome e a fala num pergaminho */
+#kdlg{position:absolute;z-index:8;left:calc(var(--px)*4);right:calc(var(--px)*4);top:calc(var(--px)*50);margin:0 auto;max-width:calc(var(--px)*250);box-sizing:border-box;display:flex;gap:calc(var(--px)*3);align-items:flex-start;
+  border-style:solid;border-width:calc(var(--px)*6);border-image:var(--k-mad) 6 fill/calc(var(--px)*6) round;padding:var(--px);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  opacity:0;transform:translateY(calc(var(--px)*-4));transition:opacity .24s steps(3,end),transform .24s steps(3,end);filter:drop-shadow(0 calc(var(--px)*2) 0 #0009)}
+#kdlg.on{opacity:1;transform:none}
+#kd-face{flex:none;width:calc(var(--px)*32);height:calc(var(--px)*32);margin:calc(var(--px)*3) calc(var(--px)*1) calc(var(--px)*3) calc(var(--px)*3);background:#28383a;image-rendering:pixelated;
+  box-shadow:0 0 0 var(--px) #7a6030,0 0 0 calc(var(--px)*2) #f0e3c4,0 0 0 calc(var(--px)*3) #7a6030}
+#kd-face.fala{animation:kdfala .32s steps(1,end) infinite}
+@keyframes kdfala{0%{transform:none}50%{transform:translateY(calc(var(--px)*-1))}}
+#kdlg .kd-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--px)*1)}
+#kd-name{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*11);color:#e3bd5e;text-shadow:var(--ps) var(--ps) 0 #120b06;padding-left:var(--px)}
+#kd-txt{margin:0;border-style:solid;border-width:calc(var(--px)*6);border-image:var(--k-per) 6 fill/calc(var(--px)*6) round;padding:0 calc(var(--px)*2);min-height:calc(var(--px)*24);
+  color:#2a1c10;font-size:calc(var(--px)*10);line-height:calc(var(--px)*12);text-align:left;overflow-wrap:break-word}
+#kd-go{position:absolute;right:calc(var(--px)*9);bottom:calc(var(--px)*5);width:var(--px);height:var(--px);opacity:0;color:#7a2a18;
+  box-shadow:0 0 0 currentColor,var(--px) 0 0 currentColor,calc(var(--px)*2) 0 0 currentColor,calc(var(--px)*3) 0 0 currentColor,calc(var(--px)*4) 0 0 currentColor,var(--px) var(--px) 0 currentColor,calc(var(--px)*2) var(--px) 0 currentColor,calc(var(--px)*3) var(--px) 0 currentColor,calc(var(--px)*2) calc(var(--px)*2) 0 currentColor}
+#kdlg.fim #kd-go{opacity:1;animation:kdgo 1s steps(1,end) infinite}
+@keyframes kdgo{0%{transform:none}50%{transform:translateY(var(--px))}}
+#kd-pula{position:absolute;right:calc(var(--px)*2);top:calc(var(--px)*-1);margin:0;min-height:0;border:0;border-radius:0;border-style:solid;border-width:calc(var(--px)*4);border-image:var(--k-bt) 4 fill/calc(var(--px)*4) round;background:none;
+  padding:0 calc(var(--px)*2);font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*10);color:#efe2c4;text-shadow:var(--ps) var(--ps) 0 #120b06;cursor:pointer}
+#kd-pula[hidden]{display:none}
+@media (orientation:portrait){#kdlg{top:calc(var(--px)*70)}}
+/* em pé, o nome do lugar e o objetivo descem para baixo da caixa do capitão (que fica no alto) */
+@media (orientation:portrait){#kav{bottom:46%}#kobj{top:calc(54% + var(--px)*6)}}
+html body.kload #bar-campanha{visibility:hidden}
+@media (orientation:landscape){html body.kfull #kdlg{top:auto;bottom:calc(var(--px)*6 + env(safe-area-inset-bottom));left:calc(var(--px)*84);right:calc(var(--px)*70)}
+  html body.kfull #kobj{top:calc(var(--px)*48)}}
+/* enquanto o capitão fala no alto, os recados descem para baixo da caixa */
+html body.camp.kfala .phase{top:calc(var(--px)*112)}
+@media (orientation:portrait){html body.camp.kfala .phase{top:calc(var(--px)*132)}}
+@media (orientation:landscape){html body.camp.kfull.kfala .phase{top:calc(var(--px)*48)}}
+/* a tela de carregamento: a bandeira do Rei, o nome do jogo, o capítulo, a barra (couro com filete de latão) e as dicas */
+#kload{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:#0b0d0d radial-gradient(ellipse at 50% 42%,#1c2220 0,#0b0d0d 70%);color:#e8d9b8;text-align:center;opacity:1;transition:opacity 1.2s ease;touch-action:none;overflow:hidden}
+#kload.sai{opacity:0;pointer-events:none}
+#kload .kl-in{display:flex;flex-direction:column;align-items:center;gap:calc(var(--px)*5);padding:calc(var(--px)*8);max-width:calc(var(--px)*240);box-sizing:border-box}
+#kload .kl-rei{display:block;width:calc(var(--px)*40);height:calc(var(--px)*44);background:var(--k-rei) 0 0/100% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(calc(var(--px)*2) calc(var(--px)*2) 0 #0008)}
+#kload .kl-t{font-size:calc(var(--px)*30);line-height:calc(var(--px)*30);color:#f2e4c3;text-shadow:calc(var(--px)*3) calc(var(--px)*3) 0 #000}
+#kload .kl-t b{display:block;margin-top:calc(var(--px)*2);font-size:calc(var(--px)*20);line-height:calc(var(--px)*20);color:#c8402c;text-shadow:calc(var(--px)*2) calc(var(--px)*2) 0 #000}
+#kload .kl-s{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*12);color:#9d8f72}
+#kload .kl-cap{display:flex;flex-direction:column;align-items:center;margin-top:calc(var(--px)*4)}
+#kload .kl-cap small{font-size:calc(var(--px)*10);line-height:calc(var(--px)*12);color:#e3bd5e}
+#kload .kl-cap b{font-size:calc(var(--px)*10);line-height:calc(var(--px)*12);color:#f2e4c3}
+#kload .kl-cap span{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*12);color:#b9a988}
+#kload .kl-cap small:empty,#kload .kl-cap span:empty{display:none}
+#kload .kl-bar{width:calc(var(--px)*150);max-width:80%;height:calc(var(--px)*4);border-style:solid;border-width:calc(var(--px)*4);border-image:var(--k-eti) 4 fill/calc(var(--px)*4) round;margin-top:calc(var(--px)*4)}
+#kload .kl-bar i{display:block;height:100%;width:0;background:#c8402c;box-shadow:inset 0 calc(var(--px)*-1) 0 #8a2a1c,inset 0 var(--px) 0 #e86a4e}
+#kload .kl-msg{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*12);color:#c9b991;min-height:calc(var(--ps)*12)}
+#kload .kl-tip{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*12);color:#8d8167;min-height:calc(var(--ps)*36);max-width:calc(var(--px)*200)}
+/* tela baixa (celular deitado): a bandeira menor e o nome numa linha só */
+@media (max-height:520px){#kload .kl-in{gap:calc(var(--px)*3);padding:calc(var(--px)*4)}#kload .kl-rei{width:calc(var(--px)*20);height:calc(var(--px)*22)}
+  #kload .kl-t{font-size:calc(var(--px)*20);line-height:calc(var(--px)*22)}#kload .kl-t b{display:inline;margin:0 0 0 calc(var(--px)*6)}#kload .kl-cap{margin-top:0}#kload .kl-bar{margin-top:calc(var(--px)*2)}#kload .kl-tip{min-height:calc(var(--ps)*24)}}
+/* enquanto o nome do lugar está na tela, a seta do rumo some (ficaria por cima dele) */
+html body.kavon #kdir{visibility:hidden}
 /* ===== fim v62 HUD ===== */
 """
 rep={'FONT':font,'MADEIRA':U['madeira'],'PERGAMINHO':U['pergaminho'],'PAPEL':U['papel'],'BTON':U['bt_on'],'BTLACRE':U['bt_lacre'],'BT':U['bt'],'ETIQUETA':U['etiqueta'],'FITA':U['fita'],

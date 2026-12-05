@@ -24,6 +24,9 @@ const SND=(function(){let ac=null,mus=null,sfx=null,ambG=null,nbuf=null,on=false
   function load(){if(loading||!ac)return;loading=true;let k=0;const next=function(){if(k>=FILES.length)return;const n=FILES[k++],x=new XMLHttpRequest();x.open('GET','sons/'+n+'.mp3');x.responseType='arraybuffer';
       x.onload=function(){if(x.response&&x.response.byteLength>500){try{ac.decodeAudioData(x.response,function(b){BUF[n]=b;amb();next()},function(){next()})}catch(e){next()}}else next()};x.onerror=next;try{x.send()}catch(e){next()}};next();next()}
   function play(n,g,rate,gap){const b=BUF[n];if(!b||!ac||ac.state!=='running'||CFG.efeitos<=0)return !!b;const t=ac.currentTime;if(gap&&last[n]&&t-last[n]<gap)return true;last[n]=t;const s=ac.createBufferSource(),a=ac.createGain();s.buffer=b;s.playbackRate.value=rate||(.94+Math.random()*.12);a.gain.value=g;s.connect(a);a.connect(sfx);s.start();return true}
+  // v63: uma sequência de toques gravados, [[atraso em s, nome, volume, velocidade], ...], marcada no relógio do áudio
+  // (o ritmo não treme como com setTimeout); é com ela que os avisos da marcha tocam a caixa
+  function seq(L){if(!ac||ac.state!=='running'||CFG.efeitos<=0)return;const t=ac.currentTime+.02;for(let k=0;k<L.length;k++){const q=L[k],b=BUF[q[1]];if(!b)continue;const s=ac.createBufferSource(),a=ac.createGain();s.buffer=b;s.playbackRate.value=q[3]||1;a.gain.value=q[2];s.connect(a);a.connect(sfx);s.start(t+q[0])}}
   // ambientes em laço: cada camada toca o arquivo e engata o seguinte um segundo e meio antes do fim (os arquivos já vêm com a
   // entrada e a saída suaves); want = {nome: volume}
   let want={};function amb(){if(!ac)return;for(const n in want){if(!BUF[n])continue;let A=AMB[n];if(!A){A=AMB[n]={g:ac.createGain(),next:0};A.g.gain.value=0;A.g.connect(ambG)}A.g.gain.setTargetAtTime(want[n],ac.currentTime,.6)}
@@ -44,7 +47,7 @@ const SND=(function(){let ac=null,mus=null,sfx=null,ambG=null,nbuf=null,on=false
     const n=(g-16)%256,k=n%8,bar=Math.floor(n/8)%8;if(k===0||k===4){snare(t,1);snare(t-.03,.35);bass(t,k===0?1:.75)}else if(k===2||k===6)snare(t,.6);else if(k===1||k===3||k===5)snare(t,.28);
     if(k===7||(bar%4===3&&k===6))for(let q=0;q<4;q++)snare(t+q*E8/4,.3+.12*q)}
   function tick(){if(!on||!ac)return;while(t0+g8*E8<ac.currentTime+.4){const t=t0+g8*E8,n=((g8-16)%256+256)%256;if(g8>=16||n>=254)BY[n].forEach(function(q){fife(t+(q[0]-n)*E8,q[1],q[2])});drums(g8,t);g8++}}
-  return {vol:vol,unlock:function(){unl=true;if(ctx())load()},play:play,has:function(n){return !!BUF[n]},amb:function(w){want=w||{};amb()},playing:function(){return on},
+  return {vol:vol,unlock:function(){unl=true;if(ctx())load()},play:play,seq:seq,has:function(n){return !!BUF[n]},amb:function(w){want=w||{};amb()},playing:function(){return on},
     music:function(go){if(go===on)return;if(!go){on=false;clearInterval(timer);if(mus&&ac){mus.gain.cancelScheduledValues(ac.currentTime);mus.gain.setTargetAtTime(0,ac.currentTime,.12);setTimeout(function(){if(!on)vol()},900)}return}
       if(!unl||!ctx()||ac.state!=='running')return;vol();on=true;t0=ac.currentTime+.15;g8=0;tick();timer=setInterval(tick,90)},
     shot:function(pistol,dist){if(!ac||CFG.efeitos<=0||ac.state!=='running')return;const t=ac.currentTime,g=1/(1+(dist||0)/22);if(play(pistol?'pistola':'tiro'+(1+Math.floor(Math.random()*3)),g*(pistol?.7:.9)))return;noise(t,pistol?.16:.3,pistol?3200:2200,260,.6,g*(pistol?.5:.8),sfx,'lowpass');tone(t,.12,pistol?190:120,50,g*.5,sfx)},

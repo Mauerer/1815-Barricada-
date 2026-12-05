@@ -32,7 +32,8 @@ for c,(top,rows) in F.items():
     for (x0,x1,r0,r1) in rects(top,rows):
         yb=(8-r1)*U;yt=(9-r0)*U;xa=(x0)*U;xb=(x1)*U
         p.moveTo((xa,yb));p.lineTo((xa,yt));p.lineTo((xb,yt));p.lineTo((xb,yb));p.closePath()   # sentido horário
-    n='u%04X'%ord(c);glyphs[n]=p.glyph();metrics[n]=((len(rows[0])+1)*U,0)
+    # v63: o lsb tem de ser a primeira coluna com tinta (com 0, o '1' e o '·' saíam encostados à esquerda da célula)
+    R=rects(top,rows);n='u%04X'%ord(c);glyphs[n]=p.glyph();metrics[n]=((len(rows[0])+1)*U,min([q[0] for q in R])*U if R else 0)
 fb=FontBuilder(1000,isTTF=True);fb.setupGlyphOrder(order);fb.setupCharacterMap(cmap);fb.setupGlyf(glyphs);fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=900,descent=-300);fb.setupNameTable({'familyName':'Barricada Px','styleName':'Regular'})
 fb.setupOS2(sTypoAscender=900,sTypoDescender=-300,sTypoLineGap=0,usWinAscent=900,usWinDescent=300,sxHeight=500,sCapHeight=700);fb.setupPost()

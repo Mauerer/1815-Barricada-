@@ -460,7 +460,7 @@ function tronco(g,len,seed){const R=rng(seed||3);prism(g,[-len/2,.17,0],[len/2,.
 // a folha de uma porta, à parte (para abrir e fechar no jogo): a dobradiça fica na origem e a folha vai para +x
 function folhaPorta(g,w,h,cor){const k=Math.max(3,Math.round(w/.18)),c0=cor||HEX(0x3f5a3f);for(let i=0;i<k;i++){const a=i/k*w,b=(i+1)/k*w,c=K(c0,i%2?.9:1.04);for(const z of [-.025,.025])g.quad([a,0,z],[b,0,z],[b,h,z],[a,h,z],c,[a,h/2,-z*9])}
   g.quad([0,h,-.025],[w,h,-.025],[w,h,.025],[0,h,.025],K(c0,.8));g.quad([w,0,-.025],[w,0,.025],[w,h,.025],[w,h,-.025],K(c0,.75),[0,1,0]);for(const y of [.3,h-.35])for(const z of [-.032,.032])g.quad([.03,y,z],[w-.03,y,z],[w-.03,y+.09,z],[.03,y+.09,z],FER,[w/2,y,-z*9]);box(g,[w-.09,h*.5,.045],[.02,.05,.02],FER)}
-const CUN=[[1,1,-Math.PI/2],[1,-1,Math.PI],[-1,1,0],[-1,-1,Math.PI/2]];
+const CUN=[[1,1,Math.PI],[1,-1,-Math.PI/2],[-1,1,Math.PI/2],[-1,-1,0]];
 // ---------- CASAS com interior. As paredes têm espessura e as portas são vãos de verdade (a folha aberta para fora); dentro
 // há chão, divisória, lareira e móveis. O telhado (com a chaminé e, na estalagem, o sobrado) vai para outra malha (gr): o
 // jogo esconde-a quando alguém entra. Vãos: portas [parede, fração, largura, altura]; janelas [parede, fração, altura do
@@ -536,7 +536,7 @@ function capelaF(g,o,gr){o=o||{};gr=gr||g;const L=5.6,D=4.2,h=3.3,yr=h+D/2*1.3,C
     vao(g,F,D/2,0,1.1,2.0,{aberto:1,arco:.5,folha:'duas',ang:1.8,fcor:HEX(0x3e2c20),mold:.16});vao(g,F,D/2,2.95,.42,.6,{arco:.2,mold:.07,fundo:HEX(0x2c2b29)});blob(g,F.P(D/2,3.26,0),[.1,.24,.08],HEX(0xd8d2c4),71,.15);
     {const c=F.P(D/2,4.35,.03),n=10;for(let i=0;i<n;i++){const a0=2*Math.PI*i/n,a1=2*Math.PI*(i+1)/n,p=(a,rr)=>F.P(D/2+Math.cos(a)*rr,4.35+Math.sin(a)*rr,.03);g.tri(c,p(a0,.26),p(a1,.26),HEX(0x26292c),F.IN(D/2,4));g.quad(p(a0,.26),p(a1,.26),p(a1,.34),p(a0,.34),AZ,F.IN(D/2,4))}}
     for(const W of [S1,S2])for(const f of [.36,.72]){const u=W.L*f;vao(g,W,u,1.35,.5,1.25,{arco:.25,mold:.09,peit:1,fundo:HEX(0x2a2f33)});g.quad(W.P(u-.25,1.35,-E-.01),W.P(u+.25,1.35,-E-.01),W.P(u+.25,2.7,-E-.01),W.P(u-.25,2.7,-E-.01),HEX(0x8f9aa0),W.P(u,2,5));ancora(g,W,W.L*.54,h-.35,'s')}
-    for(const s of [1,-1])cunhal(g,[L/2,s*D/2],h,s>0?-Math.PI/2:Math.PI,.5);
+    for(const s of [1,-1])cunhal(g,[L/2,s*D/2],h,s>0?Math.PI:-Math.PI/2,.5);
     {const tp=topoEmpena(h,yr,D,99,99),p=u=>F.P(u,tp(u),.06);for(let i=0;i<10;i++){const u0=D*i/10,u1=D*(i+1)/10;g.quad(p(u0),p(u1),add(p(u1),[0,.15,0]),add(p(u0),[0,.15,0]),AZ2,F.IN(D/2,h))}}
     box(g,F.P(D/2,yr+.3,-.14),[.06,.36,.06],CALC);box(g,F.P(D/2,yr+.42,-.14),[.06,.06,.22],CALC);
     // dentro: lajes, bancos dos dois lados do corredor, o degrau e o altar com a cruz
@@ -742,6 +742,22 @@ function trincheira(g,seed){const R=rng(seed||7),T=HEX(0x2e251c),T1=HEX(0x40342a
   g.quad([-1.55,.012,-.05],[1.55,.012,-.05],[1.55,.012,1.05],[-1.55,.012,1.05],T1);g.quad([-1.4,.02,.12],[1.4,.02,.12],[1.4,.02,.9],[-1.4,.02,.9],T);
   for(let i=0;i<7;i++)blob(g,[-1.35+i*.45,.14,-.4+(R()-.5)*.1],[.36,.22+R()*.08,.34],K(T2,.88+R()*.22),(seed||7)*5+i,.3,.12);
   for(let i=0;i<6;i++){const x=-1.25+i*.5;prism(g,[x,0,.5],[x+(R()-.5)*.12,.52,.86],.035,.008,4,MAD2)}}
+// ---------- v63: PARAPEITO — a posição de tiro do pioneiro. A terra tirada da vala da frente (o lado do inimigo, +z) vira um
+// espaldão com a rampa larga para fora e o degrau curto para dentro, e em cima vai uma fiada dupla de sacos de terra,
+// desencontrados. Os homens ficam de pé atrás dele (−z) e atiram por cima; quem vem de fora atravessa a vala e sobe a rampa devagar.
+function parapeito(g,seed){const R=rng(seed||7),T=HEX(0x2a221a),T1=HEX(0x3a2f24),T2=HEX(0x524232),T3=HEX(0x645240),SA=[HEX(0xa8915f),HEX(0x9c8456),HEX(0xb39b69),HEX(0x8f7a50)],H=.6,IN=[0,.2,-.05];
+  // a vala de onde saiu a terra, com a borda pisada
+  g.quad([-1.85,.012,.62],[1.85,.012,.62],[1.78,.012,1.45],[-1.78,.012,1.45],T);g.quad([-1.9,.014,1.45],[1.9,.014,1.45],[1.85,.014,1.62],[-1.85,.014,1.62],T1);
+  // o espaldão: rampa da frente, a crista e o degrau de trás (faces chapadas) e torrões soltos por cima
+  g.quad([-1.78,.01,.6],[1.78,.01,.6],[1.66,H,.08],[-1.66,H,.08],K(T2,1.02),IN);g.quad([-1.66,H,.08],[1.66,H,.08],[1.66,H,-.2],[-1.66,H,-.2],K(T3,.95));
+  g.quad([1.66,H,-.2],[-1.66,H,-.2],[-1.74,.01,-.46],[1.74,.01,-.46],K(T1,.78),IN);
+  for(const s of [-1,1]){g.tri([s*1.78,.01,.6],[s*1.66,H,.08],[s*1.74,.01,-.46],K(T1,.85),IN);g.tri([s*1.66,H,.08],[s*1.66,H,-.2],[s*1.74,.01,-.46],K(T1,.8),IN)}
+  for(let i=0;i<9;i++){const x=-1.6+i*.4+(R()-.5)*.1;blob(g,[x,.3+R()*.08,.3+(R()-.5)*.12],[.2,.12,.16],K(T2,.85+R()*.25),(seed||7)*7+i,.3,.1)}
+  // os sacos: duas fiadas na crista
+  for(let r=0;r<2;r++){const n=r?7:8,y=H+.07+r*.13,z=-.06+r*.01;for(let i=0;i<n;i++){const x=-1.47+(i+(r?.5:0))*.42+(R()-.5)*.04;
+    box(g,[x,y,z],[.19,.065,.12],{top:K(SA[(i+r)%4],1.06),side:K(SA[(i+r)%4],.86),bot:K(SA[(i+r)%4],.6)});blob(g,[x+.16,y,z],[.05,.05,.09],K(SA[(i+r+1)%4],.75),(seed||7)*11+i+r*9,.2,.05)}}
+  // a pá esquecida e uma estaca de marcação
+  prism(g,[1.95,.02,-.5],[2.25,.55,-.66],.02,.02,4,MAD2);box(g,[1.93,.06,-.48],[.09,.012,.12],HEX(0x55575a));prism(g,[-1.98,0,.7],[-1.98,.42,.7],.025,.02,4,MAD2)}
 // ---------- miudezas que contam a história: barraca do acampamento, fogueira, cruz de cova, poste de direções
 function barraca(g,seed){const R=rng(seed||3),c=K(LONAS[seed%4],.92+R()*.12),L=1.25,W=.95,H=1.3;for(const s of [-1,1]){g.quad([-L,0,s*W],[L,0,s*W],[L,H,0],[-L,H,0],K(c,s>0?.98:.74),[0,.3,0]);g.tri([s*L,0,-W],[s*L,0,W],[s*L,H,0],K(c,.6),[0,.3,0]);g.tri([s*(L+.01),0,-.16],[s*(L+.01),0,.16],[s*(L+.01),H*.8,0],HEX(0x2a2622),[0,.3,0])}
   prism(g,[-L-.02,0,0],[-L-.02,H+.12,0],.03,.03,4,MAD);prism(g,[L+.02,0,0],[L+.02,H+.12,0],.03,.03,4,MAD);return {L:2*L,D:2*W}}
@@ -1453,7 +1469,7 @@ function vitrine(nome,op){const g=Geo(),gr=Geo(),M=Mapa({road:nome==='terreno',m
     carvalho:()=>carvalho(g,104),olmo:()=>olmo(g,802),choupo:()=>choupo(g,7),morta:()=>arvoreMorta(g,201),salgueiro:()=>{salgueiro(g,701);g.at(2.4,0,-1.2,0,()=>salgueiro(g,705))},macieira:()=>macieira(g,603),
     arbusto:()=>{g.at(-1.3,0,0,0,()=>arbusto(g,301));g.at(1.5,0,.6,0,()=>arbusto(g,305,{s:.8}))},meda:()=>{g.at(-1,0,0,0,()=>meda(g,3));g.at(2.2,0,.6,.3,()=>lenha(g,2))},
     carroca:()=>g.at(0,0,-1.2,0,()=>carrocaF(g,{})),armas:()=>g.at(0,0,-1.2,0,()=>carrocaF(g,{carga:'armas'})),suprimentos:()=>carrocao(g,{}),municao:()=>carroMunicao(g,{}),
-    canhao:()=>canhao(g,{z:2.5}),obras:()=>{g.at(-1.7,0,-1.2,0,()=>barricadaP(g,5));g.at(1.7,0,-1.2,0,()=>barricadaP(g,6));g.at(0,0,1.2,0,()=>trincheira(g,7))},acampamento:()=>{g.at(-1.8,0,-1,.2,()=>barraca(g,1));g.at(1.6,0,-1.3,-.1,()=>barraca(g,2));g.at(.2,0,1.5,0,()=>fogueira(g,3));g.at(2.6,0,1.6,0,()=>cruz(g,2));g.at(-2.8,0,1.8,0,()=>poste(g))},cavalo:()=>{cavalo(g,{seed:3,pelo:1});g.at(2.2,0,-.6,.5,()=>cavalo(g,{seed:4,pelo:0,cab:-.05}))},carroca2:()=>{const P=carroPecas({seed:5}),cp=(m,x,y,z)=>g.at(x,y,z,0,()=>{for(let i=0;i<m.P.length;i+=9)g.tri([m.P[i],m.P[i+1],m.P[i+2]],[m.P[i+3],m.P[i+4],m.P[i+5]],[m.P[i+6],m.P[i+7],m.P[i+8]],[m.C[i],m.C[i+1],m.C[i+2]],null)});
+    canhao:()=>canhao(g,{z:2.5}),obras:()=>{g.at(-1.7,0,-1.4,0,()=>barricadaP(g,5));g.at(1.9,0,-1.4,0,()=>barricadaP(g,6));g.at(0,0,1.0,0,()=>parapeito(g,7))},acampamento:()=>{g.at(-1.8,0,-1,.2,()=>barraca(g,1));g.at(1.6,0,-1.3,-.1,()=>barraca(g,2));g.at(.2,0,1.5,0,()=>fogueira(g,3));g.at(2.6,0,1.6,0,()=>cruz(g,2));g.at(-2.8,0,1.8,0,()=>poste(g))},cavalo:()=>{cavalo(g,{seed:3,pelo:1});g.at(2.2,0,-.6,.5,()=>cavalo(g,{seed:4,pelo:0,cab:-.05}))},carroca2:()=>{const P=carroPecas({seed:5}),cp=(m,x,y,z)=>g.at(x,y,z,0,()=>{for(let i=0;i<m.P.length;i+=9)g.tri([m.P[i],m.P[i+1],m.P[i+2]],[m.P[i+3],m.P[i+4],m.P[i+5]],[m.P[i+6],m.P[i+7],m.P[i+8]],[m.C[i],m.C[i+1],m.C[i+2]],null)});
       g.at(0,0,-2.4,0,()=>{cp(P.corpo,0,0,0);cp(P.frente,0,0,P.zf);for(const sd of [-1,1]){cp(P.rodaT,sd*.9,P.rb,0);cp(P.rodaD,sd*.86,P.rf,P.zf)}g.at(0,0,P.zf+P.cav,0,()=>cavalo(g,{seed:3,pelo:1}))})},tendas:()=>{g.at(-3.4,0,-2.4,0,()=>tendaRedonda(g,3,{porta:0}));g.at(2.6,0,-2.8,.15,()=>tendaOficiais(g,7));g.at(-3.2,0,3.6,0,()=>fogueiraCozinha(g,5));g.at(2.4,0,4.6,-.2,()=>{ensarilhadas(g,[0,0,0]);ensarilhadas(g,[1.25,0,.35])})},mata:()=>{g.at(-2.2,0,0,0,()=>arvoreLeve(g,5,2));g.at(1,0,-1.5,0,()=>arvoreLeve(g,7,1));g.at(2.4,0,1.6,0,()=>arvoreLeve(g,9,0))},pilha:()=>g.at(-.4,0,.2,0,()=>pilhaMunicao(g)),destrocos:()=>g.at(-1,0,0,0,()=>destrocos(g))}[nome]||(()=>{}))();
   return {g:g.out(),roof:gr.out(),r}}
 const VIT=[['terreno','Chão',6.5,0,9],['casa','Casa de fazenda',5,1.8,8],['casebre','Casebre',4,1.5,6],['tijolo','Casa de tijolo',4.6,2,7],['estalagem','Estalagem',6.2,2.6,9.5],['ruina','Casa queimada',4.8,1.6,8],
@@ -1462,7 +1478,7 @@ const VIT=[['terreno','Chão',6.5,0,9],['casa','Casa de fazenda',5,1.8,8],['case
   ['carroca','Carroça flamenga',3.4,.9,5],['pilha','Depósito de munição',2.8,.7,3.5],['destrocos','Destroços',3.6,.7,5],['obras','Obras do pioneiro',3.2,.6,4.5],['acampamento','Acampamento e miudezas',3.6,.8,5],['tendas','Tendas da companhia',6.5,1.4,9],['cavalo','Cavalo de tiro',2.8,1.2,4],['carroca2','Carroça de suprimentos',4.2,1.3,6],['mata','Árvores de mata',6.5,4,5.5],
   ['carvalho','Carvalho',5,3,6],['olmo','Olmo',6,4,6],['choupo','Choupo',6,4.4,4],['salgueiro','Salgueiro podado',3.6,2,4.5],['macieira','Macieira',3,1.6,4],['centeio','Centeio alto',3.4,.9,4.5],
   ['morta','Árvore partida',4,1.8,5],['arbusto','Arbustos',3,.8,4],['meda','Meda e lenha',3.2,1.4,4.5]];
-const api={loft,cavaloPecas,carroPecas,cavalo,mundoPrep,igreja,igrejaF,lapide,tendaRedonda,tendaOficiais,fogueiraCozinha,cercaVaras,palicada,muroTijolo,muroCaiado,gradeFerro,muroRuina,tina,carrinhoMao,escada,varal,colmeias,espantalho,caixotes,cesto,marco,oratorio,latrina,ferramentas,galinheiro,bau,relogio,berco,roca,comoda,mapaCampanha,pintaChao,sombraChao,calcada:calcada,moinho,capelaF,celeiroF2:celeiroF,folhaPorta,caldeirao,banquinho,tronco,cadeira,tapete,prateleira,mesaPosta,ensarilhadas,miudezas,barricadaP,trincheira,barraca,fogueira,cruz,poste,arvoreLeve,Geo,Mapa,terreno,calcada,sulcos,pocas,barricada,capim,carvalho,choupo,arvoreMorta,arbusto,sebe,casa,celeiro,capela,muro,portao,poco,cerca,meda,carroca,pedra,campo,vitrine,HEX,noise,fbm,
+const api={loft,cavaloPecas,carroPecas,cavalo,mundoPrep,igreja,parapeito,igrejaF,lapide,tendaRedonda,tendaOficiais,fogueiraCozinha,cercaVaras,palicada,muroTijolo,muroCaiado,gradeFerro,muroRuina,tina,carrinhoMao,escada,varal,colmeias,espantalho,caixotes,cesto,marco,oratorio,latrina,ferramentas,galinheiro,bau,relogio,berco,roca,comoda,mapaCampanha,pintaChao,sombraChao,calcada:calcada,moinho,capelaF,celeiroF2:celeiroF,folhaPorta,caldeirao,banquinho,tronco,cadeira,tapete,prateleira,mesaPosta,ensarilhadas,miudezas,barricadaP,trincheira,barraca,fogueira,cruz,poste,arvoreLeve,Geo,Mapa,terreno,calcada,sulcos,pocas,barricada,capim,carvalho,choupo,arvoreMorta,arbusto,sebe,casa,celeiro,capela,muro,portao,poco,cerca,meda,carroca,pedra,campo,vitrine,HEX,noise,fbm,
   casaF,casaV,CASAS,celeiroF,capelaF,cercaVime,cercaTabuas,muroPedra,cancela,lenha,bebedouro,olmo,copa,carrocaF,carrocao,carroMunicao,canhao,pilhaMunicao,destrocos,salgueiro,macieira,centeio,rodaF,telhadoF,paredeF,VITRINES:VIT};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Cenario=api;
 })(typeof window!=='undefined'?window:this);

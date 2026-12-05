@@ -22,11 +22,13 @@ window.campZoom=function(v){if(v===undefined)return kHalfT;kHalfT=Math.max(2.4,M
 // primeira vez que alguém precisa dela e fica guardada; as que ninguém usa há algum tempo cedem o lugar. Assim cabem as
 // animações inteiras (a recarga tem 32 quadros em vez de 8) e 24 lados (15° de passo) em vez de 8, sem gastar mais memória.
 // As tabelas dizem, para cada tipo, as animações e quantos quadros têm: F = fuzileiro, E = as outras classes, Z = infectados
-const K_ND=24,K_FMAX=160,K_ZND=12;
+const K_ND=24,K_FMAX=400,K_ZND=12;
 function kTab(L){const T={n:0};L.forEach(function(q){T[q[0]]=[T.n,q[1]];T.n+=q[1]});return T}
-const K_TF=kTab([['walk',16],['stand',1],['aim',4],['fire',4],['load',32],['melee',10],['guard',1],['grab',6],['kick',6],['drag',8],['rise',8],['down',3],['fall',10],['corpse',1],['run',12],['sit',2],['pin',8],['pinup',6]]),
-  K_TE=kTab([['walk',16],['stand',1],['melee',8],['guard',1],['grab',4],['rise',8],['down',2],['fall',10],['corpse',1],['run',12],['pin',8],['pinup',6]]),
-  K_TB=kTab([['walk',16],['stand',12],['melee',8],['guard',1],['grab',4]]),K_TZ=kTab([['walk',12],['idle',6],['claw',8],['swipe',6],['hit',4],['eat',8],['fall',10],['corpse',1],['fall2',8],['corpse2',1],['run',12],['leap',6],['mount',8]]),K_ALT={aim:'guard',fire:'guard',load:'stand',kick:'melee',drag:'walk',run:'walk',sit:'stand',pin:'down',pinup:'rise',leap:'walk',mount:'eat'},K_DEATH={rise:1,down:1,fall:1,corpse:1,fall2:1,corpse2:1,pin:1,pinup:1};
+const K_TF=kTab([['walk',16],['stand',1],['aim',4],['fire',4],['load',32],['melee',10],['guard',1],['grab',6],['kick',6],['drag',8],['rise',8],['down',3],['fall',10],['corpse',1],['run',12],['sit',2],['pin',8],['pinup',6],['f1',10],['f2',10],['f3',10],['a1',20],['a2',20],['a3',20],['c1',1],['c2',1],['c3',1],['ae1',1],['ae2',1],['ae3',1],['care',12],['pc',1],['g1',20],['g2',20]]),
+  K_TE=kTab([['walk',16],['stand',1],['melee',8],['guard',1],['grab',4],['rise',8],['down',2],['fall',10],['corpse',1],['run',12],['pin',8],['pinup',6],['f1',10],['f2',10],['f3',10],['a1',20],['a2',20],['a3',20],['c1',1],['c2',1],['c3',1],['ae1',1],['ae2',1],['ae3',1],['care',12],['pc',1],['kn',6],['heal',12],['g1',20],['g2',20],['g3',20],['g4',20],['dig1',8],['dig2',8],['build',8],['drum',16],['drumw',16],['aim',4],['fire',4],['load',16]]),
+  K_TB=kTab([['walk',16],['stand',12],['melee',8],['guard',1],['grab',4]]),K_TZ=kTab([['walk',12],['idle',6],['claw',8],['swipe',6],['hit',4],['eat',8],['fall',10],['corpse',1],['fall2',8],['corpse2',1],['run',12],['leap',6],['mount',8]].concat(ZDEATH.map(function(d,k){return ['d'+k,Math.max(9,Math.min(18,Math.round(d.T*4.5)))]}),ZDEATH.map(function(d,k){return ['zc'+k,1]}))),K_ALT={aim:'guard',fire:'guard',load:'stand',kick:'melee',drag:'walk',run:'walk',sit:'stand',pin:'down',pinup:'rise',leap:'walk',mount:'eat'},K_DEATH={rise:1,down:1,fall:1,corpse:1,fall2:1,corpse2:1,pin:1,pinup:1,f1:1,f2:1,f3:1,a1:1,a2:1,a3:1,c1:1,c2:1,c3:1,ae1:1,ae2:1,ae3:1,care:1,pc:1},
+  K_CP={corpse:1,corpse2:1,c1:1,c2:1,c3:1,ae1:1,ae2:1,ae3:1,pc:1},K_MOV={};
+ZDEATH.forEach(function(d,k){K_DEATH['d'+k]=1;K_DEATH['zc'+k]=1;K_CP['zc'+k]=1;K_MOV['d'+k]=1;K_MOV['zc'+k]=1});['f1','f2','f3','a1','a2','a3','c1','c2','c3','ae1','ae2','ae3','care','pc','g1','g2','g3','g4'].forEach(function(n){K_MOV[n]=1});
 function kBan(set){return set===6||set>=14}
 function kTop(set){return set===6?15:16}   // a célula de cima (a bandeira) do tipo 6 é o tipo 15; a do 14 é o 16
 function kTabOf(set){return set===0?K_TF:kBan(set)?K_TB:set<7?K_TE:K_TZ}
@@ -37,6 +39,45 @@ function kSitPose(u,k){poseMarch(u,0,false);const b=gaitBody(0,false);b.ry=.52;b
   if(u.shako)u.shako.matrix.identity();fBegin(u);H1.set(-.14,-.3,.36+k*.05);ikN(u.RA,H1,-1,null,0);H2.set(.14,-.3,.36);ikN(u.LA,H2,1,null,0);if(u.musket)u.musket.visible=false}
 function kDragPose(u,ph){poseMarch(u,ph*MARCH_T,false);const b=gaitBody(ph,false);b.tx=(b.tx||0)+.85;b.ry=(b.ry||0)-.2;b.lkx=(b.lkx||0)+.75;b.rkx=(b.rkx||0)+.55;b.lhx=(b.lhx||0)-.75;b.rhx=(b.rhx||0)-.35;b.hx=-.5;b.hy=0;b.hz=0;setBody(u,b);
   if(u.shako)u.shako.matrix.identity();fBegin(u);H1.set(-.17,-.38,.4);ikN(u.RA,H1,-1,null,0);H2.set(.17,-.38,.4);ikN(u.LA,H2,1,null,0)}
+// ---------- v63: AS AÇÕES DAS CLASSES no jogo. O tamborista toca de verdade: marchando, uma batida em cada passo (direita,
+// esquerda) com toques fracos no meio; parado em combate, a frase do toque inteira (DR_HITS) — e o som é a caixa gravada,
+// no mesmo tempo. O sargento e o capitão atiram de pistola (mirar, tiro, recarga). O pioneiro cava com a picareta e a pá o
+// parapeito e crava as estacas da barricada com o maço.
+function kLiftW(ph,h0,g){const d=((ph-h0)%1+1)%1;return g*Math.pow(Math.sin(Math.PI*d),.9)}
+function kDrumWalk(u,ph){const B=fgBody(u,ph*MARCH_T,'march');fgPassive(u,null);setHeld(u.items.espada,hpRes(S_SHEATH));scabSet(u,S_SHEATH,LowPoly.SCAB.espada,u.items.espada);
+  fgHold(u,'tambor',[.105,-.27,.3],[-.45,1,.25],[.15,-.2,1],'r');const hR=Math.max(kLiftW(ph,0,.85),kLiftW(ph*2,.5,.25)*(((ph*2)%2)<1?0:1)),hL=Math.max(kLiftW(ph,.5,.85),kLiftW(ph*2,.5,.25)*(((ph*2)%2)<1?1:0));
+  drumBeat(u,.02+hR,.02+hL);u.head.rotation.set(B.hd[0]*.5+.06,B.hd[1]*.4,0)}
+// ---------- v63: QUEDA E AGONIA. O ferido cai com uma das três mortes (1 desaba de costas, 2 de joelhos e de bruços, 3 gira
+// e cai de lado) e agoniza do jeito que caiu (a agonia do fuzileiro; as outras classes usam a mesma, adaptada); o capitão
+// não agoniza. Os braços e a cabeça largam durante a queda (mole.js) e a força volta na agonia.
+const K_FT=[0,0,0,0];['morte1','morte2','morte3'].forEach(function(w,i){K_FT[i+1]=HURT_S[w][1]});
+function kDieAg(u,which,x){const fk=u.fk,cap=!!u.officer;
+  if(cap){soldDeathDemo(u,which,Math.min(x,HURT_C[which][1]+.03));return}
+  const L=fk?fgHurt(fk,which):HURT_S[which][0],T=fk?L.T:HURT_S[which][1],AG=fk?null:AGONY[which];
+  const pose=function(y){if(fk)poseFigHurt(u,which,y,y);else if(y>T)runTL(u,AG.L,Math.min(y-T,AG_T));else runTL(u,L,y)};
+  if(x>T+.8){u._lr=null;pose(x);return}   // na agonia os braços já têm força: a pose direta é a mesma (e não refaz a física)
+  limpRun(u,'da'+which,x,pose,function(y){const w=limpSoldW(which,y,T);return [w,w,w*.9]})}
+// o ferido de costas sendo tratado (a pose de cuidado do socorro)
+function kCarePose(u,t){const kind=u.fk||'soldado';patRun(u,patL(kind,'care'),t,t)}
+// ---------- v63: FINALIZAÇÕES. Quando não há aperto em volta, o golpe que mata é a cena inteira da arma (golpes.js): o
+// infectado é posto na distância do golpe e cai com a morte que a cena pede (estocada, perna furada e finalizado na nuca,
+// degola, braço ou perna decepados, machado no peito…). Por tiro, uma das nove mortes de tiro.
+function kFinScene(u,n){const W=cqWeapon(u);return cqScene('golpe'+n,W.wk||W.cls)}
+function kFinTE(SC){const W=Object.keys(SC.sold)[0],L=SC.sold[W],B=L.body||[];let te=0;for(let i=0;i<B.length;i++)if(B[i].t<SC.T-.01&&B[i].t>te)te=B[i].t;return Math.min(SC.T,(te||SC.T)+.25)}
+function kFinPose(u,n,k){const SC=kFinScene(u,n);if(!SC)throw new Error('sem golpe '+n);kStrike(u,'golpe'+n,kFinTE(SC)*(k+.5)/20)}
+// a morte k do infectado no tempo d, com o pedaço decepado (se houver) no mesmo boneco da foto
+function kZDeath(u,k,d){zDeathShow(u,k,d);const C=ZDEATH[k].cut;if(C&&d>=C.t){const p=zPropGet(u);if(p){zPropPose(p,k,d);p.fig.visible=true}}}
+// a tabela das finalizações de cada classe (para a simulação): [golpe, duração, instante do golpe, morte, distância, lado]
+function kFinTable(){const T={};[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5]].forEach(function(q){const K=q[0],set=q[1],u=kUnit(set,false).u,L=[],nmax=set===0?2:4;
+    for(let n=1;n<=nmax;n++){let SC=null;try{SC=kFinScene(u,n)}catch(e){}if(!SC||SC.dk===undefined||!SC.z||!SC.z[0]||!SC.z[0].die)continue;const Z=SC.z[0],HT=Z.die.t,P=cqZPlace(Z,HT);L.push([n,kFinTE(SC),HT,SC.dk,P[1],P[0]])}
+    T[K]=L});return T}
+// onde a raiz do boneco foi parar em cada quadro das animações que andam (quedas, agonias, mortes, golpes): o desenho
+// soma esse deslocamento, para o corpo cair onde cai de fato (o arremessado voa para trás, o que rasteja avança)
+const kROff=new Float32Array(K_NSET*K_FMAX*2),kROk=new Uint8Array(K_NSET*K_FMAX);
+function kROffCalc(set,nm){const T=kTabOf(set),q=T[nm];if(!q)return;let dead=!!K_DEATH[nm];const U=kUnit(set,dead),u=U.u;
+  for(let k=0;k<q[1];k++){const fr=q[0]+k,j=set*K_FMAX+fr;if(kROk[j])continue;const F=U.P.fn[fr];if(!F)continue;
+    if(u._hid){for(const o of u._hid)o.visible=true;u._hid=null}if(u._v0)for(const o of u._v0)o[0].visible=o[1];
+    try{F[0](u)}catch(e){}kROff[j*2]=u.root.position.x;kROff[j*2+1]=u.root.position.z;kROk[j]=1}}
 // ---------- v62: o infectado VIRAL e o homem derrubado por ele. O viral corre curvado, de braços soltos (zRun); dá o bote
 // (zLeap: agacha, salta quase deitado no ar com as garras à frente e cai em cima); montado no peito do homem caído de costas,
 // rasga com uma mão e depois com a outra (zMount). O homem imobilizado luta deitado (kPinPose): empurra a criatura, vira a
@@ -79,18 +120,29 @@ function kPinUp(u,k){const q=KPU[Math.max(0,Math.min(5,k|0))];setBody(u,{ry:q.ry
 // as poses de cada tipo: fn[quadro] = [pose, pose de reserva]. As quedas usam um segundo boneco (mexem nas armas e nas roupas)
 function kPoses(set){const T2=2*Math.PI,T=kTabOf(set),FN=[],add=function(nm,fn,fb){const q=T[nm];if(!q)return;for(let k=0;k<q[1];k++)(function(k){FN[q[0]+k]=[function(u){fn(u,k,q[1])},fb]})(k)};let T1=0,Tm=0;
   const mortes=function(){add('rise',function(u,k){if(!Tm)Tm=soldDeathDemo(u,'morte2',0);soldDeathDemo(u,'morte2',Tm*(.8-k*.075))});add('down',function(u,k){if(!Tm)Tm=soldDeathDemo(u,'morte2',0);soldDeathDemo(u,'morte2',k?Tm*(1-.035*k):Tm+.03)});
-    add('fall',function(u,k){if(!T1)T1=soldDeathDemo(u,'morte1',0);soldDeathDemo(u,'morte1',T1*(k+1)/11)});add('corpse',function(u){if(!T1)T1=soldDeathDemo(u,'morte1',0);soldDeathDemo(u,'morte1',T1+.03)})};
+    add('fall',function(u,k){if(!T1)T1=soldDeathDemo(u,'morte1',0);soldDeathDemo(u,'morte1',T1*(k+1)/11)});add('corpse',function(u){if(!T1)T1=soldDeathDemo(u,'morte1',0);soldDeathDemo(u,'morte1',T1+.03)});
+    [1,2,3].forEach(function(w){const m='morte'+w,TT=function(u){return u.officer?HURT_C[m][1]:u.fk?fgHurt(u.fk,m).T:HURT_S[m][1]};
+      add('f'+w,function(u,k){kDieAg(u,m,TT(u)*(k+1)/11)});add('c'+w,function(u){kDieAg(u,m,TT(u)+.03)});
+      add('a'+w,function(u,k){kDieAg(u,m,TT(u)+(u.officer?.03:AG_T*(k+.5)/20))});add('ae'+w,function(u){kDieAg(u,m,TT(u)+(u.officer?.03:AG_T))})});
+    add('care',function(u,k){kCarePose(u,SU_T*(k+.5)/12)});add('pc',function(u){kPinPose(u,0)})};
   if(set===0){const st=function(u){poseStand(u,0)},by=function(u){poseBayonet(u,.95)};add('walk',function(u,k,n){poseMarch(u,k/n*MARCH_T,false)});add('run',function(u,k,n){poseMarch(u,k/n*RUN_T,true)});add('stand',st);
     add('aim',function(u,k){if(k<3)poseRaise(u,[.25,.5,.8][k]);else poseAim(u,0,9)},function(u){poseAim(u,0,9)});add('fire',function(u,k){poseAim(u,0,[.02,.07,.14,.24][k])});add('load',function(u,k,n){poseReload(u,RT*(k+.5)/n)},st);
     add('melee',function(u,k){poseBayonet(u,.3+k*.17)});add('guard',function(u){kStrike(u,'bloqueio',.5)},function(u){poseBayonet(u,.5)});add('grab',function(u,k){runTL(u,HURT_S.dano1[0],HURT_S.dano1[1]*(.12+k*.15))});
-    add('kick',function(u,k){kStrike(u,'chute1',GP_H*(.35+k*.13))},by);add('drag',function(u,k,n){kDragPose(u,k/n)},st);add('sit',function(u,k){kSitPose(u,k)},st);add('pin',function(u,k){kPinPose(u,k)},st);add('pinup',function(u,k){kPinUp(u,k)},st);mortes();return {mk:function(p){return unit(false,p,GH,{})},fn:FN}}
+    add('kick',function(u,k){kStrike(u,'chute1',GP_H*(.35+k*.13))},by);add('drag',function(u,k,n){kDragPose(u,k/n)},st);[1,2].forEach(function(n){add('g'+n,function(u,k){kFinPose(u,n,k)},st)});add('sit',function(u,k){kSitPose(u,k)},st);add('pin',function(u,k){kPinPose(u,k)},st);add('pinup',function(u,k){kPinUp(u,k)},st);mortes();return {mk:function(p){return unit(false,p,GH,{})},fn:FN}}
   if(set<7||set===14){const K=K_KIND[set],cap=set===1,ban=kBan(set),st=cap?function(u){poseOfficer(u,0)}:ban?function(u){poseEnsign(u,0)}:function(u){poseFig(u,0,'idle')};
     add('walk',function(u,k,n){const t=k/n*MARCH_T;if(cap)poseMarchOff(u,t,false);else if(ban)poseMarchEn(u,t,false);else poseFig(u,t,'march')});add('stand',st);
     if(!ban)add('run',function(u,k,n){const t=k/n*RUN_T;if(cap)poseMarchOff(u,t,true);else poseFig(u,t,'run')});
+    [1,2,3,4].forEach(function(n){add('g'+n,function(u,k){kFinPose(u,n,k)},st)});
+    if(set===3){add('dig1',function(u,k){runAct(u,PIO_PICK1,PIO_PICK1.T*(k+.5)/8,0,{out:'cav'})},st);add('dig2',function(u,k){runAct(u,PIO_SHOVEL,PIO_SHOVEL.T*(k+.5)/8,0,{out:'cavP'})},st);add('build',function(u,k){runAct(u,PIO_HAMMER,PIO_HAMMER.T*(k+.5)/8,0,{out:'con'})},st)}
+    if(set===4){add('drum',function(u,k){drumPlayRun(u,null,DR_T*(k+.5)/16,0)},st);add('drumw',function(u,k){kDrumWalk(u,k/16)},st)}
+    if(set===2){add('aim',function(u,k){sgPistRun(u,SG_PISTOL,.75+k*.27,0,{out:'pist'})},st);add('fire',function(u,k){sgPistRun(u,SG_PISTOL,PIST_FIRE+k*.08,0,{out:'pist'})},st);add('load',function(u,k){sgPistRun(u,SG_PISTOL,2.3+(PIST_T-2.6)*(k+.5)/16,0,{out:'pist'})},st)}
+    if(set===1){add('aim',function(u,k){runOff(u,OF_PISTOL,.75+k*.27,0)},st);add('fire',function(u,k){runOff(u,OF_PISTOL,PIST_FIRE+k*.08,0)},st);add('load',function(u,k){runOff(u,OF_PISTOL,2.3+(PIST_T-2.6)*(k+.5)/16,0)},st)}
+    if(set===5){add('kn',function(u,k){runAct(u,SU_KNEEL,SU_KNEEL.T*(k+1)/6,0,{out:null})},st);add('heal',function(u,k){runAct(u,SU_CARE,SU_T*(k+.5)/12,0,{out:'joelho'})},st)}
     add('melee',function(u,k){kStrike(u,'golpe1',GP_H*(.25+k*.14))},st);add('guard',function(u){kStrike(u,'bloqueio',.5)},st);add('grab',function(u,k){kStrike(u,'agarrao1',.5+k*.35)},st);if(!ban){add('pin',function(u,k){kPinPose(u,k)},st);add('pinup',function(u,k){kPinUp(u,k)},st);mortes()}
     return {mk:function(p){return unit(false,p,GH,cap?{kind:'capitao',officer:true}:ban?{kind:'porta',flag:set===14?'rei':'regimental'}:{kind:K})},fn:FN}}
   const zi=set-7,kd=K_ZD[zi],k2=K_ZD[(zi+3)%7],KN={ry:.5,rz:0,tx:1.05,hx:-.55,hz:0,lsx:-1.3,lsz:0,lex:-.5,rsx:-1.3,rsz:0,rex:-.5,lhx:-.25,lkx:1.75,rhx:-.4,rkx:1.8,rrz:0},R=function(u){zArmReset(u)},
     EA=[{tx:1.05,hx:-.55,lex:-.5,rex:-.5},{tx:1.2,hx:-.3,lex:-.9,rex:-.2},{tx:1.05,hx:-.55,lex:-.5,rex:-.5},{tx:.95,hx:-.75,lex:-.2,rex:-.9}];
+  ZDEATH.forEach(function(D,dk){add('d'+dk,function(u,k,n){R(u);kZDeath(u,dk,(D.T+1.2)*(k+1)/n)});add('zc'+dk,function(u){R(u);kZDeath(u,dk,D.T+1.5)})});
   add('walk',function(u,k,n){R(u);zWalk(u,k/n*T2)});add('run',function(u,k,n){R(u);zRun(u,k/n*T2)});add('leap',function(u,k){R(u);zLeap(u,k)});add('mount',function(u,k){R(u);zMount(u,k)});add('idle',function(u,k){R(u);zIdle(u,k*.5)});add('claw',function(u,k){R(u);zClaw(u,k*.075)});add('swipe',function(u,k){R(u);zSwipe(u,.06+k*.07)},function(u){R(u);zClaw(u,.3)});
   add('hit',function(u,k){R(u);zdPoseZ(u,ZHIT[1],.08+k*.11)});add('eat',function(u,k){R(u);const a=EA[k>>1],b=EA[((k>>1)+1)%4],t=(k&1)*.5,o={};for(const q in a)o[q]=a[q]+(b[q]-a[q])*t;setZ(u,ZP(Object.assign({},KN,o)))});
   add('fall2',function(u,k){R(u);zDeath(u,k2,ZDEATH[k2].T*(.12+k*.1))});add('corpse2',function(u){zDeath(u,k2,ZDEATH[k2].T+1.5)});add('fall',function(u,k){R(u);zDeath(u,kd,ZDEATH[kd].T*(.1+k*.085))});add('corpse',function(u){zDeath(u,kd,ZDEATH[kd].T+1.5)});
@@ -98,7 +150,7 @@ function kPoses(set){const T2=2*Math.PI,T=kTabOf(set),FN=[],add=function(nm,fn,f
 // ---- o atlas: kSlotOf[chave] = lugar (ou -1); chave = (tipo, quadro, lado)
 let kCols=51,kCap=0,kSlotOf=null,kKeyOf=null,kUse=null,kOk=null,kPin=null,kWantS=null,kWant=[],kPend=[],kFrame=1,kClock=0,kMipT=0,kUnits=[],kDef=null,kDeadMiss=false,kBakeMs=2,kBakes=0;
 function kKey(set,fr,d){return (set*K_FMAX+fr)*K_ND+d}
-function kUnit(set,dead){if(set>=15)set=set===15?6:14;const id=set*2+(dead?1:0);let U=kUnits[id];if(!U){const P=kPoses(set),piv=grp(kBScene);U=kUnits[id]={P:P,piv:piv,u:P.mk(piv)};piv.visible=false}return U}
+function kUnit(set,dead){if(set>=15)set=set===15?6:14;const id=set*2+(dead?1:0);let U=kUnits[id];if(!U){const P=kPoses(set),piv=grp(kBScene);U=kUnits[id]={P:P,piv:piv,u:P.mk(piv)};{const u=U.u,V=[];if(u.items)for(const n in u.items)V.push([u.items[n],u.items[n].visible]);if(u.straps)V.push([u.straps,u.straps.visible]);u._v0=V}piv.visible=false}return U}
 function kNeed(key,pin){if(kWantS[key]===kFrame)return;kWantS[key]=kFrame;kWant.push(pin?-key-1:key)}
 // o lugar de uma célula; se ainda não existe, encomenda-a e devolve a mais parecida que houver (outro lado do mesmo quadro,
 // um quadro anterior da mesma animação, ou a figura parada)
@@ -111,8 +163,8 @@ let kMiss=false,kPixW=2,kPixH=2,kPix1=false,kPpm=30;
 function kFree(){for(let c=0;c<kCap;c++){kClock=(kClock+1)%kCap;const p=kClock;if(kPin[p])continue;if(kKeyOf[p]<0)return p;if(kUse[p]<kFrame-50){kSlotOf[kKeyOf[p]]=-1;kKeyOf[p]=-1;return p}}return -1}
 function kBakeCell(key,sl,pin,semPose){const d=key%K_ND,q=(key-d)/K_ND,fr=q%K_FMAX,set=(q-fr)/K_FMAX,T=kTabOf(set);let dead=false;for(const nm in K_DEATH){const a=T[nm];if(a&&fr>=a[0]&&fr<a[0]+a[1])dead=true}
   const U=kUnit(set,dead),u=U.u,F=U.P.fn[fr]||U.P.fn[(T.stand||T.idle)[0]],up=set>=15?2*K_HALF:0;
-  if(u._hid){for(const o of u._hid)o.visible=true;u._hid=null}if(u.musket&&!u.musket.visible)u.musket.visible=true;if(!semPose)try{F[0](u)}catch(e){if(kPoseErr.length<40)kPoseErr.push(set+'/'+fr+': '+e.message);try{(F[1]||function(){})(u)}catch(e2){}}
-  if(u.hair)syncHair(u);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);U.piv.rotation.y=d*2*Math.PI/K_ND;
+  if(u._hid){for(const o of u._hid)o.visible=true;u._hid=null}if(u._v0)for(const q of u._v0)q[0].visible=q[1];if(u.musket&&!u.musket.visible)u.musket.visible=true;if(!semPose)try{F[0](u)}catch(e){if(kPoseErr.length<40)kPoseErr.push(set+'/'+fr+': '+e.message);try{(F[1]||function(){})(u)}catch(e2){}}
+  if(u.hair)syncHair(u);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);if(u.prop&&u.prop.fig.visible)u.prop.fig.position.copy(u.fig.position);U.piv.rotation.y=d*2*Math.PI/K_ND;
   kBCam.left=-K_HALF;kBCam.right=K_HALF;kBCam.top=K_HALF+up;kBCam.bottom=-K_HALF+up;kBCam.updateProjectionMatrix();kBCam.position.set(0,K_CY+12*Math.sin(K_EL),12*Math.cos(K_EL));kBCam.lookAt(0,K_CY,0);
   const rt=kRT[0],x=(sl%kCols)*K_CW,y=Math.floor(sl/kCols)*K_CW;rt.viewport.set(x,y,K_CW,K_CW);rt.scissor.set(x,y,K_CW,K_CW);rt.scissorTest=true;U.piv.visible=true;renderer.setRenderTarget(rt);renderer.render(kBScene,kBCam);U.piv.visible=false;
   kKeyOf[sl]=key;kSlotOf[key]=sl;kOk[sl]=kPix1?1:0;kUse[sl]=kFrame;if(pin)kPin[sl]=1;kPend.push(sl);kBakes++}
@@ -147,9 +199,10 @@ function kSprites(max,bias){const g=new THREE.InstancedBufferGeometry();g.setAtt
 function kFlat(geo,max,color,op){const A=new Float32Array(max*16),m=new THREE.InstancedMesh(geo,new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:op,depthWrite:false}),max);m.instanceMatrix=new THREE.InstancedBufferAttribute(A,16);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   for(let i=0;i<max;i++){A[i*16]=A[i*16+5]=A[i*16+10]=A[i*16+15]=1}m.count=0;m.frustumCulled=false;kScene.add(m);return {m:m,A:A}}
 function kCell(o,i,x,z,set,nm,k,face,tint,y,bb,red){y=y||0;let big=kBan(set);if(big&&K_DEATH[nm]){set=0;big=false}const T=kTabOf(set);let q=T[nm];if(!q)q=T[K_ALT[nm]]||T.stand||T.idle;
-  const kk=Math.min(q[1]-1,Math.max(0,k|0)),fr=q[0]+kk,cp=nm==='corpse'||nm==='corpse2',nd=cp?8:big?12:set<7?K_ND:K_ZND,stp=K_ND/nd,d=(((Math.round((face-kAz)/(2*Math.PI/nd))%nd)+nd)%nd)*stp,sl=kSlot(set,fr,d,q[0],cp);
+  const kk=Math.min(q[1]-1,Math.max(0,k|0)),fr=q[0]+kk,cp=K_CP[nm]===1,nd=cp?8:big?12:set<7?K_ND:K_ZND,stp=K_ND/nd,d=(((Math.round((face-kAz)/(2*Math.PI/nd))%nd)+nd)%nd)*stp,sl=kSlot(set,fr,d,q[0],cp);
   // encomenda já os dois quadros seguintes da mesma animação, para estarem prontos quando chegar a vez deles
   if(q[1]>1&&!cp&&!big){const k1=kKey(set,q[0]+(kk+1)%q[1],d);if(kSlotOf[k1]<0)kNeed(k1,false);const k2=kKey(set,q[0]+(kk+2)%q[1],d);if(kSlotOf[k2]<0)kNeed(k2,false)}
+  if(K_MOV[nm]&&!big){const j=set*K_FMAX+fr;if(!kROk[j])kROffCalc(set,nm);const ox=kROff[j*2],oz=kROff[j*2+1],c=Math.cos(face),s=Math.sin(face);x+=ox*c+oz*s;z+=-ox*s+oz*c}
   o.P[i*3]=x;o.P[i*3+1]=y;o.P[i*3+2]=z;o.C[i*3]=sl%kCols;o.C[i*3+1]=Math.floor(sl/kCols);o.C[i*3+2]=tint+(red?5:0)+(bb?100:0);if(!big)return 1;
   // a bandeira: a segunda célula, uma célula acima
   const s2=kSlot(kTop(set),fr,d,q[0],false),j=i+1;o.P[j*3]=x;o.P[j*3+1]=y;o.P[j*3+2]=z;o.C[j*3]=s2%kCols;o.C[j*3+1]=Math.floor(s2/kCols);o.C[j*3+2]=tint+10;return 2}
@@ -185,7 +238,7 @@ function kGround(){const N=kMap.N||2048,E=kMap.text,D=kMap.D||kMap.pinta(N),tex=
 // também não (é isso que deixa o mundo grande sem pesar). A posição de cada pixel no mundo vem da profundidade da cena,
 // num só passe que também dá o acabamento sombrio: menos cor (o vermelho das casacas e o sangue resistem), sombras frias,
 // pretos fundos, vinheta, grão e os tons contados com pontilhado.
-const K_VIS=46,K_VISC=58,K_VISF=11,K_MIST=new THREE.Color(0x101415);
+const K_VIS=62,K_VISC=78,K_VISF=11,K_MIST=new THREE.Color(0x101415);
 let kFog=null,kPRT=null,kPMat=null,kChunks=[],kVisZ=0;
 const kPScene=new THREE.Scene(),kPCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),kPInv=new THREE.Matrix4();
 function kNoiseTex(){const n=128,d=new Uint8Array(n*n*4),h=function(a,b,P){a=((a%P)+P)%P;b=((b%P)+P)%P;let t=(a*374761393+b*668265263+P*1442695)>>>0;t=((t^(t>>>13))*1274126177)>>>0;return ((t^(t>>>16))>>>0)/4294967296};
@@ -227,7 +280,7 @@ function kFogStep(dt,S){const F=kFog;if(!F)return;const N=F.N,FC=F.FC,FE=F.FE,in
     const stamp=function(x,z,R0){const R1=R0+K_VISF,cx=(x+FE)*inv,cz=(z+FE)*inv,rc=Math.ceil(R1*inv)+3,i0=Math.max(1,Math.floor(cx-rc)),i1=Math.min(N-2,Math.ceil(cx+rc)),j0=Math.max(1,Math.floor(cz-rc)),j1=Math.min(N-2,Math.ceil(cz+rc));
       for(let j=j0;j<=j1;j++){const dz=(j+.5-cz)*FC;for(let i=i0;i<=i1;i++){const dx=(i+.5-cx)*FC,d=Math.sqrt(dx*dx+dz*dz)+(F.ns[((i+ox)&63)+(((j+oz)&63)<<6)]-.5)*9;if(d>=R1)continue;const v=d<=R0?1:1-(d-R0)/K_VISF,k=j*N+i;if(v>T[k])T[k]=v}}};
     for(let i=0;i<S.nS;i++){if(S.ss[i]>=ST.S_DOWN)continue;const key=Math.round(S.sx[i]/5)*10007+Math.round(S.sz[i]/5);if(done.has(key))continue;done.add(key);stamp(S.sx[i],S.sz[i],S.kind[i]===1?K_VISC:K_VIS)}
-    if(kWag)kWag.forEach(function(w){if(w.alive)stamp(w.x,w.z,K_VIS*.7)});
+    if(kWag)kWag.forEach(function(w){if(w.alive)stamp(w.x,w.z,K_VIS*.75)});
     for(let k=0;k<N*N;k++){const v=T[k]*255;if(v>X[k])X[k]=v}
     for(let q=0;q<kChunks.length;q++){const c=kChunks[q],b=c.userData.bb;let on=false;for(let j=b[2];j<=b[3]&&!on;j+=2){const r=j*N;for(let i=b[0];i<=b[1];i+=2)if(X[r+i]>0){on=true;break}}c.visible=on}}
   const k=Math.min(1,dt*6);for(let q=0;q<N*N;q++){V[q]+=(T[q]-V[q])*k;D[q*4]=V[q]*255;D[q*4+1]=X[q]}F.tex.needsUpdate=true}
@@ -356,7 +409,7 @@ function kBuildStep(){const Q=kBuildQ,m=Q.m,t0=performance.now(),fat=function(){
 function kGuide(dt,S){kDirT-=dt;if(!kDirEl){kDirEl=document.createElement('div');kDirEl.id='kdir';kDirEl.hidden=true;kDirEl.innerHTML='<i class="kseta"></i><span></span>';
     kDirEl.style.cssText='position:absolute;left:0;top:0;z-index:3;pointer-events:none;display:flex;align-items:center;gap:4px;white-space:nowrap;will-change:transform';stage.appendChild(kDirEl)}
   if(!kMap.real||S.over){kDirEl.hidden=true;return}
-  if(kDirT<=0){kDirT=.3;const p=kWP.rotaPerto(S.ax+kOx,S.az+kOz);kProg=p[0];let k=1;while(k<kPtS.length-1&&kPtS[k]<kProg+25)k++;kNext=kWP.PT[k].n;const falta=kPtS[k]-kProg,T=kWP.rotaEm(Math.min(kWP.total,kProg+55)),fim=kWP.total-kProg<60;
+  if(kDirT<=0){kDirT=.3;const p=kWP.rotaPerto(S.ax+kOx,S.az+kOz);kProg=p[0];let k=1;while(k<kPtS.length-1&&kPtS[k]<kProg+25)k++;kNext=kWP.PT[k].n;kObjSet(k);const falta=kPtS[k]-kProg,T=kWP.rotaEm(Math.min(kWP.total,kProg+55)),fim=kWP.total-kProg<60;
     kGoalG.position.set(fim?S.goal[0]:T[0]-kOx,0,fim?S.goal[1]:T[1]-kOz);kGoalG.visible=fim;kDirEl.lastChild.textContent=kNext+' · '+(falta>=1000?(falta/1000).toFixed(1).replace('.',',')+' km':Math.max(0,Math.round(falta/10)*10)+' m')}
   kBV.set(kGoalG.position.x,1.5,kGoalG.position.z).project(camK);const nx=kBV.x,ny=kBV.y,r=stage.getBoundingClientRect();if(Math.abs(nx)<.84&&ny<.56&&ny>-.5){kDirEl.hidden=true;return}
   const k=Math.min(.84/Math.max(1e-6,Math.abs(nx)),(ny>0?.56:.5)/Math.max(1e-6,Math.abs(ny))),ex=nx*k,ey=ny*k,ang=Math.atan2(-ny,nx),px=(ex*.5+.5)*r.width,py=(1-(ey*.5+.5))*r.height,esq=nx<-.2;
@@ -366,7 +419,7 @@ window.kMarchar=function(s){kS0=s;if(location.hash!=='#campanha')location.hash='
 window.kDbg=function(){return {real:kReal,ox:kOx,oz:kOz,prog:kProg,next:kNext,wins:kWins,genMs:Math.round(kGenMs),swapMs:Math.round(kSwapMs),sliceMs:Math.round(kSliceMs),wk:kWk?1:kWk===0?0:-1,busy:kGenBusy,casas:kMap?kMap.casas.length:0,chunks:kMap?kMap.chunks.length:0,erros:kMap&&kMap.erros,nZ:kS?kS.zAlive:0}};
 // ---------- começar (ou recomeçar) a campanha. Com o mapa real: carrega os dados, gera a janela do ponto de partida (o
 // acampamento, ou um ponto da rota escolhido no mapa) e só então põe a companhia; sem os dados, fica o mapa antigo.
-function kStart(o){o=o||{};if(o.s!==undefined)kS0=o.s;if(kReal===null&&window.K_FIC)kReal=0;if(kReal===null){if(kLoading)return;kLoading=true;kWait(true);kLoadWorld(function(ok){kReal=ok?1:0;kLoading=false;kWait(false);kStart()});return}
+function kStart(o){o=o||{};kLoadShow();if(o.s!==undefined)kS0=o.s;if(kReal===null&&window.K_FIC)kReal=0;if(kReal===null){if(kLoading)return;kLoading=true;kWait(true);kLoadWorld(function(ok){kReal=ok?1:0;kLoading=false;kWait(false);kStart()});return}
   kTok++;if(kBuildQ&&kBuildQ.g)kDispose(kBuildQ.g);kBuildQ=null;kGenBusy=false;
   if(kReal){const C=kWP.camp,q=kWP.rotaEm(kS0>0?kS0:C.s+30),cx=kSnap(q[0]),cz=kSnap(q[1]),tok=kTok;
     if(!kMap||!kMap.real||kMap.real.cx!==cx||kMap.real.cz!==cz){kReady=false;kLoading=true;kWait(true);kGen(cx,cz,function(m){kLoading=false;kWait(false);if(tok!==kTok)return;kWorldBuild(m);kBegin(q)});return}
@@ -389,9 +442,10 @@ function kBegin(q){if(!kCrows){
     const ag=new THREE.BufferGeometry();ag.setAttribute('position',new THREE.Float32BufferAttribute([-.75,0,1.0,.75,0,1.0,0,0,2.6,-.26,0,.25,.26,0,.25,.26,0,1.0,-.26,0,.25,.26,0,1.0,-.26,0,1.0],3));kAim.add(new THREE.Mesh(ag,am));kAim.visible=false;kAim.position.y=.1;kAim.renderOrder=9;kScene.add(kAim)}
   if(kWorks)kScene.remove(kWorks);kWorks=grp(kScene);
   const st=q?[q[0]-kOx,q[1]-kOz,q[2],q[3]]:[kMap.start[0],kMap.start[1],0,-1];kFxG.children.slice().forEach(function(o){kFxG.remove(o)});
+  CampSim.ZDT=ZDEATH.map(function(d){return d.T+1.2});if(!CampSim.FIN){try{CampSim.FIN=kFinTable()}catch(e){CampSim.FIN={};kPoseErr.push('fin: '+e.message)}}
   kS=CampSim({half:kMap.half,seed:1+Math.floor(Math.random()*9999),goal:kMap.goal.slice(),obst:kMap.obst.map(function(b){return Object.assign({},b)}),casas:kMap.casas});CampSim.indoors(kS,kMap.casas,K_ZT.length);kDoors.forEach(function(q){q.a=q.at=q.a0;q.m.rotation.y=q.a0;q.m.visible=true});CampSim.company(kS,st[0],st[1],Math.atan2(st[2],st[3]),K_NSEC);if(kMap.real)kS.setForm('coluna');kWagInit();if(kWag)kWag.forEach(function(w){const j=kS.addSoldier(w.sx,w.sz,-1,0);kS.sdrv[j]=w.i+1;w.drv=j});
   kBloodN=0;kBlood.m.count=0;kSeen=new Set();kRung=new Set();kProg=kS0;kDirT=0;kWins=0;if(!kMap.real){kCrows.x=kMap.roadX(30)+6;kCrows.z=30}else{kCrows.x=1e5;kCrows.z=1e5}if(kMap.real)kMap.hordes.forEach(function(h){if(Math.hypot(h[0]-st[0],h[1]-st[1])<75)kSeen.add('h'+h[5])});kSpawn();kGoalG.position.set(kMap.goal[0],0,kMap.goal[1]);kGoalG.visible=!kMap.real;
-  kBell=false;kDeadN=0;kDead.n=0;kDead.g.instanceCount=0;kDeadAz=99;kTx=st[0]+st[2]*6;kTz=st[1]+st[3]*6;kAz=kAzT=0;kHalf=kHalfT=15;kSlow=false;kPause=false;kArm=null;kReady=true;kUi()}
+  kBell=false;kDeadN=0;kDead.n=0;kDead.g.instanceCount=0;kDeadAz=99;kTx=st[0]+st[2]*6;kTz=st[1]+st[3]*6;kAz=kAzT=0;kHalf=kHalfT=15;kSlow=false;kPause=false;kArm=null;kAvReset();kReady=true;kUi()}
 function kUi(){if(!kS)return;const S=kS,man=S.man;kCardT=0;press(document.getElementById('kform'),document.querySelector('#kform button[data-f="'+S.form+'"]'));document.querySelectorAll('#ksel button').forEach(function(b){b.setAttribute('aria-pressed',(man<0&&+b.dataset.s===S.sel)?'true':'false')});kBad.forEach(function(q){q.b.setAttribute('aria-pressed',(man<0&&+q.b.dataset.s===S.sel)?'true':'false')});kRos.forEach(function(q){q.b.setAttribute('aria-pressed',(man<0&&+q.b.dataset.s===S.sel)?'true':'false')});document.querySelectorAll('#kfil button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.n===S.ranks?'true':'false')});
   document.getElementById('k-fogo').setAttribute('aria-pressed',S.fire);document.getElementById('k-correr').setAttribute('aria-pressed',S.run);document.getElementById('k-lento').setAttribute('aria-pressed',kSlow);const p=document.getElementById('k-pausa');p.setAttribute('aria-pressed',kPause);kLabel(p,kPause?'Continuar':'Pausar');
   const km=document.getElementById('kman');km.hidden=man<0;if(man>=0){const K=S.kind[man],pio=K===CampSim.K.PIO;document.getElementById('kman-t').textContent=CampSim.NAMES[K]+' · vida '+Math.max(0,S.shp[man])+'/'+CampSim.CLS[K].hp;document.getElementById('k-barr').hidden=!pio;document.getElementById('k-trin').hidden=!pio;
@@ -403,8 +457,10 @@ const K_FUNC=['Fuzileiro de linha: atira em fileira e defende-se à baioneta','C
   K_EST=['em forma','apontando','atirando','recarregando','no corpo a corpo','agarrado por um infectado!','em guarda','arrastando um ferido','tratando um ferido','levantando-se','trabalhando na obra','abrindo a porta','ferido, no chão','morrendo','morto'];
 function kNome(i){return CampSim.NOMES[kS.snm[i]]+' '+CampSim.SOBRENOMES[kS.ssn[i]]}
 let kFaceRT=null,kRos=[];
-function kFace(set){const cvs=document.getElementById('kc-face'),N=112;if(!kFaceRT)kFaceRT=new THREE.WebGLRenderTarget(N,N,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});
-  const U=kUnit(set,false),u=U.u,T=kTabOf(set),F=U.P.fn[T.stand[0]],oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha(),h=kBan(set)?.4:.33,cy=1.73;try{F[0](u)}catch(e){}if(u.hair)syncHair(u);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);U.piv.rotation.y=.42;
+function kFace(set){kFaceTo(set,document.getElementById('kc-face'),112)}
+// v63: o rosto de um tipo de homem, num canvas qualquer, em N x N pixels; hh = meia altura do quadro (m), cy = altura do centro
+function kFaceTo(set,cvs,N,hh,cy0){if(kFaceRT&&kFaceRT.width!==N){kFaceRT.dispose();kFaceRT=null}if(!kFaceRT)kFaceRT=new THREE.WebGLRenderTarget(N,N,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});
+  const U=kUnit(set,false),u=U.u,T=kTabOf(set),F=U.P.fn[T.stand[0]],oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha(),h=hh||(kBan(set)?.4:.33),cy=cy0||1.73;try{F[0](u)}catch(e){}if(u.hair)syncHair(u);u.fig.position.set(-u.root.position.x,0,-u.root.position.z);U.piv.rotation.y=.42;
   kBCam.left=-h;kBCam.right=h;kBCam.top=h;kBCam.bottom=-h;kBCam.updateProjectionMatrix();kBCam.position.set(0,cy+12*Math.sin(.1),12*Math.cos(.1));kBCam.lookAt(0,cy,0);renderer.setClearColor(0x000000,0);U.piv.visible=true;renderer.setRenderTarget(kFaceRT);renderer.render(kBScene,kBCam);U.piv.visible=false;
   const b=new Uint8Array(N*N*4);try{renderer.readRenderTargetPixels(kFaceRT,0,0,N,N,b)}catch(e){}renderer.setRenderTarget(null);renderer.setClearColor(oc,oa);cvs.width=N;cvs.height=N;const cx=cvs.getContext('2d'),im=cx.createImageData(N,N);
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){const sI=((N-1-y)*N+x)*4,d=(y*N+x)*4,a=b[sI+3];if(a<100){im.data[d+3]=0;continue}im.data[d]=Math.min(255,b[sI]*255/a);im.data[d+1]=Math.min(255,b[sI+1]*255/a);im.data[d+2]=Math.min(255,b[sI+2]*255/a);im.data[d+3]=255}cx.putImageData(im,0,0)}
@@ -500,9 +556,131 @@ function kSounds(dt,S){kSndT-=dt;if(kSndT<=0){kSndT=1.1+Math.random()*2.2;let n=
 let kDrumN=0;
 function kToast(t){phaseEl.textContent=t;phaseEl.hidden=false;kToastT=3.2}
 // uma obra pronta: a peça entra no cenário
-function kWork(x,z,f,t){const g=Cenario.Geo();g.at(x,0,z,f,function(){if(t===0)Cenario.barricadaP(g,Math.round(x*7+z*3));else Cenario.trincheira(g,Math.round(x*5+z*7))});const o=g.out();cenMesh(kWorks,o.P,o.C,CEN_MAT,false)}
+function kWork(x,z,f,t){const g=Cenario.Geo();g.at(x,0,z,f,function(){if(t===0)Cenario.barricadaP(g,Math.round(x*7+z*3));else Cenario.parapeito(g,Math.round(x*5+z*7))});const o=g.out();cenMesh(kWorks,o.P,o.C,CEN_MAT,false)}
+let kFight=false;const kDrumL={};
+function kDrumSnd(i,x,walk){const S=kS,v=kVol(S.sx[i],S.sz[i])*.5,L=kDrumL[i];kDrumL[i]=x;if(L===undefined||v<.02)return;
+  if(walk){const a=L%1,b=x%1,cross=function(h){return b>=a?(a<h&&b>=h):(a<h||b>=h)};if(cross(0)||cross(.999))SND.play('caixa1',v,.96+Math.random()*.06);else if(cross(.5))SND.play('caixa2',v*.9,.98+Math.random()*.06);return}
+  const a=L,b=x;for(const h of DR_HITS){const t=h[0];if(b>=a?(t>a&&t<=b):(t>a||t<=b))SND.play(h[1]?'caixa2':'caixa1',v*Math.min(1,h[2]),1+(h[2]-.6)*.08)}}
+// ---------- v63: os avisos da marcha. Quando a companhia chega a um lugar com nome, ele aparece grande no meio da tela (nos
+// cinco pontos da rota, com o número e o título do capítulo); o novo objetivo vem numa fita de pergaminho; e o capitão, Hector
+// Drummond, fala com o jogador numa caixa com o rosto dele (o mesmo boneco do jogo, fotografado de perto, em pixels do tamanho
+// dos do HUD), o nome e a fala, que corre letra a letra. Cada aviso tem o seu toque de caixa (gravações do banco de sons). Na
+// abertura (saindo do acampamento) o jogo fica parado até o jogador ler as falas; as outras aparecem uma vez e somem sozinhas.
+const K_CAPIT=[['I','A Manhã Seguinte'],['II','A Aldeia Silenciosa'],['III','Ninguém Fica para Trás'],['IV','Os Remanescentes'],['V','A Última Linha']],
+  K_LUGT={village:'aldeia',hamlet:'lugarejo',town:'vila',locality:'lugar',suburb:'arrabalde',neighbourhood:'bairro',igreja:'igreja',capela:'capela'},
+  K_FALAS={
+    abre:['Ontem lutamos em Quatre-Bras. Esta manhã, na retirada, nos separamos do batalhão.',
+      'O exército se reúne em Mont-Saint-Jean. Vamos por Ophain e Braine-l’Alleud até Hougoumont, onde está a linha.',
+      'E os mortos de ontem não ficaram no chão. Não sei explicar, e não vou fingir que sei. Fileiras cerradas, baionetas caladas.',
+      'As carroças levam a pólvora e o pão: sem elas, não chegamos. E ninguém fica para trás.'],
+    c1:['Ophain. Nem um cão latindo… Revistem as casas, mas ninguém se afasta da companhia.'],
+    c2:['Braine-l’Alleud. O sino de Saint-Étienne se calou. Levem os feridos: aqui ninguém fica para trás.'],
+    c3:['Merbe-Braine. Restos de outros regimentos por toda parte. Quem ainda andar e segurar um mosquete vem conosco.'],
+    c4:['Hougoumont. A Guarda já está nos muros. Esta é a última linha: daqui ninguém passa.'],
+    ve:['Lá estão eles. Deixem que cheguem a trinta passos: cada cartucho conta.'],
+    vir:['Aqueles correm! Derrubem primeiro os que correm, antes que cheguem às fileiras.'],
+    pin:['Tirem-no de baixo daquela coisa! Agora!'],
+    fer:['Homem ferido! Cirurgião! Tragam-no para dentro da formação.'],
+    mor:['Deus o tenha. Cerrem a fileira e continuem.'],
+    mun:['Os cartuchos estão no fim. Revistem as casas pelo caminho, e nada de tiros ao vento.'],
+    cav:['Perdemos um cavalo! Protejam as outras carroças.'],
+    fim:['Chegamos. Que Deus guarde os que ficaram pelo caminho.']},
+  // os toques: [atraso (s), som, volume, velocidade]. Lugar: um floreio curto; capítulo: rufo e acento; objetivo: três toques
+  K_SOM={lugar:[[0,'caixa2',.42,1.08],[.11,'caixa1',.62,1]],cap:[[0,'rufo',.5,1],[2.85,'caixa1',.75,.92]],obj:[[0,'caixa1',.5,1.02],[.2,'caixa1',.5,1.06],[.4,'caixa2',.68,.9]],fala:[[0,'caixa2',.15,1.45]]},
+  K_DICAS=['Toque no chão para mandar a companhia marchar; toque e segure para escolher para onde ela olha.',
+    'Toque numa flâmula do alto para dar ordens só àquela seção.',
+    'Toque num homem para mandar só nele; num infectado, para atacá-lo.',
+    'Os virais correm e saltam em cima de um homem: se ninguém matar a criatura em 10 segundos, ele morre.',
+    'Toque numa carroça para tirar dela cartuchos ou rações. A vitória pede que as carroças cheguem.',
+    'Toque numa casa para revistá-la: rende cartuchos e rações, mas pode haver infectados lá dentro.',
+    'O pioneiro ergue barricadas e parapeitos; o cirurgião trata os feridos que levarem até ele.',
+    'A seta com o nome do próximo lugar aponta o rumo; a névoa esconde o que a companhia ainda não viu.'];
+let kAvQ=[],kAvT=0,kObjQ=[],kObjT=0,kDlgQ=[],kDlgC=null,kDlgN=0,kDlgT=0,kDlgW=0,kDlgPause=false,kSaid={},kLugL=null,kLugSeen=null,kAvChk=0,kObjK=-1,kFaceCap=false,
+  kIntroDone=true,kIntroAbre=false,kAvOff=false,kAvUi=false,kAmmo0=0,kLoadOn=false,kLoadP=0,kLoadHold=0,kLoadEnd=0,kLoadTipT=0,kLoadTipI=0;
+let kRdt=0,kUiLast=0;function kRealDt(){const n=performance.now(),d=kUiLast&&!window.kAvHold?Math.min(.5,(n-kUiLast)/1000):0;kUiLast=n;return d}
+function kSom(n){if(SND.seq)SND.seq(K_SOM[n])}
+function kAviso(a,b,c,som){if(kAvOff)return;kAvQ.push({a:a||'',b:b,c:c||'',som:som||'lugar',dur:som==='cap'?4.4:3.2})}
+function kObjetivo(t){if(kAvOff)return;kObjQ.push(t)}
+function kFala(k,p){if(kAvOff||kSaid[k])return;kSaid[k]=1;(K_FALAS[k]||[]).forEach(function(t){kDlgQ.push({t:t,p:!!p})})}
+const kEl=function(id){return document.getElementById(id)};
+// toque na caixa: completa a fala, ou passa à próxima; "Pular" salta o resto da abertura. Nada disso chega ao chão como ordem
+function kAvUiInit(){if(kAvUi)return;kAvUi=true;const stop=function(ev){ev.stopPropagation()};
+  ['kdlg','kload'].forEach(function(id){const e=kEl(id);if(!e)return;['pointerdown','pointerup','pointermove'].forEach(function(n){e.addEventListener(n,stop)})});
+  kEl('kdlg').addEventListener('click',function(){kDlgNext(false)});kEl('kd-pula').addEventListener('click',function(ev){ev.stopPropagation();kDlgNext(true)})}
+// os lugares que se anunciam: os cinco da rota (capítulos), as igrejas e capelas junto do caminho e os lugares com nome a
+// menos de 450 m dele. Cada um, uma vez, quando o capitão (ou o meio da companhia) chega perto
+function kLugInit(){kLugSeen=new Set();kLugL=[];
+  if(kMap.real&&kWP&&kW){const PT=kWP.PT,s0=kS0>0?kS0:kWP.camp.s+30;
+    PT.forEach(function(p,k){kLugL.push({n:p.n,x:p.x,z:p.z,r:k===PT.length-1?130:170,cap:k,s:kPtS?kPtS[k]:0})});
+    kWP.marcos.forEach(function(m){if(m.t!=='igreja'&&m.t!=='capela')return;const r=kWP.rotaPerto(m.x,m.z);if(r[1]>260)return;let v='';PT.forEach(function(p){if(Math.hypot(p.x-m.x,p.z-m.z)<700)v=p.n});
+      kLugL.push({n:m.n.replace(/^(Igreja|Capela) (de |da |do |dos |das )?/,''),x:m.x,z:m.z,r:Math.max(55,r[1]+45),t:m.t,v:v,s:r[0]})});
+    kW.lugares.forEach(function(l){const x=l.p[0],z=-l.p[1];if(PT.some(function(p){return Math.hypot(p.x-x,p.z-z)<450}))return;const r=kWP.rotaPerto(x,z);if(r[1]>450)return;kLugL.push({n:l.n,x:x,z:z,r:Math.max(100,r[1]+70),t:l.t,s:r[0]})});
+    kLugL.forEach(function(L,k){if(L.s<s0-40)kLugSeen.add(k)})}
+  else if(kMap)kMap.lugares.forEach(function(q){kLugL.push({n:q[0],x:q[1],z:q[2],r:30,t:'',s:0})})}
+function kLugStep(S){if(!kLugL)return;const up=S.cap>=0&&S.ss[S.cap]<CampSim.ST.S_PIN,cx=(up?S.sx[S.cap]:S.ccx||0)+kOx,cz=(up?S.sz[S.cap]:S.ccz||0)+kOz;
+  for(let k=0;k<kLugL.length;k++){if(kLugSeen.has(k))continue;const L=kLugL[k],dx=L.x-cx,dz=L.z-cz;if(dx*dx+dz*dz>L.r*L.r)continue;kLugSeen.add(k);kLugShow(L)}}
+function kLugShow(L){if(L.cap!==undefined){const C=K_CAPIT[L.cap]||['',''];kAviso('CAPÍTULO '+C[0],L.n,C[1],'cap');if(L.cap>0)kFala('c'+L.cap);return}
+  kAviso('',L.n,(K_LUGT[L.t]||'')+(L.v?' · '+L.v:''),'lugar')}
+// o objetivo da marcha muda quando a companhia passa um dos pontos da rota (é o mesmo próximo lugar da seta)
+function kObjSet(k){if(k===kObjK||!kWP)return;kObjK=k;kObjetivo(k>=kWP.PT.length-1?'Chegar a Hougoumont com as carroças':'Marchar até '+kWP.PT[k].n)}
+// começo de cada jogo: limpa os avisos; com a abertura, o jogo já começa parado (a fala do capitão solta)
+function kAvReset(){kAvUiInit();kAvQ.length=0;kObjQ.length=0;kDlgQ.length=0;kDlgC=null;kSaid={};kObjK=-1;kAvChk=0;kAvT=0;kObjT=0;kDlgW=0;kDlgPause=false;
+  ['kav','kobj','kdlg'].forEach(function(id){const e=kEl(id);if(e){e.hidden=true;e.classList.remove('on','fim')}});document.body.classList.remove('kfala','kavon');
+  kAvOff=!!(window.K_TESTE&&!/intro/.test(location.search));kLugInit();kAmmo0=kS.ammo;kIntroDone=false;
+  kIntroAbre=!kAvOff&&(!kMap.real||!kWP||kS0<=kWP.camp.s+60);if(kIntroAbre){kS.step(1/60);kPause=true;kDlgPause=true}}
+// depois da tela de carregamento: o capítulo de onde a companhia parte e, saindo do acampamento, a abertura
+function kIntroGo(){if(kIntroDone||!kS)return;kIntroDone=true;
+  if(kMap.real&&kWP&&kPtS){const s0=kS0>0?kS0:kWP.camp.s+30;let c=0;for(let k=0;k<kPtS.length;k++)if(kPtS[k]<=s0+170)c=k;const P=kWP.PT[c],C=K_CAPIT[c]||['',''];
+    kLugL.forEach(function(L,k){if(L.cap!==undefined&&L.cap<=c)kLugSeen.add(k)});kAviso('CAPÍTULO '+C[0],P.n,C[1],'cap')}
+  else kObjetivo('Chegar a Hougoumont com as carroças');
+  if(kIntroAbre){kDlgW=1.5;kFala('abre',true)}else if(kDlgPause){kDlgPause=false;kPause=false;kUi()}}
+// o que o capitão comenta (uma vez cada): os primeiros infectados à vista, o primeiro viral, a munição no fim, a vitória
+function kAvVer(S){if(S.won){kFala('fim');return}if(S.over)return;
+  if(kVisZ>0)kFala('ve');
+  if(!kSaid.vir&&S.cap>=0){const ST=CampSim.ST;for(let i=0;i<S.nZ;i++){if(!S.zv[i]||S.zs[i]>=ST.Z_FIN)continue;const dx=S.zx[i]-S.sx[S.cap],dz=S.zz[i]-S.sz[S.cap];if(dx*dx+dz*dz<55*55&&kFogAt(S.zx[i],S.zz[i])>.5){kFala('vir');break}}}
+  if(!kSaid.mun&&kAmmo0>=200&&S.ammo<kAmmo0*.25){kFala('mun');kObjetivo('Revistar as casas: cartuchos e rações')}}
+// e o que acontece na hora: um homem derrubado por um viral, o primeiro ferido, o primeiro morto, o primeiro cavalo
+function kAvEv(S){if(kAvOff||!kIntroDone)return;for(let q=0;q<S.events.length;q++){const k=S.events[q][0];if(k===19)kFala('pin');else if(k===10)kFala('fer');else if(k===3||k===21)kFala('mor');else if(k===17)kFala('cav')}}
+function kAvStep(dt,S){if(!kIntroDone){if(!kLoadOn)kIntroGo();return}
+  kAvChk-=dt;if(kAvChk<=0){kAvChk=.5;kLugStep(S);if(!kAvOff)kAvVer(S)}
+  const av=kEl('kav'),ob=kEl('kobj');
+  if(kAvT>0){kAvT-=dt;if(kAvT<=1&&av.classList.contains('on'))av.classList.remove('on');if(kAvT<=0){av.hidden=true;document.body.classList.remove('kavon')}}
+  if(kAvT<=0&&kAvQ.length&&!kLoadOn){const q=kAvQ.shift();kEl('kav-a').textContent=q.a;kEl('kav-b').textContent=q.b;kEl('kav-c').textContent=q.c;av.hidden=false;void av.offsetWidth;av.classList.add('on');document.body.classList.add('kavon');kAvT=q.dur+1;kSom(q.som)}
+  if(kObjT>0){kObjT-=dt;if(kObjT<=.7&&ob.classList.contains('on'))ob.classList.remove('on');if(kObjT<=0)ob.hidden=true}
+  if(kObjT<=0&&kObjQ.length&&kAvT<=0&&!kLoadOn&&!(kDlgC&&kDlgC.p)&&!kDlgQ.some(function(q){return q.p})){kEl('kobj-b').textContent=kObjQ.shift();ob.hidden=false;void ob.offsetWidth;ob.classList.add('on');kObjT=4.6;kSom('obj')}
+  kDlgStep(dt,S)}
+function kDlgStep(dt,S){const el=kEl('kdlg'),tx=kEl('kd-txt'),fc=kEl('kd-face');
+  // se o capitão cai no meio da fala, a caixa fecha
+  if(kDlgC&&(S.cap<0||S.ss[S.cap]>=CampSim.ST.S_PIN)){kDlgQ.length=0;kDlgC=null;kDlgEnd(true);return}
+  if(!kDlgC){if(kDlgW>0){kDlgW-=dt;return}if(!kDlgQ.length||kLoadOn)return;
+    // o capitão tem de estar de pé para falar
+    if(S.cap<0||S.ss[S.cap]>=CampSim.ST.S_PIN){kDlgQ.length=0;kDlgEnd(true);return}
+    kDlgC=kDlgQ.shift();kDlgN=0;kDlgT=0;if(kDlgC.p&&!kPause){kPause=true;kDlgPause=true;kUi()}
+    if(!kFaceCap){kFaceCap=true;try{kFaceTo(1,fc,34,.29,1.69)}catch(e){kPoseErr.push('rosto: '+e.message)}}
+    tx.textContent='';kEl('kd-pula').hidden=!(kDlgC.p&&kDlgQ.length);const was=!el.hidden&&el.classList.contains('on');el.hidden=false;el.classList.remove('fim');
+    if(!was){void el.offsetWidth;el.classList.add('on')}document.body.classList.add('kfala');fc.classList.add('fala');kSom('fala')}
+  const C=kDlgC,L=C.t.length;
+  if(kDlgN<L){const n0=kDlgN|0;kDlgN=Math.min(L,kDlgN+dt*42);if((kDlgN|0)!==n0)tx.textContent=C.t.slice(0,kDlgN|0);if(kDlgN>=L){el.classList.add('fim');fc.classList.remove('fala')}return}
+  kDlgT+=dt;if(!C.p&&kDlgT>Math.min(7.5,2.6+L*.045))kDlgNext(false)}
+function kDlgNext(all){if(!kDlgC)return;const el=kEl('kdlg'),C=kDlgC;
+  if(!all&&kDlgN<C.t.length){kDlgN=C.t.length;kEl('kd-txt').textContent=C.t;el.classList.add('fim');kEl('kd-face').classList.remove('fala');return}
+  if(all)while(kDlgQ.length&&kDlgQ[0].p)kDlgQ.shift();
+  kDlgC=null;if(kDlgQ.length&&kDlgQ[0].p)return;kDlgEnd(!kDlgQ.length)}
+function kDlgEnd(hide){if(kDlgPause){kDlgPause=false;kPause=false;kUi()}if(!hide)return;const el=kEl('kdlg');el.classList.remove('on','fim');document.body.classList.remove('kfala');setTimeout(function(){if(!kDlgC)el.hidden=true},260)}
+// ---------- v63: a tela de carregamento. Cobre o palco do começo da campanha até o mundo, a companhia e as figuras estarem
+// prontos; a barra segue as etapas (o mapa, a janela do mundo, as figuras) e depois a tela some devagar sobre o jogo
+function kLoadShow(){const el=kEl('kload');if(!el)return;kAvUiInit();if(!kLoadOn){kLoadP=0;kLoadTipT=0;kLoadTipI=Math.floor(Math.random()*K_DICAS.length);['kl-ca','kl-cb','kl-cc'].forEach(function(id){kEl(id).textContent=''})}kLoadOn=true;kLoadHold=0;el.hidden=false;el.classList.remove('sai');document.body.classList.add('kload')}
+function kLoadStep(dt){if(!kLoadOn)return;const el=kEl('kload');
+  if(el.classList.contains('sai')){kLoadEnd-=dt;if(kLoadEnd<=0){kLoadOn=false;el.hidden=true;el.classList.remove('sai');document.body.classList.remove('kload')}return}
+  const done=!!(kReady&&!kBakeQ&&!kLoading&&kS),tgt=done?1:kReal===null?.15:kLoading?.55:kBakeQ?.55+.43*kBakeQ.i/Math.max(1,K_NSET):.6,p0=kLoadP;
+  kLoadP+=(tgt-kLoadP)*Math.min(1,dt*(done?7:2));if(kLoadP<p0)kLoadP=p0;kEl('kl-fill').style.width=(kLoadP*100).toFixed(1)+'%';
+  kEl('kl-msg').textContent=done?'A companhia está formada.':kReal===null?'Desdobrando o mapa do Brabante…':kLoading?'Erguendo as casas, as sebes e os bosques…':kBakeQ?'Fardando a companhia… '+kBakeQ.i+'/'+K_NSET:'Formando a companhia…';
+  // o capítulo de onde a companhia vai partir (quando o mapa já chegou)
+  if(kWP&&kPtS&&!kEl('kl-cb').textContent){const s0=kS0>0?kS0:kWP.camp.s+30;let c=0;for(let k=0;k<kPtS.length;k++)if(kPtS[k]<=s0+170)c=k;const C=K_CAPIT[c]||['',''];kEl('kl-ca').textContent='CAPÍTULO '+C[0];kEl('kl-cb').textContent=kWP.PT[c].n;kEl('kl-cc').textContent=C[1]}
+  kLoadTipT-=dt;if(kLoadTipT<=0){kLoadTipT=5.5;kEl('kl-tip').textContent=K_DICAS[kLoadTipI++%K_DICAS.length]}
+  if(done&&kLoadP>.985){kLoadHold+=dt;if(window.K_TESTE&&kAvOff){kLoadOn=false;el.hidden=true;document.body.classList.remove('kload');return}if(kLoadHold>.35){el.classList.add('sai');kLoadEnd=1.25}}}
 // ---------- um quadro
-function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
+function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);if(!kReady)return;if(kBakeQ){kBakeStep();return}
   {const nw=performance.now();if(!kFpsT)kFpsT=nw;kFpsN++;if(nw-kFpsT>500){kFps=Math.round(kFpsN*1000/(nw-kFpsT));kFpsT=nw;kFpsN=0}}   // qps de verdade (o dt do laço vem limitado)
   const S=kS,ST=CampSim.ST,sim=kPause?0:Math.min(dt,.05)*(kSlow?.15:1);if(sim>0)S.step(sim);
   if(kMap.real&&!kGenBusy&&!S.over&&Math.max(Math.abs(S.ax),Math.abs(S.az))>40){kGenBusy=true;kGenT=performance.now();const tok=kTok;kGen(kSnap(S.ax+kOx),kSnap(S.az+kOz),function(m){if(tok!==kTok)return;kGenMs=Math.max(kGenMs,performance.now()-kGenT);kBuildQ={m:m,i:0,g:null}})}
@@ -521,7 +699,7 @@ function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
     else if(k===20){kToast(kNome(e[3])+' foi salvo e levanta-se, ferido')}else if(k===21){kToast(kNome(e[3])+' morreu debaixo da criatura');for(let q=0;q<3;q++)kSplat(e[1]+(Math.random()-.5)*1.2,e[2]+(Math.random()-.5)*1.2,.3+Math.random()*.4)}
     else if(k===22){kToast(kNome(e[3])+' corre para salvar '+kNome(e[4]))}
     else if(k===7){kWork(e[1],e[2],e[3],e[4]);kFx.puff(new THREE.Vector3(e[1],.4,e[2]),0x8a7350,8,1.2,.9,.07,3)}});
-  const hadMan=S.man;S.events.length=0;if(sim>0)kSounds(dt,S);
+  kAvEv(S);const hadMan=S.man;S.events.length=0;if(sim>0)kSounds(dt,S);
   // câmera
   const k=Math.min(1,dt*6);kAz+=(kAzT-kAz)*k;kHalf+=(kHalfT-kHalf)*Math.min(1,dt*8);const R=kHalf*CAM_K,ce=Math.cos(K_EL),se=Math.sin(K_EL),sa=Math.sin(kAz),ca=Math.cos(kAz);
   // v56: a câmera é ortográfica e a cena é desenhada na densidade de pixels das figuras (K_CW pixels para cada 2,6 m).
@@ -535,20 +713,25 @@ function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
     [kLive,kDead].forEach(function(o){o.U.uToCam.value.set(sa,0,ca);o.U.uFogNear.value=DR+70;o.U.uFogFar.value=DR+260;o.U.uRes.value.set(W,H);o.U.uCell.value=2*K_HALF*ppm});kPpm=ppm}
   // vivos: soldados e infectados
   kFrame++;let n=0,nr=0,nh=0;const L=kLive,SA=kSh.A,RA=kRing.A,HA=kHurt.A,man=S.man;
+  if(!(kFrame%10)){kFight=false;for(let i=0;i<S.nS&&!kFight;i++){const s=S.ss[i];if(s===ST.S_AIM||s===ST.S_FIRE||s===ST.S_MELEE||s===ST.S_GUARD)kFight=true}}
   for(let i=0;i<S.nS;i++){const st=S.ss[i];if(st===ST.S_DEAD)continue;const t=S.st[i],K=S.kind[i];let nm='stand',k=K>=6?Math.floor(S.time*10+i*3)%12:0,face=S.sf[i];
-    if(st===ST.S_DYING){if(S.spr[i]===2){nm='pin';k=0}else if(t<1.2){nm='fall';k=t/1.2*10}else nm='corpse'}
+    const w=S.sdk[i]||1,FT=K_FT[w];
+    if(st===ST.S_DYING){if(S.spr[i]===2){nm='pin';k=0}else if(S.sdw[i]){nm='ae'+w}else if(t<FT){nm='f'+w;k=t/FT*10}else nm='c'+w}
     else if(st===ST.S_PIN){nm='pin';k=Math.floor(S.time*7+i)%8;const r=Math.max(.35,1.75*(1-t/ST.PIN_T))*(1+.07*Math.sin(S.time*14));HA[nh*16]=HA[nh*16+10]=r;HA[nh*16+12]=S.sx[i]-Math.sin(S.sf[i])*.35;HA[nh*16+13]=.06;HA[nh*16+14]=S.sz[i]-Math.cos(S.sf[i])*.35;nh++}
-    else if(st===ST.S_DOWN){HA[nh*16]=HA[nh*16+10]=1;nm='down';k=Math.floor(S.time*1.4+i)%3;HA[nh*16+12]=S.sx[i];HA[nh*16+13]=.05;HA[nh*16+14]=S.sz[i];nh++}
+    else if(st===ST.S_DOWN){HA[nh*16]=HA[nh*16+10]=1;const hb=S.sby[i],ht=hb>=0&&S.ss[hb]===ST.S_HEAL?S.st[hb]:-1;
+      if(ht>1.2){nm='care';k=(ht-1.2)/(CampSim.HEAL_T-1.2)*12}else if(t<FT){nm='f'+w;k=t/FT*10}else if(t<FT+AG_T){nm='a'+w;k=(t-FT)/AG_T*20}else nm='ae'+w;HA[nh*16+12]=S.sx[i];HA[nh*16+13]=.05;HA[nh*16+14]=S.sz[i];nh++}
     else if(st===ST.S_RISE){if(S.spr[i]){nm='pinup';k=t/1.2*6}else if(t<1.3){nm='rise';k=t/1.3*8}}else if(st===ST.S_GRAB){nm='grab';const ph=Math.floor(t*9)%10;k=ph<6?ph:10-ph}
-    else if(st===ST.S_MELEE){nm='melee';k=t/CampSim.CLS[K].sw*10}else if(st===ST.S_BUILD){nm='melee';k=Math.floor(t*9)%10}
-    else if(st===ST.S_OPEN){if(K===0){nm='kick';k=t/.9*6}else{nm='melee';k=K===3?Math.floor(t*9)%10:t/.6*8}}else if(st===ST.S_HEAL){nm='rise';k=2}
+    else if(st===ST.S_MELEE){const sf=S.sfin[i];if(sf&&CampSim.FIN&&CampSim.FIN[K]){const F=CampSim.FIN[K][sf-1];nm='g'+F[0];k=t/F[1]*20}else{nm='melee';k=t/CampSim.CLS[K].sw*10}}else if(st===ST.S_BUILD){if(K===3){if(S.sbk[i]===1){if(t<CampSim.BUILD_T*.5){nm='dig1';k=Math.floor(t/1.2*8)%8}else{nm='dig2';k=Math.floor(t/1.75*8)%8}}else{nm='build';k=Math.floor(t/1.1*8)%8}}else{nm='melee';k=Math.floor(t*9)%10}}
+    else if(st===ST.S_OPEN){if(K===0){nm='kick';k=t/.9*6}else{nm='melee';k=K===3?Math.floor(t*9)%10:t/.6*8}}else if(st===ST.S_HEAL){if(K===5){if(t<1.2){nm='kn';k=t/1.2*6}else{nm='heal';k=(t-1.2)/(CampSim.HEAL_T-1.2)*12}}else{nm='rise';k=2}}
     else if(st===ST.S_DRAG&&S.sth[i]>50){nm='drag';k=Math.floor(S.sph[i]/.7*8)%8;face+=Math.PI}
-    else if(S.smv[i]){if(S.svl[i]>2.05&&K<6){nm='run';k=Math.floor(S.sph[i]/2.05*12)%12}else{nm='walk';k=Math.floor(S.sph[i]/1.392*16)%16}}else if(st===ST.S_GUARD)nm='guard';else if(st===ST.S_AIM){nm='aim';k=t/.09}else if(st===ST.S_FIRE){nm='fire';k=t/.0625}else if(st===ST.S_LOAD){nm='load';k=t/8*32}
+    else if(S.smv[i]){if(S.svl[i]>2.05&&K<6){nm='run';k=Math.floor(S.sph[i]/2.05*12)%12}else{nm='walk';k=Math.floor(S.sph[i]/1.392*16)%16}}else if(st===ST.S_GUARD)nm='guard';else if(st===ST.S_AIM){nm='aim';k=t/.09}else if(st===ST.S_FIRE){nm='fire';k=t/.0625}else if(st===ST.S_LOAD){nm='load';k=K?t/8*16:t/8*32}
+    if(K===4&&st<ST.S_PIN&&(nm==='walk'||nm==='run'||nm==='stand')){if(S.smv[i]){nm='drumw';k=Math.floor(S.sph[i]/1.392*16)%16;kDrumSnd(i,S.sph[i]/1.392,true)}else if(kFight){nm='drum';const pt=S.time%DR_T;k=Math.floor(pt/DR_T*16);kDrumSnd(i,pt,false)}}
     const drv=S.sdrv[i]&&st<ST.S_GRAB;if(drv){nm='sit';k=S.time%3<.4?1:0;face=S.sf[i]}
     const sel=i===man||(man<0&&S.sel>=0&&S.sec[i]===S.sel);const nc=kCell(L,n,S.sx[i],S.sz[i],K===7?14:K,nm,k,face,S.shu[i]>0?1.7:sel?1.12:1,drv?1.05:0);SA[n*16+12]=S.sx[i];SA[n*16+13]=drv?-9:.03;SA[n*16+14]=S.sz[i];n++;if(nc>1){SA[n*16+12]=S.sx[i];SA[n*16+13]=-9;SA[n*16+14]=S.sz[i];n++}
     if(sel||K===1){const b=i===man?1.5:1;RA[nr*16]=RA[nr*16+10]=b;RA[nr*16+12]=S.sx[i];RA[nr*16+13]=.04;RA[nr*16+14]=S.sz[i];nr++}}
   kVisZ=0;for(let i=0;i<S.nZ;i++){const st=S.zs[i];if(st===ST.Z_DEAD)continue;if(kFogAt(S.zx[i],S.zz[i])<.3||(S.zin[i]&&!S.H[S.zin[i]-1].open))continue;if(st<ST.Z_DYING)kVisZ++;const t=S.zt[i],q=S.zq[i];let nm='idle',k=Math.floor(t*2+i)%6,zy=0,zb=0;
-    if(st===ST.Z_DYING){if(q){if(t<.5){nm='fall2';k=t/.5*8}else nm='corpse2'}else if(t<1.2){nm='fall';k=t/1.2*10}else nm='corpse'}else if(st===ST.Z_HIT){nm='hit';k=t/.6*4}
+    if(st===ST.Z_DYING){const dk=S.zdk[i],dur=CampSim.ZDT[dk]*(q?.55:.9),nf=kTabOf(7)['d'+dk][1];if(t<dur){nm='d'+dk;k=t/dur*nf}else nm='zc'+dk}else if(st===ST.Z_HIT){nm='hit';k=t/.6*4}
+    else if(st===ST.Z_FIN){nm='claw';k=(t/1.5*8)%8}
     else if(st===ST.Z_ATK){if(q){nm='swipe';k=(t/.75*6)%6}else{nm='claw';k=(t/1.5*8)%8}}else if(st===ST.Z_EAT||st===ST.Z_EATW){nm='eat';k=Math.floor(t*4+i)%8}
     else if(st===ST.Z_LEAP){const u=t/.5;nm='leap';k=u<.12?0:u<.24?1:u<.52?2:u<.8?3:u<.92?4:5;zy=S.zly[i]}else if(st===ST.Z_MOUNT){nm='mount';k=Math.floor(t*10)%8;zb=1}
     else if(st!==ST.Z_IDLE){if(S.zv[i]||S.zsp[i]>2.1){nm='run';k=Math.floor(S.zph[i]/8.3*12)%12}else{nm='walk';k=Math.floor(S.zph[i]/(Math.PI/6))%12}}
@@ -556,7 +739,7 @@ function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
   L.g.instanceCount=n;L.aP.needsUpdate=true;L.aC.needsUpdate=true;kSh.m.count=n;kSh.m.instanceMatrix.needsUpdate=true;kRing.m.count=nr;kRing.m.instanceMatrix.needsUpdate=true;kHurt.m.count=nh;kHurt.m.instanceMatrix.needsUpdate=true;
   // corpos: só entram os novos; se a câmera girou, refaz o lado de todos
   if(Math.abs(kAz-kDeadAz)>.01){kDeadN=0;kDeadAz=kAz}
-  if(S.nC>kDeadN){kMiss=false;for(let i=kDeadN;i<S.nC;i++)kCell(kDead,i,S.cx[i],S.cz[i],S.cset[i],S.cpose[i]===16&&S.cset[i]>=7?'corpse2':'corpse',0,S.cf[i],S.ckind[i]===0?.92:1);kDeadN=S.nC;kDead.g.instanceCount=S.nC;kDead.aP.needsUpdate=true;kDead.aC.needsUpdate=true;if(kMiss)kDeadMiss=true}
+  if(S.nC>kDeadN){kMiss=false;for(let i=kDeadN;i<S.nC;i++){const cp=S.cpose[i];kCell(kDead,i,S.cx[i],S.cz[i],S.cset[i],cp>=50&&cp<66?'zc'+(cp-50):cp===16&&S.cset[i]>=7?'corpse2':cp>20&&cp<24?'c'+(cp-20):cp>30&&cp<34?'ae'+(cp-30):cp===40?'pc':'corpse',0,S.cf[i],S.ckind[i]===0?.92:1)}kDeadN=S.nC;kDead.g.instanceCount=S.nC;kDead.aP.needsUpdate=true;kDead.aC.needsUpdate=true;if(kMiss)kDeadMiss=true}
   // fotografa as figuras encomendadas neste quadro (até 5 ms; mais folgado se o jogo está parado)
   kBakeSome(kPause?12:5,kPause?40:14);
   for(let k=0;k<kRoofs.length;k++){const h=S.H[k];let on=true;for(let i=0;i<S.nS&&on;i++)if(S.sin[i]===k+1&&S.ss[i]<ST.S_DYING)on=false;if(on&&kHalf<11&&h.open){const dx=kTx-h.x,dz=kTz-h.z;if(Math.abs(dx*h.c-dz*h.s)<h.hx+1.5&&Math.abs(dx*h.s+dz*h.c)<h.hz+1.5)on=false}kRoofs[k].visible=on}
@@ -578,6 +761,7 @@ function stepCamp(dt){if(!kReady)return;if(kBakeQ){kBakeStep();return}
   if(kAim.visible&&(!kDrag||!kDrag.hold))kAim.visible=false;kBadges(S);kCardT-=dt;if(kCardT<=0){kCardT=.25;kCard()}
   kMarkT+=dt;if(kMark.visible){const s=1+kMarkT*.6;kMark.scale.set(s,1,s);kMark.material.opacity=Math.max(0,.9-kMarkT*.6);if(kMarkT>1.5)kMark.visible=false}
   if(kGoal)kGoal.rotation.y=Math.sin(performance.now()*.002)*.2;kFx.step(dt);if(man!==hadMan||(man>=0&&S.ss[man]>=ST.S_PIN)){if(man>=0&&S.ss[man]>=ST.S_PIN)S.man=-1;kUi()}
+  kAvStep(kRdt,S);
   // onde a companhia está (o lugar do mapa mais perto do capitão)
   let lug='';if(S.cap>=0){let bd=45*45;kMap.lugares.forEach(function(q){const dx=q[1]-S.sx[S.cap],dz=q[2]-S.sz[S.cap],d2=dx*dx+dz*dz;if(d2<bd){bd=d2;lug=q[0]+' · '}});if(!lug&&kMap.real&&kNext)lug='A caminho de '+kNext+' · '}
   const nw=kWag?kWag.filter(function(w){return w.alive}).length:0,cg=S.goal&&S.cap>=0?Math.hypot(S.sx[S.cap]-S.goal[0],S.sz[S.cap]-S.goal[1])<S.goal[2]:false;
