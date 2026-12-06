@@ -12,8 +12,8 @@
 == countryside
 0999 | Birds Waking #3 | 04:06 | Campaign atmosphere at 6:30 am April 23, 2018 in France. 
 0097 | Countryside | 01:52 | Countryside ambience Wind in the trees, insects, birds. Some wind noise in mic. 
-1020 | Field cricket | 00:37 | Singing a field cricket. Present in France, the field cricket digs a hole in the sunny pla
 0546 | Cow Moos #1 | 00:15 | 5 mooing of a cow . It seemed to call goats with which I walked. Slight background noise. 
+1020 | Field cricket | 00:37 | Singing a field cricket. Present in France, the field cricket digs a hole in the sunny pla
 1880 | Campaign at Night #4 | 05:00 | Country soundscape in the evening, in a meadow. Field crickets, rare frogs. Recorded on Ma
 1906 | Birds Waking #4 | 06:18 | Sound ambience of countryside at dawn, the moment when the birds begin to sing spring: we 
 1859 | Evening Birds | 03:57 | The last birds to sing. A few minutes before night in the countryside. Recorded on May 2, 
@@ -56,8 +56,8 @@
 0426 | Nocturnal insect #3 | 00:23 | Song of unidentified nocturnal insect. 
 1781 | Sun and heat #3 | 00:45 | Omnipresent sun or overwhelming heat, this is a sound effect that is widely used in films.
 1052 | Insect song #1 | 00:23 | Song of an insect. A locust or grasshopper. It must be identified and photographed. 
-1782 | Sun and heat #4 | 00:45 | Omnipresent sun or overwhelming heat, this is a sound effect that is widely used in films.
 1780 | Sun and heat #2 | 00:45 | Omnipresent sun or overwhelming heat, this is a sound effect that is widely used in films.
+1782 | Sun and heat #4 | 00:45 | Omnipresent sun or overwhelming heat, this is a sound effect that is widely used in films.
 == night countryside
 0110 | Campaign at night #1 | 01:16 | Road in the distance, insects, no wind, bat passage from time to time. 
 1469 | Campaign at night #3 | 02:31 | Nocturnal insects. Wind in a hedge. Harvesters and roads in the distance. At 1 am on July 
@@ -65,8 +65,8 @@
 == crow
 0956 | Crows #2 | 00:05 | Two crows give the reply. 
 3464 | Carrion Crow #4 | 00:08 | Calls of carrion crows. 
-3463 | Carrion Crow #3 | 00:03 | Calls of carrion crows. 
 0754 | Crows #1 | 00:33 | Cries of crows in a sub urban wood. Rumor of a road. 
+3463 | Carrion Crow #3 | 00:03 | Calls of carrion crows. 
 3462 | Carrion Crow #2 | 00:03 | Calls of carrion crows. 
 3461 | Carrion crow #1 | 00:01 | Calls of carrion crows. 
 3465 | Carrion Crow #5 | 00:05 | Calls of carrion crows. 
@@ -86,8 +86,8 @@
 0614 | Star Wars Blaster #1 | 00:14 | Sound of Blaster shots in the Star Wars movie (x14). Learn how to make this sound effects:
 1759 | Star Wars Blaster #3 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
 0530 | Paintball: shots, impacts drums metal | 00:17 | Paintball shots and impact sound on metal drums. 
-0529 | Paintball: Shots, wood impacts | 00:12 | Shots of paintball and sound of impact on wood. 
 1760 | Star Wars Blaster #4 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
+0529 | Paintball: Shots, wood impacts | 00:12 | Shots of paintball and sound of impact on wood. 
 0324 | Water gun #1 | 00:17 | 6 long shots water pistol. 
 == rifle shot
 0397 | Shot of Winchester Magnum XTR | 00:04 | One shot of Winchester Magnum XTR model. 
@@ -115,11 +115,11 @@
 1986 | Pistol, cocking #3 | 00:01 | Manual cocking of a semi-automatic pistol by retracting the breech. 
 1356 | Cartridge case 9 mm on concrete #2 | 00:01 | A 9mm bullet metal case that falls on a concrete floor. 
 1357 | Cartridge case 9 mm on concrete #3 | 00:01 | A 9mm bullet metal case that falls on a concrete floor. 
-1362 | Cartridge case 5.56mm on concrete #2 | 00:01 | A 5.56mm bullet metal case that falls on a concrete floor. The ammunition of the FA-MAS. 
+1991 | Gun, loading #4 | 00:01 | Loading of a semi-automatic pistol magazine. 
 == door
 3211 | Creaking Door #8 | 00:03 | Creaking of a door being closed. 
-1501 | Door Slamming #4 | 00:01 | Interior door slamming with a draft. 
 1703 | Apartment Door, Opening #2 | 00:05 | Opening of a Parisian apartment door. Grinding. 
+1501 | Door Slamming #4 | 00:01 | Interior door slamming with a draft. 
 1526 | Car Door #4 | 00:04 | Opening and closing a Peugeot 107 door. Sound outside the car. 
 3205 | Creaking Door #2 | 00:04 | Creaking sound of a door being opened. 
 0320 | Knock on a Glass Door #2 | 00:02 | 5 knocks on the glass door. 
@@ -154,9 +154,9 @@
 2461 | Punch #6 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
 0198 | Striking at a Glass Door | 00:11 | Someone knocking on a French door. Knock knock knock. 
 0319 | Knock on a Glass Door #1 | 00:02 | Five knocks on a glass door. 
-2468 | Punch #13 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
 0806 | Punch #3 | 00:06 | 6 punches made with a technique of sound effects used in the film: https://www.libertivi.c
 2459 | Punch #4 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
+2468 | Punch #13 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
 == footsteps grass
 1843 | Running in the Tall Grass | 00:20 | A human is running in the tall grass. 
 1253 | Steps in the Grass, Slow | 00:24 | Many slow steps in the grass. Easy to loop. 
@@ -175,11 +175,11 @@
 3216 | Footsteps on Gravels #4 | 00:24 | A large number of steps on a mountain path. Recorded in first person. 
 1515 | Steps on a Wooden Floor #1 | 00:38 | Many steps, in shoes, on a wooden floor. A few rustling clothes. 
 3363 | Steps in the snow #3 | 00:31 | Several quick steps in the snow. Learn how to make the sound of footsteps in the snow: htt
+0495 | Steps in the Mud | 00:10 | The sound of human footsteps in the very liquid mud. 
 2728 | Outdoor Market #1 | 03:20 | Market place of Nogent-le-Rotrou in France. 
 0166 | Heels #1 | 00:06 | Footsteps in heels (x9). 
-0495 | Steps in the Mud | 00:10 | The sound of human footsteps in the very liquid mud. 
-0510 | Footsteps on gravels #1 | 00:10 | Several steps on gravel ground. 
 0518 | Floating Floor Squeaks | 00:18 | Squeaks from a floating wood floor. 
+0510 | Footsteps on gravels #1 | 00:10 | Several steps on gravel ground. 
 1253 | Steps in the Grass, Slow | 00:24 | Many slow steps in the grass. Easy to loop. 
 == punch
 2460 | Punch #5 | 00:01 | Punch. Thanks to Kellian F. and Yoann B. 
@@ -221,28 +221,28 @@
 0236 | Shouts and Applauses of Teens #1 | 00:05 | Teens who shout "Yeah" and applauding. 
 0936 | Long-Eared Owl #1 | 00:45 | Song of the Long-eared owl ( Asio otus ). To learn more, go to Wiki: https://en.wikipedia.
 3391 | Manifestation #14 | 02:50 | Demonstration in Paris. 
-1664 | Howling of a Boy #1 | 00:03 | Howling of a boy of 2 years and a half. 
 3617 | Sika deer rut call #1 | 00:13 | Rut call of a sika deer (Cervus nippon). Not to be confused with red deer: the sika call i
+1664 | Howling of a Boy #1 | 00:03 | Howling of a boy of 2 years and a half. 
 1762 | Screaming Piha | 00:02 | The Screaming piha is the noisiest bird on the planet. He lives in the Amazon forests of S
 1148 | Kids Screaming #1 | 00:11 | My two childrens, Nina (4 years old) and Noé (2 years old), scream while playing to scare 
 3616 | Forest ambience, sika deer rut calls | 02:02 | Forest ambience during the rut, with calls of several sika deer (Cervus nippon) in the dis
 2093 | Delirious Laughter #3 | 00:04 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
 == groan
 == growl
+0682 | Barking of a Spitz | 00:02 | Growling and barking of a small dog. 
 2112 | Zombie #7 | 00:03 | Horrible zombie growl. This sound has no effect. 
 0486 | Grunts | 00:13 | Low growls of an imaginary animal. Made by mouth, then abused on computer. 
-0682 | Barking of a Spitz | 00:02 | Growling and barking of a small dog. 
 2107 | Zombie #2 | 00:12 | Horrible zombie growls. This sound has no effect. 
-2106 | Zombie #1 | 00:19 | Horrible zombie growls. This sound has no effect. 
 1881 | Cat roar #1 | 00:02 | A cat that roars. 
+2106 | Zombie #1 | 00:19 | Horrible zombie growls. This sound has no effect. 
 2108 | Zombie #3 | 00:13 | Horrible zombie growls. This sound has no effect. 
 3177 | Stomach gurgling #4 | 00:05 | A little gurgling of belly. 
 1060 | 2 small dogs bark and growl | 00:30 | Behind a fence, two small dogs bark and grunt at 1 meter from the microphone. 
 2110 | Zombie #5 | 00:04 | Horrible zombie growls. This sound has no effect. 
 2111 | Zombie #6 | 00:02 | Horrible zombie growl. This sound has no effect. 
-2109 | Zombie #4 | 00:05 | Horrible zombie growls. This sound has no effect. 
 1061 | 2 small dogs bark and growl #2 | 01:25 | Behind a fence, two small dogs bark and grunt at 5 meters from the microphone. Rumor of th
-0658 | Cat complaining | 00:55 | Rattle of a cat. Cat growls. 
+2109 | Zombie #4 | 00:05 | Horrible zombie growls. This sound has no effect. 
+1280 | Stomach gurgling #1 | 00:03 | A little gurgling of belly. 
 == monster
 2047 | Ghost #2 | 00:10 | Cry of a ghost. Hooouuuu!. 
 0490 | Laughter | 00:08 | Laughter of a man or an ogre for example. 3 times. 
@@ -255,8 +255,8 @@
 2051 | Ghost #6 | 00:11 | Cry of a ghost. Hooouuuu!. 
 2110 | Zombie #5 | 00:04 | Horrible zombie growls. This sound has no effect. 
 2111 | Zombie #6 | 00:02 | Horrible zombie growl. This sound has no effect. 
-2109 | Zombie #4 | 00:05 | Horrible zombie growls. This sound has no effect. 
 2046 | Ghost #1 | 00:07 | Cry of a ghost. Hooouuuu!. 
+2109 | Zombie #4 | 00:05 | Horrible zombie growls. This sound has no effect. 
 2055 | Ghost on the flute #2 | 00:08 | Cry of a ghost made with a slide (or piston) flute. Hooouuuu!. 
 == zombie
 0580 | Tombstone: Opening | 00:24 | Tombstone that opens by sliding. Learn to make this sound effects: https://www.libertivi.c
@@ -287,8 +287,8 @@
 3446 | Bell 1 O'clock | 00:08 | The bell tower of the church of La Loupe (Eure et Loir, France) tells the time: It is 1 o'
 0830 | 1 church bell | 01:28 | One church bell ringing. 
 3445 | Bell 5 O'clock | 00:13 | The bell tower of the church of La Loupe (Eure et Loir, France) tells the time: It is 5 o'
-0829 | 4 church bells | 00:52 | Four church bells ringing at the same time. 
 0994 | Church Bells 10 Hours | 00:44 | 10 hours by the bells of the church of Illiers Combray (France). Slight rumor. 
+0829 | 4 church bells | 00:52 | Four church bells ringing at the same time. 
 0107 | Church Square | 00:10 | A church bell and ambient noise. 
 == eating
 1193 | Cutlery, Manipulations on Plate | 01:02 | A fork and a knife handled several times on a plate. 
@@ -326,7 +326,7 @@
 3604 | Lord of the Rings pinball, gameplay sounds #1 | 00:55 | Sounds of a “Lord of the Rings” pinball machine (Stern, 2003), recorded close up with the 
 3606 | Lord of the Rings pinball, gameplay sounds #3 | 01:48 | Sounds of a “Lord of the Rings” pinball machine (Stern, 2003), recorded close up with the 
 3608 | Lord of the Rings pinball, gameplay sounds #4 | 01:00 | Sounds of a “Lord of the Rings” pinball machine (Stern, 2003), recorded close up with the 
-3613 | Theater of Magic pinball, gameplay sounds #3 | 03:57 | Sounds of a “Theater of Magic” pinball machine (Bally, 1995), recorded close up with the g
+2441 | Plastic ventilation grille #2 | 00:38 | Impacts of the small fins of a plastic exhaust air grille. 
 == axe
 == snare
 2402 | Drum Roll 1 L | 00:05 | A snare drum roll. Made with HALion Sonic SE, on Cubase. 
@@ -419,8 +419,8 @@
 0264 | Helicopter #2 | 00:05 | Noise of a helicopter. Recording from outside. Wind noise in the paddles. Acute and powerf
 2036 | Spaceship Passage #5 | 00:07 | The passage of a spaceship. In reality, sound needs air to move: In the absence of air in 
 0822 | Many flies | 01:13 | Many flies on a turd goat. 
-3008 | Airplane, Pass #5 | 00:10 | Sound design of a plane with engine and propeller, passing by. 
 0476 | Flight of a pigeon | 00:08 | Sound effect of the flight of a pigeon type bird (x3). This is not a natural sound recordi
+3008 | Airplane, Pass #5 | 00:10 | Sound design of a plane with engine and propeller, passing by. 
 1001 | Bumblebee #2 | 00:21 | A bumblebee looking for a flower or a hole to make his nest. It can be a fly or a bee. Bir
 0501 | Small airplane moving away | 00:16 | Distance of a small propeller plane. Only after its passage over my head, we can only hear
 2894 | Flight bird #4 | 00:03 | The sound of a bird's wings taking flight. Produced with a sound effect technique: https:/
@@ -448,17 +448,17 @@
 0682 | Barking of a Spitz | 00:02 | Growling and barking of a small dog. 
 2955 | Barking dog #3 | 00:05 | Barking of a sled dog. 
 1544 | Dogs barking and crying #1 | 00:14 | A dog barks and another cries a little. 
-3537 | Small Dog Barking Behind Door | 00:32 | Small dog barking behind an apartment door, recorded from the hallway. 
 2352 | Old dog barking #1 | 00:06 | An elderly dog barks. Gravel path. 
+3537 | Small Dog Barking Behind Door | 00:32 | Small dog barking behind an apartment door, recorded from the hallway. 
 1060 | 2 small dogs bark and growl | 00:30 | Behind a fence, two small dogs bark and grunt at 1 meter from the microphone. 
 0612 | Small dog barking | 00:48 | Barking of a dog. Mudi breed. 
-2354 | Old dog barking #3 | 00:08 | An elderly dog barks. 
-1061 | 2 small dogs bark and growl #2 | 01:25 | Behind a fence, two small dogs bark and grunt at 5 meters from the microphone. Rumor of th
 1546 | Dogs barking and crying #3 | 00:31 | A dog barks and another cries a little. 
+2354 | Old dog barking #3 | 00:08 | An elderly dog barks. 
+1545 | Dogs barking and crying #2 | 00:18 | A dog barks and another cries a little. 
 == horse
 0863 | Horse Neighing #3 | 00:04 | One horse neighing. 
-0611 | Horse Gallop | 00:13 | Horse gallop on ground. Dirt or concrete. Its made with this technique Foley: https://www.
 1124 | Bells of Santa Claus #2 | 00:58 | Noise of bells that are fixed on Santa's reindeer. 
+0611 | Horse Gallop | 00:13 | Horse gallop on ground. Dirt or concrete. Its made with this technique Foley: https://www.
 1854 | Horse Walking on a Path | 00:48 | A horse walking on a path. Thanks to Thorgal. 
 0284 | Neighing of a Horse #1 | 00:02 | Neighing of a horse (x1). 
 1543 | Breath Horse #4 | 00:01 | A horse's breath. 
@@ -482,8 +482,8 @@
 1702 | Apartment Door, Opening #1 | 00:05 | Opening of a Parisian apartment door. Grinding. 
 3207 | Creaking Door #4 | 00:07 | Creaking of a door being closed. 
 0004 | Match #1 | 00:46 | Match (x2). 
-0306 | Long creaking door | 00:07 | Learn how to make a squeaking sound effects: https://www.libertivi.com/lelabodubruiteur_46
 3053 | Squeaking parquet #3 | 00:02 | A creaking of an oak floor. 
+0306 | Long creaking door | 00:07 | Learn how to make a squeaking sound effects: https://www.libertivi.com/lelabodubruiteur_46
 0539 | Creaking barn door | 00:28 | Learn how to make a squeaking sound effects: https://www.libertivi.com/lelabodubruiteur_46
 == wood creaking
 0518 | Floating Floor Squeaks | 00:18 | Squeaks from a floating wood floor. 
@@ -498,8 +498,8 @@
 2195 | Man Breathing | 01:17 | A man who breathes slowly through his nose. Do not put too much. 
 1345 | Breathless Woman | 01:10 | A woman breathless after a short ride. 
 1543 | Breath Horse #4 | 00:01 | A horse's breath. 
-1547 | Dogs Breathing | 00:15 | Two big dogs out of breath. 
 1486 | Air leak | 00:22 | Air leak as in a tire puncture. 
+1547 | Dogs Breathing | 00:15 | Two big dogs out of breath. 
 1404 | Sigh by the nose | 00:07 | A man who sighs by the nose. 
 0286 | Breath of a horse #2 | 00:01 | A horse’s snort. 
 0653 | Snoring of a woman | 01:06 | Snoring of a woman. 
@@ -522,8 +522,8 @@
 1310 | Cardiac arrest, electrocardiogram #2 | 00:25 | Beeps an electrocardiogram during cardiac arrest. This sound was made on computer. It is a
 2501 | Portable vascular doppler #2 | 00:27 | Sound from a portable Doppler-Fizeau device. Medical material. 
 2503 | Portable vascular doppler #4 | 00:16 | Sound from a portable Doppler-Fizeau device. Medical material. 
-0428 | Heart of Sophie the Giraffe | 00:03 | Here is the sound from a Sophie la girafe plush by Vulli. This glow-in-the-dark plush repr
 2500 | Portable vascular doppler #1 | 00:19 | Sound from a portable Doppler-Fizeau device. Medical material. 
+0428 | Heart of Sophie the Giraffe | 00:03 | Here is the sound from a Sophie la girafe plush by Vulli. This glow-in-the-dark plush repr
 == chain
 0359 | Heavy chain | 00:05 | Sound of a heavy chain that is moving. 
 0619 | Medium chain | 00:44 | Manipulation of a medium chain. 
@@ -536,8 +536,8 @@
 0361 | Medium chain #2 | 00:02 | An average noise metal chain that is moving. 
 0983 | Chainsaw, Using | 02:02 | Starting and using of a Stihl MS260 chainsaw. 
 0707 | Chainsaw #2 | 01:59 | Starting a chainsaw. Cutting a log. Extinction. 
-0615 | Small chain #5 | 00:33 | Manipulation of a small chain. 
 0358 | Small metal chain #4 | 00:01 | Noise of a small chain that you move. 
+0615 | Small chain #5 | 00:33 | Manipulation of a small chain. 
 0357 | Small chain #3 | 00:02 | Sound of a small chain being moved. 
 == mud
 0495 | Steps in the Mud | 00:10 | The sound of human footsteps in the very liquid mud. 
@@ -559,9 +559,9 @@
 1843 | Running in the Tall Grass | 00:20 | A human is running in the tall grass. 
 0611 | Horse Gallop | 00:13 | Horse gallop on ground. Dirt or concrete. Its made with this technique Foley: https://www.
 3363 | Steps in the snow #3 | 00:31 | Several quick steps in the snow. Learn how to make the sound of footsteps in the snow: htt
-0166 | Heels #1 | 00:06 | Footsteps in heels (x9). 
 0495 | Steps in the Mud | 00:10 | The sound of human footsteps in the very liquid mud. 
 1319 | Fast Steps on Concrete | 00:39 | Running on concrete. 
+0166 | Heels #1 | 00:06 | Footsteps in heels (x9). 
 == crowd
 2969 | Outside Talks #2 | 02:15 | A hundred people chat outside, in french. 
 2363 | Applause #1 | 00:08 | Several people applauding indoors. 
@@ -572,8 +572,8 @@
 3542 | Small Restaurant Conversations | 02:45 | French conversations in a small restaurant with approximately 15 people. 
 0236 | Shouts and Applauses of Teens #1 | 00:05 | Teens who shout "Yeah" and applauding. 
 0019 | Applause: 150 People | 00:25 | Applause: A crowd of 150 people. No hissing or shouting: the sound is pure. 
-3523 | Applause from 40 People #7 | 00:16 | A small audience of about 40 people applauded. I let a little background noise circulate b
 0021 | Applause: 600 People | 00:28 | Applause: A crowd of 600 people. No hissing or shouting: the sound is pure. 
+3523 | Applause from 40 People #7 | 00:16 | A small audience of about 40 people applauded. I let a little background noise circulate b
 3391 | Manifestation #14 | 02:50 | Demonstration in Paris. 
 0812 | Applause about 25-50 people #1 | 00:09 | Applause from about 25 to 50 people at a little show outdoors. 
 3094 | Outside Talks #4 | 00:58 | A hundred people chat outside, in french. 
@@ -595,15 +595,15 @@
 0654 | Woman cough | 00:06 | Cough of a woman. 
 1657 | Man cough #2 | 00:02 | A man coughs. 
 0207 | Cough average | 00:35 | Cough average of man (x14). 
-2184 | Man cough #6 | 00:02 | A man cough. 
 1423 | Cough, 4 year old girl #1 | 00:03 | My daughter, Nina, who coughs. She is 4 and a half years old. 
+2184 | Man cough #6 | 00:02 | A man cough. 
 0860 | Horse coughing | 00:09 | Horse coughing 5 times. 
 2189 | Man cough #11 | 00:02 | A man cough. 
 2187 | Man cough #9 | 00:01 | A man cough. 
 2181 | Man cough #3 | 00:01 | A man cough. 
 1424 | Cough, 4 year old girl #2 | 00:01 | My daughter, Nina, who coughs. She is 4 and a half years old. 
-2188 | Man cough #10 | 00:02 | A man cough. 
 2185 | Man cough #7 | 00:02 | A man cough. 
+2188 | Man cough #10 | 00:02 | A man cough. 
 == flesh
 == bone
 0596 | Bones cracking #1 | 00:39 | Bones cracking noises made with a sprig of celery. The technical https://www.libertivi.com
@@ -614,8 +614,8 @@
 0785 | Paper | 00:30 | Handling a paper. 
 2889 | Feet in leaves #2 | 01:06 | Human step in the dry leaves. Easy to loop. Made with a sound effect technique: https://la
 0407 | Eat a Rusk | 00:14 | Sound of someone eating a rusk (3 times). The person crunches once then chews several time
-0596 | Bones cracking #1 | 00:39 | Bones cracking noises made with a sprig of celery. The technical https://www.libertivi.com
 1114 | Apple crunched #2 | 00:08 | I eat a green apple in front of the microphone, indoors. 
+0596 | Bones cracking #1 | 00:39 | Bones cracking noises made with a sprig of celery. The technical https://www.libertivi.com
 1409 | Bones cracking #3 | 00:01 | Bones cracking noises made with a sprig of celery. The technical https://www.libertivi.com
 1408 | Bones cracking #2 | 00:01 | Bones cracking noises made with a sprig of celery. The technical https://www.libertivi.com
 1432 | Eating potato chips #2 | 00:18 | Several chips eaten a little open mouth. 
@@ -639,7 +639,7 @@
 0089 | Electronic alarm (buzzer) #2 | 00:06 | Electronic alarm signal (x10). 
 0082 | Timer #2 | 00:07 | Ticking of a small kitchen timer but can be suitable for a bomb. 
 3360 | 1 pendulum chime | 00:11 | A single pendulum bell. 
-2138 | Chronograph #2 | 00:11 | Two beats per second of a stopwatch. Easy to loop. 
+1373 | Mechanical alarm clock, short ring | 00:07 | Mechanical ringing of an old alarm clock. 
 1674 | Winder #1 | 00:10 | Music box that you go back manually with a small key. Some turns. 
 == rooster
 0283 | Rooster Song | 00:03 | Crowing of a rooster (x1). 
@@ -674,8 +674,8 @@
 2344 | Sheep #2 | 00:01 | A sheep bleating recorded under metal shelters (slight reverberation). 
 2349 | Sheep #7 | 00:01 | A sheep bleating recorded under metal shelters (slight reverberation). 
 2347 | Sheep #5 | 00:01 | A sheep bleating recorded under metal shelters (slight reverberation). 
-2350 | Sheep #8 | 00:01 | A sheep bleating recorded under metal shelters (slight reverberation). 
 2346 | Sheep #4 | 00:01 | A sheep bleating recorded under metal shelters (slight reverberation). 
+2350 | Sheep #8 | 00:01 | A sheep bleating recorded under metal shelters (slight reverberation). 
 2972 | Herd of 300 Sheep #2 | 01:38 | 300 sheep are gathered in a meadow before transhumance. No bleating animals, we only hear 
 2351 | Sheep #9 | 00:01 | A sheep bleating recorded under metal shelters (slight reverberation). 
 2971 | Herd of 300 sheep #1 | 01:11 | 300 sheep are gathered in a meadow before transhumance. No bleating animals, we only hear 
@@ -684,10 +684,10 @@
 2519 | Squeaky wheelbarrow #4 | 00:35 | The squeaking of an rolling wheelbarrow. 
 2516 | Squeaky wheelbarrow #1 | 00:44 | The squeaking of an empty rolling wheelbarrow. 
 1316 | Devil handling #1 | 00:19 | Sound of a handling devil rolling on a path. 
-1317 | Devil handling #2 | 00:15 | Sound of a handling devil rolling on a path. 
 2517 | Squeaky wheelbarrow #2 | 00:20 | The squeaking of an rolling wheelbarrow. 
-2518 | Squeaky wheelbarrow #3 | 00:30 | The squeaking of an rolling wheelbarrow. 
+1317 | Devil handling #2 | 00:15 | Sound of a handling devil rolling on a path. 
 0343 | Old squeaky stroller #1 | 00:31 | Doll stroller, old style metal grating. Pushed slowly. 
+2518 | Squeaky wheelbarrow #3 | 00:30 | The squeaking of an rolling wheelbarrow. 
 0984 | Telescopic handler | 01:54 | Arrived, unloading and then removal of a Manitou telescopic forklift. Birds. 
 0345 | Old squeaky stroller #3 | 00:16 | Doll stroller, old style metal grating. 
 0344 | Old squeaky stroller #2 | 00:09 | Doll stroller, old style metal grating. Pushed rapidly. 
@@ -703,13 +703,13 @@
 1791 | Flag #5 | 00:02 | Shaken nylon flag. 
 1790 | Flag #4 | 00:02 | Shaken nylon flag. 
 1792 | Flag #6 | 00:02 | Shaken nylon flag. 
-1794 | Flag #8 | 00:02 | Shaken nylon flag. 
 1793 | Flag #7 | 00:03 | Shaken nylon flag. 
+1794 | Flag #8 | 00:02 | Shaken nylon flag. 
 == cannon
 1023 | Explosion far Away #1 | 00:05 | A distant explosion of an agricultural gun designed to frighten birds. 
 1808 | Explosion #2 | 00:01 | An explosion at around 10 meters. An agricultural gun designed to frighten birds. 
-2390 | Paparazzi #2 | 00:05 | 3 paparazzi cameras that shoot your star. To be set at low volume at the same time as a so
 1807 | Explosion #1 | 00:01 | An explosion at around 150 meters. An agricultural gun designed to frighten birds. 
+2390 | Paparazzi #2 | 00:05 | 3 paparazzi cameras that shoot your star. To be set at low volume at the same time as a so
 1806 | Explosion far away #2 | 00:01 | An explosion at around 250 meters. An agricultural gun designed to frighten birds. 
 2392 | SLR camera in burst mode #3 | 00:02 | 10 triggers of a reflex camera in burst mode. 
 0985 | SLR Camera in Burst Mode #1 | 00:09 | 26 shots of a Canon EOS 600D SLR camera in burst mode at 3.5 frames per second. 
@@ -724,12 +724,12 @@
 1808 | Explosion #2 | 00:01 | An explosion at around 10 meters. An agricultural gun designed to frighten birds. 
 1807 | Explosion #1 | 00:01 | An explosion at around 150 meters. An agricultural gun designed to frighten birds. 
 0831 | Fireworks #1 | 03:22 | Fireworks in the city, Polinyà de Xúquer, Spain. 
-1050 | Fireworks far Away | 01:31 | Fireworks recorded 5 km (3,1 miles) away. Dog barking and music in the background. 
 1806 | Explosion far away #2 | 00:01 | An explosion at around 250 meters. An agricultural gun designed to frighten birds. 
+1050 | Fireworks far Away | 01:31 | Fireworks recorded 5 km (3,1 miles) away. Dog barking and music in the background. 
 1140 | Firecracker with wick #4 | 00:02 | Explosion of a firecracker with wick. 
 0551 | Balloon: burst | 00:02 | 3 balloons bursting. 
-0462 | Bubble wrap: Breakouts | 00:08 | Breakouts of a bubble of bubble wrap (x7). This is a paper of large bubbles of 2.5 cm in d
 1137 | Firecracker with wick #1 | 00:02 | Explosion of a firecracker with wick. 
+0462 | Bubble wrap: Breakouts | 00:08 | Breakouts of a bubble of bubble wrap (x7). This is a paper of large bubbles of 2.5 cm in d
 1138 | Firecracker with wick #2 | 00:02 | Explosion of a firecracker with wick. 
 0826 | Mascletà Valencia, Spain | 05:13 | The Mascletà is fireworks. 
 == reload
@@ -751,9 +751,9 @@
 2359 | Metal Barrier: Closure #2 | 00:05 | Closure of a large metal barn barrier. Slamming. 
 1776 | Fall 2 sheet steel bars #1 | 00:04 | Two steel bars made of sheet metal, which fall to the ground on a path. 
 2880 | Doorbell #8 | 00:13 | Large chime of a house entrance. Thank you Nadja M. 
-1355 | Cartridge case 9 mm on concrete #1 | 00:01 | A 9mm bullet metal case that falls on a concrete floor. 
 3590 | Anvil #2 | 00:23 | Sound of a hammer striking an anvil repeatedly as a blacksmith works the iron. Sound recor
-2358 | Metal barrier: Closure #1 | 00:05 | Closure of a large metal barn barrier. Slamming. 
+1355 | Cartridge case 9 mm on concrete #1 | 00:01 | A 9mm bullet metal case that falls on a concrete floor. 
+2355 | Metal barrier: Opening #1 | 00:03 | Opening of a large metal barn barrier. 
 == knife
 1193 | Cutlery, Manipulations on Plate | 01:02 | A fork and a knife handled several times on a plate. 
 2070 | Cutting Board, Zucchini #3 | 00:09 | Cut with a knife, a zucchini, on a wooden cutting board. 
@@ -765,10 +765,10 @@
 2069 | Cutting board, zucchini #2 | 00:03 | Cut with a knife, a zucchini, on a wooden cutting board. 
 1247 | Bread knife #1 | 00:04 | Bread cut with a bread knife. 
 0403 | Stainless steel knife falling | 00:24 | Sound of a stainless steel table knife falling onto a terracotta tiled kitchen floor (x13)
-1598 | Raw carrot cut #1 | 00:01 | A raw carrot, cut with a knife. 
 0327 | Knife blade scraped on a stone #1 | 00:01 | Knife blade scraping on a stone (x1). 
-1191 | Cutlery, set on a plate | 00:18 | A fork and a knife put and removed several times on a plate. 
 2574 | Knife blade #1 | 00:02 | A knife blade vibrates when scraped. 
+1598 | Raw carrot cut #1 | 00:01 | A raw carrot, cut with a knife. 
+1191 | Cutlery, set on a plate | 00:18 | A fork and a knife put and removed several times on a plate. 
 == gate
 2355 | Metal barrier: Opening #1 | 00:03 | Opening of a large metal barn barrier. 
 2357 | Metal barrier: Opening #3 | 00:03 | Opening of a large metal barn barrier. 
@@ -800,21 +800,21 @@
 2107 | Zombie #2 | 00:12 | Horrible zombie growls. This sound has no effect. 
 1148 | Kids Screaming #1 | 00:11 | My two childrens, Nina (4 years old) and Noé (2 years old), scream while playing to scare 
 2106 | Zombie #1 | 00:19 | Horrible zombie growls. This sound has no effect. 
-2093 | Delirious Laughter #3 | 00:04 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
 2054 | Ghost on the Flute #1 | 00:07 | Cry of a ghost made with a slide (or piston) flute. Hooouuuu!. 
+2093 | Delirious Laughter #3 | 00:04 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
 == ghost
 2047 | Ghost #2 | 00:10 | Cry of a ghost. Hooouuuu!. 
 2054 | Ghost on the Flute #1 | 00:07 | Cry of a ghost made with a slide (or piston) flute. Hooouuuu!. 
 2051 | Ghost #6 | 00:11 | Cry of a ghost. Hooouuuu!. 
 2046 | Ghost #1 | 00:07 | Cry of a ghost. Hooouuuu!. 
 2055 | Ghost on the flute #2 | 00:08 | Cry of a ghost made with a slide (or piston) flute. Hooouuuu!. 
-2053 | Ghost #8 | 00:10 | Cry of a ghost. Hooouuuu!. 
 2057 | Ghost on the flute #4 | 00:07 | Cry of a ghost made with a slide (or piston) flute. Hooouuuu!. 
+2053 | Ghost #8 | 00:10 | Cry of a ghost. Hooouuuu!. 
 2056 | Ghost on the flute #3 | 00:08 | Cry of a ghost made with a slide (or piston) flute. Hooouuuu!. 
 2058 | Ghost on the flute #5 | 00:07 | Cry of a ghost made with a slide (or piston) flute. Hooouuuu!. 
 2050 | Ghost #5 | 00:10 | Cry of a ghost. Hooouuuu!. 
-2048 | Ghost #3 | 00:08 | Cry of a ghost. Hooouuuu!. 
 2052 | Ghost #7 | 00:09 | Cry of a ghost. Hooouuuu!. 
+2048 | Ghost #3 | 00:08 | Cry of a ghost. Hooouuuu!. 
 2049 | Ghost #4 | 00:10 | Cry of a ghost. Hooouuuu!. 
 == wind door
 == shutter
@@ -828,8 +828,8 @@
 2473 | Manual roller shutter, closing in. #2 | 00:11 | Closing of a crank roller shutter. Quickly, with one hand. From the inside. 
 0918 | Electric shutter, midsize | 00:34 | Sound of electric shutter of medium size. From inside the house. 
 2474 | Manual roller shutter, closing out. #1 | 00:20 | Closing of a crank roller shutter. From the outside. 
-2472 | Manual roller shutter, closing in. #1 | 00:19 | Closing of a crank roller shutter. From the inside. 
 2469 | Manual roller shutter, opening int. | 00:19 | Opening of a crank roller shutter. From the inside. 
+2472 | Manual roller shutter, closing in. #1 | 00:19 | Closing of a crank roller shutter. From the inside. 
 2471 | Manual roller shutter, opening out. #2 | 00:21 | Opening of a crank roller shutter. From the outside. 
 == rustle
 == vulture
@@ -845,8 +845,8 @@
 2088 | Chimes "butterfly" #2 | 00:03 | Decorative small chimes cluster. 
 2089 | Chimes "butterfly" #3 | 00:03 | Decorative small chimes cluster. 
 2084 | Chimes "dream" #6 | 00:02 | Cluster chimes of a dream hook. 
-2082 | Chimes "dream" #4 | 00:02 | Cluster chimes of a dream hook. 
 2083 | Chimes "dream" #5 | 00:02 | Cluster chimes of a dream hook. 
+2082 | Chimes "dream" #4 | 00:02 | Cluster chimes of a dream hook. 
 2091 | Chimes "butterfly" #5 | 00:06 | Decorative small chimes cluster. 
 == jackdaw
 2766 | Crow #3 | 00:01 | A single corvid calling out in the middle of the night. Probably a magpie or a jackdaw. 
@@ -866,8 +866,8 @@
 1664 | Howling of a Boy #1 | 00:03 | Howling of a boy of 2 years and a half. 
 1148 | Kids Screaming #1 | 00:11 | My two childrens, Nina (4 years old) and Noé (2 years old), scream while playing to scare 
 1681 | Howling Two Children #3 | 00:04 | Howling two children. This is a boy of 2 years and a half and a girl of 4 years and a half
-1679 | howling of a boy #2 | 00:03 | Howling of a boy of 2 years and a half. 
 1663 | howling of a girl #2 | 00:03 | Howling of a girl of 4 years and a half. 
+1679 | howling of a boy #2 | 00:03 | Howling of a boy of 2 years and a half. 
 1149 | Kids screaming #2 | 00:13 | My two childrens, Nina (4 years old) and Noé (2 years old), scream while playing to scare 
 1680 | Howling two children #2 | 00:04 | Howling two children. This is a boy of 2 years and a half and a girl of 4 years and a half
 1661 | Howling two children #1 | 00:03 | Howling two children. This is a boy of 2 years and a half and a girl of 4 years and a half
@@ -899,12 +899,12 @@
 0237 | Shouts and Applauses of Teens #2 | 00:06 | Teens who shout "Yeah" and applauding. 
 0236 | Shouts and Applauses of Teens #1 | 00:05 | Teens who shout "Yeah" and applauding. 
 0019 | Applause: 150 People | 00:25 | Applause: A crowd of 150 people. No hissing or shouting: the sound is pure. 
-3523 | Applause from 40 People #7 | 00:16 | A small audience of about 40 people applauded. I let a little background noise circulate b
 0021 | Applause: 600 People | 00:28 | Applause: A crowd of 600 people. No hissing or shouting: the sound is pure. 
+3523 | Applause from 40 People #7 | 00:16 | A small audience of about 40 people applauded. I let a little background noise circulate b
 0812 | Applause about 25-50 people #1 | 00:09 | Applause from about 25 to 50 people at a little show outdoors. 
 0020 | Applause: 300 people | 00:27 | A crowd of 150 people. No hissing or shouting: the sound is pure. 
-2482 | Applause Concert Bar #4 | 00:03 | A small audience applauds after a piece played by a small band in a bar. Thanks to the mus
 3518 | Applause from 40 People #2 | 00:09 | A small audience of about 40 people applauded. I let a little background noise circulate b
+2482 | Applause Concert Bar #4 | 00:03 | A small audience applauds after a piece played by a small band in a bar. Thanks to the mus
 0814 | Applause Bbout 25-50 People #3 | 00:10 | Applause from about 25 to 50 people at a little show outdoors. 
 3522 | Applause from 40 People #6 | 00:16 | A small audience of about 40 people applauded. I let a little background noise circulate b
 1765 | Applause #1 | 00:20 | Several people applauding indoors. 
@@ -928,8 +928,8 @@
 3259 | National Alert Signal | 05:11 | Civil siren of the French "Système d'Alerte et d'Information aux Populations" (SAIP), in c
 3257 | National Alert Signal, Rémalard (61) | 01:33 | Civil siren of the "national alert signal", recorded in Rémalard, in France, on the first 
 1758 | Star Wars Blaster #2 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
-3260 | National alert signal, end | 01:19 | Civil siren of the "national alert signal" if the alert is over. 1 cycle of 30 seconds. Th
 3258 | National alert signal, test | 01:47 | Civil siren of the "national alert signal", during tests on the first Wednesday of the mon
+3260 | National alert signal, end | 01:19 | Civil siren of the "national alert signal" if the alert is over. 1 cycle of 30 seconds. Th
 2848 | WW2 trucks, passage #1 | 00:46 | Passage of several American military trucks dating from the Second World War. 
 0614 | Star Wars Blaster #1 | 00:14 | Sound of Blaster shots in the Star Wars movie (x14). Learn how to make this sound effects:
 1759 | Star Wars Blaster #3 | 00:01 | Sound of Blaster shot in the Star Wars movie. Learn how to make this sound effects: https:
@@ -948,8 +948,8 @@
 2249 | Fire Alarm: Communities #3 | 00:40 | Alarme d'incendie que l'on retrouve généralement dans les collectivités (Lycées, collèges,
 2855 | Fireplace #3 | 03:02 | Fireplace. To learn how to make the sound effects of a fire https://www.libertivi.com/lela
 0397 | Shot of Winchester Magnum XTR | 00:04 | One shot of Winchester Magnum XTR model. 
-3411 | Evacuation Alarm #1 | 00:06 | Sound of the evacuation siren in a concert hall, triggered by an electrical issue. Each su
 2856 | Fireplace #4 | 01:20 | Fireplace. To learn how to make the sound effects of a fire https://www.libertivi.com/lela
+3411 | Evacuation Alarm #1 | 00:06 | Sound of the evacuation siren in a concert hall, triggered by an electrical issue. Each su
 0031 | Fireplace #2 | 01:00 | Fireplace, hearth open. To learn how to make the sound effects of a fire https://www.liber
 2672 | Fireworks #2 | 01:27 | Sound of the fireworks fired in Cauterets (in France), on 14-7-2019; final bouquet then di
 2854 | Rifle: Shot #2 | 00:02 | A shotgun shot, recorded during a clay pigeon shoot. Echo of the shot in the plain. 
@@ -964,11 +964,11 @@
 3216 | Footsteps on Gravels #4 | 00:24 | A large number of steps on a mountain path. Recorded in first person. 
 1515 | Steps on a Wooden Floor #1 | 00:38 | Many steps, in shoes, on a wooden floor. A few rustling clothes. 
 3363 | Steps in the snow #3 | 00:31 | Several quick steps in the snow. Learn how to make the sound of footsteps in the snow: htt
+0495 | Steps in the Mud | 00:10 | The sound of human footsteps in the very liquid mud. 
 2728 | Outdoor Market #1 | 03:20 | Market place of Nogent-le-Rotrou in France. 
 0166 | Heels #1 | 00:06 | Footsteps in heels (x9). 
-0495 | Steps in the Mud | 00:10 | The sound of human footsteps in the very liquid mud. 
-0510 | Footsteps on gravels #1 | 00:10 | Several steps on gravel ground. 
 0518 | Floating Floor Squeaks | 00:18 | Squeaks from a floating wood floor. 
+0510 | Footsteps on gravels #1 | 00:10 | Several steps on gravel ground. 
 1253 | Steps in the Grass, Slow | 00:24 | Many slow steps in the grass. Easy to loop. 
 == men
 0241 | Flatulence #3 | 00:01 | Flatulence. 
@@ -998,8 +998,8 @@
 2093 | Delirious Laughter #3 | 00:04 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
 2108 | Zombie #3 | 00:13 | Horrible zombie growls. This sound has no effect. 
 2103 | Delirious laughter #13 | 00:08 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
-2110 | Zombie #5 | 00:04 | Horrible zombie growls. This sound has no effect. 
 2078 | Santa Claus, Oh Oh Oh #5 | 00:03 | The famous "Oh Oh Oh" of Santa Claus. 
+2110 | Zombie #5 | 00:04 | Horrible zombie growls. This sound has no effect. 
 == man talking
 2969 | Outside Talks #2 | 02:15 | A hundred people chat outside, in french. 
 3515 | Crowd of 50-60 People #1 | 01:49 | Discussions among a small crowd of about 50 to 60 people, after a choir performance. 
@@ -1010,15 +1010,15 @@
 1143 | Countdown, Talkie, in French | 00:13 | Countdown from 10 to 0, in french, in a walkie-talkie. 
 0481 | Atmosphere Bar #2 | 00:30 | Atmosphere of a small coffee I made while filming a short film. Miking performed with a Fo
 3516 | Crowd of 50-60 People #2 | 03:21 | Discussions among a small crowd of about 50 to 60 people, after a choir performance. 
-0681 | Evening with Friends: Sofia Coppola | 01:20 | Evening with friends. The discussion focuses on the films of Sofia Coppola. In French. 
 0685 | Walla Group: Strong Discussions | 01:55 | About 25 people. They discuss the strong level, as if there was music. No music or other s
+0681 | Evening with Friends: Sofia Coppola | 01:20 | Evening with friends. The discussion focuses on the films of Sofia Coppola. In French. 
 2968 | Outside Talks #1 | 03:55 | A hundred people chat outside, in french. 
 1144 | Countdown, talkie, in english | 00:12 | Countdown from 10 to 0, in english (with french accent), in a walkie-talkie. 
 3096 | Outside Talks #6 | 01:38 | Around fifty people are chatting outside, in French. 
 == yes sir
 == laugh man
-0480 | Atmosphere Bar #2 | 01:35 | Atmosphere of a small coffee I made while filming a short film. 
 0475 | Horrible Laugh #1 | 00:05 | Laugh of a man. 
+0480 | Atmosphere Bar #2 | 01:35 | Atmosphere of a small coffee I made while filming a short film. 
 2561 | Coffee Shop at the Capucins | 04:03 | Atmosphere on the interior terrace of the café "Brûlerie du Léon" at Capucins (Brest, in F
 0481 | Atmosphere Bar #2 | 00:30 | Atmosphere of a small coffee I made while filming a short film. Miking performed with a Fo
 2093 | Delirious Laughter #3 | 00:04 | A horrible delirious laugh. This sound has no effect, but reverberation would make it terr
@@ -1040,9 +1040,136 @@
 2189 | Man cough #11 | 00:02 | A man cough. 
 2187 | Man cough #9 | 00:01 | A man cough. 
 2181 | Man cough #3 | 00:01 | A man cough. 
-2188 | Man cough #10 | 00:02 | A man cough. 
 2185 | Man cough #7 | 00:02 | A man cough. 
+2188 | Man cough #10 | 00:02 | A man cough. 
 2182 | Man cough #4 | 00:02 | A man cough. 
 2186 | Man cough #8 | 00:01 | A man cough. 
 == groan man
 == hooray
+== match
+0004 | Match #1 | 00:46 | Match (x2). 
+1927 | Boxing Bell #2 | 00:10 | Three hits on a boxing bell . 
+1271 | Match #2 | 00:11 | Match box. A failed trial. Then a match that we crack. 
+1926 | Boxing bell #1 | 00:07 | Three hits on a boxing bell . 
+1928 | Boxing bell #3 | 00:01 | Three hits on a boxing bell . 
+== lighter
+2131 | Cigarette, Ignition | 00:04 | A cigarette lit with a lighter. 
+0049 | Lighter | 00:12 | Lighter (x2). 
+2133 | Cigarette #2 | 00:02 | A smoked cigarette. 
+2132 | Cigarette #1 | 00:02 | A smoked cigarette. 
+== click
+0229 | Computer Keyboard | 00:31 | Sound of a desktop keyboard. 
+1735 | Raspberry Mouse, Single Click | 00:01 | A simple click of the Raspberry Pi computer mouse. 
+2390 | Paparazzi #2 | 00:05 | 3 paparazzi cameras that shoot your star. To be set at low volume at the same time as a so
+1742 | Apple Magic Mouse, Single Click | 00:01 | A simple click on the "Magic Mouse" from Apple. 
+1734 | Quick Keyboard | 00:59 | Quick noise from the keys of an computer keyboard. 
+0321 | Switch #5 | 00:03 | Series of switch clicks (x5). 
+2821 | Instamatic, Triggering #1 | 00:01 | Triggering of a Kodak Instamatic 133-X. 
+1733 | Slow Keyboard | 00:40 | Slow noise from the keys of an computer keyboard. 
+0613 | Pen click | 00:15 | Click of a ballpoint pen. 
+0795 | Large ratchet | 00:28 | Large ratchet. 
+0029 | Computer mouse | 00:02 | Computer mouse: double click (x1), click (x1). 
+2392 | SLR camera in burst mode #3 | 00:02 | 10 triggers of a reflex camera in burst mode. 
+2191 | Thermostat #1 | 00:01 | Small mechanical "click" of a thermostat. 
+1435 | Fishing reel, fast | 00:15 | Fast rotation of a fishing reel. 
+== gun click
+== trigger
+1992 | Pistol, cocking hammer #1 | 00:01 | Manual arming of the hammer with a semi-automatic pistol. 
+2395 | Trigger of camera #2 | 00:01 | Trigger camera SLR type (Nikon D70S). Standard noise. 
+1994 | Pistol, disarming hammer #1 | 00:01 | Manual disarming of the hammer with a semi-automatic pistol. 
+1995 | Pistol, disarming hammer #2 | 00:01 | Manual disarming of the hammer with a semi-automatic pistol. 
+1993 | Pistol, cocking hammer #2 | 00:01 | Manual arming of the hammer with a semi-automatic pistol. 
+== hammer
+3589 | Anvil #1 | 00:33 | The sound of a hammer striking an anvil repeatedly as a blacksmith works the iron. Sound r
+1588 | Gavel, 1 blow | 00:01 | A wooden hammer and his pile. The judges use it. 
+0005 | Nail and Hammer #1 | 00:11 | Planted nail with a hammer on a wooden board. 
+3590 | Anvil #2 | 00:23 | Sound of a hammer striking an anvil repeatedly as a blacksmith works the iron. Sound recor
+1590 | Gavel, 3 Blows | 00:02 | Three wooden hammer blows and his pile. The judges use it. 
+1108 | Hammer fall on concrete | 00:02 | Sound of a hammer falling on a concrete floor. 
+0006 | Nail and hammer #2 | 00:08 | Planted nail with a hammer on concrete. 
+1589 | Gavel, 2 blows | 00:01 | Two wooden hammer blows and his pile. The judges use it. 
+3125 | Pneumatic jackhammer #1 | 03:19 | This pneumatic jackhammer is installed on a mechanical mini excavator. 
+0552 | Jackhammer on concrete #1 | 01:22 | Sound of a jackhammer on concrete. The sound is taken in a small room at 1 meter. 
+3128 | Pneumatic jackhammer #4 | 00:04 | This pneumatic jackhammer is installed on a mechanical mini excavator. 
+2642 | Electric jackhammer #9 | 00:43 | Sound of a Redstone brand 1100W electric jackhammer. 
+3129 | Pneumatic jackhammer #5 | 00:02 | This pneumatic jackhammer is installed on a mechanical mini excavator. 
+3127 | Pneumatic jackhammer #3 | 00:04 | This pneumatic jackhammer is installed on a mechanical mini excavator. 
+== dry fire
+== heavy rain
+== downpour
+== rain on grass
+== rain forest
+0555 | Forest at Night After Rain | 00:30 | Soundscape. Night in the forest after the rain. Highway noise away. 
+== rain field
+== rain leaves
+== rain roof
+1293 | Rain on car roof | 01:50 | Rain then big drops of rain on a car roof. These may be immediately followed by sound # 12
+1294 | Big rain on car roof | 01:23 | Big drops of rain on a car roof. These may be immediately preceded by sound # 1293 (Rain o
+== lightning
+3113 | Thunder #2 | 00:06 | A single short thunderclap, without rain. 
+3114 | Thunder #3 | 00:12 | A single thunderclap, without rain. 
+0820 | Rain and thunder in a tent | 03:30 | Medium rain and small storm in a tent. 
+3183 | Thunder #10 | 00:31 | A single thunderclap, without rain. 
+== thunderclap
+== splash
+1529 | Splash, Small #1 | 00:03 | Small "splash" of a small stone thrown into a pond. 
+1521 | Splash, Big #3 | 00:05 | Big "splash" of a big stone thrown in a big water tank. 
+1519 | Splash, Big #1 | 00:04 | Big "splash" of a big stone thrown in a big water tank. 
+1531 | Splash, small #3 | 00:03 | Small "splash" of a small stone thrown into a pond. 
+1530 | Splash, small #2 | 00:03 | Small "splash" of a small stone thrown into a pond. 
+1520 | Splash, big #2 | 00:08 | Big "splash" of a big stone thrown in a big water tank. 
+1534 | Splash, small #6 | 00:02 | Small "splash" of a small stone thrown into a pond. 
+1532 | Splash, small #4 | 00:03 | Small "splash" of a small stone thrown into a pond. 
+1533 | Splash, small #5 | 00:03 | Small "splash" of a small stone thrown into a pond. 
+== puddle
+1290 | Rain on Puddle | 01:18 | Big drops of rain on small puddles of water. 
+== footsteps mud
+0495 | Steps in the Mud | 00:10 | The sound of human footsteps in the very liquid mud. 
+== wet
+0574 | Truck: Passage on a wet floor | 00:34 | Passage of a dump truck on a wet floor. 
+== fuse
+1143 | Countdown, Talkie, in French | 00:13 | Countdown from 10 to 0, in french, in a walkie-talkie. 
+2380 | Aerospace communication beep #1 | 00:01 | Beep that is emitted after a space conversation (Nasa, SpaceX, etc.). 2,527 Hz sine wave. 
+1144 | Countdown, talkie, in english | 00:12 | Countdown from 10 to 0, in english (with french accent), in a walkie-talkie. 
+2944 | Countdown, in french | 00:21 | Countdown, by female vocal synthesis, from 20 to 0, in French. 
+2945 | Countdown, in english | 00:21 | Countdown, by female vocal synthesis, from 20 to 0, in english. 
+2381 | Aerospace communication beep #2 | 00:01 | Beep that is emitted after a space conversation (Nasa, SpaceX, etc.). 2,460 Hz sine wave. 
+2632 | Aerospace communication beep #3 | 00:01 | Beep that is emitted after a space conversation (Nasa, SpaceX, etc.). 
+2633 | Aerospace communication beep #4 | 00:01 | Beep that is emitted after a space conversation (Nasa, SpaceX, etc.). 
+== sizzle
+0312 | Crackling Radio #1 | 00:05 | Crackling by radio. When switching from one radio channel to another. 
+0313 | Crackling Radio #2 | 00:04 | Crackling by radio. When switching from one radio channel to another. 
+2547 | Vinyl Disc | 00:18 | LP turntable. Crunches. 
+0587 | Vinyl disc: Start #1 | 00:04 | Starting an LP turntable. Crunches. 
+0588 | Vinyl Disc: End | 00:15 | Stopping an LP turntable. Crunches. 
+2868 | Vinyl Scratch #11 | 00:02 | A little scratch on a vinyl record. 
+2512 | Radio interference #3 | 00:09 | Interference between two wireless audio systems (HF). 
+2875 | Vinyl Scratch #18 | 00:01 | A little scratch on a vinyl record. 
+2876 | Vinyl disc: Start #2 | 00:18 | Starting an LP turntable. Crunches. 
+2858 | Vinyl Scratch #1 | 00:02 | A little scratch on a vinyl record. 
+2861 | Vinyl Scratch #4 | 00:02 | A little scratch on a vinyl record. 
+2867 | Vinyl Scratch #10 | 00:01 | A little scratch on a vinyl record. 
+2510 | Radio interference #1 | 00:07 | Interference between two wireless audio systems (HF). 
+2869 | Vinyl Scratch #12 | 00:01 | A little scratch on a vinyl record. 
+== hiss
+0155 | Whistling of the Wind #2 | 00:44 | Whistling of the wind in the chimney off. Learn to imitate the sound of the wind: https://
+0228 | Hiss of Steam Train #2 | 00:08 | Hiss of steam train. 
+0147 | Whistling of the Wind #1 | 01:46 | Slight hiss of the wind. Inside a house through a window is not closed. Wind outside. Lear
+0227 | Hiss of steam train #1 | 00:05 | Hiss of steam train. 
+1400 | Barn Owl #1 | 00:20 | Four territorial hisses of a male barn owl ( Tyto alba ). It is also referred to as the co
+3321 | Train Whistle, Foley #7 | 00:04 | I blow into a locomotive-style train whistle. I added a bit of reverb to make it sound mor
+3011 | Hiss of steam train #3 | 00:03 | Whistle of a steam train. Recording in the town of Martel, France. 
+1172 | Whistling dredge | 00:02 | A hissing street harassment. 
+1403 | Barn owl #2 | 00:45 | Territorial hisses of a male barn owl ( Tyto alba ). It is also referred to as the common 
+3316 | Train whistle, foley #2 | 00:05 | I blow into a locomotive-style train whistle. I added a bit of reverb to make it sound mor
+2477 | Barn owl #4 | 03:15 | Hisses of a barn owl ( Tyto alba ). It is also referred to as the common barn owl. To lear
+2476 | Barn owl #3 | 05:40 | Hisses of a barn owl ( Tyto alba ). It is also referred to as the common barn owl. To lear
+3013 | Hiss of steam train #4 | 00:04 | Whistle of a steam train. Recording in the town of Martel, France. 
+3315 | Train whistle, foley #1 | 00:04 | I blow into a locomotive-style train whistle. I added a bit of reverb to make it sound mor
+== flint
+== spark
+0950 | Long Welding #1 | 00:21 | Long welding carried with a welding machine "Mig Mag" by Stanley. 
+1278 | Sparkling Candle #1 | 00:44 | A sparkling candle that burns. 
+0952 | Short welds | 00:10 | Short welds carried with a welding machine "Mig Mag" by Stanley. 
+1279 | Sparkling Candle #2 | 00:41 | A sparkling candle that burns. 
+0951 | Long welding #2 | 00:16 | Long welding carried with a welding machine "Mig Mag" by Stanley. 
