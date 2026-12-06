@@ -1,13 +1,19 @@
 name: Vozes ElevenLabs
 
-# vozes pela ElevenLabs (tools/vozes_eleven.py), com o segredo ELEVENLABS_API_KEY; só roda quando pedida
+# vozes pela ElevenLabs (tools/vozes_eleven.py), com o segredo ELEVENLABS_API_KEY; só roda quando pedida.
+#   modo amostras2, amostras3…: vozes candidatas (tools/eleven/<rodada>.json), em src/vozpag/eleven/<rodada>/
+#   modo falas: as falas do jogo com o elenco de tools/eleven/elenco.json, em game/sons/vozes/ (só o que mudou)
 on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "amostras2 (ou outra rodada em tools/eleven/): vozes candidatas por papel, com falas de teste"
+        description: 'amostras2, amostras3… ou falas'
         required: false
-        default: 'amostras2'
+        default: 'falas'
+      falas:
+        description: 'no modo falas: só estas (ids ou papéis: cap, fer, sgt, pru, civ, sol); vazio grava o que falta'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -19,23 +25,31 @@ concurrency:
 jobs:
   eleven:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Instalar a conferência (ffmpeg e faster-whisper)
+        if: github.event.inputs.modo == 'falas'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python -m pip install -q --upgrade pip && pip install -q faster-whisper
       - name: Gerar pela ElevenLabs
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           MODO: ${{ github.event.inputs.modo }}
-        run: python tools/vozes_eleven.py ${MODO:-amostras2}
+          FALAS: ${{ github.event.inputs.falas }}
+        run: python tools/vozes_eleven.py ${MODO:-falas} $FALAS
       - name: Guardar no repositório
         if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add -A src/vozpag/eleven || true
-          git commit -q -m "vozes: amostras da ElevenLabs [skip ci]" || exit 0
+          git add -A src/vozpag/eleven game/sons/vozes || true
+          git commit -q -m "vozes: geradas pela ElevenLabs (${MODO:-falas})" || exit 0
           git pull --rebase -q || true
           git push
+        env:
+          MODO: ${{ github.event.inputs.modo }}

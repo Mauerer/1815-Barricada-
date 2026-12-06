@@ -1,10 +1,8 @@
 name: Vozes (Kokoro e Piper)
 
 # gera as vozes do jogo a partir de src/i18n/falas.json (tools/vozes_gera.py) e guarda em game/sons/vozes
+# v73: só quando pedida; as vozes do jogo agora vêm da ElevenLabs (eleven.yml), e esta ficou para comparar ou como reserva
 on:
-  push:
-    branches: [main]
-    paths: ['tools/vozes_gera.py', 'src/i18n/falas.json', '.github/workflows/vozes.yml']
   workflow_dispatch:
     inputs:
       falas:

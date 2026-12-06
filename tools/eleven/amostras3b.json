@@ -1,0 +1,154 @@
+{
+ "modelo": "eleven_v4",
+ "papeis": {
+  "civ_m_en": {
+   "nome": "Civil homem (inglês, sotaque belga/francês)",
+   "n": 3,
+   "local": {
+    "locale": "fr",
+    "fora_ids": [
+     "NFG5qt843uXKj4pFvR7C",
+     "G17SuINrv2H9FC6nvetn",
+     "goT3UYdM9bhm0n2lmKQx",
+     "CstacWqMhJQlnfLPxRG4",
+     "YNOujSUmHtgN6anjqXPf",
+     "hwnuNyWkl9DjdTFykrN6",
+     "4p5WXd3ZuWR9pPtRQuxC",
+     "GgV5QStPLpmkN7FOHJtY",
+     "j9RedbMRSNQ74PyikQwD",
+     "NOpBlnGInO9m6vDvFkFC",
+     "wAGzRVkxKEs8La0lmdrE",
+     "L1aJrPa7pLJEyYlh3Ilq",
+     "FTNCalFNG5bRnkkaP5Ug",
+     "re2r5d74PqDzicySNW0I",
+     "kkJxCnlRCckmfFvzDW5Q",
+     "NFG5qt843uXKj4pFvR7C",
+     "CstacWqMhJQlnfLPxRG4",
+     "YNOujSUmHtgN6anjqXPf",
+     "hwnuNyWkl9DjdTFykrN6",
+     "4p5WXd3ZuWR9pPtRQuxC",
+     "GgV5QStPLpmkN7FOHJtY",
+     "j9RedbMRSNQ74PyikQwD",
+     "t4fHUMAMZxaaV2inHOnb",
+     "s6w9aeDifUqNIV5QeIBE",
+     "59dhv4BKONM60oDSKECM",
+     "FTNCalFNG5bRnkkaP5Ug",
+     "re2r5d74PqDzicySNW0I",
+     "kkJxCnlRCckmfFvzDW5Q",
+     "U5UjeJMsOvyhYhXfZdvZ",
+     "y6p0SvBlfEe2MH4XN7BP",
+     "Yb3ZTfswWNw4bvhJ05Fx",
+     "gUbIduqGzBP438teh4ZA",
+     "tS45q0QcrDHqHoaWdCDR",
+     "ycxdm1PRMs962FxyyuJ0",
+     "IKpiSijWzlhOL6uX83EH",
+     "9pDzHy2OpOgeXM8SeL0t",
+     "7p1Ofvcwsv7UBPoFNcpI",
+     "YXpFCvM1S3JbWEJhoskW",
+     "cPoqAvGWCPfCfyPMwe4z",
+     "lxYfHSkYm1EzQzGhdbfc",
+     "flHkNRp1BlvT73UL6gyz",
+     "qSeXEcewz7tA0Q0qk9fH",
+     "rnJZLKxtlBZt77uIED10",
+     "RGbeQtiShYRDVCrd9b9w",
+     "X3j2R63Qu4Gdv6dsU2hB",
+     "Eyspt3SYhZzXd1Jd3J8O",
+     "QJd9SLe6MVCdF6DR0EAu",
+     "nHNZWlqUWtEKPr3hhFQP"
+    ]
+   },
+   "filtros": [
+    {
+     "language": "fr",
+     "gender": "male",
+     "age": "old"
+    },
+    {
+     "language": "fr",
+     "gender": "male",
+     "age": "middle_aged"
+    }
+   ],
+   "falas": [
+    [
+     "en",
+     "[out of breath, in shock] God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell."
+    ]
+   ]
+  },
+  "civ_f_en": {
+   "nome": "Civil mulher (inglês, sotaque belga/francês)",
+   "n": 3,
+   "local": {
+    "locale": "fr",
+    "fora_ids": [
+     "NFG5qt843uXKj4pFvR7C",
+     "G17SuINrv2H9FC6nvetn",
+     "goT3UYdM9bhm0n2lmKQx",
+     "CstacWqMhJQlnfLPxRG4",
+     "YNOujSUmHtgN6anjqXPf",
+     "hwnuNyWkl9DjdTFykrN6",
+     "4p5WXd3ZuWR9pPtRQuxC",
+     "GgV5QStPLpmkN7FOHJtY",
+     "j9RedbMRSNQ74PyikQwD",
+     "NOpBlnGInO9m6vDvFkFC",
+     "wAGzRVkxKEs8La0lmdrE",
+     "L1aJrPa7pLJEyYlh3Ilq",
+     "FTNCalFNG5bRnkkaP5Ug",
+     "re2r5d74PqDzicySNW0I",
+     "kkJxCnlRCckmfFvzDW5Q",
+     "NFG5qt843uXKj4pFvR7C",
+     "CstacWqMhJQlnfLPxRG4",
+     "YNOujSUmHtgN6anjqXPf",
+     "hwnuNyWkl9DjdTFykrN6",
+     "4p5WXd3ZuWR9pPtRQuxC",
+     "GgV5QStPLpmkN7FOHJtY",
+     "j9RedbMRSNQ74PyikQwD",
+     "t4fHUMAMZxaaV2inHOnb",
+     "s6w9aeDifUqNIV5QeIBE",
+     "59dhv4BKONM60oDSKECM",
+     "FTNCalFNG5bRnkkaP5Ug",
+     "re2r5d74PqDzicySNW0I",
+     "kkJxCnlRCckmfFvzDW5Q",
+     "U5UjeJMsOvyhYhXfZdvZ",
+     "y6p0SvBlfEe2MH4XN7BP",
+     "Yb3ZTfswWNw4bvhJ05Fx",
+     "gUbIduqGzBP438teh4ZA",
+     "tS45q0QcrDHqHoaWdCDR",
+     "ycxdm1PRMs962FxyyuJ0",
+     "IKpiSijWzlhOL6uX83EH",
+     "9pDzHy2OpOgeXM8SeL0t",
+     "7p1Ofvcwsv7UBPoFNcpI",
+     "YXpFCvM1S3JbWEJhoskW",
+     "cPoqAvGWCPfCfyPMwe4z",
+     "lxYfHSkYm1EzQzGhdbfc",
+     "flHkNRp1BlvT73UL6gyz",
+     "qSeXEcewz7tA0Q0qk9fH",
+     "rnJZLKxtlBZt77uIED10",
+     "RGbeQtiShYRDVCrd9b9w",
+     "X3j2R63Qu4Gdv6dsU2hB",
+     "Eyspt3SYhZzXd1Jd3J8O",
+     "QJd9SLe6MVCdF6DR0EAu",
+     "nHNZWlqUWtEKPr3hhFQP"
+    ]
+   },
+   "filtros": [
+    {
+     "language": "fr",
+     "gender": "female",
+     "age": "middle_aged"
+    },
+    {
+     "language": "fr",
+     "gender": "female"
+    }
+   ],
+   "falas": [
+    [
+     "en",
+     "[out of breath, in shock] God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell."
+    ]
+   ]
+  }
+ }
+}
