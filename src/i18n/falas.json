@@ -2,346 +2,909 @@
 {
 "id": "CAP_ABRE_1",
 "pt": "Quatre-Bras foi um desastre. O front inteiro colapsou.",
-"en": "Quatre-Bras was a disaster. The whole front collapsed."
+"en": "Quatre-Bras was a disaster. The whole front collapsed.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Abertura: saindo do acampamento",
+"dir": "Grave, cansado, contido. Quem já viu tudo dar errado.",
+"voz": {
+"pt": "Cátre-Brá foi um desastre. O front inteiro colapsou.",
+"en": "Katra-Brah was a disaster. The whole front collapsed."
+}
 },
 {
 "id": "CAP_ABRE_2",
 "pt": "Nossa única esperança é Hougoumont. Vamos por Ophain e Braine-l’Alleud.",
-"en": "Our only hope is Hougoumont. We go by Ophain and Braine-l'Alleud."
+"en": "Our only hope is Hougoumont. We go by Ophain and Braine-l'Alleud.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Abertura",
+"dir": "Decidido, sem pressa. \"Braine-l’Alleud\": brén-lalê.",
+"voz": {
+"pt": "Nossa única esperança é Ugumôn. Vamos por Ofém e Brén-lalê.",
+"en": "Our only hope is Hoogoomon. We go by Offan and Bren-la-Ler."
+}
 },
 {
 "id": "CAP_ABRE_3",
 "pt": "Protejam as carroças. Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+"en": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Abertura",
+"dir": "Ordem firme; a última frase mais baixa, sombria.",
+"voz": {
+"pt": "Protejam as carroças. Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
 "en": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason."
+}
 },
 {
 "id": "CAP_C1",
 "pt": "Ophain. Os canibais já passaram por aqui. Fiquem de olho nas casas.",
-"en": "Ophain. The cannibals have already been through here. Keep an eye on the houses."
+"en": "Ophain. The cannibals have already been through here. Keep an eye on the houses.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Chegada a Ophain (capítulo II)",
+"dir": "Atento, voz de comando baixa.",
+"voz": {
+"pt": "Ofém. Os canibais já passaram por aqui. Fiquem de olho nas casas.",
+"en": "Offan. The cannibals have already been through here. Keep an eye on the houses."
+}
 },
 {
 "id": "CAP_C2",
 "pt": "Braine-l’Alleud. Se ainda tem alguém vivo, está escondido. Revistem as casas rápido e sigam.",
-"en": "Braine-l'Alleud. If anyone's still alive, they're hiding. Search the houses quickly and move on."
+"en": "Braine-l'Alleud. If anyone's still alive, they're hiding. Search the houses quickly and move on.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Chegada a Braine-l'Alleud (capítulo III)",
+"dir": "Seco, prático.",
+"voz": {
+"pt": "Brén-lalê. Se ainda tem alguém vivo, está escondido. Revistem as casas rápido e sigam.",
+"en": "Bren-la-Ler. If anyone's still alive, they're hiding. Search the houses quickly and move on."
+}
 },
 {
 "id": "CAP_C3",
 "pt": "Gente de outros regimentos, o que sobrou deles. Quem ainda anda vem com a gente.",
+"en": "Men from other regiments, what's left of them. Anyone who can still walk comes with us.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Chegada a Merbe-Braine (capítulo IV)",
+"dir": "Pesaroso, mas firme.",
+"voz": {
+"pt": "Gente de outros regimentos, o que sobrou deles. Quem ainda anda vem com a gente.",
 "en": "Men from other regiments, what's left of them. Anyone who can still walk comes with us."
+}
 },
 {
 "id": "CAP_C4",
 "pt": "Hougoumont ainda está de pé. Fechem a coluna e levem as carroças até o portão.",
-"en": "Hougoumont still stands. Close up the column and bring the wagons to the gate."
+"en": "Hougoumont still stands. Close up the column and bring the wagons to the gate.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Chegada a Hougoumont (capítulo V)",
+"dir": "Alívio contido; logo volta ao comando.",
+"voz": {
+"pt": "Ugumôn ainda está de pé. Fechem a coluna e levem as carroças até o portão.",
+"en": "Hoogoomon still stands. Close up the column and bring the wagons to the gate."
+}
 },
 {
 "id": "CAP_VE",
 "pt": "Canibais à frente! Esperem que cheguem perto e atirem.",
+"en": "Cannibals ahead! Wait till they're close, then fire.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Os primeiros infectados aparecem",
+"dir": "Gritado para a linha, controlado.",
+"voz": {
+"pt": "Canibais à frente! Esperem que cheguem perto e atirem.",
 "en": "Cannibals ahead! Wait till they're close, then fire."
+}
 },
 {
 "id": "CAP_VIR",
 "pt": "Um dos rápidos vem correndo! Derrubem antes que ele salte na linha.",
+"en": "One of the fast ones is coming! Bring him down before he leaps on the line.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Um infectado rápido corre para a companhia",
+"dir": "Urgente.",
+"voz": {
+"pt": "Um dos rápidos vem correndo! Derrubem antes que ele salte na linha.",
 "en": "One of the fast ones is coming! Bring him down before he leaps on the line."
+}
 },
 {
 "id": "CAP_PIN",
 "pt": "Um canibal derrubou um homem! Matem a criatura antes que seja tarde.",
+"en": "A cannibal's got a man down! Kill the thing before it's too late.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Um infectado derruba um soldado",
+"dir": "Urgente, quase desesperado.",
+"voz": {
+"pt": "Um canibal derrubou um homem! Matem a criatura antes que seja tarde.",
 "en": "A cannibal's got a man down! Kill the thing before it's too late."
+}
 },
 {
 "id": "CAP_FER",
 "pt": "Homem ferido! Cirurgião, aqui!",
+"en": "Man wounded! Surgeon, here!",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "O primeiro ferido",
+"dir": "Gritado.",
+"voz": {
+"pt": "Homem ferido! Cirurgião, aqui!",
 "en": "Man wounded! Surgeon, here!"
+}
 },
 {
 "id": "CAP_MOR",
 "pt": "Perdemos um homem. Fechem a fileira e continuem.",
+"en": "We've lost a man. Close the rank and carry on.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "O primeiro morto",
+"dir": "Frio por fora; uma pausa curta depois de \"homem\".",
+"voz": {
+"pt": "Perdemos um homem. Fechem a fileira e continuem.",
 "en": "We've lost a man. Close the rank and carry on."
+}
 },
 {
 "id": "CAP_MUN",
 "pt": "Pouca munição! Revistem as casas e só atirem com alvo certo.",
+"en": "Ammunition's low! Search the houses, and only fire at a sure target.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "A munição está acabando",
+"dir": "Preocupado, firme.",
+"voz": {
+"pt": "Pouca munição! Revistem as casas e só atirem com alvo certo.",
 "en": "Ammunition's low! Search the houses, and only fire at a sure target."
+}
 },
 {
 "id": "CAP_CAV",
 "pt": "Mataram um cavalo! Protejam as outras carroças.",
+"en": "They've killed a horse! Guard the other wagons.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Um cavalo do comboio morre",
+"dir": "Irritado, urgente.",
+"voz": {
+"pt": "Mataram um cavalo! Protejam as outras carroças.",
 "en": "They've killed a horse! Guard the other wagons."
+}
 },
 {
 "id": "CAP_CARRO",
 "pt": "Canibais em cima da carroça! Tirem eles de lá antes que matem os cavalos!",
+"en": "Cannibals on the wagon! Get them off before they kill the horses!",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Infectados em cima de uma carroça",
+"dir": "Gritado.",
+"voz": {
+"pt": "Canibais em cima da carroça! Tirem eles de lá antes que matem os cavalos!",
 "en": "Cannibals on the wagon! Get them off before they kill the horses!"
+}
 },
 {
 "id": "CAP_RODA",
 "pt": "Uma carroça quebrou a roda! Pioneiro, conserte. O resto, protejam a carroça até ela andar.",
+"en": "A wagon's broken a wheel! Pioneer, fix it. The rest of you, guard that wagon till it's moving.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Uma carroça quebra a roda",
+"dir": "Comando rápido, em duas partes.",
+"voz": {
+"pt": "Uma carroça quebrou a roda! Pioneiro, conserte. O resto, protejam a carroça até ela andar.",
 "en": "A wagon's broken a wheel! Pioneer, fix it. The rest of you, guard that wagon till it's moving."
+}
 },
 {
 "id": "CAP_RODAOK",
 "pt": "A roda está consertada. Em frente.",
+"en": "The wheel's mended. Forward.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "A roda foi consertada",
+"dir": "Curto.",
+"voz": {
+"pt": "A roda está consertada. Em frente.",
 "en": "The wheel's mended. Forward."
+}
 },
 {
 "id": "CAP_CIVIS",
 "pt": "Civis fugindo para cá com um bando atrás! Atirem nos canibais, não neles.",
+"en": "Civilians running this way with a pack behind them! Shoot the cannibals, not them.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Civis fogem de um bando em direção à companhia",
+"dir": "Urgente; ênfase em \"não neles\".",
+"voz": {
+"pt": "Civis fugindo para cá com um bando atrás! Atirem nos canibais, não neles.",
 "en": "Civilians running this way with a pack behind them! Shoot the cannibals, not them."
+}
 },
 {
 "id": "CAP_FRANCESES",
 "pt": "Soldados franceses caídos ali. Mandem alguém ver se algum ainda respira.",
+"en": "French soldiers down over there. Send someone to see if any of them still breathe.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Soldados franceses caídos à beira do caminho",
+"dir": "Calmo.",
+"voz": {
+"pt": "Soldados franceses caídos ali. Mandem alguém ver se algum ainda respira.",
 "en": "French soldiers down over there. Send someone to see if any of them still breathe."
+}
 },
 {
 "id": "CAP_MILICIA",
 "pt": "Emboscada! Camponeses armados atrás da sebe! Alto! Fogo neles!",
+"en": "Ambush! Armed peasants behind the hedge! Halt! Fire on them!",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Emboscada: camponeses atiram de trás de uma sebe",
+"dir": "Gritado, surpresa.",
+"voz": {
+"pt": "Emboscada! Camponeses armados atrás da sebe! Alto! Fogo neles!",
 "en": "Ambush! Armed peasants behind the hedge! Halt! Fire on them!"
+}
 },
 {
 "id": "CAP_MILICIA2",
 "pt": "Emboscada! Camponeses armados no campo! Alto! Fogo neles!",
+"en": "Ambush! Armed peasants in the field! Halt! Fire on them!",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Emboscada: camponeses atiram deitados no campo",
+"dir": "Gritado, surpresa.",
+"voz": {
+"pt": "Emboscada! Camponeses armados no campo! Alto! Fogo neles!",
 "en": "Ambush! Armed peasants in the field! Halt! Fire on them!"
+}
 },
 {
 "id": "CAP_MILFIM",
 "pt": "Acabou a emboscada. Contem os feridos e voltem a marchar.",
+"en": "The ambush is over. Count the wounded and march on.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "A emboscada acabou",
+"dir": "Ofegante, retomando o controle.",
+"voz": {
+"pt": "Acabou a emboscada. Contem os feridos e voltem a marchar.",
 "en": "The ambush is over. Count the wounded and march on."
+}
 },
 {
 "id": "CAP_PRUS",
 "pt": "Prussianos cercados naquela casa! Matem os canibais em volta e eles saem para se juntar a nós.",
+"en": "Prussians trapped in that house! Kill the cannibals around it and they'll come out and join us.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Prussianos cercados numa casa",
+"dir": "Comando, apontando.",
+"voz": {
+"pt": "Prussianos cercados naquela casa! Matem os canibais em volta e eles saem para se juntar a nós.",
 "en": "Prussians trapped in that house! Kill the cannibals around it and they'll come out and join us."
+}
 },
 {
 "id": "CAP_RESGATE",
 "pt": "Franceses cercados no campo! Matem o bando antes que chegue neles e eles vêm conosco.",
+"en": "Frenchmen surrounded in the field! Kill the pack before it reaches them and they'll come with us.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Franceses cercados num campo",
+"dir": "Comando, apontando.",
+"voz": {
+"pt": "Franceses cercados no campo! Matem o bando antes que chegue neles e eles vêm conosco.",
 "en": "Frenchmen surrounded in the field! Kill the pack before it reaches them and they'll come with us."
+}
 },
 {
 "id": "CAP_TARDE",
 "pt": "Chegamos tarde.",
+"en": "We came too late.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Os aliados morreram antes de a companhia chegar",
+"dir": "Baixo, amargo.",
+"voz": {
+"pt": "Chegamos tarde.",
 "en": "We came too late."
+}
 },
 {
 "id": "CAP_PORTA",
 "pt": "A porta cedeu! Baionetas na escada!",
+"en": "The door's given way! Bayonets on the stairs!",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Os infectados arrombam a porta da casa ocupada",
+"dir": "Gritado.",
+"voz": {
+"pt": "A porta cedeu! Baionetas na escada!",
 "en": "The door's given way! Bayonets on the stairs!"
+}
 },
 {
 "id": "CAP_FIM",
 "pt": "Chegamos com os suprimentos. Ninguém vai poder nos chamar de desertores.",
+"en": "We made it with the supplies. No one can call us deserters now.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "A companhia chega a Hougoumont com as carroças",
+"dir": "Exausto, orgulho seco.",
+"voz": {
+"pt": "Chegamos com os suprimentos. Ninguém vai poder nos chamar de desertores.",
 "en": "We made it with the supplies. No one can call us deserters now."
+}
 },
 {
 "id": "CAP_CHUVA",
 "pt": "Chuva! Cubram as caçoletas e guardem os cartuchos debaixo da casaca.",
+"en": "Rain! Cover your pans and keep the cartridges under your coats.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Começa a chover (antes de Braine-l'Alleud)",
+"dir": "Gritado contra o vento e a chuva; urgente.",
+"voz": {
+"pt": "Chuva! Cubram as caçoletas e guardem os cartuchos debaixo da casaca.",
 "en": "Rain! Cover your pans and keep the cartridges under your coats."
+}
 },
 {
 "id": "CAP_FALHA",
 "pt": "Pólvora molhada! Escorvem de novo e continuem atirando.",
+"en": "Wet powder! Prime again and keep firing.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "O primeiro tiro que falha na chuva",
+"dir": "Irritado, mas no controle.",
+"voz": {
+"pt": "Pólvora molhada! Escorvem de novo e continuem atirando.",
 "en": "Wet powder! Prime again and keep firing."
+}
 },
 {
 "id": "TUT_MARCHA",
 "pt": "Antes de sairmos: toque no chão para onde a companhia deve ir.",
+"en": "Before we set off: tap the ground where the company should go.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: marchar",
+"dir": "Calmo, didático, voz de oficial.",
+"voz": {
+"pt": "Antes de sairmos: toque no chão para onde a companhia deve ir.",
 "en": "Before we set off: tap the ground where the company should go."
+}
 },
 {
 "id": "TUT_FRENTE",
 "pt": "Bom. Agora toque e segure no chão, e arraste para onde a frente deve olhar.",
+"en": "Good. Now tap and hold the ground, and drag towards where the front should face.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: virar a frente",
+"dir": "Aprovando; depois explica devagar.",
+"voz": {
+"pt": "Bom. Agora toque e segure no chão, e arraste para onde a frente deve olhar.",
 "en": "Good. Now tap and hold the ground, and drag towards where the front should face."
+}
 },
 {
 "id": "TUT_PELOTAO",
 "pt": "No alto, à esquerda, as flâmulas I e II são os pelotões. Toque numa para mandar só nela.",
-"en": "Top left, the pennants I and II are the platoons. Tap one to command it alone."
+"en": "Top left, the pennants I and II are the platoons. Tap one to command it alone.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: comandar um pelotão",
+"dir": "Didático. \"I e II\": um e dois.",
+"voz": {
+"pt": "No alto, à esquerda, as flâmulas um e dois são os pelotões. Toque numa para mandar só nela.",
+"en": "Top left, the pennants one and two are the platoons. Tap one to command it alone."
+}
 },
 {
 "id": "TUT_HOMEM",
 "pt": "Para mandar num homem só, toque nele.",
+"en": "To command a single man, tap him.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: comandar um homem",
+"dir": "Curto.",
+"voz": {
+"pt": "Para mandar num homem só, toque nele.",
 "en": "To command a single man, tap him."
+}
 },
 {
 "id": "TUT_CIA",
 "pt": "A bandeira, ao lado das flâmulas, chama a companhia inteira de volta. Toque nela.",
+"en": "The colour, beside the pennants, calls the whole company back. Tap it.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: voltar à companhia",
+"dir": "Didático.",
+"voz": {
+"pt": "A bandeira, ao lado das flâmulas, chama a companhia inteira de volta. Toque nela.",
 "en": "The colour, beside the pennants, calls the whole company back. Tap it."
+}
 },
 {
 "id": "TUT_CASA",
 "pt": "As casas escondem cartuchos e rações, às vezes canibais. Toque numa para revistá-la.",
+"en": "Houses hide cartridges and rations, sometimes cannibals. Tap one to search it.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: revistar uma casa",
+"dir": "Didático; \"às vezes canibais\" mais baixo, sério.",
+"voz": {
+"pt": "As casas escondem cartuchos e rações, às vezes canibais. Toque numa para revistá-la.",
 "en": "Houses hide cartridges and rations, sometimes cannibals. Tap one to search it."
+}
 },
 {
 "id": "TUT_ORDENS",
 "pt": "Os botões redondos dão as ordens: Fogo, Correr, Parar, Reunir e Ocupar.",
+"en": "The round buttons give the orders: Fire, Run, Halt, Rally and Occupy.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: os botões de ordem",
+"dir": "Enumerando, com pausa curta entre as ordens.",
+"voz": {
+"pt": "Os botões redondos dão as ordens: Fogo, Correr, Parar, Reunir e Ocupar.",
 "en": "The round buttons give the orders: Fire, Run, Halt, Rally and Occupy."
+}
 },
 {
 "id": "TUT_CARROCA",
 "pt": "Se a munição acabar, toque numa carroça para tirar mais. Sem as carroças, nada disso vale.",
+"en": "If ammunition runs out, tap a wagon to take more. Without the wagons, none of this matters.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: as carroças",
+"dir": "Prático; a última frase mais grave.",
+"voz": {
+"pt": "Se a munição acabar, toque numa carroça para tirar mais. Sem as carroças, nada disso vale.",
 "en": "If ammunition runs out, tap a wagon to take more. Without the wagons, none of this matters."
+}
 },
 {
 "id": "TUT_FIM",
 "pt": "É isso. Em marcha, e ninguém fica para trás.",
+"en": "That's all. Forward march, and no one gets left behind.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: fim",
+"dir": "Decidido, ordem de partida.",
+"voz": {
+"pt": "É isso. Em marcha, e ninguém fica para trás.",
 "en": "That's all. Forward march, and no one gets left behind."
+}
 },
 {
 "id": "FER_1",
 "pt": "Inglês… não atire. Sou do 45º de Linha. Já não existe guerra nenhuma.",
-"en": "Englishman… don't shoot. I'm from the 45th of the Line. There is no war any more."
+"en": "Englishman… don't shoot. I'm from the 45th of the Line. There is no war any more.",
+"quem": "fer",
+"nome": "Soldado francês ferido (45º de Linha)",
+"quando": "Um soldado chega perto do francês ferido",
+"dir": "Fraco, ferido, sotaque francês leve.",
+"voz": {
+"pt": "Inglês... não atire. Sou do quadragésimo quinto de Linha. Já não existe guerra nenhuma.",
+"en": "Englishman... don't shoot. I'm from the 45th of the Line. There is no war any more."
+}
 },
 {
 "id": "FER_2",
 "pt": "Ney nos mandou atacar Quatre-Bras antes de clarear. Quando chegamos, o acampamento de vocês estava vazio… só tinha canibais.",
-"en": "Ney sent us to attack Quatre-Bras before dawn. When we got there, your camp was empty… nothing but cannibals."
+"en": "Ney sent us to attack Quatre-Bras before dawn. When we got there, your camp was empty… nothing but cannibals.",
+"quem": "fer",
+"nome": "Soldado francês ferido (45º de Linha)",
+"quando": "Continuação",
+"dir": "Lembrança que dói; pausa nas reticências.",
+"voz": {
+"pt": "Nêi nos mandou atacar Cátre-Brá antes de clarear. Quando chegamos, o acampamento de vocês estava vazio... só tinha canibais.",
+"en": "Ney sent us to attack Katra-Brah before dawn. When we got there, your camp was empty... nothing but cannibals."
+}
 },
 {
 "id": "FER_3",
 "pt": "Vocês, ingleses, foram os primeiros a fugir. Os camponeses viram tudo. É por isso que atiram em casaca vermelha.",
+"en": "You English were the first to run. The peasants saw everything. That's why they shoot at red coats.",
+"quem": "fer",
+"nome": "Soldado francês ferido (45º de Linha)",
+"quando": "Continuação",
+"dir": "Amargo, acusando.",
+"voz": {
+"pt": "Vocês, ingleses, foram os primeiros a fugir. Os camponeses viram tudo. É por isso que atiram em casaca vermelha.",
 "en": "You English were the first to run. The peasants saw everything. That's why they shoot at red coats."
+}
 },
 {
 "id": "FER_4A",
 "pt": "Tem camponeses armados de tocaia mais adiante, perto da estrada. Cuidado quando passarem.",
+"en": "There are armed peasants lying in wait further on, near the road. Careful when you pass.",
+"quem": "fer",
+"nome": "Soldado francês ferido (45º de Linha)",
+"quando": "Aviso: há uma emboscada adiante",
+"dir": "Aviso sincero.",
+"voz": {
+"pt": "Tem camponeses armados de tocaia mais adiante, perto da estrada. Cuidado quando passarem.",
 "en": "There are armed peasants lying in wait further on, near the road. Careful when you pass."
+}
 },
 {
 "id": "FER_4B_OPHAIN",
 "pt": "Em Ophain há centenas de canibais. Não entrem pelas ruas.",
-"en": "In Ophain there are hundreds of cannibals. Don't go through the streets."
+"en": "In Ophain there are hundreds of cannibals. Don't go through the streets.",
+"quem": "fer",
+"nome": "Soldado francês ferido (45º de Linha)",
+"quando": "Aviso: um bando grande no próximo lugar",
+"dir": "Aviso sincero.",
+"voz": {
+"pt": "Em Ofém há centenas de canibais. Não entrem pelas ruas.",
+"en": "In Offan there are hundreds of cannibals. Don't go through the streets."
+}
 },
 {
 "id": "FER_4B_BRAINE",
 "pt": "Em Braine-l’Alleud há centenas de canibais. Não entrem pelas ruas.",
-"en": "In Braine-l'Alleud there are hundreds of cannibals. Don't go through the streets."
+"en": "In Braine-l'Alleud there are hundreds of cannibals. Don't go through the streets.",
+"quem": "fer",
+"nome": "Soldado francês ferido (45º de Linha)",
+"quando": "Aviso: um bando grande no próximo lugar",
+"dir": "Aviso sincero.",
+"voz": {
+"pt": "Em Brén-lalê há centenas de canibais. Não entrem pelas ruas.",
+"en": "In Bren-la-Ler there are hundreds of cannibals. Don't go through the streets."
+}
 },
 {
 "id": "FER_4B_MERBE",
 "pt": "Em Merbe-Braine há centenas de canibais. Não entrem pelas ruas.",
-"en": "In Merbe-Braine there are hundreds of cannibals. Don't go through the streets."
+"en": "In Merbe-Braine there are hundreds of cannibals. Don't go through the streets.",
+"quem": "fer",
+"nome": "Soldado francês ferido (45º de Linha)",
+"quando": "Aviso: um bando grande no próximo lugar",
+"dir": "Aviso sincero.",
+"voz": {
+"pt": "Em Mérbe-Brén há centenas de canibais. Não entrem pelas ruas.",
+"en": "In Merb-Bren there are hundreds of cannibals. Don't go through the streets."
+}
 },
 {
 "id": "FER_4B_HOUGOUMONT",
 "pt": "Em Hougoumont há centenas de canibais. Não entrem pelas ruas.",
-"en": "In Hougoumont there are hundreds of cannibals. Don't go through the streets."
+"en": "In Hougoumont there are hundreds of cannibals. Don't go through the streets.",
+"quem": "fer",
+"nome": "Soldado francês ferido (45º de Linha)",
+"quando": "Aviso: um bando grande no próximo lugar",
+"dir": "Aviso sincero.",
+"voz": {
+"pt": "Em Ugumôn há centenas de canibais. Não entrem pelas ruas.",
+"en": "In Hoogoomon there are hundreds of cannibals. Don't go through the streets."
+}
 },
 {
 "id": "CAP_R_FERIDO",
 "pt": "Não fomos os únicos a fugir. Descanse, soldado.",
+"en": "We weren't the only ones who ran. Rest, soldier.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Resposta ao francês ferido",
+"dir": "Sem raiva; quase gentil.",
+"voz": {
+"pt": "Não fomos os únicos a fugir. Descanse, soldado.",
 "en": "We weren't the only ones who ran. Rest, soldier."
+}
 },
 {
 "id": "SGT_GRITO",
 "pt": "À moi! Par ici, les Anglais! (Socorro! Aqui, ingleses!)",
-"en": "À moi! Par ici, les Anglais! (Help! Over here, English!)"
+"en": "À moi! Par ici, les Anglais! (Help! Over here, English!)",
+"quem": "sgt",
+"nome": "Sargento francês (45º de Linha)",
+"quando": "Os franceses cercados pedem socorro (em francês, nas duas versões)",
+"dir": "Gritado em francês: \"À moi ! Par ici, les Anglais !\". O que está entre parênteses é só legenda.",
+"orig": "fr",
+"fr": "À moi ! Par ici, les Anglais !",
+"voz": {
+"fr": "À moi ! Par ici, les Anglais !"
+}
 },
 {
 "id": "SGT_1",
 "pt": "45º de Linha. O que sobrou dele.",
+"en": "45th of the Line. What's left of it.",
+"quem": "sgt",
+"nome": "Sargento francês (45º de Linha)",
+"quando": "Depois do resgate",
+"dir": "Cansado, digno, sotaque francês.",
+"voz": {
+"pt": "Quadragésimo quinto de Linha. O que sobrou dele.",
 "en": "45th of the Line. What's left of it."
+}
 },
 {
 "id": "SGT_2",
 "pt": "Ontem éramos inimigos. Hoje só existem os vivos e eles.",
+"en": "Yesterday we were enemies. Today there are only the living, and them.",
+"quem": "sgt",
+"nome": "Sargento francês (45º de Linha)",
+"quando": "Continuação",
+"dir": "Grave.",
+"voz": {
+"pt": "Ontem éramos inimigos. Hoje só existem os vivos e eles.",
 "en": "Yesterday we were enemies. Today there are only the living, and them."
+}
 },
 {
 "id": "SGT_3",
 "pt": "Temos pólvora e pernas. Levem-nos a Hougoumont.",
-"en": "We have powder and legs. Take us to Hougoumont."
+"en": "We have powder and legs. Take us to Hougoumont.",
+"quem": "sgt",
+"nome": "Sargento francês (45º de Linha)",
+"quando": "Continuação",
+"dir": "Firme, quase um pedido.",
+"voz": {
+"pt": "Temos pólvora e pernas. Levem-nos a Ugumôn.",
+"en": "We have powder and legs. Take us to Hoogoomon."
+}
 },
 {
 "id": "CAP_R_FRANCESES",
 "pt": "Ninguém aqui pergunta de que lado estava ontem. Para a coluna.",
+"en": "Nobody here asks what side you were on yesterday. Into the column.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Resposta aos franceses",
+"dir": "Seco; aceita sem cerimônia.",
+"voz": {
+"pt": "Ninguém aqui pergunta de que lado estava ontem. Para a coluna.",
 "en": "Nobody here asks what side you were on yesterday. Into the column."
+}
 },
 {
 "id": "PRU_1",
 "pt": "Danke, Engländer. Mais uma hora e entravam pelo telhado.",
-"en": "Danke, Engländer. Another hour and they'd have come through the roof."
+"en": "Danke, Engländer. Another hour and they'd have come through the roof.",
+"quem": "pru",
+"nome": "Soldado prussiano (batalhão de Lützow)",
+"quando": "Os prussianos saem da casa",
+"dir": "Em alemão (a caixa de fala mostra a tradução). Aliviado, ofegante.",
+"orig": "de",
+"de": "Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.",
+"voz": {
+"de": "Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen."
+}
 },
 {
 "id": "PRU_2",
 "pt": "Somos do batalhão de Lützow. O resto ficou em Ligny, ou no que Ligny virou.",
-"en": "We are Lützow's battalion. The rest stayed at Ligny, or what Ligny became."
+"en": "We are Lützow's battalion. The rest stayed at Ligny, or what Ligny became.",
+"quem": "pru",
+"nome": "Soldado prussiano (batalhão de Lützow)",
+"quando": "Continuação",
+"dir": "Em alemão. Sombrio.",
+"orig": "de",
+"de": "Wir sind vom Bataillon Lützow. Der Rest ist bei Ligny geblieben, oder bei dem, was aus Ligny geworden ist.",
+"voz": {
+"de": "Wir sind vom Bataillon Lützow. Der Rest ist bei Linnji geblieben, oder bei dem, was aus Linnji geworden ist."
+}
 },
 {
 "id": "PRU_3",
 "pt": "Se vão a Hougoumont, vamos junto. Sozinhos não chegamos.",
-"en": "If you're going to Hougoumont, we go with you. Alone, we won't make it."
+"en": "If you're going to Hougoumont, we go with you. Alone, we won't make it.",
+"quem": "pru",
+"nome": "Soldado prussiano (batalhão de Lützow)",
+"quando": "Continuação",
+"dir": "Em alemão. Prático.",
+"orig": "de",
+"de": "Wenn ihr nach Hougoumont geht, kommen wir mit. Allein schaffen wir es nicht.",
+"voz": {
+"de": "Wenn ihr nach Hugumong geht, kommen wir mit. Allein schaffen wir es nicht."
+}
 },
 {
 "id": "CAP_R_PRUS",
 "pt": "Entrem na coluna. Atirem quando eu mandar.",
+"en": "Fall into the column. Fire when I give the word.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Resposta aos prussianos",
+"dir": "Comando.",
+"voz": {
+"pt": "Entrem na coluna. Atirem quando eu mandar.",
 "en": "Fall into the column. Fire when I give the word."
+}
 },
 {
 "id": "CIV_1",
 "pt": "Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.",
+"en": "God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+"quem": "civ",
+"nome": "Civil salvo (homem ou mulher)",
+"quando": "Os civis chegam à companhia",
+"dir": "Ofegante, em choque.",
+"voz": {
+"pt": "Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.",
 "en": "God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell."
+},
+"g": 1
 },
 {
 "id": "CIV_2",
 "pt": "Leve isto. Para os seus homens.",
+"en": "Take this. For your men.",
+"quem": "civ",
+"nome": "Civil salvo (homem ou mulher)",
+"quando": "Continuação",
+"dir": "Oferecendo.",
+"voz": {
+"pt": "Leve isto. Para os seus homens.",
 "en": "Take this. For your men."
+},
+"g": 1
 },
 {
 "id": "CAP_R_CIVIS",
 "pt": "Fiquem atrás das carroças e não se afastem.",
+"en": "Stay behind the wagons and don't stray.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Resposta aos civis",
+"dir": "Firme, protetor.",
+"voz": {
+"pt": "Fiquem atrás das carroças e não se afastem.",
 "en": "Stay behind the wagons and don't stray."
+}
 },
 {
 "id": "SOB_1",
 "pt": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
+"en": "I spent two days in the attic. They scratched at the door all night, and by day they went away.",
+"quem": "civ",
+"nome": "Sobrevivente achado numa casa (homem ou mulher)",
+"quando": "Sobrevivente sai de uma casa revistada",
+"dir": "Exausto, voz rouca.",
+"voz": {
+"pt": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
 "en": "I spent two days in the attic. They scratched at the door all night, and by day they went away."
+},
+"g": 1
 },
 {
 "id": "CAP_R_SOB_1",
 "pt": "Fique atrás da coluna. Não pare.",
+"en": "Stay behind the column. Don't stop.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Resposta",
+"dir": "Curto.",
+"voz": {
+"pt": "Fique atrás da coluna. Não pare.",
 "en": "Stay behind the column. Don't stop."
+}
 },
 {
 "id": "SOB_2",
 "pt": "Os meus foram para a igreja quando o sino tocou. O sino parou primeiro.",
+"en": "My family went to the church when the bell rang. The bell stopped first.",
+"quem": "civ",
+"nome": "Sobrevivente achado numa casa (homem ou mulher)",
+"quando": "Sobrevivente sai de uma casa revistada",
+"dir": "Luto contido.",
+"voz": {
+"pt": "Os meus foram para a igreja quando o sino tocou. O sino parou primeiro.",
 "en": "My family went to the church when the bell rang. The bell stopped first."
+},
+"g": 1
 },
 {
 "id": "CAP_R_SOB_2",
 "pt": "Venha conosco. Ninguém fica aqui.",
+"en": "Come with us. No one stays here.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Resposta",
+"dir": "Firme.",
+"voz": {
+"pt": "Venha conosco. Ninguém fica aqui.",
 "en": "Come with us. No one stays here."
+}
 },
 {
 "id": "SOB_3",
 "pt": "Vi soldados ingleses passarem a correr, sem armas. Achei que vocês também corriam.",
+"en": "I saw English soldiers run past, without their muskets. I thought you were running too.",
+"quem": "civ",
+"nome": "Sobrevivente achado numa casa (homem ou mulher)",
+"quando": "Sobrevivente sai de uma casa revistada",
+"dir": "Desconfiado.",
+"voz": {
+"pt": "Vi soldados ingleses passarem a correr, sem armas. Achei que vocês também corriam.",
 "en": "I saw English soldiers run past, without their muskets. I thought you were running too."
+},
+"g": 1
 },
 {
 "id": "CAP_R_SOB_3",
 "pt": "Nós não. Para trás da coluna.",
+"en": "Not us. Get behind the column.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Resposta",
+"dir": "Ofendido, seco.",
+"voz": {
+"pt": "Nós não. Para trás da coluna.",
 "en": "Not us. Get behind the column."
+}
 },
 {
 "id": "SOB_4",
 "pt": "A adega tem pão e um pouco de vinho. Levem. Eu vou com vocês.",
+"en": "There's bread in the cellar and a little wine. Take it. I'm coming with you.",
+"quem": "civ",
+"nome": "Sobrevivente achado numa casa (homem ou mulher)",
+"quando": "Sobrevivente sai de uma casa revistada",
+"dir": "Esperançoso.",
+"voz": {
+"pt": "A adega tem pão e um pouco de vinho. Levem. Eu vou com vocês.",
 "en": "There's bread in the cellar and a little wine. Take it. I'm coming with you."
+},
+"g": 1
 },
 {
 "id": "CAP_R_SOB_4",
 "pt": "Rações para os homens. Fique perto das carroças.",
+"en": "Rations for the men. Stay close to the wagons.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Resposta",
+"dir": "Prático.",
+"voz": {
+"pt": "Rações para os homens. Fique perto das carroças.",
 "en": "Rations for the men. Stay close to the wagons."
+}
 },
 {
 "id": "SOB_5",
 "pt": "Ouvi tiros para os lados de Hougoumont. Ainda há gente lá.",
-"en": "I heard shots over Hougoumont way. There are still people there."
+"en": "I heard shots over Hougoumont way. There are still people there.",
+"quem": "civ",
+"nome": "Sobrevivente achado numa casa (homem ou mulher)",
+"quando": "Sobrevivente sai de uma casa revistada",
+"dir": "Esperança.",
+"voz": {
+"pt": "Ouvi tiros para os lados de Ugumôn. Ainda há gente lá.",
+"en": "I heard shots over Hoogoomon way. There are still people there."
+},
+"g": 1
 },
 {
 "id": "CAP_R_SOB_5",
 "pt": "É para lá que vamos.",
+"en": "That's where we're going.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Resposta",
+"dir": "Decidido.",
+"voz": {
+"pt": "É para lá que vamos.",
 "en": "That's where we're going."
+}
 }
 ]

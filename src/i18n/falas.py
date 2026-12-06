@@ -115,11 +115,11 @@ F = [
   'Nobody here asks what side you were on yesterday. Into the column.', 'Seco; aceita sem cerimônia.'),
  # os prussianos da casa cercada
  ('PRU_1', PRU, 'Os prussianos saem da casa', 'Danke, Engländer. Mais uma hora e entravam pelo telhado.',
-  "Danke, Engländer. Another hour and they'd have come through the roof.", '"Danke, Engländer" em alemão; sotaque alemão leve.'),
+  "Danke, Engländer. Another hour and they'd have come through the roof.", 'Em alemão (a caixa de fala mostra a tradução). Aliviado, ofegante.'),
  ('PRU_2', PRU, 'Continuação', 'Somos do batalhão de Lützow. O resto ficou em Ligny, ou no que Ligny virou.',
-  "We are Lützow's battalion. The rest stayed at Ligny, or what Ligny became.", 'Sombrio. "Lützow": lút-tsô.'),
+  "We are Lützow's battalion. The rest stayed at Ligny, or what Ligny became.", 'Em alemão. Sombrio.'),
  ('PRU_3', PRU, 'Continuação', 'Se vão a Hougoumont, vamos junto. Sozinhos não chegamos.',
-  "If you're going to Hougoumont, we go with you. Alone, we won't make it.", 'Prático.'),
+  "If you're going to Hougoumont, we go with you. Alone, we won't make it.", 'Em alemão. Prático.'),
  ('CAP_R_PRUS', CAP, 'Resposta aos prussianos', 'Entrem na coluna. Atirem quando eu mandar.', 'Fall into the column. Fire when I give the word.', 'Comando.'),
  # os civis salvos do bando
  ('CIV_1', CIV, 'Os civis chegam à companhia', 'Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.',
@@ -143,12 +143,48 @@ F = [
   "I heard shots over Hougoumont way. There are still people there.", 'Esperança.'),
  ('CAP_R_SOB_5', CAP, 'Resposta', 'É para lá que vamos.', "That's where we're going.", 'Decidido.'),
 ]
+# v71: o prussiano fala alemão e o grito do sargento é em francês, nas duas versões do jogo (a caixa de fala mostra a tradução
+# em português ou inglês); a voz destas é só a do idioma original
+ORIG = {
+ 'PRU_1': ('de', 'Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.'),
+ 'PRU_2': ('de', 'Wir sind vom Bataillon Lützow. Der Rest ist bei Ligny geblieben, oder bei dem, was aus Ligny geworden ist.'),
+ 'PRU_3': ('de', 'Wenn ihr nach Hougoumont geht, kommen wir mit. Allein schaffen wir es nicht.'),
+ 'SGT_GRITO': ('fr', 'À moi ! Par ici, les Anglais !'),
+}
+# quem pode ser homem ou mulher: uma voz de cada (arquivos ID_m e ID_f); o jogo escolhe pela figura de quem fala
+GEN = {'CIV_1', 'CIV_2', 'SOB_1', 'SOB_2', 'SOB_3', 'SOB_4', 'SOB_5'}
+# o texto que vai para a voz sintética: os nomes de lugar franceses e o que a máquina leria errado, escritos como se falam
+PRON = {
+ 'pt': [('Quatre-Bras', 'Cátre-Brá'), ('Hougoumont', 'Ugumôn'), ('Braine-l’Alleud', 'Brén-lalê'), ("Braine-l'Alleud", 'Brén-lalê'),
+        ('Merbe-Braine', 'Mérbe-Brén'), ('Ophain', 'Ofém'), ('Ligny', 'Linhí'), ('Lützow', 'Lútsov'), ('Ney ', 'Nêi '),
+        ('45º', 'quadragésimo quinto'), ('flâmulas I e II', 'flâmulas um e dois'), ('…', '...'), ('’', "'")],
+ 'en': [('Quatre-Bras', 'Katra-Brah'), ('Hougoumont', 'Hoogoomon'), ("Braine-l'Alleud", 'Bren-la-Ler'), ('Braine-l’Alleud', 'Bren-la-Ler'),
+        ('Merbe-Braine', 'Merb-Bren'), ('Ophain', 'Offan'), ('Ligny', 'Leenyee'), ('pennants I and II', 'pennants one and two'),
+        ('…', '...'), ('’', "'")],
+ 'de': [('Hougoumont', 'Hugumong'), ('Ligny', 'Linnji')],
+ 'fr': [],
+}
+def falado(t, lg):
+    for a, b in PRON[lg]:
+        t = t.replace(a, b)
+    return t[:1].upper() + t[1:]
+QUEM = {CAP: 'cap', FER: 'fer', SGT: 'sgt', PRU: 'pru', CIV: 'civ', SOB: 'civ'}
 ids = [f[0] for f in F]
 assert len(ids) == len(set(ids)), 'id repetido'
-json.dump([{'id': f[0], 'pt': f[3], 'en': f[4]} for f in F], open(os.path.join(D, 'falas.json'), 'w'), ensure_ascii=False, indent=0)
+assert set(ORIG) <= set(ids) and GEN <= set(ids)
+J = []
+for f in F:
+    j = {'id': f[0], 'pt': f[3], 'en': f[4], 'quem': QUEM[f[1]], 'nome': f[1], 'quando': f[2], 'dir': f[5]}
+    if f[0] in ORIG:
+        lg, t = ORIG[f[0]]; j['orig'] = lg; j[lg] = t; j['voz'] = {lg: falado(t, lg)}
+    else:
+        j['voz'] = {'pt': falado(f[3], 'pt'), 'en': falado(f[4], 'en')}
+    if f[0] in GEN: j['g'] = 1
+    J.append(j)
+json.dump(J, open(os.path.join(D, 'falas.json'), 'w'), ensure_ascii=False, indent=0)
 with open(os.path.join(D, 'roteiro.csv'), 'w', newline='') as fh:
     w = csv.writer(fh)
-    w.writerow(['Arquivo', 'Personagem', 'Quando toca no jogo', 'Fala (português)', 'Fala (inglês)', 'Direção', 'Gravado PT', 'Gravado EN'])
+    w.writerow(['Arquivo', 'Personagem', 'Quando toca no jogo', 'Fala (português)', 'Fala (inglês)', 'Fala no idioma original (alemão, francês)', 'Direção', 'Gravado PT', 'Gravado EN'])
     for f in F:
-        w.writerow([f[0], f[1], f[2], f[3], f[4], f[5], '', ''])
+        w.writerow([f[0], f[1], f[2], f[3], f[4], ORIG.get(f[0], ('', ''))[1], f[5], '', ''])
 print(len(F), 'falas;', sum(1 for f in F if f[1] == CAP), 'do capitão')

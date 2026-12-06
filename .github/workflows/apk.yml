@@ -3,7 +3,7 @@ name: Gerar APK
 on:
   push:
     branches: [main]
-    paths: ['game/**', 'vendor/**', 'tools/**', 'capacitor.config.json', 'package.json', '.github/workflows/apk.yml']
+    paths: ['game/**', 'vendor/**', 'tools/fontes.py', 'capacitor.config.json', 'package.json', '.github/workflows/apk.yml']
   workflow_dispatch:
 
 permissions:
