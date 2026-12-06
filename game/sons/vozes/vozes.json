@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-06T15:02:15Z",
+ "gerado": "2026-12-06T16:15:55Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -933,25 +933,25 @@
     "motor": "kokoro",
     "voz": "pm_alex",
     "vel": 0.95,
-    "texto": "No alto, à esquerda, as flâmulas um e dois são os pelotões. Toque numa para mandar só nela.",
+    "texto": "Embaixo, à esquerda, os cartões um e dois são os pelotões, com quantos homens cada um tem de pé. Toque num para mandar só nele.",
     "arq": "pt/TUT_PELOTAO.mp3",
-    "dur": 5.61,
-    "f0": 142.0,
-    "kb": 33.4,
-    "asr": "No alto à esquerda, as flâmlas 1 e 2 são os pelotões. Toque numa para mandar só nela.",
-    "nota": 0.964
+    "dur": 7.4,
+    "f0": 137.1,
+    "kb": 44.0,
+    "asr": "Embaixo à esquerda, os cartões 1 e 2 são os pelotões, com quantos homens cada um tem de pé. Toque num para mandar só nele.",
+    "nota": 0.979
    },
    "en": {
     "motor": "kokoro",
     "voz": "bm_george",
     "vel": 0.95,
-    "texto": "Top left, the pennants one and two are the platoons. Tap one to command it alone.",
+    "texto": "Bottom left, cards one and two are the platoons, with how many men each has standing. Tap one to command it alone.",
     "arq": "en/TUT_PELOTAO.mp3",
-    "dur": 5.63,
-    "f0": 142.0,
-    "kb": 33.6,
-    "asr": "Top left, the penance 1 and 2 are the platoons. Tap 1 to command it alone.",
-    "nota": 0.904
+    "dur": 7.82,
+    "f0": 142.9,
+    "kb": 46.4,
+    "asr": "Bottom left, cards 1 and 2 are the platoons with how many men each has standing. Tap 1 to command it alone.",
+    "nota": 0.957
    }
   },
   "TUT_HOMEM": {
@@ -985,25 +985,25 @@
     "motor": "kokoro",
     "voz": "pm_alex",
     "vel": 0.95,
-    "texto": "A bandeira, ao lado das flâmulas, chama a companhia inteira de volta. Toque nela.",
+    "texto": "O cartão da bandeira, antes dos pelotões, chama a companhia inteira de volta. Toque nele.",
     "arq": "pt/TUT_CIA.mp3",
-    "dur": 4.67,
-    "f0": 135.6,
-    "kb": 27.9,
-    "asr": "A bandeira ao lado das flâmelas chama a companhia inteira de volta. Toque nela.",
-    "nota": 0.987
+    "dur": 5.29,
+    "f0": 134.1,
+    "kb": 31.6,
+    "asr": "O cartão da bandeira antes dos pelotões chama a companhia inteira de volta. Toque nele.",
+    "nota": 1.0
    },
    "en": {
     "motor": "kokoro",
     "voz": "bm_george",
     "vel": 0.95,
-    "texto": "The colour, beside the pennants, calls the whole company back. Tap it.",
+    "texto": "The colour card, before the platoons, calls the whole company back. Tap it.",
     "arq": "en/TUT_CIA.mp3",
-    "dur": 4.61,
-    "f0": 149.1,
-    "kb": 27.7,
-    "asr": "The color beside the penance calls the whole company back. Tap it.",
-    "nota": 0.954
+    "dur": 5.14,
+    "f0": 146.3,
+    "kb": 30.7,
+    "asr": "The color card before the platoons calls the whole company back. Tap it.",
+    "nota": 0.993
    }
   },
   "TUT_CASA": {
@@ -1037,24 +1037,24 @@
     "motor": "kokoro",
     "voz": "pm_alex",
     "vel": 0.95,
-    "texto": "Os botões redondos dão as ordens: Fogo, Correr, Parar, Reunir e Ocupar.",
+    "texto": "Embaixo, à direita, ficam as ordens: Fogo, Correr, Parar, Reunir e Ocupar; e, em cima delas, a formação.",
     "arq": "pt/TUT_ORDENS.mp3",
-    "dur": 4.65,
-    "f0": 139.5,
-    "kb": 27.8,
-    "asr": "Os botões redondos dão as ordens, fogo, correr, parar, reunir e ocupar.",
+    "dur": 6.37,
+    "f0": 136.4,
+    "kb": 37.9,
+    "asr": "Embaixo à direita ficam as ordens, fogo, correr, parar, reunir e ocupar, e em cima delas a formação.",
     "nota": 1.0
    },
    "en": {
     "motor": "kokoro",
     "voz": "bm_george",
     "vel": 0.95,
-    "texto": "The round buttons give the orders: Fire, Run, Halt, Rally and Occupy.",
+    "texto": "Bottom right are the orders: Fire, Run, Halt, Rally and Occupy; and above them, the formation.",
     "arq": "en/TUT_ORDENS.mp3",
-    "dur": 5.25,
-    "f0": 147.2,
-    "kb": 31.3,
-    "asr": "The round buttons give the orders, fire, run, halt, rally and occupy.",
+    "dur": 6.57,
+    "f0": 144.6,
+    "kb": 39.0,
+    "asr": "Bottom right are the orders, fire, run, halt, rally and occupy, and above them the formation.",
     "nota": 1.0
    }
   },
@@ -2042,6 +2042,32 @@
     "asr": "That's where we're going.",
     "nota": 1.0
    }
+  },
+  "TUT_MAPA": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "No canto de cima, o mapa: toque nele para olhar lá. E o botão dois vezes acelera o tempo quando a estrada estiver calma.",
+    "arq": "pt/TUT_MAPA.mp3",
+    "dur": 7.01,
+    "f0": 134.1,
+    "kb": 41.7,
+    "asr": "No canto de cima, o mapa toque nele para olhar lá, e o botão dois vezes acelera o tempo quando a estrada estiver calma.",
+    "nota": 0.951
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Top corner, the map: tap it to look there. And the two times button speeds things up when the road is quiet.",
+    "arq": "en/TUT_MAPA.mp3",
+    "dur": 7.0,
+    "f0": 142.0,
+    "kb": 41.6,
+    "asr": "top corner, the map, tap it to look there, and the two times button speeds things up when the road is quiet.",
+    "nota": 0.95
+   }
   }
  },
  "testes": [
@@ -2465,8 +2491,9 @@
  },
  "erros": [],
  "parcial": [
-  "PRU_1",
-  "PRU_2",
-  "PRU_3"
+  "TUT_CIA",
+  "TUT_MAPA",
+  "TUT_ORDENS",
+  "TUT_PELOTAO"
  ]
 }
