@@ -300,6 +300,30 @@
    "som": "2361",
    "titulo": "Cry of Pain",
    "bytes": 6630
+  },
+  {
+   "nome": "trovao4",
+   "som": "3116",
+   "titulo": "Thunder #5",
+   "bytes": 156072
+  },
+  {
+   "nome": "trovao5",
+   "som": "3179",
+   "titulo": "Thunder #6",
+   "bytes": 116405
+  },
+  {
+   "nome": "amb_chuva",
+   "som": "1019+1290",
+   "titulo": "Summer Rain on Terrace + Rain on Puddle",
+   "bytes": 400712
+  },
+  {
+   "nome": "falha",
+   "som": "1992+0004",
+   "titulo": "Pistol, cocking hammer #1 + Match #1 (clarão na caçoleta)",
+   "bytes": 13684
   }
  ],
  "falhas": []
