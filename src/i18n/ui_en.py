@@ -153,6 +153,8 @@ UI = [
  # v70: dificuldade, tutorial e nome
  ('Nova marcha', 'New march'), ('Continuar a marcha', 'Continue the march'), ('Dificuldade', 'Difficulty'),
  ('Recruta', 'Recruit'), ('Veterano', 'Veteran'), ('Desesperado', 'Desperate'), ('Tutorial', 'Tutorial'),
+ # v71: as vozes
+ ('Vozes', 'Voices'), ('Ligadas', 'On'), ('Desligadas', 'Off'),
  ('Para aprender: menos infectados e mais munição', 'For learning: fewer infected and more ammunition'),
  ('O jogo como foi pensado: difícil, mas não impossível', 'The game as intended: hard, but not impossible'),
  ('Mais infectados, mais rápidos e pouca munição', 'More infected, faster, and little ammunition'),

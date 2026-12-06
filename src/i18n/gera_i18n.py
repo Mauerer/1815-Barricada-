@@ -20,7 +20,19 @@ put(nota_camp, NOTA_CAMP_EN); put(nota_game, NOTA_GAME_EN)
 VOZ = {}
 for f in F:
     put(f['pt'], f['en'].replace("'", '’')); VOZ[f['pt']] = f['id']
+# v71: as falas que têm voz gravada (sons/vozes/vozes.json, gerado pela ação "Vozes"), e em quê: p português, e inglês,
+# d alemão, f francês; g uma voz de homem e outra de mulher
+KV = {}
+mp = os.path.join(R, 'sons', 'vozes', 'vozes.json')
+if os.path.exists(mp):
+    for fid, reg in json.load(open(mp)).get('falas', {}).items():
+        ok = {k for k, d in reg.items() if os.path.exists(os.path.join(R, 'sons', 'vozes', d['arq']))}
+        c = ''
+        for lg, l in (('pt', 'p'), ('en', 'e'), ('de', 'd'), ('fr', 'f')):
+            if lg in ok or {lg + '_m', lg + '_f'} <= ok: c += l
+        if any(k.endswith('_m') for k in ok) and c in ('pe', 'p', 'e'): c += 'g'
+        if c: KV[fid] = c
 out = ('// ================= IDIOMA: os textos (gerado por i18n/gera_i18n.py a partir de i18n/ui_en.py e i18n/falas.py; não editar aqui)\n'
-       'const I18N_EN=' + json.dumps(EN, ensure_ascii=False) + ',\n  K_VOZ_ID=' + json.dumps(VOZ, ensure_ascii=False) + ';\n')
+       'const I18N_EN=' + json.dumps(EN, ensure_ascii=False) + ',\n  K_VOZ_ID=' + json.dumps(VOZ, ensure_ascii=False) + ',\n  K_VOZ=' + json.dumps(KV) + ';\n')
 open(os.path.join(R, 'boneco', 'i18n_dados.js'), 'w').write(out)
-print('i18n_dados.js:', len(EN), 'textos,', len(VOZ), 'falas com voz,', bad, 'conflitos')
+print('i18n_dados.js:', len(EN), 'textos,', len(VOZ), 'falas,', len(KV), 'com voz gravada,', bad, 'conflitos')

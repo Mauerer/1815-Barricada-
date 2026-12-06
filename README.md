@@ -4,4 +4,6 @@ RTS de companhia para celular, nas guerras napoleônicas, contra hordas de infec
 
 - `game/index.html` - o jogo (página única, three.js r128), em português e inglês.
 - `src/i18n/` - as falas (`falas.py`, com o nome do arquivo de voz de cada uma) e a interface em inglês (`ui_en.py`); `gera_i18n.py` monta o dicionário do jogo.
-- A cada push em `main`, o GitHub Actions gera o APK e publica em **Releases**.
+- `game/sons/vozes/` - as vozes das falas, geradas pela ação **Vozes** (`tools/vozes_gera.py`): português e inglês com o Kokoro-82M (hexgrad, Apache 2.0); o prussiano em alemão com a voz Thorsten e o grito do sargento em francês com a voz Gilles, as duas do Piper (CC0). O manifesto `vozes.json` diz a voz, a duração e a conferência por transcrição de cada arquivo; `testes/` tem as vozes candidatas.
+- Os efeitos e ambientes são gravações do BigSoundBank (Joseph Sardin, CC0); a lista está em `game/sons/creditos.json`.
+- A cada mudança no jogo em `main`, o GitHub Actions gera o APK e publica em **Releases**.

@@ -51,6 +51,8 @@ const K_PV=[['lavrador',0,{semBaioneta:1}],['carroceiro',1,{semBaioneta:1}],['fr
   ['frances',0],['frances',2],['frances',5],['frances',6],['frances_sgt',0],['lutzow',0],['lutzow',1],['lutzow',2],['lutzow_uffz',0],['prussiano',0],
   ['lavrador',1,{musket:false}],['camponesa',0,{musket:false}],['carroceiro',0,{musket:false}],['criada',1,{musket:false}],['ferreiro',2,{musket:false}]];
 const K_CIVS=[32,33,34,35,36];
+// v71: os nomes dos civis, de homem e de mulher (a figura decide)
+const K_NOMES_M=['Jan','Pieter','Joseph','Henri','Corneille','Jean','Pierre','Lambert'],K_NOMES_F=['Marie','Anne','Catherine','Thérèse','Jeanne','Josine','Barbe','Gertrude'];
 // os tipos novos (17 em diante) não são preparados na carga: o boneco e as figuras paradas fazem-se na primeira vez que aparecem
 const kPrepd=new Uint8Array(64);
 function kPrep(set){if(set<K_NPRE||kPrepd[set]||!kRT||!kDef)return;kPrepd[set]=1;const T=kTabOf(set),oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha();renderer.setClearColor(0x000000,0);
@@ -619,7 +621,7 @@ function kEvEvents(S,e){const k=e[0],ST=CampSim.ST;
   else if(k===25){kEvInfo(S,e[3])}
   else if(k===26){kEvRodaOk(e[3])}
   else if(k===27){for(let q=0;q<2;q++)kSplat(e[1]+(Math.random()-.5)*1.2,e[2]+(Math.random()-.5)*1.2,.25+Math.random()*.4);if(e[4]===ST.P_CIV){SND.play('grito',kVol(e[1],e[2])*.8,1,4)}}
-  else if(k===28){if(!kEvSalvo&&!kSobP.has(e[3])){kEvSalvo=true;const p=e[3],V=CampSim.NOMES_FR,SN=CampSim.SOBRENOMES_FR,who={n:['Jan','Pieter','Joseph','Henri','Corneille'][p%5]+' '+['Peeters','Janssens','Maes','Jacobs','Mertens','Willems'][(p*3)%6]+trL(', de ',', of ')+(kNext||'Ophain'),s:S.pset[p]||17};
+  else if(k===28){if(!kEvSalvo&&!kSobP.has(e[3])){kEvSalvo=true;const p=e[3],V=CampSim.NOMES_FR,SN=CampSim.SOBRENOMES_FR,sp=S.pset[p]||17,who={n:(K_SET_F.has(sp)?K_NOMES_F:K_NOMES_M)[p%5]+' '+['Peeters','Janssens','Maes','Jacobs','Mertens','Willems'][(p*3)%6]+trL(', de ',', of ')+(kNext||'Ophain'),s:sp};
       kConversa([[who,'Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.'],[who,'Leve isto. Para os seus homens.'],[null,'Fiquem atrás das carroças e não se afastem.']],false,function(){return [S.px[p],S.pz[p]]})}
     kCivN++;kToast('Civis na companhia: +2 rações')}
   else if(k===29){let sb=false,mx=e[1],mz=e[2];for(let q=0;q<kEvs.length;q++)if(kEvs[q].g===e[3]){kEvs[q].spoke=true;sb=!!kEvs[q].sebe;if(kEvs[q].mx!==undefined){mx=kEvs[q].mx;mz=kEvs[q].mz}}
@@ -647,7 +649,7 @@ const K_SOBREV=[
   [['Ouvi tiros para os lados de Hougoumont. Ainda há gente lá.'],['É para lá que vamos.']]];
 function kSobrev(S,x,z){if(kAvOff||!kIntroDone||kSobN>=4||!kMap.real||Math.random()>.24)return;const hi=S.houseAt(x,z);if(hi<0)return;const h=S.H[hi],d=h.d.find(function(q){return q.open})||h.d[0];if(!d)return;
   const ST=CampSim.ST,set=K_CIVS[Math.floor(Math.random()*K_CIVS.length)],px=d.x+d.nx*1.3,pz=d.z+d.nz*1.3,p=S.addPerson(px,pz,Math.atan2(d.nx,d.nz),ST.P_CIV,set,{tx:S.ax,tz:S.az});if(p<0)return;kSobN++;kSobP.add(p);
-  const L=K_SOBREV[(kSobN*3+Math.floor(Math.random()*5))%K_SOBREV.length],NM=['Marie','Anne','Catherine','Jean','Pierre','Joseph','Thérèse','Henri'],SN=['Peeters','Janssens','Maes','Jacobs','Mertens','Willems','Claes','Goossens'],
+  const L=K_SOBREV[(kSobN*3+Math.floor(Math.random()*5))%K_SOBREV.length],NM=K_SET_F.has(set)?K_NOMES_F:K_NOMES_M,SN=['Peeters','Janssens','Maes','Jacobs','Mertens','Willems','Claes','Goossens'],
     who={n:NM[(p+kSobN)%NM.length]+' '+SN[(p*3+kSobN)%SN.length]+trL(', de ',', of ')+(kNext||'Braine-l’Alleud'),s:set};kConversa([[who,L[0][0]],[null,L[1][0]]],false,function(){return [S.px[p],S.pz[p]]})}
 // a tocaia acabou (mortos ou fugidos) e o francês à vista: falas do capitão
 function kEvVer(S){const ST=CampSim.ST;for(let k=0;k<kEvs.length;k++){const e=kEvs[k];if(!e.on||e.fim)continue;
@@ -930,12 +932,17 @@ const K_CAPIT=[['I','A Manhã Seguinte'],['II','A Aldeia Silenciosa'],['III','Ni
     'Roda quebrada: o pioneiro conserta. Proteja a carroça até ele terminar.'];
 // v66: quem fala (nome e tipo de figura, para o rosto); o capitão é o de sempre
 const K_CAPW={n:'Capitão William Buckley',s:1};
-// v69: vozes gravadas. Cada fala tem um nome de arquivo (a coluna "Arquivo" da planilha de vozes, K_VOZ_ID); quando o áudio
-// dela existir, o nome entra em K_VOZES e ela toca de sons/vozes/pt/ ou sons/vozes/en/ junto com a caixa de fala (a caixa
-// espera o fim da voz para passar sozinha à próxima). Ainda não há nenhuma gravada
-const K_VOZES=new Set([]);let kVozA=null;
-function kVozPara(){if(kVozA){try{kVozA.pause()}catch(e){}kVozA=null}}
-function kVoz(pt){kVozPara();const id=K_VOZ_ID[pt];if(!id||!K_VOZES.has(id)||CFG.efeitos<=0)return;try{const a=new Audio('sons/vozes/'+(I18N_ON?'en':'pt')+'/'+id+'.mp3');a.volume=Math.min(1,CFG.efeitos);const q=a.play();if(q&&q.catch)q.catch(function(){});kVozA=a}catch(e){kVozA=null}}
+// v69/v71: as vozes. Cada fala tem um nome de arquivo (K_VOZ_ID, de i18n/falas.py); K_VOZ (gerado de sons/vozes/vozes.json)
+// diz quais têm áudio e em quê: p português, e inglês, d alemão (o prussiano fala alemão nas duas versões do jogo), f francês
+// (o grito do sargento), g uma voz de homem e outra de mulher (quem decide é a figura de quem fala: 33 e 35 são mulheres).
+// A voz toca junto com a caixa de fala, e a caixa espera o fim dela para passar sozinha à próxima
+const K_SET_F=new Set([33,35]);let kVozA=null;
+function kVozArq(pt,who){const id=K_VOZ_ID[pt],v=id&&K_VOZ[id];if(!v)return null;
+  const lg=v.indexOf('d')>=0?'de':v.indexOf('f')>=0?'fr':I18N_ON?(v.indexOf('e')>=0?'en':null):(v.indexOf('p')>=0?'pt':null);if(!lg)return null;
+  return 'sons/vozes/'+lg+'/'+id+(v.indexOf('g')>=0?(who&&K_SET_F.has(who.s)?'_f':'_m'):'')+'.mp3'}
+function kVozPara(){if(kVozA){kVozA.stop();kVozA=null}}
+function kVoz(pt,who){kVozPara();if(!CFG.voz||!SND.voz)return;const p=kVozArq(pt,who);if(p)kVozA=SND.voz(p,1.2)}
+function kVozPre(q){if(!q||!CFG.voz||!SND.vozPre)return;const p=kVozArq(q.t,q.who);if(p)SND.vozPre(p)}
 let kAvQ=[],kAvT=0,kObjQ=[],kObjT=0,kDlgQ=[],kDlgC=null,kDlgN=0,kDlgT=0,kDlgW=0,kDlgPause=false,kSaid={},kLugL=null,kLugSeen=null,kAvChk=0,kObjK=-1,kFaceCap=-1,
   kIntroDone=true,kIntroAbre=false,kAvOff=false,kAvUi=false,kAmmo0=0,kLoadOn=false,kLoadP=0,kLoadHold=0,kLoadEnd=0,kLoadTipT=0,kLoadTipI=0;
 let kRdt=0,kUiLast=0;function kRealDt(){const n=performance.now(),d=kUiLast&&!window.kAvHold?Math.min(.5,(n-kUiLast)/1000):0;kUiLast=n;return d}
@@ -1059,7 +1066,7 @@ function kDlgStep(dt,S){const el=kEl('kdlg'),tx=kEl('kd-txt'),fc=kEl('kd-face');
   if(!kDlgC){if(kDlgW>0){kDlgW-=dt;return}if(!kDlgQ.length||kLoadOn)return;
     // o capitão tem de estar de pé para falar
     if(S.cap<0||S.ss[S.cap]>=CampSim.ST.S_PIN){kDlgQ.length=0;kDlgEnd(true);return}
-    kDlgC=kDlgQ.shift();kDlgN=0;kDlgT=0;kDlgC.tt=tr(kDlgC.t);kVoz(kDlgC.t);kTutAlvo(kDlgC.tut?kDlgC.alvo:null);if(kDlgC.p&&!kPause){kPause=true;kDlgPause=true;kUi()}
+    kDlgC=kDlgQ.shift();kDlgN=0;kDlgT=0;kDlgC.tt=tr(kDlgC.t);kVoz(kDlgC.t,kDlgC.who);kVozPre(kDlgQ[0]);kTutAlvo(kDlgC.tut?kDlgC.alvo:null);if(kDlgC.p&&!kPause){kPause=true;kDlgPause=true;kUi()}
     kFocoAt=kDlgC.at||null;if(kFocoAt&&(kDlgC.p||kDlgC.foco)){const q=kFocoPos();if(q)kPan=[q[0],q[1]]}
     {const W=kDlgC.who||K_CAPW,cap=W===K_CAPW;if(kFaceCap!==W.s){kFaceCap=W.s;try{kFaceTo(W.s,fc,34,cap?.29:.34,W.cy||(cap?1.69:1.6),W.r,cap?.1:-.2)}catch(e){kPoseErr.push('rosto: '+e.message)}}kEl('kd-name').textContent=W.n}
     tx.textContent='';const pu=!!((kDlgC.p&&kDlgQ.length)||kDlgC.tut);kEl('kd-pula').hidden=!pu;el.classList.toggle('pula',pu);const was=!el.hidden&&el.classList.contains('on');el.hidden=false;el.classList.remove('fim');
@@ -1067,7 +1074,7 @@ function kDlgStep(dt,S){const el=kEl('kdlg'),tx=kEl('kd-txt'),fc=kEl('kd-face');
   const C=kDlgC,T=C.tt||C.t,L=T.length;
   if(kDlgN<L){const n0=kDlgN|0;kDlgN=Math.min(L,kDlgN+dt*42);if((kDlgN|0)!==n0)tx.textContent=T.slice(0,kDlgN|0);if(kDlgN>=L){el.classList.add('fim');fc.classList.remove('fala')}return}
   kDlgT+=dt;if(C.w&&C.wt&&kDlgT>C.wt){C.w=null;kDlgNext(false);return}
-  if(!C.p&&!C.w&&kDlgT>Math.min(10,3.2+L*.06)&&!(kVozA&&!kVozA.ended))kDlgNext(false)}
+  if(!C.p&&!C.w&&kDlgT>Math.min(10,3.2+L*.06)&&!(kVozA&&!kVozA.ended&&kDlgT<30))kDlgNext(false)}
 function kDlgNext(all){if(!kDlgC)return;const el=kEl('kdlg'),C=kDlgC;
   const T=C.tt||C.t;if(!all&&kDlgN<T.length){kDlgN=T.length;kEl('kd-txt').textContent=T;el.classList.add('fim');kEl('kd-face').classList.remove('fala');return}
   if(!all&&C.w)return;   // v70: a fala do tutorial espera o jogador fazer o que ela pede
