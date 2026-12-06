@@ -1,0 +1,66 @@
+{
+ "gerado": "2026-12-06T18:44:55Z",
+ "antes": null,
+ "papeis": {
+  "cap_en": {
+   "nome": "Capitão (inglês)",
+   "erro": "nenhuma voz"
+  },
+  "cap_pt": {
+   "nome": "Capitão (português)",
+   "erro": "nenhuma voz"
+  },
+  "fer": {
+   "nome": "Francês ferido",
+   "erro": "nenhuma voz"
+  },
+  "sgt": {
+   "nome": "Sargento francês",
+   "erro": "nenhuma voz"
+  },
+  "pru": {
+   "nome": "Prussiano",
+   "erro": "nenhuma voz"
+  }
+ },
+ "depois": null,
+ "log": [
+  "assinatura: erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission user_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"d918a9b94cbd1ea0c24170b2d461b8cd\"}}",
+  "créditos antes: None",
+  "== cap_en",
+  "  busca {'language': 'en', 'accent': 'british', 'gender': 'male', 'age': 'middle_aged'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"1a328c8ffa1e39af33b0f74dd9ffb7f5\"}}",
+  "  busca {'language': 'en', 'accent': 'british', 'gender': 'male', 'age': 'middle_aged'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"782dd1217b6fb85678ffb609d02cc966\"}}",
+  "  busca {'language': 'en', 'accent': 'british', 'gender': 'male'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"1d996a6ec28088a924af9a4451090e3f\"}}",
+  "  busca {'language': 'en', 'accent': 'british', 'gender': 'male'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"16b24f4256f1f6fba61713c75e4f476b\"}}",
+  "  nenhuma voz achada",
+  "== cap_pt",
+  "  busca {'language': 'pt', 'accent': 'brazilian', 'gender': 'male', 'age': 'middle_aged'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"ad17672a7c48fadc8297b7d7b51f917b\"}}",
+  "  busca {'language': 'pt', 'accent': 'brazilian', 'gender': 'male', 'age': 'middle_aged'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"76abb663829f2d3e4a227005570fd0d5\"}}",
+  "  busca {'language': 'pt', 'accent': 'brazilian', 'gender': 'male'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"f86be8d40c5fb014e814876e641f4b63\"}}",
+  "  busca {'language': 'pt', 'accent': 'brazilian', 'gender': 'male'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"3553ce77fa8295aa7e8eeca2eaea0cee\"}}",
+  "  busca {'language': 'pt', 'gender': 'male'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"c9113869deb7806eea01f887e8c5b245\"}}",
+  "  busca {'language': 'pt', 'gender': 'male'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"1117865237f06b8adfe2440b11a84553\"}}",
+  "  nenhuma voz achada",
+  "== fer",
+  "  busca {'language': 'fr', 'gender': 'male', 'age': 'young'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"f1a59bf1438548fca34d9e80a514dc69\"}}",
+  "  busca {'language': 'fr', 'gender': 'male', 'age': 'young'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"61161332b10fe217143db6e494d3b418\"}}",
+  "  busca {'language': 'fr', 'gender': 'male'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"b07c885bed0738c7eee1f80f2433afe0\"}}",
+  "  busca {'language': 'fr', 'gender': 'male'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"bb491557ffbed194a35491a4b3acf4c7\"}}",
+  "  nenhuma voz achada",
+  "== sgt",
+  "  busca {'language': 'fr', 'gender': 'male', 'age': 'old'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"760bc33255cc418ecd0290585a8eb32e\"}}",
+  "  busca {'language': 'fr', 'gender': 'male', 'age': 'old'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"734fe902bcae84c3d4773eac921e7798\"}}",
+  "  busca {'language': 'fr', 'gender': 'male', 'age': 'middle_aged'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"644b3c50cc30325dcaf6c1f4f98e8ffe\"}}",
+  "  busca {'language': 'fr', 'gender': 'male', 'age': 'middle_aged'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"bf3a76c0f7eade9c9ea5baa092138602\"}}",
+  "  busca {'language': 'fr', 'gender': 'male'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"531667bd45a4647825b5b21d9deef50c\"}}",
+  "  busca {'language': 'fr', 'gender': 'male'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"b869b0ea7c5da1ff864a3c6c26ad544e\"}}",
+  "  nenhuma voz achada",
+  "== pru",
+  "  busca {'language': 'de', 'gender': 'male', 'age': 'middle_aged'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"e8b8865a0ce1d799e65a9a39e8d22229\"}}",
+  "  busca {'language': 'de', 'gender': 'male', 'age': 'middle_aged'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"ced7d2868d8b2c5bfbde8eebc642505d\"}}",
+  "  busca {'language': 'de', 'gender': 'male'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"6a0033579a975bab72bb784b406478a8\"}}",
+  "  busca {'language': 'de', 'gender': 'male'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"bed0ff77c788f2e7539d0ae160ea55b0\"}}",
+  "  nenhuma voz achada",
+  "assinatura: erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission user_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"f9585c4244a346120f5642c30c7eb692\"}}"
+ ]
+}
