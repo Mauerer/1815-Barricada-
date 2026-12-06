@@ -31,7 +31,7 @@ UI = [
  # dicas da tela de carregamento
  ('Toque no chão para mandar a companhia marchar; toque e segure para escolher para onde ela olha.',
   'Tap the ground to march the company; tap and hold to choose which way it faces.'),
- ('Toque numa flâmula do alto para dar ordens só àquele pelotão, ou ao comboio.', 'Tap a pennant at the top to give orders to that platoon alone, or to the convoy.'),
+ ('Toque num cartão de baixo para dar ordens só àquele pelotão, ou ao comboio.', 'Tap a card at the bottom to give orders to that platoon alone, or to the convoy.'),
  ('Toque num homem para mandar só nele; num infectado, para atacá-lo.', 'Tap a man to command him alone; tap an infected to attack it.'),
  ('Os virais correm e saltam em cima de um homem: se ninguém matar a criatura em 10 segundos, ele morre.',
   'The virals run and leap on a man: if no one kills the creature within 10 seconds, he dies.'),
@@ -155,6 +155,9 @@ UI = [
  ('Recruta', 'Recruit'), ('Veterano', 'Veteran'), ('Desesperado', 'Desperate'), ('Tutorial', 'Tutorial'),
  # v71: as vozes
  ('Vozes', 'Voices'), ('Ligadas', 'On'), ('Desligadas', 'Off'),
+ # v72: o HUD novo
+ ('Velocidade', 'Speed'), ('0,5×', '0.5×'), ('Pelotão misto', 'Mixed platoon'), ('Misto', 'Mixed'), ('Metade da velocidade', 'Half speed'), ('Velocidade normal', 'Normal speed'), ('Velocidade dobrada', 'Double speed'),
+ ('Minimapa: toque para levar a câmera ao ponto', 'Minimap: tap to move the camera there'),
  ('Para aprender: menos infectados e mais munição', 'For learning: fewer infected and more ammunition'),
  ('O jogo como foi pensado: difícil, mas não impossível', 'The game as intended: hard, but not impossible'),
  ('Mais infectados, mais rápidos e pouca munição', 'More infected, faster, and little ammunition'),

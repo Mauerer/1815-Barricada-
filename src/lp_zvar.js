@@ -108,15 +108,20 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
   // a tiracolo: do ombro (s = +1 o esquerdo) ao quadril oposto, pela frente, e de volta pelas costas
   // A volta é inteira: passa por cima do ombro (raios em leque no plano do ombro) e contorna o quadril de lado (raios em
   // leque à altura do quadril), para a correia não sumir entre a frente e as costas
-  const loop=(s,xs,yh)=>{xs=xs||.135;yh=yh||1.0;const R=Math.PI/180,L=[],sh=a=>{const c=Math.cos(a*R),n=Math.sin(a*R);return {o:[s*xs,1.3+.5*n,.5*c],d:[0,-n,-c]}},
+  let LOOP_XS=.112;   // v72: a correia passa pelo ombro mais perto da gola, onde a manga não a cobre quando o braço se mexe
+  const loop=(s,xs,yh)=>{xs=xs||LOOP_XS;yh=yh||1.0;const R=Math.PI/180,L=[],sh=a=>{const c=Math.cos(a*R),n=Math.sin(a*R);return {o:[s*xs,1.3+.5*n,.5*c],d:[0,-n,-c]}},
       hp=a=>{const c=Math.cos(a*R),n=Math.sin(a*R);return {o:[-s*.6*n,yh,AX+.6*c],d:[s*n,0,-c]}};
     for(const a of [90,66,44])L.push(sh(a));                                    // do alto do ombro para a frente
     const f0=[s*xs,1.385],f1=[-s*.07,yh+.03];for(let i=1;i<=7;i++)L.push([f0[0]+(f1[0]-f0[0])*i/8,f0[1]+(f1[1]-f0[1])*i/8,'f']);   // a diagonal da frente
     for(const a of [40,64,90,116,140])L.push(hp(a));                               // a volta do quadril
     for(let i=1;i<=7;i++)L.push([f1[0]+(f0[0]-f1[0])*i/8,f1[1]+(f0[1]-f1[1])*i/8,'b']);          // a diagonal das costas
     for(const a of [136,114,90])L.push(sh(a));return L};
-  const strap=(tris,list,wd,th,col,fat)=>{tris=tris.filter(t=>!t[3]||t[3].part!=='arm');const P=[],N=[],wm=new Map();
-    for(const q of list){const h=Array.isArray(q)?proj(tris,q[0],q[1],q[2]):ray(tris,q.o,q.d);if(h){P.push(h.p);N.push(h.n);wm.set(h.p,h.w||wUp(h.p[1]))}}
+  // v72: no alto do peito, nas costas e por cima do ombro a manga cobre o tronco: ali a correia vai sobre o pano de fora (a
+  // manga, quando ela está mais para fora), e não sobre o tronco, onde sumia debaixo dela
+  const strap=(tris,list,wd,th,col,fat)=>{const tAll=tris;tris=tris.filter(t=>!t[3]||t[3].part!=='arm');const P=[],N=[],wm=new Map();
+    for(const q of list){const at=T=>Array.isArray(q)?proj(T,q[0],q[1],q[2]):ray(T,q.o,q.d);let h=at(tris);
+      if(tAll.length!==tris.length&&(!h||h.p[1]>1.2)){const h2=at(tAll);if(h2&&h2.p[1]>1.2&&(!h||h2.t<h.t-.0015))h=h2}
+      if(h){P.push(h.p);N.push(h.n);wm.set(h.p,h.w||wUp(h.p[1]))}}
     if(P.length<2)return;M.tag={g:'correia'};if(!fat)return ribbon(M,P,N,wd,th,col,p=>wm.get(p));
     const secs=P.map((p,i)=>{const T=nrm(sub(P[Math.min(i+1,P.length-1)],P[Math.max(i-1,0)])),u=nrm(crs(N[i],T));return {c:add(p,mul(N[i],th*.75)),u,v:nrm(crs(T,u)),a:wd/2,b:th}});
     sloft(M,secs,6,i=>wm.get(P[i]),col)};

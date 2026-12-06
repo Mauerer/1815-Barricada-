@@ -18,7 +18,7 @@ await espera(/./,20000);await p.waitForTimeout(800);await p.click('#kd-pula');co
 const W=412,H=915;
 console.log('1',await espera(/^T:/));await aFrente(22);await p.mouse.click(W/2,H*.42);
 console.log('2',await espera(/^T:.*(segure|hold)/));await p.mouse.move(W/2,H*.42);await p.mouse.down();await p.waitForTimeout(450);await p.mouse.move(W/2+90,H*.42-50,{steps:6});await p.waitForTimeout(100);await p.mouse.up();
-console.log('3',await espera(/^T:.*(flâmulas|pennants)/));await p.waitForTimeout(400);console.log('   piscando:',await p.evaluate(()=>[...document.querySelectorAll('#kros button,#ksel button')].filter(e=>getComputedStyle(e).animationName==='ktut').map(e=>e.getAttribute('aria-label')).join(', ')));
+console.log('3',await espera(/^T:.*(cartões|cards)/));await p.waitForTimeout(400);console.log('   piscando:',await p.evaluate(()=>[...document.querySelectorAll('#kros button,#ksel button')].filter(e=>getComputedStyle(e).animationName==='ktut').map(e=>e.getAttribute('aria-label')).join(', ')));
 await ev('window.kAvHold=1;1');await p.screenshot({path:'fig/tut_pelotao'+(EN?'_en':'')+'.png'});await ev('window.kAvHold=0;1');await p.click('#kros button.pel[data-s="0"]');
 console.log('4',await espera(/^T:.*(homem só|single man)/));
 const sx=JSON.parse(await ev('JSON.stringify((function(){const S=kS,r=stage.getBoundingClientRect();kTx=S.ccx;kTz=S.ccz;return 1})())'));await p.waitForTimeout(700);
@@ -28,7 +28,7 @@ console.log('5',await espera(/^T:.*(bandeira|colour)/));await p.click('#kros but
 console.log('6',await espera(/^T:.*(casas|Houses)/));
 const hp=JSON.parse(await ev('JSON.stringify((function(){const S=kS;let b=-1,bd=70;for(let k=0;k<S.H.length;k++){const h=S.H[k];if(h.looted)continue;const d=Math.hypot(h.x-S.ccx,h.z-S.ccz);if(d<bd){bd=d;b=k}}if(b<0)return null;kTx=S.H[b].x;kTz=S.H[b].z;return [b,Math.round(bd)]})())'));
 if(hp){await p.waitForTimeout(800);const q=JSON.parse(await ev('JSON.stringify((function(){const h=kS.H['+hp[0]+'],r=stage.getBoundingClientRect(),v=new THREE.Vector3(h.x,kHgt(h.x,h.z)+.5,h.z).project(camK);return [r.left+(v.x*.5+.5)*r.width,r.top+(.5-v.y*.5)*r.height]})())'));await p.mouse.click(q[0],q[1]);console.log('   tocou na casa',hp[0],'a',hp[1],'m')}else console.log('   nenhuma casa perto: espera o prazo');
-console.log('7',await espera(/^T:.*(redondos|round)/,45000));console.log('8',await espera(/^T:.*(carroça|wagon)/,20000));console.log('9',await espera(/^T:.*(É isso|That)/,20000));
+console.log('7',await espera(/^T:.*(ordens|orders)/,45000));console.log('7b',await espera(/^T:.*(mapa|map)/,30000));await p.waitForTimeout(400);console.log('   piscando:',await p.evaluate(()=>[...document.querySelectorAll('#kmini,#kvel button')].filter(e=>getComputedStyle(e).animationName==='ktut').map(e=>e.id||e.getAttribute('aria-label')).join(', ')));console.log('8',await espera(/^T:.*(carroça|wagon)/,20000));console.log('9',await espera(/^T:.*(É isso|That)/,20000));
 await p.waitForFunction(()=>__ev('!kTutOn'),null,{timeout:30000}).catch(()=>{});console.log('fim do tutorial: ligado',await ev('kTutOn'),'· opção guardada',await ev('CFG.tut'),'· nada piscando',await p.evaluate(()=>!document.body.dataset.tut));
 // outra campanha: o tutorial não volta
 await ev('kStart();1');await p.waitForTimeout(1500);await ready();await p.waitForFunction(()=>__ev('kIntroDone'),null,{timeout:120000});console.log('campanha nova: tutorial na fila',await ev('kDlgQ.filter(q=>q.tut).length'));

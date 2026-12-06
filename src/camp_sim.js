@@ -19,7 +19,7 @@ const PI=Math.PI,TAU=2*PI,MAXS=128,MAXZ=6000,MAXC=9000,CELL=3,OC=10;
 const S_FORM=0,S_AIM=1,S_FIRE=2,S_LOAD=3,S_MELEE=4,S_GRAB=5,S_GUARD=6,S_DRAG=7,S_HEAL=8,S_RISE=9,S_BUILD=10,S_OPEN=11,S_PIN=12,S_DOWN=13,S_DYING=14,S_DEAD=15;
 const Z_IDLE=0,Z_WALK=1,Z_CHASE=2,Z_ATK=3,Z_HIT=4,Z_EAT=5,Z_EATW=6,Z_LEAP=7,Z_MOUNT=8,Z_FIN=9,Z_DYING=10,Z_DEAD=11,PIN_T=10;
 // v65: gente da estrada (nem da companhia, nem infectado): estados; tipos (civil armado que foge, miliciano de tocaia, francês ferido)
-const P_STAND=0,P_RUN=1,P_AIM=2,P_FIRE=3,P_LOAD=4,P_MELEE=5,P_HIDE=6,P_DOWN=7,P_DYING=8,P_DEAD=9,P_CIV=1,P_MIL=2,P_FRA=3,P_ALI=4,MAXP=48,REP_T=12;   // v66: P_ALI = soldado aliado (francês ou prussiano) que ainda não se juntou
+const P_STAND=0,P_RUN=1,P_AIM=2,P_FIRE=3,P_LOAD=4,P_MELEE=5,P_HIDE=6,P_DOWN=7,P_DYING=8,P_DEAD=9,P_CIV=1,P_MIL=2,P_FRA=3,P_ALI=4,MAXP=64,REP_T=12;   // v66: P_ALI = soldado aliado (francês ou prussiano) que ainda não se juntou
 // classes: 0 fuzileiro, 1 capitão, 2 sargento, 3 pioneiro, 4 tamborista, 5 cirurgião, 6 porta-bandeira
 const K_FUZ=0,K_CAP=1,K_SGT=2,K_PIO=3,K_TAM=4,K_CIR=5,K_BAN=6,K_BN2=7;   // BAN = a bandeira do regimento; BN2 = a bandeira do rei
 // por classe: vida, acerto do golpe (mata), alcance, duração do golpe, defesa em guarda, arma de fogo (1 mosquete, 2 pistola)
@@ -245,8 +245,14 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   S.setRanks=function(n){S.ranks=Math.max(1,Math.min(3,n|0));S.reslot()};
   // v64: a companhia em 1, 2 ou 3 pelotões. Os homens das oito seções de origem são repartidos por igual, na ordem das seções
   // (o 1º pelotão fica com as primeiras); cada pelotão passa a ser uma "seção" grande, com flâmula, ordens e formação própria
-  S.setDiv=function(n){n=Math.max(1,Math.min(3,n|0));const L=[];for(let i=0;i<S.nS;i++)if(S.sec8[i]>=0)L.push(i);L.sort(function(a,b){return S.sec8[a]-S.sec8[b]||a-b});
-    const N=L.length;for(let j=0;j<N;j++)S.sec[L[j]]=Math.min(n-1,Math.floor(j*n/N));S.nSec=n;S.div=n;for(let k=0;k<16;k++)S.secOwn[k]=0;if(S.sel>=n)S.sel=-1;S.reslot()};
+  // v72: os aliados que se juntam (franceses e prussianos, seções de origem 8 e 9) formam um pelotão à parte, o misto, depois
+  // dos da companhia; ele existe enquanto houver um deles vivo
+  S.mixSec=-1;
+  S.setDiv=function(n){n=Math.max(1,Math.min(3,n|0));const L=[],A=[];for(let i=0;i<S.nS;i++){if(S.sec8[i]<0)continue;if(S.sec8[i]>=8)A.push(i);else L.push(i)}L.sort(function(a,b){return S.sec8[a]-S.sec8[b]||a-b});
+    const N=L.length;for(let j=0;j<N;j++)S.sec[L[j]]=Math.min(n-1,Math.floor(j*n/N));const mix=A.some(function(i){return S.ss[i]<S_DYING});A.forEach(function(i){S.sec[i]=mix?n:n-1});
+    S.nSec=mix?n+1:n;S.mixSec=mix?n:-1;S.div=n;for(let k=0;k<16;k++)S.secOwn[k]=0;if(S.sel>=S.nSec)S.sel=-1;S.reslot()};
+  // v72: um homem cai ferido (o francês que já vem ferido entra assim na companhia: alguém o leva ao cirurgião)
+  S.wound=function(i){if(i>=0&&i<S.nS&&S.ss[i]<S_DOWN)fall(i)};
   S.halt=function(){if(S.sel<0){S.gx=S.ax;S.gz=S.az}else if(S.secOwn[S.sel]){S.secx[S.sel]=S.sax[S.sel];S.secz[S.sel]=S.saz[S.sel]}};
   S.attack=function(i,zi){if(i<0||!up(i)||zi<0||S.zs[zi]>=Z_DYING)return false;if(S.shs[i]>=0){S.shs[i]=-1;S.sst[i]=0}S.sown[i]=1;S.sbk[i]=-1;S.satk[i]=zi;if(S.ss[i]===S_BUILD)S.ss[i]=S_FORM;return true};
   S.rescue=function(i,w){if(i<0||!up(i)||w<0||S.ss[w]!==S_DOWN||i===w||S.ss[i]===S_MELEE||S.ss[i]===S_GRAB)return false;const o=S.sby[w];if(o>=0&&o!==i){S.srs[o]=-1;if(S.ss[o]===S_DRAG||S.ss[o]===S_HEAL){S.ss[o]=S_FORM;S.st[o]=0}}
@@ -342,7 +348,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
         if(S.pt[p]-dt<.45&&S.pt[p]>=.45&&zn>=0&&S.zs[zn]<Z_DYING){const ex=S.zx[zn]-S.px[p],ez=S.zz[zn]-S.pz[p];if(ex*ex+ez*ez<2.6*2.6){if(rnd()<.3)killZ(zn,1);else if(S.zs[zn]!==Z_MOUNT&&S.zs[zn]!==Z_FIN){unAtk(zn);S.zs[zn]=Z_HIT;S.zt[zn]=0}}}
         if(S.pt[p]>1.0){S.ps[p]=k===P_MIL&&S.pt[p]>0?P_STAND:P_RUN;S.pt[p]=0;S.ptg[p]=-1}continue}
       S.pth[p]-=dt;if(S.pth[p]<=0&&st!==P_FIRE){S.pth[p]=.3+rnd()*.2;const zn=nearestZ(S.px[p],S.pz[p],1.7,0,PI);if(zn>=0&&S.pnat[p]<2){S.ps[p]=P_MELEE;S.pt[p]=0;S.ptg[p]=zn;S.pmv[p]=0;continue}}
-      if(k===P_ALI){S.pt[p]+=dt;
+      if(k===P_ALI){S.pt[p]+=dt;if(st===P_DOWN){S.pmv[p]=0;continue}   // v72: o ferido fica no chão até a companhia chegar
         if(st===P_RUN){S.pt[p]=0;if(!moveP(p,dt,2.6)){S.ps[p]=P_STAND}continue}S.pmv[p]=0;
         if(st===P_AIM){const zi=S.ptg[p];if(zi<0||S.zs[zi]>=Z_DYING){S.ps[p]=P_STAND;S.pt[p]=0;continue}const ex=S.zx[zi]-S.px[p],ez=S.zz[zi]-S.pz[p];S.pf[p]+=wrap(Math.atan2(ex,ez)-S.pf[p])*Math.min(1,dt*7);
           if(S.pt[p]>.9+(S.pph[p]%.6)){const d=Math.sqrt(ex*ex+ez*ez),pr=Math.max(.15,Math.min(.75,.85-d/30));S.ps[p]=P_FIRE;S.pt[p]=0;S.pld[p]=0;S.events.push([1,S.px[p],S.pz[p],S.pf[p]]);noise(S.px[p],S.pz[p],90);if(rnd()<pr)killZ(zi,0)}}
