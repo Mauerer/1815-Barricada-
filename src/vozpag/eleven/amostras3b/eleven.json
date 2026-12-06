@@ -1,0 +1,192 @@
+{
+ "gerado": "2026-12-06T19:13:00Z",
+ "antes": {
+  "plano": "starter",
+  "usados": 2767,
+  "limite": 40000,
+  "vozes": 0,
+  "vozes_max": 10,
+  "renova": 1799258222
+ },
+ "papeis": {
+  "civ_m_en": {
+   "nome": "Civil homem (inglês, sotaque belga/francês)",
+   "filtro": {
+    "language": "fr",
+    "gender": "male",
+    "age": "middle_aged"
+   },
+   "vozes": [
+    {
+     "name": "Nicolas - Narrator",
+     "voice_id": "aQROLel5sQbj1vuIVi6B",
+     "public_owner_id": "b247dc107f092f9c7fd88dd7ac6a4e149890d670ca93290b7924034b604422c1",
+     "accent": "parisian",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "professional",
+     "use_case": "narrative_story",
+     "language": "fr",
+     "locale": "fr-FR",
+     "description": "Middle aged French male voice. Ideal for audioguide and all narration projects.",
+     "cloned_by_count": 814722,
+     "arquivos": [
+      {
+       "arq": "civ_m_en_1_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Martin Dupont - Deep, Warm and Aged",
+     "voice_id": "a5n9pJUnAhX4fn7lx3uo",
+     "public_owner_id": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
+     "accent": "standard",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "confident",
+     "use_case": "narrative_story",
+     "language": "fr",
+     "locale": "fr-FR",
+     "description": "Middle aged male with a warm and intimate voice. Perfect for audiobooks and other formats.",
+     "cloned_by_count": 333977,
+     "arquivos": [
+      {
+       "arq": "civ_m_en_2_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Guillaume - Narrator",
+     "voice_id": "ohItIVrXTBI80RrUECOD",
+     "public_owner_id": "816ff1ed3ca45416ae400dfda511d4b8a6e0f432598ae1e029e496fb4288c6a7",
+     "accent": "standard",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "casual",
+     "use_case": "narrative_story",
+     "language": "fr",
+     "locale": "fr-FR",
+     "description": "A 40-year-old man's voice, warm and deep. Perfect for narration or educational voiceover.",
+     "cloned_by_count": 292003,
+     "arquivos": [
+      {
+       "arq": "civ_m_en_3_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+       "erro": null
+      }
+     ]
+    }
+   ]
+  },
+  "civ_f_en": {
+   "nome": "Civil mulher (inglês, sotaque belga/francês)",
+   "filtro": {
+    "language": "fr",
+    "gender": "female",
+    "age": "middle_aged"
+   },
+   "vozes": [
+    {
+     "name": "Camille Martin - Calm, Deep and Aged",
+     "voice_id": "hFgOzpmS0CMtL2to8sAl",
+     "public_owner_id": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
+     "accent": "standard",
+     "gender": "female",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "fr",
+     "locale": "fr-FR",
+     "description": "French woman, with a calm and deep style. Ideal for corporate videos, audiobooks,social media.",
+     "cloned_by_count": 86008,
+     "arquivos": [
+      {
+       "arq": "civ_f_en_1_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Victoria - Warm and calm",
+     "voice_id": "WeAAwKYcS06VmXw086yZ",
+     "public_owner_id": "e092f85cb7961adee2d248867d9dd185b3e890dff12b5d91c4fed26991b00c2f",
+     "accent": "parisian",
+     "gender": "female",
+     "age": "middle_aged",
+     "descriptive": "deep",
+     "use_case": "narrative_story",
+     "language": "fr",
+     "locale": "fr-FR",
+     "description": "High quality, deep, and calm. A young, fluid, and captivating voice, ideal for narration and audiobooks. Exceptional rendering quality to bring your projects to life!",
+     "cloned_by_count": 78012,
+     "arquivos": [
+      {
+       "arq": "civ_f_en_2_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Rachel - Clear and Engaging",
+     "voice_id": "or4EV8aZq78KWcXw48wd",
+     "public_owner_id": "dd88d921952684798d8415b2f4a5223938695827b90fb7b8399bf8fbee202d02",
+     "accent": "standard",
+     "gender": "female",
+     "age": "middle_aged",
+     "descriptive": "confident",
+     "use_case": "entertainment_tv",
+     "language": "fr",
+     "locale": "fr-FR",
+     "description": "A clear, calm, and naturally warm French female voice. It inspires confidence and serenity, while remaining fluid and engaging. Ideal for marketing videos, tutorials, podcasts, or any content that see",
+     "cloned_by_count": 73749,
+     "arquivos": [
+      {
+       "arq": "civ_f_en_3_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+       "erro": null
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "depois": {
+  "plano": "starter",
+  "usados": 2767,
+  "limite": 40000,
+  "vozes": 0,
+  "vozes_max": 10,
+  "renova": 1799258222
+ },
+ "gastos": 0,
+ "log": [
+  "créditos antes: {'plano': 'starter', 'usados': 2767, 'limite': 40000, 'vozes': 0, 'vozes_max': 10, 'renova': 1799258222}",
+  "== civ_m_en",
+  "   civ_m_en_1_1_en_v4.mp3 Nicolas - Narrator | parisian middle_aged professional | ok",
+  "   civ_m_en_2_1_en_v4.mp3 Martin Dupont - Deep, Warm and Aged | standard middle_aged confident | ok",
+  "   civ_m_en_3_1_en_v4.mp3 Guillaume - Narrator | standard middle_aged casual | ok",
+  "== civ_f_en",
+  "   civ_f_en_1_1_en_v4.mp3 Camille Martin - Calm, Deep and Aged | standard middle_aged calm | ok",
+  "   civ_f_en_2_1_en_v4.mp3 Victoria - Warm and calm | parisian middle_aged deep | ok",
+  "   civ_f_en_3_1_en_v4.mp3 Rachel - Clear and Engaging | standard middle_aged confident | ok",
+  "créditos gastos: 0 · restam 37233 de 40000"
+ ]
+}
