@@ -329,4 +329,14 @@ body.kfimon #bar-campanha,body.kfimon #kcard,body.kfimon #kdlg{visibility:hidden
 html #mn-cfg{max-height:calc(100vh - 180px);max-height:calc(100dvh - 180px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
 html #mn-cfg>button[data-a="voltar"]{position:sticky;bottom:0;z-index:1}
 @media (max-height:560px){#menu.cfg>div:first-child{display:none}html #mn-cfg{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px)}}
+/* v70: a escolha da dificuldade (mesmas tábuas do menu, com uma linha de explicação) e o que o tutorial pede para tocar, piscando */
+html #mn-dif{align-items:stretch;width:max-content;max-width:100%}
+html #mn-dif .mn-dt{margin:0 0 calc(var(--px)*1);font:400 calc(var(--ps)*10)/calc(var(--ps)*12) "Barricada Px",monospace;color:#e3b84e;text-shadow:var(--ps) var(--ps) 0 #120b06;text-align:center}
+html #mn-dif>button[data-d]{white-space:normal;max-width:calc(var(--px)*190)}
+html #mn-dif>button b{display:block;font:inherit;font-weight:400}
+html #mn-dif>button small{display:block;margin-top:calc(var(--px)*1);font:400 calc(var(--ps)*10)/calc(var(--ps)*12) "Barricada Px",monospace;color:#cbb88f;text-shadow:var(--ps) var(--ps) 0 #120b06}
+html .mn-col>button[data-d="0"]{--i:35}html .mn-col>button[data-d="1"]{--i:36}html .mn-col>button[data-d="2"]{--i:37}html #mn-dif>button[data-a="voltar"]{--i:11}html #mn-dif>button[data-a="continuar"]{--i:12}
+html #mn-dif>button[aria-pressed="true"]{color:#fff3d0}
+body[data-tut="pel"] #kros button.pel,body[data-tut="pel"] #ksel button[data-s="0"],body[data-tut="pel"] #ksel button[data-s="1"],body[data-tut="cia"] #kros button.cia,body[data-tut="cia"] #ksel button[data-s="-1"],body[data-tut="ord"] #kord button,body[data-tut="com"] #kros button.com,body[data-tut="com"] #ksel button[data-w]{animation:ktut 1s steps(1,end) infinite}
+@keyframes ktut{50%{filter:brightness(1.7) drop-shadow(0 0 calc(var(--px)*2) #e3bd5e)}}
 /* ===== fim v62 HUD ===== */

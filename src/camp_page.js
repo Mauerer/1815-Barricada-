@@ -330,9 +330,9 @@ function kNoiseTex(){const n=128,d=new Uint8Array(n*n*4),h=function(a,b,P){a=((a
 // das árvores); a vinheta ficou mais leve (escurecia as bordas da tela, onde fica o HUD); o que ficou para trás na névoa
 // aparece um pouco mais (0,4 era quase preto)
 const K_LUZ={nuvem:0,vinheta:.3,memoria:.5};
-function kPostMat(){return new THREE.ShaderMaterial({uniforms:{tD:{value:null},tZ:{value:null},tF:{value:null},tN:{value:kNoiseTex()},uInv:{value:kPInv},uFR:{value:new THREE.Vector4()},uRes:{value:new THREE.Vector2(1,1)},uT:{value:0},uQ:{value:0},uFx:{value:1},uOff:{value:new THREE.Vector2()},uC:{value:new THREE.Vector4()},uC2:{value:new THREE.Vector2()},uVig:{value:K_LUZ.vinheta},uMem:{value:K_LUZ.memoria}},depthTest:false,depthWrite:false,
+function kPostMat(){return new THREE.ShaderMaterial({uniforms:{tD:{value:null},tZ:{value:null},tF:{value:null},tN:{value:kNoiseTex()},uInv:{value:kPInv},uFR:{value:new THREE.Vector4()},uRes:{value:new THREE.Vector2(1,1)},uT:{value:0},uQ:{value:0},uFx:{value:1},uOff:{value:new THREE.Vector2()},uC:{value:new THREE.Vector4()},uC2:{value:new THREE.Vector2()},uVig:{value:K_LUZ.vinheta},uMem:{value:K_LUZ.memoria},uRain:{value:0},uNub:{value:0},uRT:{value:0},uFlash:{value:0}},depthTest:false,depthWrite:false,
   vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',
-  fragmentShader:'uniform sampler2D tD;uniform sampler2D tZ;uniform sampler2D tF;uniform sampler2D tN;uniform mat4 uInv;uniform vec4 uFR;uniform vec2 uRes;uniform float uT;uniform float uQ;uniform float uFx;uniform vec2 uOff;uniform vec4 uC;uniform vec2 uC2;uniform float uVig;uniform float uMem;varying vec2 vUv;'+
+  fragmentShader:'uniform sampler2D tD;uniform sampler2D tZ;uniform sampler2D tF;uniform sampler2D tN;uniform mat4 uInv;uniform vec4 uFR;uniform vec2 uRes;uniform float uT;uniform float uQ;uniform float uFx;uniform vec2 uOff;uniform vec4 uC;uniform vec2 uC2;uniform float uVig;uniform float uMem;uniform float uRain;uniform float uNub;uniform float uRT;uniform float uFlash;varying vec2 vUv;'+
     'float pB2(vec2 a){a=floor(a);return fract(a.x/2.0+a.y*a.y*0.75);}float pB4(vec2 a){return pB2(0.5*a)*0.25+pB2(a);}float hh(vec2 p){return fract(52.9829189*fract(dot(p,vec2(0.06711056,0.00583715))));}'+
     'void main(){vec2 ip=floor(vUv*uRes),uv=(ip+0.5)/uRes,px=1.0/uRes;vec3 c=texture2D(tD,uv).rgb;'+
     // brilho em volta do que é muito claro (fogo, clarões, janelas acesas)
@@ -345,6 +345,14 @@ function kPostMat(){return new THREE.ShaderMaterial({uniforms:{tD:{value:null},t
     // a parede de bruma no limite da vista: mais clara e espessa
     'float ed=smoothstep(0.02,0.3,f.r)*(1.0-smoothstep(0.32,0.82,f.r));'+
     'vec3 hid=mix(mist,mix(mem,mist,0.3*smoothstep(0.45,0.85,n)),f.g)+vec3(0.06,0.065,0.066)*ed*(0.45+n);c=mix(hid,c,smoothstep(0.06,0.94,f.r));'+
+    // v70: a tempestade. O céu fechado escurece e esfria; o relâmpago clareia tudo por um instante; a chuva cai em riscos de
+    // um pixel, inclinados pelo vento, em duas camadas (a de perto mais rápida, longa e clara), e respinga no chão
+    'if(uNub>0.0){c=mix(c,vec3(dot(c,vec3(0.299,0.587,0.114))),uNub*0.25);c=mix(c,c*vec3(0.6,0.68,0.8),uNub*0.72);}if(uFlash>0.0){c+=uFlash*(vec3(0.16,0.18,0.24)+c*0.7);}'+
+    'if(uRain>0.0){float rn=0.0;float s1=ip.x+ip.y*0.3,h1=hh(vec2(floor(s1/3.0),7.0)),y1=ip.y+uRT*430.0+h1*500.0,L1=41.0+h1*23.0;'+
+    'rn=max(rn,step(mod(s1,3.0),1.0)*step(mod(y1,L1),7.0+h1*5.0)*step(fract(h1*13.7),uRain*0.6)*0.6);'+
+    'float s2=ip.x+ip.y*0.22,h2=hh(vec2(floor(s2/2.0),3.0)),y2=ip.y+uRT*270.0+h2*400.0,L2=31.0+h2*17.0;'+
+    'rn=max(rn,step(mod(s2,2.0),1.0)*step(mod(y2,L2),3.0+h2*2.0)*step(fract(h2*7.3),uRain*0.5)*0.32);'+
+    'rn=max(rn,step(hh(ip+vec2(floor(uRT*11.0)*17.0,floor(uRT*11.0)*5.0)),uRain*0.003)*0.45);c=mix(c,vec3(0.66,0.72,0.78),rn);}'+
     // o acabamento sombrio
     'lu=dot(c,vec3(0.299,0.587,0.114));float red=clamp((c.r-max(c.g,c.b))*4.0,0.0,1.0);vec3 cg=mix(vec3(lu),c,mix(0.6,1.0,red*0.75))*0.86;'+
     'cg+=vec3(-0.018,-0.004,0.024)*(1.0-smoothstep(0.0,0.42,lu))+vec3(0.022,0.01,-0.016)*smoothstep(0.55,1.0,lu);cg=clamp((cg-0.022)*1.08,0.0,1.0);cg=mix(cg,cg*cg*(3.0-2.0*cg),0.22);'+
@@ -368,8 +376,8 @@ function kFogStep(dt,S){const F=kFog;if(!F)return;const N=F.N,FC=F.FC,FE=F.FE,in
   if(F.t<=0){F.t=.16;T.fill(0);const done=new Set();
     const stamp=function(x,z,R0){const R1=R0+K_VISF,cx=(x+FE)*inv,cz=(z+FE)*inv,rc=Math.ceil(R1*inv)+3,i0=Math.max(1,Math.floor(cx-rc)),i1=Math.min(N-2,Math.ceil(cx+rc)),j0=Math.max(1,Math.floor(cz-rc)),j1=Math.min(N-2,Math.ceil(cz+rc));
       for(let j=j0;j<=j1;j++){const dz=(j+.5-cz)*FC;for(let i=i0;i<=i1;i++){const dx=(i+.5-cx)*FC,d=Math.sqrt(dx*dx+dz*dz)+(F.ns[((i+ox)&63)+(((j+oz)&63)<<6)]-.5)*9;if(d>=R1)continue;const v=d<=R0?1:1-(d-R0)/K_VISF,k=j*N+i;if(v>T[k])T[k]=v}}};
-    for(let i=0;i<S.nS;i++){if(S.ss[i]>=ST.S_DOWN)continue;const key=Math.round(S.sx[i]/5)*10007+Math.round(S.sz[i]/5);if(done.has(key))continue;done.add(key);stamp(S.sx[i],S.sz[i],S.kind[i]===1?K_VISC:K_VIS)}
-    if(kWag)kWag.forEach(function(w){if(w.alive)stamp(w.x,w.z,K_VIS*.75)});
+    for(let i=0;i<S.nS;i++){if(S.ss[i]>=ST.S_DOWN)continue;const key=Math.round(S.sx[i]/5)*10007+Math.round(S.sz[i]/5);if(done.has(key))continue;done.add(key);stamp(S.sx[i],S.sz[i],(S.kind[i]===1?K_VISC:K_VIS)*(1-.3*kChuva))}
+    if(kWag)kWag.forEach(function(w){if(w.alive)stamp(w.x,w.z,K_VIS*.75*(1-.3*kChuva))});
     for(let k=0;k<N*N;k++){const v=T[k]*255;if(v>X[k])X[k]=v}
     for(let q=0;q<kChunks.length;q++){const c=kChunks[q],b=c.userData.bb;let on=false;for(let j=b[2];j<=b[3]&&!on;j+=2){const r=j*N;for(let i=b[0];i<=b[1];i+=2)if(X[r+i]>0){on=true;break}}c.visible=on}}
   const k=Math.min(1,dt*6);for(let q=0;q<N*N;q++){V[q]+=(T[q]-V[q])*k;D[q*4]=V[q]*255;D[q*4+1]=X[q]}F.tex.needsUpdate=true}
@@ -378,7 +386,7 @@ function kRender(){const W=kPixW,H=kPixH;if(!kFog||!(renderer.capabilities.isWeb
   if(!kPRT||kPRT.width!==W||kPRT.height!==H){if(kPRT){kPRT.depthTexture.dispose();kPRT.dispose()}const dt=new THREE.DepthTexture(W,H);dt.type=THREE.UnsignedIntType;dt.minFilter=dt.magFilter=THREE.NearestFilter;
     kPRT=new THREE.WebGLRenderTarget(W,H,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});kPRT.depthTexture=dt}
   renderer.setRenderTarget(kPRT);renderer.render(kScene,camK);renderer.setRenderTarget(null);kPInv.multiplyMatrices(camK.projectionMatrix,camK.matrixWorldInverse).invert();
-  const U=kPMat.uniforms,F=kFog;U.tD.value=kPRT.texture;U.tZ.value=kPRT.depthTexture;U.tF.value=F.tex;U.uFR.value.set(-F.FE,-F.FE,1/(2*F.FE),1/(2*F.FE));U.uRes.value.set(W,H);U.uT.value=(performance.now()*.001)%1000;{const t=performance.now()*.001,fr=function(v){return v-Math.floor(v)};U.uC.value.set(fr(t*.0042),fr(t*.0016),fr(-t*.0085),fr(t*.0047));U.uC2.value.set(fr(t*.019),fr(-t*.011));U.uOff.value.set(((kCamPix[0]%4096)+4096)%4096,((kCamPix[1]%4096)+4096)%4096)}U.uQ.value=CFG.pix?30:0;U.uFx.value=CFG.pos?1:0;
+  const U=kPMat.uniforms,F=kFog;U.tD.value=kPRT.texture;U.tZ.value=kPRT.depthTexture;U.tF.value=F.tex;U.uFR.value.set(-F.FE,-F.FE,1/(2*F.FE),1/(2*F.FE));U.uRes.value.set(W,H);U.uT.value=(performance.now()*.001)%1000;{const t=performance.now()*.001,fr=function(v){return v-Math.floor(v)};U.uC.value.set(fr(t*.0042),fr(t*.0016),fr(-t*.0085),fr(t*.0047));U.uC2.value.set(fr(t*.019),fr(-t*.011));U.uOff.value.set(((kCamPix[0]%4096)+4096)%4096,((kCamPix[1]%4096)+4096)%4096)}U.uQ.value=CFG.pix?30:0;U.uFx.value=CFG.pos?1:0;U.uRain.value=kChuva;U.uNub.value=kNuvem;U.uRT.value=kChuvaT;U.uFlash.value=kRaio;
   renderer.render(kPScene,kPCam)}
 // ---------- v61: o comboio. Três carroças de suprimentos, cada uma com o seu cavalo e um fuzileiro nas rédeas, saem do parque
 // do acampamento e seguem pelo caminho da marcha atrás da companhia; param quando ela para e não passam umas às outras. O
@@ -397,7 +405,7 @@ function kWagInit(st){kWagClear();if(!kMap.real||!kWP)return;kWag=[];const C=kWP
     const hd=grp(nk);hd.position.set(H.pCabeca[0],H.pCabeca[1],H.pCabeca[2]);kMesh(hd,H.cabeca.P,H.cabeca.C);
     for(const q of [[-1,1,.25],[1,1,.75],[-1,0,0],[1,0,.5]]){const fr=q[1],pv=fr?H.pDf:H.pTr,up=grp(hb);up.position.set(q[0]*pv[0],pv[1],pv[2]);const mu=fr?H.dU:H.tU,ml=fr?H.dL:H.tL,pj=fr?H.pJd:H.pJt;kMesh(up,mu.P,mu.C);const kn=grp(up);kn.position.set(pj[0],pj[1],pj[2]);kMesh(kn,ml.P,ml.C);legs.push({up:up,kn:kn,fr:fr,off:q[2],tr:q[0]*q[1]>0?0:.5})}
     const tl=grp(hb);tl.position.set(H.pCauda[0],H.pCauda[1],H.pCauda[2]);kMesh(tl,H.cauda.P,H.cauda.C);
-    const w={i:i,root:root,body:body,front:front,rT:rT,rD:rD,hz:hz,hb:hb,nk:nk,hd:hd,legs:legs,tl:tl,P:P,p:0,v:0,ph:i*.37,wr:0,alive:true,hp:8,dead:0,ammo:600,food:15,drv:-1,brd:-1,spL:0,se:0,bz:null,P0:null,d0:null,sx:0,sz:0,sf:0,x:0,z:0,f:0,bx:0,bz2:0,bf:0,ent:false,ok:false,idl:Math.random()*9};
+    const w={i:i,root:root,body:body,front:front,rT:rT,rD:rD,hz:hz,hb:hb,nk:nk,hd:hd,legs:legs,tl:tl,P:P,p:0,v:0,ph:i*.37,wr:0,alive:true,hp:8,dead:0,ammo:Math.round(600*kDif().mun),food:Math.round(15*kDif().mun),drv:-1,brd:-1,spL:0,se:0,bz:null,P0:null,d0:null,sx:0,sz:0,sf:0,x:0,z:0,f:0,bx:0,bz2:0,bf:0,ent:false,ok:false,idl:Math.random()*9};
     if(start&&start[i]){// do parque do acampamento até o caminho: uma curva (Bézier) da frente da carroça até um ponto da rota
       const s0=start[i],P0=[s0[0]+kOx,s0[1]+kOz],d0=[Math.sin(s0[2]),Math.cos(s0[2])],near=kWP.rotaPerto(P0[0],P0[1])[0],se=near+12+i*2,Q=kWP.rotaEm(se),L=Math.hypot(Q[0]-P0[0],Q[1]-P0[1]),
         B1=[P0[0]+d0[0]*L*.5,P0[1]+d0[1]*L*.5],B2=[Q[0]-Q[2]*L*.45,Q[1]-Q[3]*L*.45],bz=[];let acc=0,lx=P0[0],lz=P0[1];
@@ -445,7 +453,7 @@ function kWagStep(dt,S){if(!kWag)return;const run=S.run,t=performance.now()*.001
         if(b>=0&&S.board(b,i)){w.brd=b;0}}}
     // até onde andar: atrás da companhia, em fila, sem passar a da frente
     const cp=kProg,tgt=kWagHold!==null?Math.min(kWagHold,cp+12)-i*10:cp-kWagRear-9-i*10,lim=i?kWagS(kWag[i-1])-9.5:1e9,sT=Math.min(tgt,lim),pt=Math.max(0,w.spL+sT-w.se);let want=0;
-    if(w.alive&&w.drv>=0&&!w.broken&&!(w.p<w.spL&&sT<w.se-2)){const d=pt-w.p;want=Math.abs(d)<.35?0:Math.max(-.8,Math.min(run?2.9:1.75,d*.9))}
+    if(w.alive&&w.drv>=0&&!w.broken&&!(w.p<w.spL&&sT<w.se-2)){const d=pt-w.p;want=Math.abs(d)<.35?0:Math.max(-.8,Math.min((run?2.9:1.75)*(1-.18*kChuva),d*.9))}
     const acc=want>w.v?1.4:2.6;w.v+=Math.max(-acc*dt,Math.min(acc*dt,want-w.v));if(!w.alive)w.v*=Math.exp(-6*dt);w.p+=w.v*dt;
     const sp=Math.abs(w.v),mode=!w.alive?'dead':sp>2.2?'trot':sp>.12?'walk':'idle';if(mode==='walk'||mode==='trot')w.ph=(w.ph+sp*dt/(mode==='trot'?2.6:1.75))%1;
     if(w.hit>0)w.hit=Math.max(0,w.hit-dt);if(!w.alive)w.dead+=dt;w.wr+=w.v*dt;w.rT.forEach(function(r){r.rotation.x=w.wr/w.P.rb});w.rD.forEach(function(r){r.rotation.x=w.wr/w.P.rf});kHorsePose(w,mode,t);
@@ -702,7 +710,7 @@ function kBegin(q){if(!kCrows){
   if(kWorks)kScene.remove(kWorks);kWorks=grp(kScene);
   const st=q?[q[0]-kOx,q[1]-kOz,q[2],q[3]]:[kMap.start[0],kMap.start[1],0,-1];kFxG.children.slice().forEach(function(o){kFxG.remove(o)});
   CampSim.ZDT=ZDEATH.map(function(d){return d.T+1.2});if(!CampSim.FIN){try{CampSim.FIN=kFinTable()}catch(e){CampSim.FIN={};kPoseErr.push('fin: '+e.message)}}
-  kS=CampSim({half:kMap.half,seed:1+Math.floor(Math.random()*9999),goal:kMap.goal.slice(),obst:kMap.obst.map(function(b){return Object.assign({},b)}),casas:kMap.casas});CampSim.indoors(kS,kMap.casas,K_ZT.length);kDoors.forEach(function(q){q.a=q.at=q.a0;q.m.rotation.y=q.a0;q.m.visible=true});CampSim.company(kS,st[0],st[1],Math.atan2(st[2],st[3]),K_NSEC);kS.setDiv(kDiv);kWagSel=false;kWagHold=null;if(kMap.real)kS.setForm('coluna');kWagInit();if(kWag)kWag.forEach(function(w){const j=kS.addSoldier(w.sx,w.sz,-1,0);kS.sdrv[j]=w.i+1;w.drv=j});kEvPlan();kEvSalvo=false;kEvFranOn=false;
+  {const D=kDif();kS=CampSim({half:kMap.half,seed:1+Math.floor(Math.random()*9999),goal:kMap.goal.slice(),obst:kMap.obst.map(function(b){return Object.assign({},b)}),casas:kMap.casas,ammo:Math.round(450*D.mun),zspK:D.zsp,zK:D.z,vK:D.v,lootK:D.loot});kS.pfalha=D.falha;kDifN=CFG.dif}CampSim.indoors(kS,kMap.casas,K_ZT.length);kDoors.forEach(function(q){q.a=q.at=q.a0;q.m.rotation.y=q.a0;q.m.visible=true});CampSim.company(kS,st[0],st[1],Math.atan2(st[2],st[3]),K_NSEC);kS.setDiv(kDiv);kWagSel=false;kWagHold=null;if(kMap.real)kS.setForm('coluna');kWagInit();if(kWag)kWag.forEach(function(w){const j=kS.addSoldier(w.sx,w.sz,-1,0);kS.sdrv[j]=w.i+1;w.drv=j});kEvPlan();kEvSalvo=false;kEvFranOn=false;
   kBloodN=0;kBlood.m.count=0;kSeen=new Set();kRung=new Set();kProg=kS0;kDirT=0;kWins=0;if(!kMap.real){kCrows.x=kMap.roadX(30)+6;kCrows.z=30}else{kCrows.x=1e5;kCrows.z=1e5}if(kMap.real)kMap.hordes.forEach(function(h){if(Math.hypot(h[0]-st[0],h[1]-st[1])<75)kSeen.add('h'+h[5])});kSpawn();kGoalG.position.set(kMap.goal[0],kHgt(kMap.goal[0],kMap.goal[1]),kMap.goal[1]);kGoalG.visible=!kMap.real;
   kBell=false;kDeadN=0;kDead.n=0;kDead.g.instanceCount=0;kDeadOn.fill(0);kApps.length=0;kDeadAz=99;kTx=st[0]+st[2]*6;kTz=st[1]+st[3]*6;kAz=kAzT=0;kHalf=kHalfT=15;kSlow=false;kPause=false;kArm=null;kAvReset();kReady=true;kUi()}
 function kKsel(S){const g=document.getElementById('ksel'),key=S.nSec+'/'+(kWag?1:0);if(g.dataset.k===key)return;g.dataset.k=key;g.querySelectorAll('button:not([data-s="-1"])').forEach(function(b){b.remove()});
@@ -728,8 +736,8 @@ let kPull={},kFaceRT=null,kRos=[],kRosN=-1,kRosW=-1,kWagSel=false,kWagHold=null,
 try{const v=+localStorage.getItem('barricada-div');if(v>=1&&v<=3)kDiv=v}catch(e){}
 // v64: quem recebe as ordens. Companhia (com o comboio atrás), um pelotão, um homem ou só o comboio (as carroças param ou
 // andam pela estrada até o ponto tocado e esperam; "Reunir" ou a flâmula da companhia fazem voltar a seguir)
-function kSelCia(){if(!kS||kS.over)return;kS.sel=-1;kS.man=-1;kWagSel=false;kArm=null;kUi()}
-function kSelPel(k){if(!kS||kS.over)return;kS.sel=(kS.sel===k&&kS.man<0&&!kWagSel)?-1:k;kS.man=-1;kWagSel=false;kArm=null;kUi()}
+function kSelCia(){if(!kS||kS.over)return;kS.sel=-1;kS.man=-1;kWagSel=false;kArm=null;kUi();kTutEv('cia')}
+function kSelPel(k){if(!kS||kS.over)return;kS.sel=(kS.sel===k&&kS.man<0&&!kWagSel)?-1:k;kS.man=-1;kWagSel=false;kArm=null;kUi();if(kS.sel===k)kTutEv('pelotao')}
 function kSelWag(){if(!kS||kS.over||!kWag)return;kWagSel=!kWagSel;if(kWagSel){kS.sel=-1;kS.man=-1;kArm=null;kToast('Comboio: toque na estrada para mandar as carroças até lá; Reunir faz voltarem a seguir')}kUi()}
 function kPelNome(k){return (kS&&kS.nSec<=3?['1º','2º','3º'][k]+' pelotão':K_ROM[k]+' seção')}
 function kFace(set,ap){kFaceTo(set,document.getElementById('kc-face'),112,undefined,undefined,undefined,undefined,ap)}
@@ -776,10 +784,10 @@ function kPointer(kind,e){if(!kS)return;
   if(kind==='move'){if(kDrag.hold){const p=kRay(e.clientX,e.clientY),ex=p[0]-kDrag.p[0],ez=p[1]-kDrag.p[1];if(ex*ex+ez*ez>1.2){kDrag.f=Math.atan2(ex,ez);kAim.rotation.y=kDrag.f}return}
     if(!kDrag.pan&&Math.hypot(dx,dy)>9)kDrag.pan=true;if(kDrag.pan){const mpp=2*kHalf/Math.max(1,stage.clientHeight),sa=Math.sin(kAz),ca=Math.cos(kAz),se=Math.sin(K_EL);
       kTx=kDrag.tx-ca*dx*mpp-sa*dy*mpp/se;kTz=kDrag.tz+sa*dx*mpp-ca*dy*mpp/se;const H=kS.HALF+(kMap.real?0:20);kTx=Math.max(-H,Math.min(H,kTx));kTz=Math.max(-H,Math.min(H,kTz))}return}
-  if(kind==='up'&&kDrag.hold){const S=kS,p=kDrag.p,f=kDrag.f;kAim.visible=false;if(!S.over){if(kArm&&S.man>=0){S.build(S.man,p[0],p[1],f===undefined?S.gf:f,kArm==='barricada'?0:1);kArm=null;kUi()}else S.order(p[0],p[1],f);kMarkAt(p[0],p[1])}kDrag=null;return}
+  if(kind==='up'&&kDrag.hold){const S=kS,p=kDrag.p,f=kDrag.f;kAim.visible=false;if(!S.over){if(kArm&&S.man>=0){S.build(S.man,p[0],p[1],f===undefined?S.gf:f,kArm==='barricada'?0:1);kArm=null;kUi()}else{S.order(p[0],p[1],f);kTutEv(f===undefined?'marcha':'frente')}kMarkAt(p[0],p[1])}kDrag=null;return}
   // soltar sem arrastar: em cima de um homem, escolhe-o; no chão, ordem de marcha (ou a obra do pioneiro, se foi pedida)
   if(kind==='up'&&!kDrag.pan&&performance.now()-kDrag.t<600&&!kS.over){const S=kS,p=kRay(e.clientX,e.clientY);
-    if(!kArm){const im=kPickMan(e.clientX,e.clientY);if(im>=0){S.man=im;kWagSel=false;kMore=false;kUi();kDrag=null;return}}
+    if(!kArm){const im=kPickMan(e.clientX,e.clientY);if(im>=0){S.man=im;kWagSel=false;kMore=false;kUi();kDrag=null;kTutEv('homem');return}}
     // v66: Ocupar armado: a casa tocada recebe a guarnição (ou, se já tem, ela sai)
     if(kArm==='ocupar'){const hi=S.houseAt(p[0],p[1]);kArm=null;if(hi<0)kToast('Ocupar: toque numa casa');else if(S.garrisonN(hi)){S.ungarrison(hi);kToast('A guarnição sai da casa')}
       else if(!S.H[hi].posts.length)kToast('Esta casa não tem janelas para atirar');else{const n=S.garrison(hi);kToast(n?'Ocupar a casa: '+n+(n>1?' homens':' homem')+(S.H[hi].andar?' (dois andares)':''):'Ninguém livre para ocupar a casa');if(n)kMarkAt(S.H[hi].x,S.H[hi].z)}kUi();kDrag=null;return}
@@ -789,7 +797,7 @@ function kPointer(kind,e){if(!kS)return;
       else if(kWagTap(p,S.man)){}
       else if(S.man>=0&&S.pickDown(p[0],p[1],1.1)>=0){const w=S.pickDown(p[0],p[1],1.1);if(S.rescue(S.man,w))kToast('Socorrer '+kNome(w));kMarkAt(S.sx[w],S.sz[w])}
       else if(S.man>=0&&S.pickZ(p[0],p[1],Math.max(.9,kHalf*.07))>=0){const zi=S.pickZ(p[0],p[1],Math.max(.9,kHalf*.07));if(S.attack(S.man,zi))kToast(kNome(S.man)+': atacar');kMarkAt(S.zx[zi],S.zz[zi])}
-      else if(hi>=0&&!S.H[hi].looted){const n=S.search(hi);kToast(n?'Revistar a casa: '+n+(n>1?' homens':' homem'):'Ninguém livre para revistar a casa');kMarkAt(S.H[hi].x,S.H[hi].z)}else if(hi>=0){kToast('Casa já revistada')}else{S.order(p[0],p[1]);kMarkAt(p[0],p[1])}}}kDrag=null}
+      else if(hi>=0&&!S.H[hi].looted){const n=S.search(hi);if(n)kTutEv('casa');kToast(n?'Revistar a casa: '+n+(n>1?' homens':' homem'):'Ninguém livre para revistar a casa');kMarkAt(S.H[hi].x,S.H[hi].z)}else if(hi>=0){kToast('Casa já revistada')}else{S.order(p[0],p[1]);kMarkAt(p[0],p[1]);kTutEv('marcha')}}}kDrag=null}
 // os marcadores por cima das seções (e o da companhia, junto à bandeira): tocar num deles escolhe quem recebe as ordens
 const kBV=new THREE.Vector3();
 // v64: escolher um homem pelo desenho dele na tela. O toque vale no corpo inteiro (dos pés à cabeça), não só no ponto do chão;
@@ -854,11 +862,11 @@ function kSounds(dt,S){kSndT-=dt;if(kSndT<=0){kSndT=1.1+Math.random()*2.2;let n=
   // a marcha: quantos andam; o tambor bate o passo se o tamborista estiver de pé
   let mv=0,dr=false;for(let i=0;i<S.nS;i++){if(S.ss[i]>=CampSim.ST.S_PIN)continue;if(S.smv[i])mv++;if(S.kind[i]===4)dr=true}const vz=Math.max(.3,Math.min(1.2,14/kHalf))*kVol(S.ccx||0,S.ccz||0);
   kDrumT-=dt;if(mv>20&&dr&&kDrumT<=0){kDrumT=S.run?.3:.555;kDrumN=(kDrumN+1)%8;const k=kDrumN;if(k===7)SND.play('rufo',.35*vz,1.2);else SND.play(k%2?'caixa2':'caixa1',(k%4===0?.6:.32)*vz,1)}
-  kThT-=dt;if(kThT<=0){kThT=35+Math.random()*70;const r=Math.random();if(r<.6)SND.play('trovao'+(1+Math.floor(Math.random()*3)),.3+Math.random()*.25,.8+Math.random()*.25);else SND.play('canhao',.3+Math.random()*.2,.7+Math.random()*.2)}
+  kThT-=dt;if(kThT<=0&&kChuva<.4){kThT=kNuvem>.3?14+Math.random()*24:35+Math.random()*70;const r=Math.random();if(r<.6)SND.play('trovao'+(1+Math.floor(Math.random()*3)),.3+Math.random()*.25,.8+Math.random()*.25);else SND.play('canhao',.3+Math.random()*.2,.7+Math.random()*.2)}
   kCrT-=dt;if(kCrT<=0){kCrT=5+Math.random()*16;SND.play('corvo'+(1+Math.floor(Math.random()*3)),.12+Math.random()*.22,.85+Math.random()*.3)}
   // moscas onde há corpos perto do centro da tela; o coração bate quando há infectados a menos de 14 m de quem está de pé
   let fl=0;for(let i=0;i<S.nC;i+=2){const d=Math.hypot(S.cx[i]-kTx,S.cz[i]-kTz);if(d<14)fl+=1-d/14}let near=0;if(S.ccx!==undefined)near=S.nearestZ(S.ccx,S.ccz,14,0,9)>=0?1:0;kFear+=(near-kFear)*Math.min(1,dt*.6);
-  kStepV+=((mv>12?Math.min(1,mv/50):0)-kStepV)*Math.min(1,dt*3);SND.amb({amb_vendaval:.55,amb_assobio:.3,amb_dia:.1,amb_vento:.25,passos:kStepV*.7*vz,moscas:Math.min(.5,fl*.07)*Math.max(.3,Math.min(1.3,14/kHalf)),amb_coracao:kFear*.5})}
+  kStepV+=((mv>12?Math.min(1,mv/50):0)-kStepV)*Math.min(1,dt*3);SND.amb({amb_vendaval:.55,amb_assobio:.3,amb_dia:.1*(1-kChuva),amb_vento:.25,amb_chuva:kChuva*.7,passos:kStepV*.7*vz*(1-kChuva*.6),lama:kStepV*.5*vz*kChuva,moscas:Math.min(.5,fl*.07)*Math.max(.3,Math.min(1.3,14/kHalf)),amb_coracao:kFear*.5})}
 let kDrumN=0;
 function kToast(t){phaseEl.textContent=t;phaseEl.hidden=false;kToastT=3.2}
 // uma obra pronta: a peça entra no cenário
@@ -895,6 +903,8 @@ const K_CAPIT=[['I','A Manhã Seguinte'],['II','A Aldeia Silenciosa'],['III','Ni
     // v65: os acontecimentos da estrada
     roda:['Uma carroça quebrou a roda! Pioneiro, conserte. O resto, protejam a carroça até ela andar.'],
     rodaok:['A roda está consertada. Em frente.'],
+    // v70: a tempestade e a primeira falha do mosquete
+    chuva:['Chuva! Cubram as caçoletas e guardem os cartuchos debaixo da casaca.'],falha:['Pólvora molhada! Escorvem de novo e continuem atirando.'],
     civis:['Civis fugindo para cá com um bando atrás! Atirem nos canibais, não neles.'],
     civisok:['Esses tiveram sorte. Deixaram o que traziam.'],
     franceses:['Soldados franceses caídos ali. Mandem alguém ver se algum ainda respira.'],
@@ -938,7 +948,7 @@ const kEl=function(id){return document.getElementById(id)};
 function kAvUiInit(){if(kAvUi)return;kAvUi=true;const stop=function(ev){ev.stopPropagation()};
   ['kdlg','kload','kfim'].forEach(function(id){const e=kEl(id);if(!e)return;['pointerdown','pointerup','pointermove'].forEach(function(n){e.addEventListener(n,stop)})});
   kEl('kfim').addEventListener('click',function(ev){const b=ev.target.closest('button');if(!b)return;ev.stopPropagation();if(b.dataset.o==='novo'){kFimReset();kStart()}else if(b.dataset.o==='menu')location.hash='#menu'});
-  kEl('kdlg').addEventListener('click',function(){kDlgNext(false)});kEl('kd-pula').addEventListener('click',function(ev){ev.stopPropagation();kDlgNext(true)})}
+  kEl('kdlg').addEventListener('click',function(){kDlgNext(false)});kEl('kd-pula').addEventListener('click',function(ev){ev.stopPropagation();if(kDlgC&&kDlgC.tut)kTutPula();else kDlgNext(true)})}
 // os lugares que se anunciam: os cinco da rota (capítulos), as igrejas e capelas junto do caminho e os lugares com nome a
 // menos de 450 m dele. Cada um, uma vez, quando o capitão (ou o meio da companhia) chega perto
 function kLugInit(){kLugSeen=new Set();kLugL=[];
@@ -956,7 +966,7 @@ function kLugShow(L){if(L.cap!==undefined){const C=K_CAPIT[L.cap]||['',''];kAvis
 // o objetivo da marcha muda quando a companhia passa um dos pontos da rota (é o mesmo próximo lugar da seta)
 function kObjSet(k){if(k===kObjK||!kWP)return;kObjK=k;kObjetivo(k>=kWP.PT.length-1?'Chegar a Hougoumont com as carroças':'Marchar até '+kWP.PT[k].n)}
 // começo de cada jogo: limpa os avisos; com a abertura, o jogo já começa parado (a fala do capitão solta)
-function kAvReset(){kAvUiInit();kFimReset();kAvQ.length=0;kObjQ.length=0;kDlgQ.length=0;kDlgC=null;kSaid={};kObjK=-1;kAvChk=0;kAvT=0;kObjT=0;kDlgW=0;kDlgPause=false;
+function kAvReset(){kAvUiInit();kFimReset();kChuvaReset();kTutOn=false;kTutAlvo(null);kAvQ.length=0;kObjQ.length=0;kDlgQ.length=0;kDlgC=null;kSaid={};kObjK=-1;kAvChk=0;kAvT=0;kObjT=0;kDlgW=0;kDlgPause=false;
   ['kav','kobj','kdlg'].forEach(function(id){const e=kEl(id);if(e){e.hidden=true;e.classList.remove('on','fim')}});document.body.classList.remove('kfala','kavon','kobjon');
   kAvOff=!!(window.K_TESTE&&!/intro/.test(location.search));kLugInit();kAmmo0=kS.ammo;kIntroDone=false;
   kIntroAbre=!kAvOff&&(!kMap.real||!kWP||kS0<=kWP.camp.s+60);if(kIntroAbre){kS.step(1/60);kPause=true;kDlgPause=true}}
@@ -965,7 +975,7 @@ function kIntroGo(){if(kIntroDone||!kS)return;kIntroDone=true;
   if(kMap.real&&kWP&&kPtS){const s0=kS0>0?kS0:kWP.camp.s+30;let c=0;for(let k=0;k<kPtS.length;k++)if(kPtS[k]<=s0+170)c=k;const P=kWP.PT[c],C=K_CAPIT[c]||['',''];
     kLugL.forEach(function(L,k){if(L.cap!==undefined&&L.cap<=c)kLugSeen.add(k)});kAviso('CAPÍTULO '+C[0],P.n,C[1],'cap')}
   else kObjetivo('Chegar a Hougoumont com as carroças');
-  if(kIntroAbre){kDlgW=1.5;kFala('abre',true)}else if(kDlgPause){kDlgPause=false;kPause=false;kUi()}}
+  if(kIntroAbre){kDlgW=1.5;kFala('abre',true);if(CFG.tut&&!kAvOff)kTutQueue()}else if(kDlgPause){kDlgPause=false;kPause=false;kUi()}}
 // o que o capitão comenta (uma vez cada): os primeiros infectados à vista, o primeiro viral, a munição no fim, a vitória
 function kAvVer(S){if(S.won){kFala('fim');return}if(S.over)return;
   if(kVisZ>0)kFala('ve');
@@ -973,6 +983,49 @@ function kAvVer(S){if(S.won){kFala('fim');return}if(S.over)return;
   if(!kSaid.mun&&kAmmo0>=200&&S.ammo<kAmmo0*.25){kFala('mun');kObjetivo('Revistar as casas: cartuchos e rações')}}
 // e o que acontece na hora: um homem derrubado por um viral, o primeiro ferido, o primeiro morto, o primeiro cavalo
 function kAvEv(S){if(kAvOff||!kIntroDone)return;for(let q=0;q<S.events.length;q++){const e=S.events[q],k=e[0],at=[e[1],e[2]];if(k===19)kFala('pin',false,at);else if(k===10)kFala('fer',false,at);else if(k===3||k===21)kFala('mor',false,at);else if(k===17)kFala('cav',false,at);else if(k===16)kFala('carro',false,at)}}
+// v70: a dificuldade. Veterano é o jogo como foi pensado: difícil, mas não impossível; Recruta é para aprender; Desesperado,
+// quase impossível. Muda quantos infectados há (bandos, banquetes e os de dentro das casas), quantos são virais, a
+// velocidade deles, a munição de saída (companhia e carroças), o que se acha nas casas e a chance de o tiro falhar na chuva
+const K_DIF=[{n:'Recruta',en:'Recruit',z:.65,v:.5,zsp:.92,mun:1.4,loot:1.4,falha:.1},{n:'Veterano',en:'Veteran',z:1,v:1,zsp:1,mun:1,loot:1,falha:.2},
+  {n:'Desesperado',en:'Desperate',z:1.35,v:1.6,zsp:1.1,mun:.75,loot:.7,falha:.32}];
+let kDifN=1;function kDif(){const d=CFG.dif;return K_DIF[d===0||d===2?d:1]}
+// v70: a tempestade de 17 de junho de 1815. O céu fecha antes de Braine-l'Alleud e chove até o fim da marcha: a imagem escurece
+// e esfria, a chuva cai em riscos de pixel, o relâmpago clareia tudo e o trovão vem depois (mais perto, mais depressa e mais
+// forte). Na simulação (kS.chuva): tiros falham, a recarga demora mais, a lama segura todos e a vista encurta. A chuva sobe aos
+// poucos até 1 e fica; quem começa a marcha depois desse ponto já sai com chuva
+let kChuva=0,kNuvem=0,kChuvaT=0,kRaio=0,kRaioT=10,kRaioA=-1,kTrovQ=-1,kTrovPerto=false,kFalhaN=0;
+function kChuvaS(){return kMap&&kMap.real&&kPtS&&kPtS.length>2?kPtS[2]-520:Infinity}
+function kChuvaReset(){kChuvaT=0;kRaio=0;kRaioT=10;kRaioA=-1;kTrovQ=-1;kFalhaN=0;kChuva=kNuvem=kProg>=kChuvaS()?1:0;if(kS)kS.chuva=kChuva}
+function kChuvaStep(dt,S){const s0=kChuvaS();
+  if(kProg>=s0-480)kNuvem=Math.min(1,kNuvem+dt/40);if(kProg>=s0)kChuva=Math.min(1,kChuva+dt/30);S.chuva=kChuva;kChuvaT=(kChuvaT+dt)%30;
+  if(kChuva>.3&&kIntroDone&&!kSaid.chuva)kFala('chuva');
+  if(kChuva>.4){kRaioT-=dt;if(kRaioT<=0){kRaioT=8+Math.random()*18;kRaioA=0;const d=.35+Math.random()*2.8;kTrovQ=d;kTrovPerto=d<1.3}}
+  if(kRaioA>=0){kRaioA+=dt;const a=kRaioA;kRaio=Math.min(1,kChuva)*(Math.exp(-a*10)+(a>.16?.75*Math.exp(-(a-.16)*12):0));if(a>1.2){kRaioA=-1;kRaio=0}}
+  if(kTrovQ>=0){kTrovQ-=dt;if(kTrovQ<0)SND.play(kTrovPerto?'trovao'+(4+Math.floor(Math.random()*2)):'trovao'+(1+Math.floor(Math.random()*3)),kTrovPerto?.8:.5,.85+Math.random()*.2)}}
+// a falha: o cão bate, a escorva queima na caçoleta (um clarão e uma fumacinha) e o tiro não sai; na primeira, o capitão manda escorvar de novo
+function kFalha(e){const x=e[1],z=e[2],f=e[3],fx=Math.sin(f),fz=Math.cos(f),gy=kHgt(x,z);
+  kPuff(x+fx*.28,1.48+gy,z+fz*.28,0,.2,0,.09,.1,.24,1,1,1);kPuff(x+fx*.25,1.5+gy,z+fz*.25,(Math.random()-.5)*.3,.8,(Math.random()-.5)*.3,1.7,.1,.42,.55,.9,0);
+  SND.play('falha',kVol(x,z)*.9,.92+Math.random()*.16,.12);kFalhaN++;kFala('falha')}
+// v70: o tutorial do capitão, no acampamento (o único trecho sem infectados), logo depois da abertura. Cada fala espera o jogador
+// fazer o que ela pede (e pisca o que é para tocar); as que só explicam passam sozinhas; a de revistar desiste se não houver casa
+// perto. Pular encerra o tutorial; qualquer outra fala que chegue (infectados à vista, por exemplo) também. Só na primeira
+// campanha, ou com a opção Tutorial ligada nas configurações
+const K_TUT=[['Antes de sairmos: toque no chão para onde a companhia deve ir.','marcha',null,0],
+  ['Bom. Agora toque e segure no chão, e arraste para onde a frente deve olhar.','frente',null,0],
+  ['No alto, à esquerda, as flâmulas I e II são os pelotões. Toque numa para mandar só nela.','pelotao','pel',0],
+  ['Para mandar num homem só, toque nele.','homem',null,0],
+  ['A bandeira, ao lado das flâmulas, chama a companhia inteira de volta. Toque nela.','cia','cia',0],
+  ['As casas escondem cartuchos e rações, às vezes canibais. Toque numa para revistá-la.','casa',null,35],
+  ['Os botões redondos dão as ordens: Fogo, Correr, Parar, Reunir e Ocupar.',null,'ord',0],
+  ['Se a munição acabar, toque numa carroça para tirar mais. Sem as carroças, nada disso vale.',null,'com',0],
+  ['É isso. Em marcha, e ninguém fica para trás.',null,null,0]];
+let kTutOn=false,kTutSel=null;
+function kTutQueue(){kTutOn=true;K_TUT.forEach(function(q){kDlgQ.push({t:q[0],p:false,who:null,at:null,tut:1,w:q[1],alvo:q[2],wt:q[3]})})}
+function kTutEv(ev){if(kDlgC&&kDlgC.tut&&(kDlgC.w===ev||(kDlgC.w==='marcha'&&ev==='frente'))){kDlgC.w=null;kDlgN=1e9;kDlgNext(false)}}
+// o que piscar vai como marca no corpo da página (as flâmulas e botões são refeitos o tempo todo; a regra de estilo os acha sempre)
+function kTutAlvo(sel){if(kTutSel===sel)return;kTutSel=sel;if(sel)document.body.dataset.tut=sel;else delete document.body.dataset.tut}
+function kTutFim(){if(!kTutOn)return;kTutOn=false;kTutAlvo(null);if(CFG.tut){CFG.tut=0;cfgSave()}}
+function kTutPula(){for(let i=kDlgQ.length-1;i>=0;i--)if(kDlgQ[i].tut)kDlgQ.splice(i,1);if(kDlgC&&kDlgC.tut){kDlgC=null;kVozPara();kDlgEnd(!kDlgQ.length)}kTutFim()}
 // v69: o fim da marcha. Quando a companhia chega a Hougoumont (depois da fala do capitão) ou cai, um quadro com o que
 // aconteceu: os homens de pé, os mortos, os infectados abatidos, quem se juntou à companhia, as carroças e o tempo de
 // marcha (ou quanto faltava); e os botões para recomeçar ou voltar ao menu. Os textos já saem no idioma escolhido
@@ -988,7 +1041,7 @@ function kFimShow(S){const e=kEl('kfim');if(!e)return;const L=trL,nw=kWag?kWag.f
   kEl('kf-s').textContent=S.won?(tw?L('A companhia chegou com '+nw+' de '+tw+' carroças. ','The company arrived with '+nw+' of '+tw+' wagons. '):'')+L('Ninguém vai poder chamá-los de desertores.','No one can call them deserters now.')
     :(cm?L('O capitão William Buckley caiu','Captain William Buckley fell')+(kNext?L(' a caminho de ',' on the way to ')+kNext:'')+'.':L('Não sobrou ninguém de pé.','No one is left standing.'))+(falta?L(' Faltavam '+falta+' para Hougoumont.',' '+falta+' short of Hougoumont.'):'');
   const R=[[L('Homens de pé','Men standing'),S.alive+'/'+S.nS],[L('Mortos','Dead'),S.lost],[L('Infectados abatidos','Infected killed'),S.kills]];
-  if(kRecrN)R.push([L('Aliados que se juntaram','Allies who joined'),kRecrN]);if(kCivN)R.push([L('Civis salvos','Civilians saved'),kCivN]);if(tw)R.push([L('Carroças','Wagons'),nw+'/'+tw]);R.push([L('Tempo de marcha','Time on the march'),tm]);
+  if(kRecrN)R.push([L('Aliados que se juntaram','Allies who joined'),kRecrN]);if(kCivN)R.push([L('Civis salvos','Civilians saved'),kCivN]);if(tw)R.push([L('Carroças','Wagons'),nw+'/'+tw]);R.push([L('Tempo de marcha','Time on the march'),tm]);R.push([L('Dificuldade','Difficulty'),L(K_DIF[kDifN===0||kDifN===2?kDifN:1].n,K_DIF[kDifN===0||kDifN===2?kDifN:1].en)]);
   const dl=kEl('kf-l');dl.textContent='';R.forEach(function(r){const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=r[0];b.textContent=String(r[1]);dl.appendChild(a);dl.appendChild(b)});
   e.classList.toggle('perdeu',!S.won);e.hidden=false;void e.offsetWidth;e.classList.add('on');document.body.classList.add('kfimon')}
 function kAvStep(dt,S){if(!kIntroDone){if(!kLoadOn)kIntroGo();return}
@@ -1001,22 +1054,25 @@ function kAvStep(dt,S){if(!kIntroDone){if(!kLoadOn)kIntroGo();return}
   kDlgStep(dt,S);kFocoStep(dt);kFimStep(dt,S)}
 function kDlgStep(dt,S){const el=kEl('kdlg'),tx=kEl('kd-txt'),fc=kEl('kd-face');
   // se o capitão cai no meio da fala, a caixa fecha
-  if(kDlgC&&(S.cap<0||S.ss[S.cap]>=CampSim.ST.S_PIN)){kDlgQ.length=0;kDlgC=null;kDlgEnd(true);return}
+  if(kDlgC&&(S.cap<0||S.ss[S.cap]>=CampSim.ST.S_PIN)){kDlgQ.length=0;kDlgC=null;kTutFim();kTutAlvo(null);kDlgEnd(true);return}
+  if(kTutOn&&(kDlgC?kDlgC.tut:(kDlgQ.length&&kDlgQ[0].tut))&&kDlgQ.some(function(q){return !q.tut}))kTutPula();
   if(!kDlgC){if(kDlgW>0){kDlgW-=dt;return}if(!kDlgQ.length||kLoadOn)return;
     // o capitão tem de estar de pé para falar
     if(S.cap<0||S.ss[S.cap]>=CampSim.ST.S_PIN){kDlgQ.length=0;kDlgEnd(true);return}
-    kDlgC=kDlgQ.shift();kDlgN=0;kDlgT=0;kDlgC.tt=tr(kDlgC.t);kVoz(kDlgC.t);if(kDlgC.p&&!kPause){kPause=true;kDlgPause=true;kUi()}
+    kDlgC=kDlgQ.shift();kDlgN=0;kDlgT=0;kDlgC.tt=tr(kDlgC.t);kVoz(kDlgC.t);kTutAlvo(kDlgC.tut?kDlgC.alvo:null);if(kDlgC.p&&!kPause){kPause=true;kDlgPause=true;kUi()}
     kFocoAt=kDlgC.at||null;if(kFocoAt&&(kDlgC.p||kDlgC.foco)){const q=kFocoPos();if(q)kPan=[q[0],q[1]]}
     {const W=kDlgC.who||K_CAPW,cap=W===K_CAPW;if(kFaceCap!==W.s){kFaceCap=W.s;try{kFaceTo(W.s,fc,34,cap?.29:.34,W.cy||(cap?1.69:1.6),W.r,cap?.1:-.2)}catch(e){kPoseErr.push('rosto: '+e.message)}}kEl('kd-name').textContent=W.n}
-    tx.textContent='';kEl('kd-pula').hidden=!(kDlgC.p&&kDlgQ.length);el.classList.toggle('pula',!!(kDlgC.p&&kDlgQ.length));const was=!el.hidden&&el.classList.contains('on');el.hidden=false;el.classList.remove('fim');
+    tx.textContent='';const pu=!!((kDlgC.p&&kDlgQ.length)||kDlgC.tut);kEl('kd-pula').hidden=!pu;el.classList.toggle('pula',pu);const was=!el.hidden&&el.classList.contains('on');el.hidden=false;el.classList.remove('fim');
     if(!was){void el.offsetWidth;el.classList.add('on')}document.body.classList.add('kfala');fc.classList.add('fala');kSom('fala')}
   const C=kDlgC,T=C.tt||C.t,L=T.length;
   if(kDlgN<L){const n0=kDlgN|0;kDlgN=Math.min(L,kDlgN+dt*42);if((kDlgN|0)!==n0)tx.textContent=T.slice(0,kDlgN|0);if(kDlgN>=L){el.classList.add('fim');fc.classList.remove('fala')}return}
-  kDlgT+=dt;if(!C.p&&kDlgT>Math.min(10,3.2+L*.06)&&!(kVozA&&!kVozA.ended))kDlgNext(false)}
+  kDlgT+=dt;if(C.w&&C.wt&&kDlgT>C.wt){C.w=null;kDlgNext(false);return}
+  if(!C.p&&!C.w&&kDlgT>Math.min(10,3.2+L*.06)&&!(kVozA&&!kVozA.ended))kDlgNext(false)}
 function kDlgNext(all){if(!kDlgC)return;const el=kEl('kdlg'),C=kDlgC;
   const T=C.tt||C.t;if(!all&&kDlgN<T.length){kDlgN=T.length;kEl('kd-txt').textContent=T;el.classList.add('fim');kEl('kd-face').classList.remove('fala');return}
+  if(!all&&C.w)return;   // v70: a fala do tutorial espera o jogador fazer o que ela pede
   if(all)while(kDlgQ.length&&kDlgQ[0].p)kDlgQ.shift();
-  kDlgC=null;kVozPara();if(kDlgQ.length&&kDlgQ[0].p)return;kDlgEnd(!kDlgQ.length)}
+  kDlgC=null;kVozPara();if(C.tut&&!kDlgQ.some(function(q){return q.tut})){kTutAlvo(null);kTutFim()}if(kDlgQ.length&&kDlgQ[0].p)return;kDlgEnd(!kDlgQ.length)}
 function kDlgEnd(hide){if(kDlgPause){kDlgPause=false;kPause=false;kUi()}if(!hide)return;kVozPara();const el=kEl('kdlg');el.classList.remove('on','fim');document.body.classList.remove('kfala');setTimeout(function(){if(!kDlgC)el.hidden=true},260)}
 // ---------- v63: a tela de carregamento. Cobre o palco do começo da campanha até o mundo, a companhia e as figuras estarem
 // prontos; a barra segue as etapas (o mapa, a janela do mundo, as figuras) e depois a tela some devagar sobre o jogo
@@ -1035,13 +1091,14 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);if(!kReady||kCtxLost)return
   {const nw=performance.now();if(!kFpsT)kFpsT=nw;kFpsN++;if(nw-kFpsT>500){kFps=Math.round(kFpsN*1000/(nw-kFpsT));kFpsT=nw;kFpsN=0}}   // qps de verdade (o dt do laço vem limitado)
   const S=kS,ST=CampSim.ST,sim=kPause?0:Math.min(dt,.05)*(kSlow?.15:1);if(sim>0)S.step(sim);
   if(kMap.real&&!kGenBusy&&!S.over&&Math.max(Math.abs(S.ax),Math.abs(S.az))>40){kGenBusy=true;kGenT=performance.now();const tok=kTok;kGen(kSnap(S.ax+kOx),kSnap(S.az+kOz),function(m){if(tok!==kTok)return;kGenMs=Math.max(kGenMs,performance.now()-kGenT);kBuildQ={m:m,i:0,g:null}})}
-  if(kBuildQ)kBuildStep();kGuide(dt,S);kFogStep(dt,S);if(kWag)kWagStep(dt,S);
+  if(kBuildQ)kBuildStep();kGuide(dt,S);kFogStep(dt,S);if(kWag)kWagStep(dt,S);kChuvaStep(dt,S);
   let nsh=0;S.events.forEach(function(e){const k=e[0];if(k>=24&&k<=29){kEvEvents(S,e);return}if(k===1||k===9){if(nsh++<3)SND.shot(k===9,Math.hypot(e[1]-kTx,e[2]-kTz));kShot(e[1],e[2],e[3],k===9)}
     else if(k===2){kFx.puff(new THREE.Vector3(e[1],1.1,e[2]),0x8a1414,5,1.2,.9,.05,9);kSplat(e[1],e[2],.4+Math.random()*.35);for(let q=0;q<3;q++)kSplat(e[1]+(Math.random()-.5)*1.6,e[2]+(Math.random()-.5)*1.6,.08+Math.random()*.16);if(e[3]===1&&Math.random()<.5)SND.play('ossos'+(1+Math.floor(Math.random()*2)),kVol(e[1],e[2])*.7,0,.12);if(e[3]===1)SND.play('corte',kVol(e[1],e[2])*.8,0,.07);if(Math.random()<.3)SND.play('queda',kVol(e[1],e[2])*.5,0,.25)}
     else if(k===5){kFx.puff(new THREE.Vector3(e[1],1.2,e[2]),0xa01818,3,1.0,.7,.04,9);for(let q=0;q<2;q++)kSplat(e[1]+(Math.random()-.5)*.8,e[2]+(Math.random()-.5)*.8,.1+Math.random()*.18);if(Math.random()<.35)SND.play('dor',kVol(e[1],e[2])*.7,.9+Math.random()*.2,.6);SND.play('soco'+(1+Math.floor(Math.random()*3)),kVol(e[1],e[2])*.8,0,.08)}else if(k===6)SND.play('zumbi'+(1+Math.floor(Math.random()*3)),kVol(e[1],e[2]),0,.4)
     else if(k===3){kSplat(e[1],e[2],.8+Math.random()*.4)}else if(k===10){kSplat(e[1],e[2],.45+Math.random()*.3);SND.play('queda',kVol(e[1],e[2]),0,.2);if(Math.random()<.2)SND.play('grito',kVol(e[1],e[2])*.6,1,6)}
     else if(k===8){kFx.puff(new THREE.Vector3(e[1],1.2,e[2]),0xd8d0c0,2,.7,.3,.03,0);SND.play('zunido',kVol(e[1],e[2])*.6,0,.1)}else if(k===12){kDoors.forEach(function(q){if(q.h===e[1]&&q.d===e[2]){q.at=q.a1;if(e[3]===2){q.m.visible=false;kFx.puff(new THREE.Vector3(q.m.position.x,1,q.m.position.z),0x6a5236,10,1.6,.8,.06,6)}}});SND.door(e[3]);
       if(e[3]===2&&kS.garrisonN(e[1])&&kS.H[e[1]].d[e[2]].que){const h=kS.H[e[1]];if(!h.avQue){h.avQue=1;kDiz(['A porta cedeu! Baionetas na escada!'])}}}
+    else if(k===40)kFalha(e);
     else if(k===33){kDoors.forEach(function(q){if(q.h===e[1]&&q.d===e[2])q.at=q.a0});SND.door(0)}
     else if(k===34){const t=performance.now();if(!kBateT[e[3]]||t-kBateT[e[3]]>420){kBateT[e[3]]=t;SND.play('soco',kVol(e[1],e[2])*.75,.55,.25);kFx.puff(new THREE.Vector3(e[1],kHgt(e[1],e[2])+1.1,e[2]),0x8a7a60,2,.5,.5,.03,1)}}
     else if(k===13){kToast(e[3]===1?'Casa revistada: +'+e[4]+' cartuchos':e[3]===2?'Casa revistada: +'+e[4]+' rações':'Casa revistada: nada de útil');SND.loot();kSobrev(kS,e[1],e[2])}else if(k===14)kFx.puff(new THREE.Vector3(e[1],1.5,e[2]),0x9ac27a,3,.5,.8,.04,-1);else if(k===15){0;SND.play('rufo',.4,1.1,3)}

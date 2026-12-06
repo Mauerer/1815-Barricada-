@@ -150,6 +150,12 @@ UI = [
  ('Soldado francês', 'French soldier'), ('Soldado prussiano', 'Prussian soldier'),
  # lugares com nome em português
  ('Acampamento do 3º Batalhão', '3rd Battalion camp'), ('Quinta', 'Farm'),
+ # v70: dificuldade, tutorial e nome
+ ('Nova marcha', 'New march'), ('Continuar a marcha', 'Continue the march'), ('Dificuldade', 'Difficulty'),
+ ('Recruta', 'Recruit'), ('Veterano', 'Veteran'), ('Desesperado', 'Desperate'), ('Tutorial', 'Tutorial'),
+ ('Para aprender: menos infectados e mais munição', 'For learning: fewer infected and more ammunition'),
+ ('O jogo como foi pensado: difícil, mas não impossível', 'The game as intended: hard, but not impossible'),
+ ('Mais infectados, mais rápidos e pouca munição', 'More infected, faster, and little ammunition'),
  # fim da marcha
  ('Toque de novo em Recomeçar para começar a marcha do zero', 'Tap Restart again to start the march over'),
  ('Fim da marcha', 'End of the march'),

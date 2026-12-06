@@ -135,6 +135,61 @@
 "en": "We made it with the supplies. No one can call us deserters now."
 },
 {
+"id": "CAP_CHUVA",
+"pt": "Chuva! Cubram as caçoletas e guardem os cartuchos debaixo da casaca.",
+"en": "Rain! Cover your pans and keep the cartridges under your coats."
+},
+{
+"id": "CAP_FALHA",
+"pt": "Pólvora molhada! Escorvem de novo e continuem atirando.",
+"en": "Wet powder! Prime again and keep firing."
+},
+{
+"id": "TUT_MARCHA",
+"pt": "Antes de sairmos: toque no chão para onde a companhia deve ir.",
+"en": "Before we set off: tap the ground where the company should go."
+},
+{
+"id": "TUT_FRENTE",
+"pt": "Bom. Agora toque e segure no chão, e arraste para onde a frente deve olhar.",
+"en": "Good. Now tap and hold the ground, and drag towards where the front should face."
+},
+{
+"id": "TUT_PELOTAO",
+"pt": "No alto, à esquerda, as flâmulas I e II são os pelotões. Toque numa para mandar só nela.",
+"en": "Top left, the pennants I and II are the platoons. Tap one to command it alone."
+},
+{
+"id": "TUT_HOMEM",
+"pt": "Para mandar num homem só, toque nele.",
+"en": "To command a single man, tap him."
+},
+{
+"id": "TUT_CIA",
+"pt": "A bandeira, ao lado das flâmulas, chama a companhia inteira de volta. Toque nela.",
+"en": "The colour, beside the pennants, calls the whole company back. Tap it."
+},
+{
+"id": "TUT_CASA",
+"pt": "As casas escondem cartuchos e rações, às vezes canibais. Toque numa para revistá-la.",
+"en": "Houses hide cartridges and rations, sometimes cannibals. Tap one to search it."
+},
+{
+"id": "TUT_ORDENS",
+"pt": "Os botões redondos dão as ordens: Fogo, Correr, Parar, Reunir e Ocupar.",
+"en": "The round buttons give the orders: Fire, Run, Halt, Rally and Occupy."
+},
+{
+"id": "TUT_CARROCA",
+"pt": "Se a munição acabar, toque numa carroça para tirar mais. Sem as carroças, nada disso vale.",
+"en": "If ammunition runs out, tap a wagon to take more. Without the wagons, none of this matters."
+},
+{
+"id": "TUT_FIM",
+"pt": "É isso. Em marcha, e ninguém fica para trás.",
+"en": "That's all. Forward march, and no one gets left behind."
+},
+{
 "id": "FER_1",
 "pt": "Inglês… não atire. Sou do 45º de Linha. Já não existe guerra nenhuma.",
 "en": "Englishman… don't shoot. I'm from the 45th of the Line. There is no war any more."

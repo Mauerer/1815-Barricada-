@@ -1,8 +1,8 @@
 {
   "name": "barricada-1815",
-  "version": "0.69.0",
+  "version": "0.70.0",
   "private": true,
-  "description": "Barricada 1815 - RTS de companhia (Royal Scots) contra os infectados, Flandres 1815",
+  "description": "Form Square! - RTS de companhia contra os infectados nas guerras napoleônicas; primeira campanha: Royal Scots, Flandres 1815",
   "dependencies": {
     "@capacitor/android": "^6.1.0",
     "@capacitor/cli": "^6.1.0",
