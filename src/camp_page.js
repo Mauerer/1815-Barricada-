@@ -588,9 +588,10 @@ function kEvResg(S,x,z,nx,nz,e){const c=kEvLugar(S,x+nx*24,z+nz*24,10);if(!c)ret
   for(let j=0;j<5;j++){const fer=j===4,a=j/4*6.283,px=fer?c[0]:c[0]+Math.cos(a)*1.25,pz=fer?c[1]:c[1]+Math.sin(a)*1.25,set=j===3?26:K_FRS[j],q=S.addPerson(px,pz,fer?Math.random()*6.283:Math.atan2(Math.cos(a),Math.sin(a)),ST.P_ALI,set,{nac:1,rk:j===3?2:0});
     if(q>=0){S.pinfo[q]=1;S.pld[q]=1;P.push(q);if(j===3)e.uf=q;if(fer){S.ps[q]=ST.P_DOWN;S.pt[q]=0;S.pdk[q]=1+Math.floor(Math.random()*3);e.fer=q}}}
   if(!P.length)return;e.P=P;e.cx=c[0];e.cz=c[1];if(e.uf===undefined)e.uf=P[0];e.Z=[];
-  // v73: o bando é menor (8 a 10 no Veterano, menos no Recruta, mais no Desesperado) e espera mais longe (30 a 37 m), para dar
-  // tempo de a companhia chegar e atirar antes de ele alcançar os franceses
-  const nb=Math.max(4,Math.round((8+Math.random()*2.99)*kDif().z));for(let k=0;k<nb;k++){const a=k/nb*6.283+Math.random()*.3,r=30+Math.random()*7,zi=S.addZombie(c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r,Math.floor(Math.random()*K_ZT.length),ST.Z_IDLE,.25,0);if(zi>=0){S.zit[zi]=99;S.zf[zi]=a+Math.PI;e.Z.push(zi)}}}
+  // v73: o bando tem 15 a 20 no Veterano (menos no Recruta, mais no Desesperado) e espera longe (44 a 54 m, fora das casas),
+  // para dar tempo de a companhia chegar e atirar antes de ele alcançar os franceses. v74: fica surdo aos tiros até partir (antes,
+  // um tiro qualquer por perto trazia o bando inteiro de uma vez); se não couber no anel, procura lugar mais perto ou mais longe
+  const nb=Math.max(8,Math.round((15+Math.random()*5.99)*kDif().z));for(let k=0,t=0;k<nb&&t<nb*10;t++){const a=t<nb*2?k/nb*6.283+Math.random()*.3:Math.random()*6.283,r=t<nb*4?44+Math.random()*10:32+Math.random()*30,x=c[0]+Math.cos(a)*r,z=c[1]+Math.sin(a)*r;if(S.houseAt(x,z)>=0||Math.abs(x)>S.HALF-3||Math.abs(z)>S.HALF-3)continue;k++;const zi=S.addZombie(x,z,Math.floor(Math.random()*K_ZT.length),ST.Z_IDLE,.25,0);if(zi>=0){S.zit[zi]=99;S.zsur[zi]=1;S.zf[zi]=a+Math.PI;e.Z.push(zi)}}}
 // a janela do mundo andou: os acontecimentos recuam junto (os pontos guardados e a casa dos prussianos, achada de novo pelo centro)
 function kEvShift(S,dx,dz){kEvs.forEach(function(e){['x','mx','cx'].forEach(function(k){if(e[k]!==undefined)e[k]-=dx});['z','mz','cz'].forEach(function(k){if(e[k]!==undefined)e[k]-=dz});
   if(e.h!==undefined&&e.h>=0){let b=-1;for(let k=0;k<S.H.length;k++)if(Math.hypot(S.H[k].x-e.cx,S.H[k].z-e.cz)<1.5){b=k;break}e.h=b}})}
@@ -601,7 +602,7 @@ function kEvBando(S,e,r){const ST=CampSim.ST;let n=0;(e.Z||[]).forEach(function(
 function kNomeP(S,p,curto){const n=S.pnac[p]||1,r=S.prk[p],NM=n===2?CampSim.NOMES_PR:CampSim.NOMES_FR,SN=n===2?CampSim.SOBRENOMES_PR:CampSim.SOBRENOMES_FR,a=(p*7+S.pset[p]*13+(kEvG|0)*3)%NM.length,b=(p*11+S.pset[p]*5+(kEvG|0)*7+3)%SN.length,pt=n===2?(r?'Unteroffizier':trL('Mosqueteiro','Musketeer')):(r?'Sergent':trL('Fuzileiro','Fusilier'));
   return curto?pt+' '+SN[b]:pt+' '+NM[a]+' '+SN[b]+(n===2?trL(', 25º de Infantaria',', 25th Infantry'):trL(', 45º de Linha',', 45th of the Line'))}
 // os aliados vivos de um acontecimento entram na companhia; quem fala por eles é o graduado (ou o primeiro que sobrar)
-function kEvJunta(S,e){const ST=CampSim.ST,vivos=e.P.filter(function(p){return S.pk[p]===ST.P_ALI&&S.ps[p]<ST.P_DYING});if(!vivos.length)return 0;
+function kEvJunta(S,e){(e.Z||[]).forEach(function(zi){S.zsur[zi]=0});const ST=CampSim.ST,vivos=e.P.filter(function(p){return S.pk[p]===ST.P_ALI&&S.ps[p]<ST.P_DYING});if(!vivos.length)return 0;
   const fala=vivos.indexOf(e.uf)>=0?e.uf:vivos[0],who={n:kNomeP(S,fala,true),s:S.pset[fala]},nac=S.pnac[fala];let n=0;
   vivos.forEach(function(p){const i=S.recruitP(p);if(i>=0){n++;if(p===e.fer)S.wound(i)}});e.fim=true;kRecrN+=n;
   kConversa(nac===2?[[who,'Danke, Engländer. Mais uma hora e entravam pelo telhado.'],[who,'Somos do batalhão de Lützow. O resto ficou em Ligny, ou no que Ligny virou.'],[who,'Se vão a Hougoumont, vamos junto. Sozinhos não chegamos.'],[null,'Entrem na coluna. Atirem quando eu mandar.']]
@@ -701,13 +702,13 @@ function kEvVer(S){const ST=CampSim.ST;for(let k=0;k<kEvs.length;k++){const e=kE
         const nb=kEvBando(S,e,40);if(e.bv!==nb){e.bv=nb;e.bt=0}else e.bt+=.3;let porta=0;{const d=h.d[0];for(let i=0;i<S.nZ;i++){if(S.zs[i]>=ST.Z_DYING||(S.zin[i]&&!S.H[S.zin[i]-1].open))continue;if(Math.hypot(S.zx[i]-d.x,S.zz[i]-d.z)<10)porta++}}
         if(e.onda>=3&&(nb<=3||nb<=8&&e.bt>20&&!porta)&&cd<35){e.lt=(e.lt||0)+.3;if(e.lt>1.5){const d=h.d[0];let m=0;vivos.forEach(function(p){if(!S.pdin[p])return;const j=m++;S.px[p]=d.x+d.nx*1.3+d.nz*(j-3.5)*.8;S.pz[p]=d.z+d.nz*1.3-d.nx*(j-3.5)*.8;S.pdin[p]=0;S.pf[p]=Math.atan2(d.nx,d.nz)});
           d.open=1;h.open=1;kDoors.forEach(function(q){if(q.h===k&&q.d===0)q.at=q.a1});kEvJunta(S,e)}}else e.lt=0}}
-    else if(e.t==='resgate'&&e.P){const vivos=e.P.filter(function(p){return S.pk[p]===ST.P_ALI&&S.ps[p]<ST.P_DYING});if(!vivos.length){e.fim=true;if(e.ativo)kDiz(['Chegamos tarde.']);continue}
+    else if(e.t==='resgate'&&e.P){const vivos=e.P.filter(function(p){return S.pk[p]===ST.P_ALI&&S.ps[p]<ST.P_DYING});if(!vivos.length){e.fim=true;(e.Z||[]).forEach(function(zi){S.zsur[zi]=0});if(e.ativo)kDiz(['Chegamos tarde.']);continue}
       let cx=0,cz=0;vivos.forEach(function(p){cx+=S.px[p];cz+=S.pz[p]});cx/=vivos.length;cz/=vivos.length;const cd=Math.hypot(S.ax-cx,S.az-cz);
-      if(!e.ativo&&cd<36){e.ativo=true;vivos.forEach(function(p){S.pinfo[p]=0});(e.Z||[]).forEach(function(zi,j){if(S.zs[zi]<ST.Z_DYING){e.zq=e.zq||[];e.zq.push([zi,j*1.6+Math.random()])}});
+      if(!e.ativo&&cd<36){e.ativo=true;vivos.forEach(function(p){S.pinfo[p]=0});(e.Z||[]).forEach(function(zi,j){if(S.zs[zi]<ST.Z_DYING){e.zq=e.zq||[];e.zq.push([zi,j*1.2+Math.random()])}});
         const fala=vivos.indexOf(e.uf)>=0?e.uf:vivos[0];kDiz(['À moi! Par ici, les Anglais! (Socorro! Aqui, ingleses!)'],false,{n:kNomeP(S,fala,true),s:S.pset[fala]},[cx,cz],true);kDiz(['Franceses cercados no campo! Matem o bando antes que chegue neles e eles vêm conosco.'],false,null,[cx,cz])}
-      // v73: o bando parte aos poucos (um a cada 1,6 s), e os franceses começam com o mosquete carregado: dá para chegar a tempo
-      if(e.ativo&&e.zq&&e.zq.length){e.zt=(e.zt||0)+.3;const em=vivos.filter(function(p){return S.ps[p]!==ST.P_DOWN}),alvo=em.length?em:vivos;e.zq=e.zq.filter(function(q){if(q[1]>e.zt)return true;const zi=q[0];if(S.zs[zi]<ST.Z_DYING&&S.zs[zi]!==ST.Z_CHASE){S.zs[zi]=ST.Z_CHASE;S.ztg[zi]=-100-alvo[q[0]%alvo.length];S.zth[zi]=2+Math.random()*2;S.zit[zi]=0}return false})}
-      if(e.ativo){let perto=0;for(let i=0;i<S.nZ;i++){if(S.zs[i]>=ST.Z_DYING||(S.zin[i]&&!S.H[S.zin[i]-1].open))continue;if(Math.hypot(S.zx[i]-cx,S.zz[i]-cz)<9)perto++}const nb=kEvBando(S,e,40);if(e.bv!==nb){e.bv=nb;e.bt=0}else e.bt+=.3;
+      // v73: o bando parte aos poucos (um a cada 1,2 s), e os franceses começam com o mosquete carregado: dá para chegar a tempo
+      if(e.ativo&&e.zq&&e.zq.length){e.zt=(e.zt||0)+.3;const em=vivos.filter(function(p){return S.ps[p]!==ST.P_DOWN}),alvo=em.length?em:vivos;e.zq=e.zq.filter(function(q){if(q[1]>e.zt)return true;const zi=q[0];S.zsur[zi]=0;if(S.zs[zi]<ST.Z_DYING&&S.zs[zi]!==ST.Z_CHASE){S.zs[zi]=ST.Z_CHASE;S.ztg[zi]=-100-alvo[q[0]%alvo.length];S.zth[zi]=2+Math.random()*2;S.zit[zi]=0}return false})}
+      if(e.ativo){let perto=0;for(let i=0;i<S.nZ;i++){if(S.zs[i]>=ST.Z_DYING||(S.zin[i]&&!S.H[S.zin[i]-1].open))continue;if(Math.hypot(S.zx[i]-cx,S.zz[i]-cz)<9)perto++}const nb=kEvBando(S,e,62);if(e.bv!==nb){e.bv=nb;e.bt=0}else e.bt+=.3;
         if(!perto&&(nb<=1||nb<=5&&e.bt>20)&&cd<38){e.lt=(e.lt||0)+.3;if(e.lt>1.2)kEvJunta(S,e)}else e.lt=0}}
     else if(e.t!=='milicia'&&e.t!=='franceses')e.fim=true}}
 // quem consertava a roda caiu, morreu ou foi mandado embora: vai outro
