@@ -987,6 +987,9 @@ function kVozArq(pt,who){const id=K_VOZ_ID[pt],v=id&&K_VOZ[id];if(!v)return null
 function kVozPara(){if(kVozA){kVozA.stop();kVozA=null}}
 function kVoz(pt,who){kVozPara();if(!CFG.voz||!SND.voz)return;const p=kVozArq(pt,who);if(p)kVozA=SND.voz(p,1.2)}
 function kVozPre(q){if(!q||!CFG.voz||!SND.vozPre)return;const p=kVozArq(q.t,q.who);if(p)SND.vozPre(p)}
+// v73: o jogo se joga deitado; com o celular em pé (no navegador; o APK fica sempre deitado), a tela #kgira cobre tudo e o
+// tempo do jogo para até deitar de novo
+let kGira=false;{const mq=window.matchMedia?matchMedia('(orientation:portrait) and (pointer:coarse)'):null;const f=function(){kGira=!!(mq&&mq.matches)};f();if(mq){if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f)}}
 // v73: os comentários dos soldados (K_BARK, de i18n/falas.py): curtos, na língua e com a voz de quem fala (escoceses em inglês,
 // prussianos em alemão, franceses em francês; o mesmo homem tem sempre a mesma voz; o balão mostra a tradução) e um balão em cima dele por uns segundos. Nunca por cima de uma fala da história,
 // do tutorial ou de outro comentário: um a cada 9 s no mínimo, e cada ocasião tem a sua espera. Ocasiões: a luta começa (ve),
@@ -1172,7 +1175,7 @@ function kLoadStep(dt){if(!kLoadOn)return;const el=kEl('kload');
 // ---------- um quadro
 function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);if(!kReady||kCtxLost)return;if(kBakeQ){kBakeStep();return}
   {const nw=performance.now();if(!kFpsT)kFpsT=nw;kFpsN++;if(nw-kFpsT>500){kFps=Math.round(kFpsN*1000/(nw-kFpsT));kFpsT=nw;kFpsN=0}}   // qps de verdade (o dt do laço vem limitado)
-  const S=kS,ST=CampSim.ST,sim=kPause?0:Math.min(dt,.05)*(kSlow?.15:1)*kVel;if(sim>0){const n=Math.max(1,Math.ceil(sim/.05-1e-6));for(let q=0;q<n;q++)S.step(sim/n)}
+  const S=kS,ST=CampSim.ST,sim=(kPause||kGira)?0:Math.min(dt,.05)*(kSlow?.15:1)*kVel;if(sim>0){const n=Math.max(1,Math.ceil(sim/.05-1e-6));for(let q=0;q<n;q++)S.step(sim/n)}
   if(kMap.real&&!kGenBusy&&!S.over&&Math.max(Math.abs(S.ax),Math.abs(S.az))>40){kGenBusy=true;kGenT=performance.now();const tok=kTok;kGen(kSnap(S.ax+kOx),kSnap(S.az+kOz),function(m){if(tok!==kTok)return;kGenMs=Math.max(kGenMs,performance.now()-kGenT);kBuildQ={m:m,i:0,g:null}})}
   if(kBuildQ)kBuildStep();kGuide(sim,S);kFogStep(dt,S);if(kWag)kWagStep(sim,S);kChuvaStep(sim,S);kMiniStep(dt,S);
   let nsh=0;S.events.forEach(function(e){const k=e[0];if(k>=24&&k<=29){kEvEvents(S,e);return}if(k===1||k===9){if(nsh++<3)SND.shot(k===9,Math.hypot(e[1]-kTx,e[2]-kTz));kShot(e[1],e[2],e[3],k===9)}

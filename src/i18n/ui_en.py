@@ -83,7 +83,7 @@ UI = [
  # comandos da campanha
  ('Ordens', 'Orders'), ('toque no chão: ir · num infectado: atacar · num ferido: socorrer · numa casa: revistar',
   'tap the ground: go · an infected: attack · a wounded man: aid · a house: search'),
- ('Mais', 'More'), ('Menos', 'Less'), ('Tela cheia', 'Full screen'), ('Sair', 'Exit'), ('Continuar', 'Resume'), ('Pausar', 'Pause'),
+ ('Gire o celular', 'Turn your phone'), ('Form Square! se joga deitado.', 'Form Square! is played in landscape.'), ('Mais', 'More'), ('Menos', 'Less'), ('Tela cheia', 'Full screen'), ('Sair', 'Exit'), ('Continuar', 'Resume'), ('Pausar', 'Pause'),
  ('Formação', 'Formation'), ('Linha', 'Line'), ('Coluna', 'Column'), ('Quadrado', 'Square'), ('Fileiras', 'Ranks'),
  ('Uma', 'One'), ('Duas', 'Two'), ('Três', 'Three'), ('Pelotões', 'Platoons'), ('Um', 'One'), ('Dois', 'Two'),
  ('Fogo', 'Fire'), ('Correr', 'Run'), ('Parar', 'Halt'), ('Reunir', 'Rally'), ('Ocupar', 'Occupy'), ('Esquerda', 'Left'), ('Direita', 'Right'),

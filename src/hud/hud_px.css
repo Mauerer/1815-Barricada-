@@ -455,4 +455,13 @@ body[data-tut="mapa"] #kmini,body[data-tut="mapa"] #kvel button{animation:ktut 1
 /* v73: o balão do comentário de um soldado, em cima dele */
 #kbark{position:absolute;left:0;top:0;z-index:5;pointer-events:none;width:max-content;max-width:min(62vw,calc(var(--px)*160));will-change:transform}
 #kbark span{display:block;font-family:"Barricada Px",monospace!important;font-size:calc(var(--px)*8)!important;line-height:1.25;color:#f3e7c9;text-align:center;background:#0b080699;padding:calc(var(--px)*2) calc(var(--px)*4);border-radius:calc(var(--px)*2);text-shadow:var(--px) var(--px) 0 #000,calc(var(--px)*-1) 0 0 #000,0 calc(var(--px)*-1) 0 #000!important}
+/* v73: gire o celular (o jogo se joga deitado) */
+#kgira{display:none;position:fixed;inset:0;z-index:2147483000;background:#0d0b09;color:#e9c463;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+@media (orientation:portrait) and (pointer:coarse){#kgira{display:flex}}
+#kgira .kg-tel{width:46px;height:78px;border:4px solid #e9c463;border-radius:8px;position:relative;animation:kgira 2.4s ease-in-out infinite}
+#kgira .kg-tel i{position:absolute;left:50%;bottom:5px;width:10px;height:3px;margin-left:-5px;background:#e9c463;border-radius:2px}
+#kgira .kg-t{margin:8px 0 0;font:24px/1.1 "Barricada Px",monospace;letter-spacing:.02em}
+#kgira .kg-s{margin:0;font:15px/1.3 "Barricada Px",monospace;color:#cbb58a}
+@keyframes kgira{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){#kgira .kg-tel{animation:none;transform:rotate(-90deg)}}
 /* ===== fim v62 HUD ===== */

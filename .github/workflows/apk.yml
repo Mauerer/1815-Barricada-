@@ -53,7 +53,7 @@ jobs:
           STY=android/app/src/main/res/values/styles.xml
           sed -i 's#</style>#    <item name="android:windowFullscreen">true</item>\n    </style>#' "$STY" || true
           MAN=android/app/src/main/AndroidManifest.xml
-          sed -i 's#android:name=".MainActivity"#android:name=".MainActivity" android:screenOrientation="sensor"#' "$MAN"
+          sed -i 's#android:name=".MainActivity"#android:name=".MainActivity" android:screenOrientation="sensorLandscape"#' "$MAN"
 
       - name: Compilar APK
         working-directory: android
