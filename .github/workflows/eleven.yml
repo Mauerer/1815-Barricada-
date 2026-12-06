@@ -1,0 +1,41 @@
+name: Vozes ElevenLabs
+
+# vozes pela ElevenLabs (tools/vozes_eleven.py), com o segredo ELEVENLABS_API_KEY; só roda quando pedida
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'amostras: três vozes candidatas por papel, com falas de teste (uns 2 mil créditos)'
+        required: false
+        default: 'amostras'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eleven
+  cancel-in-progress: false
+
+jobs:
+  eleven:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Gerar pela ElevenLabs
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          MODO: ${{ github.event.inputs.modo }}
+        run: python tools/vozes_eleven.py ${MODO:-amostras}
+      - name: Guardar no repositório
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A src/vozpag/eleven || true
+          git commit -q -m "vozes: amostras da ElevenLabs [skip ci]" || exit 0
+          git pull --rebase -q || true
+          git push
