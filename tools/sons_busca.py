@@ -4,6 +4,8 @@ UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, lik
 Q=["campfire","fireplace","countryside","meadow","birds morning","wind","crickets","night countryside","crow","gunshot","rifle shot","musket","flintlock","pistol","door","door slam","wood break","knock","footsteps grass","march","punch","stab","sword","scream","groan","growl","monster","zombie","drum","church bell","eating","bite","body fall","impact","axe","snare",
    "storm","thunder","rain","strong wind","wind howling","gust","flies","raven","owl","wolf","dog howling","dog barking","horse","creak","wood creaking","bell toll","breath","whisper","heartbeat","chain","mud","footsteps gravel","footsteps","crowd","moan","pain","cough","flesh","bone","crunch","squelch","burning","clock","rooster","cow","sheep","cart","anvil","flag","cannon","explosion","reload","metal","knife","gate","fence","dripping","cave","horror","ghost","wind door","shutter","rustle","vulture","magpie","jackdaw",
    "english","man shouting","shout","order","command","soldier","army","military","hurrah","cheer","crowd shouting","battle","war","sergeant","hey","attention","fire !","march","men","voice man","man talking","yes sir","laugh man","cough man","groan man","hooray"]
+# v70: chuva, falha do mosquete (clarão na caçoleta) e lama
+Q+=["match","lighter","click","gun click","trigger","hammer","dry fire","heavy rain","downpour","rain on grass","rain forest","rain field","rain leaves","rain roof","lightning","thunderclap","splash","puddle","footsteps mud","wet","fuse","sizzle","hiss","flint","spark"]
 out=[]
 def get(u):
     try:return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read().decode('utf-8','replace')
