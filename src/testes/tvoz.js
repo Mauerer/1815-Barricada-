@@ -12,7 +12,7 @@ await p.goto('file://'+process.cwd()+'/real.html?intro#campanha');await p.waitFo
 // 1) a tabela: todo arquivo que o jogo pode pedir existe
 const T=JSON.parse(await ev('JSON.stringify((function(){const o={};for(const pt in K_VOZ_ID){const id=K_VOZ_ID[pt];if(!K_VOZ[id])continue;o[id]=[kVozArq(pt,{s:32}),kVozArq(pt,{s:33})]}return o})())'));
 let faltam=[];for(const id in T)for(const a of T[id])if(a&&!fs.existsSync(a))faltam.push(a);
-const n=Object.keys(T).length;console.log('falas com voz:',n,'de',await ev('Object.keys(K_VOZ_ID).length'),'· arquivos que faltam:',faltam.length?faltam.join(' '):'nenhum');
+const n=Object.keys(T).length;console.log('falas com voz:',n,'de',await ev('Object.values(K_VOZ_ID).filter(id=>!/^SOL_/.test(id)).length'),'(os comentários dos soldados:',await ev('Object.values(K_BARK).reduce((a,L)=>a+L.filter(q=>q[2]&&q[3]&&q[4]||q[2]).length,0)'),'com voz)','· arquivos que faltam:',faltam.length?faltam.join(' '):'nenhum');
 const q=id=>T[id]?T[id].join(' | '):'(sem voz)';
 for(const id of ['CAP_ABRE_1','TUT_FIM','FER_1','SGT_1','SGT_GRITO','PRU_1','PRU_3','CIV_1','SOB_2','CAP_R_SOB_2'])console.log('  '+id+':',q(id));
 // 2) com o áudio ligado: a fala pede o arquivo, a caixa espera a voz, Pular corta

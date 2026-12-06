@@ -603,7 +603,7 @@ function kEvJunta(S,e){const ST=CampSim.ST,vivos=e.P.filter(function(p){return S
   const fala=vivos.indexOf(e.uf)>=0?e.uf:vivos[0],who={n:kNomeP(S,fala,true),s:S.pset[fala]},nac=S.pnac[fala];let n=0;
   vivos.forEach(function(p){const i=S.recruitP(p);if(i>=0){n++;if(p===e.fer)S.wound(i)}});e.fim=true;kRecrN+=n;
   kConversa(nac===2?[[who,'Danke, Engländer. Mais uma hora e entravam pelo telhado.'],[who,'Somos do batalhão de Lützow. O resto ficou em Ligny, ou no que Ligny virou.'],[who,'Se vão a Hougoumont, vamos junto. Sozinhos não chegamos.'],[null,'Entrem na coluna. Atirem quando eu mandar.']]
-    :[[who,'45º de Linha. O que sobrou dele.'],[who,'Ontem éramos inimigos. Hoje só existem os vivos e eles.'],[who,'Temos pólvora e pernas. Levem-nos a Hougoumont.'],[null,'Ninguém aqui pergunta de que lado estava ontem. Para a coluna.']],true,function(){return [S.px[fala],S.pz[fala]]});
+    :[[who,'45º de Linha. O que sobrou dele.'],[who,'Em Quatre-Bras ficamos ao lado de vocês. Até o flanco de vocês correr.'],[who,'Mesmo assim, temos pólvora e pernas. Levem-nos a Hougoumont.'],[null,'Não vim pedir perdão pelos que correram. Vim buscar quem ainda atira. Para a coluna.']],true,function(){return [S.px[fala],S.pz[fala]]});
   kToast((nac===2?'Prussianos':'Franceses')+' na companhia: +'+n);return n}
 // a tocaia: seis a nove homens atrás de uma sebe (ou muro, ou cerca) a 10-24 m do caminho, do lado de lá dela, de frente
 // para o caminho; sem sebe por perto, deitados no campo, em linha, a 12-18 m. v67: levantam-se juntos e dão a primeira salva;
@@ -637,8 +637,8 @@ function kEvRodaOk(wi){const w=kWag&&kWag[wi];if(!w||!w.broken)return;w.broken=0
 // se houver uma das próximas, ou o bando grande no lugar seguinte. O jogo para enquanto ele fala
 function kEvInfo(S,p){let mil=null;for(let k=0;k<kEvs.length;k++){const q=kEvs[k];if(!q.on&&q.t==='milicia'&&q.s<kProg+2600){mil=q;break}}
   const lug=kNext||'Braine-l’Alleud',who={n:kNomeP(S,p,true),s:S.pset[p]||22};if(mil)mil.avisado=true;
-  kConversa([[who,'Inglês… não atire. Sou do 45º de Linha. Já não existe guerra nenhuma.'],[who,'Ney nos mandou atacar Quatre-Bras antes de clarear. Quando chegamos, o acampamento de vocês estava vazio… só tinha canibais.'],
-    [who,'Vocês, ingleses, foram os primeiros a fugir. Os camponeses viram tudo. É por isso que atiram em casaca vermelha.'],
+  kConversa([[who,'Inglês… não atire. Sou do 45º de Linha. Desde 1813 não há guerra entre nós.'],[who,'Ney nos pôs ao lado de vocês em Quatre-Bras. Eles vieram antes de clarear… o flanco de vocês correu, e ficamos sozinhos com eles.'],
+    [who,'Os camponeses viram as casacas vermelhas fugindo. É por isso que atiram em vocês agora.'],
     mil?[who,'Tem camponeses armados de tocaia mais adiante, perto da estrada. Cuidado quando passarem.']:[who,'Em '+lug+' há centenas de canibais. Não entrem pelas ruas.'],
     [null,'Não fomos os únicos a fugir. Descanse, soldado.']],true,[S.px[p],S.pz[p]])}
 // a gente da estrada: o que a página faz com os acontecimentos dela
@@ -754,7 +754,7 @@ function kBegin(q){if(!kCrows){
   CampSim.ZDT=ZDEATH.map(function(d){return d.T+1.2});if(!CampSim.FIN){try{CampSim.FIN=kFinTable()}catch(e){CampSim.FIN={};kPoseErr.push('fin: '+e.message)}}
   {const D=kDif();kS=CampSim({half:kMap.half,seed:1+Math.floor(Math.random()*9999),goal:kMap.goal.slice(),obst:kMap.obst.map(function(b){return Object.assign({},b)}),casas:kMap.casas,ammo:Math.round(450*D.mun),zspK:D.zsp,zK:D.z,vK:D.v,lootK:D.loot});kS.pfalha=D.falha;kDifN=CFG.dif}CampSim.indoors(kS,kMap.casas,K_ZT.length);kDoors.forEach(function(q){q.a=q.at=q.a0;q.m.rotation.y=q.a0;q.m.visible=true});CampSim.company(kS,st[0],st[1],Math.atan2(st[2],st[3]),K_NSEC);kS.setDiv(kDiv);kWagSel=false;kWagHold=null;if(kMap.real)kS.setForm('coluna');kWagInit();if(kWag)kWag.forEach(function(w){const j=kS.addSoldier(w.sx,w.sz,-1,0);kS.sdrv[j]=w.i+1;w.drv=j});kEvPlan();kEvSalvo=false;kEvFranOn=false;
   kBloodN=0;kBlood.m.count=0;kSeen=new Set();kRung=new Set();kProg=kS0;kDirT=0;kWins=0;if(!kMap.real){kCrows.x=kMap.roadX(30)+6;kCrows.z=30}else{kCrows.x=1e5;kCrows.z=1e5}if(kMap.real)kMap.hordes.forEach(function(h){if(Math.hypot(h[0]-st[0],h[1]-st[1])<75)kSeen.add('h'+h[5])});kSpawn();kGoalG.position.set(kMap.goal[0],kHgt(kMap.goal[0],kMap.goal[1]),kMap.goal[1]);kGoalG.visible=!kMap.real;
-  kBell=false;kDeadN=0;kDead.n=0;kDead.g.instanceCount=0;kDeadOn.fill(0);kApps.length=0;kDeadAz=99;kTx=st[0]+st[2]*6;kTz=st[1]+st[3]*6;kAz=kAzT=0;kHalf=kHalfT=15;kSlow=false;kPause=false;kVel=1;kArm=null;kAvReset();kReady=true;kUi()}
+  kBell=false;kBarkReset();kDeadN=0;kDead.n=0;kDead.g.instanceCount=0;kDeadOn.fill(0);kApps.length=0;kDeadAz=99;kTx=st[0]+st[2]*6;kTz=st[1]+st[3]*6;kAz=kAzT=0;kHalf=kHalfT=15;kSlow=false;kPause=false;kVel=1;kArm=null;kAvReset();kReady=true;kUi()}
 function kKsel(S){const g=document.getElementById('ksel'),key=S.nSec+'/'+S.mixSec+'/'+(kWag?1:0);if(g.dataset.k===key)return;g.dataset.k=key;g.querySelectorAll('button:not([data-s="-1"])').forEach(function(b){b.remove()});
   for(let k=0;k<S.nSec;k++){const b=document.createElement('button');b.dataset.s=k;b.textContent=kRom(k);b.setAttribute('aria-label',kPelNome(k));g.appendChild(b)}
   if(kWag){const b=document.createElement('button');b.dataset.s=-9;b.dataset.w=1;b.innerHTML='<span class="pc" style="--i:'+K_PC.wagon+'"></span><span class="lb">Comboio</span>';b.setAttribute('aria-label','Comboio');g.appendChild(b)}}
@@ -977,16 +977,47 @@ const K_CAPIT=[['I','A Manhã Seguinte'],['II','A Aldeia Silenciosa'],['III','Ni
 // v66: quem fala (nome e tipo de figura, para o rosto); o capitão é o de sempre
 const K_CAPW={n:'Capitão William Buckley',s:1};
 // v69/v71: as vozes. Cada fala tem um nome de arquivo (K_VOZ_ID, de i18n/falas.py); K_VOZ (gerado de sons/vozes/vozes.json)
-// diz quais têm áudio e em quê: p português, e inglês, d alemão (o prussiano fala alemão nas duas versões do jogo), f francês
+// (v73: o capitão só tem inglês, e fala inglês também na versão em português) diz quais têm áudio e em quê: p português, e inglês, d alemão (o prussiano fala alemão nas duas versões do jogo), f francês
 // (o grito do sargento), g uma voz de homem e outra de mulher (quem decide é a figura de quem fala: 33 e 35 são mulheres).
 // A voz toca junto com a caixa de fala, e a caixa espera o fim dela para passar sozinha à próxima
 const K_SET_F=new Set([33,35]);let kVozA=null;
 function kVozArq(pt,who){const id=K_VOZ_ID[pt],v=id&&K_VOZ[id];if(!v)return null;
-  const lg=v.indexOf('d')>=0?'de':v.indexOf('f')>=0?'fr':I18N_ON?(v.indexOf('e')>=0?'en':null):(v.indexOf('p')>=0?'pt':null);if(!lg)return null;
+  const lg=v.indexOf('d')>=0?'de':v.indexOf('f')>=0?'fr':I18N_ON?(v.indexOf('e')>=0?'en':null):(v.indexOf('p')>=0?'pt':v.indexOf('e')>=0?'en':null);if(!lg)return null;
   return 'sons/vozes/'+lg+'/'+id+(v.indexOf('g')>=0?(who&&K_SET_F.has(who.s)?'_f':'_m'):'')+'.mp3'}
 function kVozPara(){if(kVozA){kVozA.stop();kVozA=null}}
 function kVoz(pt,who){kVozPara();if(!CFG.voz||!SND.voz)return;const p=kVozArq(pt,who);if(p)kVozA=SND.voz(p,1.2)}
 function kVozPre(q){if(!q||!CFG.voz||!SND.vozPre)return;const p=kVozArq(q.t,q.who);if(p)SND.vozPre(p)}
+// v73: os comentários dos soldados (K_BARK, de i18n/falas.py): curtos, na língua e com a voz de quem fala (escoceses em inglês,
+// prussianos em alemão, franceses em francês; o mesmo homem tem sempre a mesma voz; o balão mostra a tradução) e um balão em cima dele por uns segundos. Nunca por cima de uma fala da história,
+// do tutorial ou de outro comentário: um a cada 9 s no mínimo, e cada ocasião tem a sua espera. Ocasiões: a luta começa (ve),
+// um homem cai (cai), infectados numa carroça (car), a luta acaba depois de durar (fim), e a marcha calma (mar; na chuva, chu)
+const K_BARKW={ve:35,cai:16,car:25,fim:45};let kBk=null;
+function kBarkReset(){if(kBk&&kBk.el)kBk.el.hidden=true;kBk={t:14,c:{},ult:{},luta:false,lt:0,calmo:0,mar:55+Math.random()*45,el:kBk?kBk.el:null,i:-1,vt:0,a:null}}
+function kBarkLivre(){return !kDlgC&&!kDlgQ.length&&!(kVozA&&!kVozA.ended)&&!(kBk.a&&!kBk.a.ended)&&kIntroDone&&!kAvOff&&!(typeof kTutOn!=='undefined'&&kTutOn)}
+// quem fala: o mais perto (um pouco ao acaso), escocês, francês ou prussiano, nunca o capitão; cada um na própria língua
+const K_BARKL=['en','de','fr'];function kBarkLg(S,i){return S.snac[i]===1?2:S.snac[i]===2?1:0}
+function kBarkQuem(S,x,z,so){const ST=CampSim.ST;let b=-1,bd=1e9;for(let i=0;i<S.nS;i++){if(i===S.cap||S.sec8[i]<0||S.ss[i]>=ST.S_PIN||(so!==undefined&&kBarkLg(S,i)!==so))continue;
+    const d=Math.hypot(S.sx[i]-x,S.sz[i]-z)+Math.random()*6;if(d<bd){bd=d;b=i}}return b}
+function kBark(S,cat,x,z){const B=kBk;if(!B||B.t>0||(B.c[cat]||0)>0||!kBarkLivre())return false;const L=K_BARK[cat];if(!L||!L.length)return false;
+  const px=x===undefined?kTx:x,pz=z===undefined?kTz:z;let i=kBarkQuem(S,px,pz);if(i<0)return false;let k=kBarkLg(S,i);
+  // um prussiano ou francês sem fala nesta ocasião cede a vez ao escocês mais perto
+  let M=L.filter(function(q){return q[2+k]>0});if(!M.length&&k){i=kBarkQuem(S,px,pz,0);k=0;M=L.filter(function(q){return q[2]>0})}if(i<0)return false;if(!M.length)M=L;
+  let q=M[Math.floor(Math.random()*M.length)];if(M.length>1&&q[0]===B.ult[cat])q=M[(M.indexOf(q)+1)%M.length];
+  B.ult[cat]=q[0];B.t=9;B.c[cat]=K_BARKW[cat]||0;B.i=i;
+  const n=q[2+k];if(n&&CFG.voz&&SND.voz)B.a=SND.voz('sons/vozes/'+K_BARKL[k]+'/'+q[0]+'_'+(i%n+1)+'.mp3',Math.max(.45,kVol(S.sx[i],S.sz[i]))*1.1);
+  if(!B.el){B.el=document.createElement('div');B.el.id='kbark';B.el.setAttribute('aria-live','polite');B.el.innerHTML='<span></span>';stage.appendChild(B.el)}
+  const t=tr(q[1]);B.el.firstChild.textContent='“'+t+'”';B.vt=Math.max(2.4,1.3+t.split(' ').length*.32);B.el.hidden=false;kBarkPos(S);return true}
+function kBarkPos(S){const B=kBk,i=B.i,x=S.sx[i],z=S.sz[i];kBV.set(x,kHgt(x,z)+3.1,z).project(camK);const r=stage.getBoundingClientRect();
+  if(Math.abs(kBV.x)>1.05||Math.abs(kBV.y)>1.05){B.el.style.visibility='hidden';return}B.el.style.visibility='';
+  B.el.style.transform='translate('+Math.round((kBV.x*.5+.5)*r.width)+'px,'+Math.round((.5-kBV.y*.5)*r.height)+'px) translate(-50%,-100%)'}
+function kBarkStep(sim,dt,S){if(!kBk)kBarkReset();const B=kBk;
+  if(B.i>=0){B.vt-=dt;if(B.vt<=0||S.ss[B.i]>=CampSim.ST.S_DOWN){B.el.hidden=true;B.i=-1}else kBarkPos(S)}
+  if(sim<=0||S.over)return;B.t-=sim;for(const k in B.c)B.c[k]-=sim;if(!kIntroDone)return;
+  let cai=null,car=null;S.events.forEach(function(e){if(e[0]===10&&!cai)cai=e;else if(e[0]===16&&!car)car=e});
+  if(cai&&kBark(S,'cai',cai[1],cai[2]))return;if(car&&kBark(S,'car',car[1],car[2]))return;
+  if(kFight&&!B.luta){B.luta=true;B.lt=0;B.calmo=0;kBark(S,'ve');return}
+  if(B.luta){B.lt+=sim;if(!kFight){B.calmo+=sim;if(B.calmo>5){B.luta=false;B.mar=Math.max(B.mar,30);if(B.lt>15)kBark(S,'fim')}}else B.calmo=0;return}
+  B.mar-=sim;if(B.mar<=0)B.mar=kBark(S,kChuva>.5&&Math.random()<.5?'chu':'mar')?70+Math.random()*80:6}
 let kAvQ=[],kAvT=0,kObjQ=[],kObjT=0,kDlgQ=[],kDlgC=null,kDlgN=0,kDlgT=0,kDlgW=0,kDlgPause=false,kSaid={},kLugL=null,kLugSeen=null,kAvChk=0,kObjK=-1,kFaceCap=-1,
   kIntroDone=true,kIntroAbre=false,kAvOff=false,kAvUi=false,kAmmo0=0,kLoadOn=false,kLoadP=0,kLoadHold=0,kLoadEnd=0,kLoadTipT=0,kLoadTipI=0;
 let kRdt=0,kUiLast=0;function kRealDt(){const n=performance.now(),d=kUiLast&&!window.kAvHold?Math.min(.5,(n-kUiLast)/1000):0;kUiLast=n;return d}
@@ -1163,7 +1194,7 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);if(!kReady||kCtxLost)return
     else if(k===20){0}else if(k===21){0;for(let q=0;q<3;q++)kSplat(e[1]+(Math.random()-.5)*1.2,e[2]+(Math.random()-.5)*1.2,.3+Math.random()*.4)}
     else if(k===22){0}
     else if(k===7){kWork(e[1],e[2],e[3],e[4]);kFx.puff(new THREE.Vector3(e[1],.4,e[2]),0x8a7350,8,1.2,.9,.07,3)}});
-  kAvEv(S);const hadMan=S.man;S.events.length=0;if(sim>0)kSounds(dt,S);
+  kAvEv(S);kBarkStep(sim,dt,S);const hadMan=S.man;S.events.length=0;if(sim>0)kSounds(dt,S);
   // câmera
   const k=Math.min(1,dt*6);kAz+=(kAzT-kAz)*k;kHalf+=(kHalfT-kHalf)*Math.min(1,dt*8);const R=kHalf*CAM_K,ce=Math.cos(K_EL),se=Math.sin(K_EL),sa=Math.sin(kAz),ca=Math.cos(kAz);
   // v56: a câmera é ortográfica e a cena é desenhada na densidade de pixels das figuras (K_CW pixels para cada 2,6 m).

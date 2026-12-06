@@ -452,4 +452,7 @@ html body.kfull #bar-campanha:not(.more)>#kord{pointer-events:auto}
   html body.camp.kfull.kfala .phase{top:calc(var(--px)*72)}}
 /* v72: o tutorial mostra o minimapa e a velocidade */
 body[data-tut="mapa"] #kmini,body[data-tut="mapa"] #kvel button{animation:ktut 1s steps(1,end) infinite}
+/* v73: o balão do comentário de um soldado, em cima dele */
+#kbark{position:absolute;left:0;top:0;z-index:5;pointer-events:none;width:max-content;max-width:min(62vw,calc(var(--px)*160));will-change:transform}
+#kbark span{display:block;font-family:"Barricada Px",monospace!important;font-size:calc(var(--px)*8)!important;line-height:1.25;color:#f3e7c9;text-align:center;background:#0b080699;padding:calc(var(--px)*2) calc(var(--px)*4);border-radius:calc(var(--px)*2);text-shadow:var(--px) var(--px) 0 #000,calc(var(--px)*-1) 0 0 #000,0 calc(var(--px)*-1) 0 #000!important}
 /* ===== fim v62 HUD ===== */
