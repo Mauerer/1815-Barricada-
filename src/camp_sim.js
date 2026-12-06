@@ -318,7 +318,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   // agachado e não se vê (levanta-se para apontar)
   function nearestMil(x,z,r){let b=-1,bd=r*r;for(let p=0;p<S.nP;p++){const ps=S.ps[p];if(S.pk[p]!==P_MIL||(ps===P_HIDE&&!S.pinfo[p])||ps>=P_DOWN||(!S.pfir[p]&&ps!==P_RUN)||(ps===P_LOAD&&S.pcob[p]))continue;const dx=S.px[p]-x,dz=S.pz[p]-z,d2=dx*dx+dz*dz;if(d2<bd){bd=d2;b=p}}return b}
   function killP(p){if(S.ps[p]>=P_DYING)return;const hid=S.ps[p]===P_HIDE;S.ps[p]=P_DYING;S.pt[p]=0;S.pmv[p]=0;S.events.push([27,S.px[p],S.pz[p],p,S.pk[p]]);if(hid&&S.pk[p]===P_MIL)revealG(S.pgrp[p],nearestUp(S.px[p],S.pz[p],40)<0)}
-  function hurtP(p){if(S.ps[p]>=P_DYING)return;if(S.pk[p]===P_ALI&&rnd()<.4){S.events.push([8,S.px[p],S.pz[p],0]);return}S.php[p]--;S.events.push([5,S.px[p],S.pz[p],0]);if(S.php[p]<=0)killP(p);else if(S.ps[p]===P_AIM||S.ps[p]===P_LOAD||S.ps[p]===P_HIDE){S.ps[p]=P_STAND;S.pt[p]=0}}
+  function hurtP(p){if(S.ps[p]>=P_DYING)return;if(S.pk[p]===P_ALI&&rnd()<(S.ps[p]===P_DOWN?.4:.5)){S.events.push([8,S.px[p],S.pz[p],0]);return}S.php[p]--;S.events.push([5,S.px[p],S.pz[p],0]);if(S.php[p]<=0)killP(p);else if(S.ps[p]===P_AIM||S.ps[p]===P_LOAD||S.ps[p]===P_HIDE){S.ps[p]=P_STAND;S.pt[p]=0}}
   S.killP=killP;
   // um tiro do miliciano acertou o soldado j. v66: eles erram muito, mas a bala de mosquete que acerta é séria: metade mata
   // na hora (o capitão não: um ferimento só); as outras ferem mais que a unhada (dois pontos). Atrás da trincheira, quase sempre passa por cima

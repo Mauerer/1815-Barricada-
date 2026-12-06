@@ -19,7 +19,7 @@ const I18N_R=[
   [/^Vitória: (.+)$/,'Victory: $1'],
   [/^(\d+) de (\d+) carroças$/,'$1 of $2 wagons'],
   [/^A caminho de (.+)$/,'On the way to $1'],
-  [/^CAPÍTULO ([IVXL]+)$/,'CHAPTER $1'],
+  [/^CAPÍTULO ([IVXL]+)$/,'CHAPTER $1'],[/^Capítulo ([IVXL]+)$/,'Chapter $1'],[/^(\d+) homens$/,'$1 men'],
   [/^Marchar até (.+)$/,'March to $1'],
   [/^Preparando as tropas… (.*)$/,'Preparing the troops… $1'],
   [/^Fardando a companhia… (.*)$/,'Uniforming the company… $1'],

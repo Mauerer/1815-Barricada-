@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 const ctx=await b.newContext({viewport:{width:412,height:915},hasTouch:true,isMobile:true,deviceScaleFactor:2});
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push('ERR '+e.message));
 const ev=x=>p.evaluate(x=>{try{return __ev(x)}catch(e){return 'EXC '+e.message}},x);
-await p.goto('file://'+process.cwd()+'/real.html?intro#campanha');await p.waitForTimeout(1500);await p.waitForFunction(()=>__ev('kReady&&!kBakeQ&&!kLoading'),null,{timeout:300000});
+await p.goto('file://'+process.cwd()+'/real.html?intro&gira#campanha');await p.waitForTimeout(1500);await p.waitForFunction(()=>__ev('kReady&&!kBakeQ&&!kLoading'),null,{timeout:300000});
 await p.setViewportSize({width:915,height:412});await p.waitForFunction(()=>__ev('kIntroDone'),null,{timeout:120000}).catch(()=>{});await ev('kDlgQ.length=0;if(kDlgC)kDlgNext(true);kTutOn=false;1');await p.setViewportSize({width:412,height:915});await p.waitForTimeout(800);
 const vis=()=>p.evaluate(()=>getComputedStyle(document.getElementById('kgira')).display!=='none');
 await ev('kPause=false;document.body.classList.remove("kobjon");1');const t0=+await ev('kS.time');await p.waitForTimeout(2500);const t1=+await ev('kS.time');

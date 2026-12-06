@@ -458,10 +458,19 @@ body[data-tut="mapa"] #kmini,body[data-tut="mapa"] #kvel button{animation:ktut 1
 /* v73: gire o celular (o jogo se joga deitado) */
 #kgira{display:none;position:fixed;inset:0;z-index:2147483000;background:#0d0b09;color:#e9c463;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
 @media (orientation:portrait) and (pointer:coarse){#kgira{display:flex}}
+html.ksemgira #kgira{display:none!important}
 #kgira .kg-tel{width:46px;height:78px;border:4px solid #e9c463;border-radius:8px;position:relative;animation:kgira 2.4s ease-in-out infinite}
 #kgira .kg-tel i{position:absolute;left:50%;bottom:5px;width:10px;height:3px;margin-left:-5px;background:#e9c463;border-radius:2px}
 #kgira .kg-t{margin:8px 0 0;font:24px/1.1 "Barricada Px",monospace;letter-spacing:.02em}
 #kgira .kg-s{margin:0;font:15px/1.3 "Barricada Px",monospace;color:#cbb58a}
 @keyframes kgira{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
 @media (prefers-reduced-motion:reduce){#kgira .kg-tel{animation:none;transform:rotate(-90deg)}}
+/* v73: o carregamento enxuto: o capítulo e uma barra fina dourada, num fundo escuro, sem textos de estado nem dicas */
+html #kload{background:#0b0908 radial-gradient(ellipse at 50% 45%,#17120d 0,#0b0908 72%)}
+html #kload .kl-in{gap:calc(var(--px)*10)}
+html #kload .kl-cap{gap:calc(var(--px)*4);margin:0}
+html #kload .kl-cap small{font-size:calc(var(--px)*9);line-height:calc(var(--px)*11);color:#b8964c;letter-spacing:.06em}
+html #kload .kl-cap span{font-size:calc(var(--px)*20);line-height:calc(var(--px)*22);color:#e9c463;text-shadow:calc(var(--px)*2) calc(var(--px)*2) 0 #000}
+html #kload .kl-bar{width:calc(var(--px)*120);max-width:70%;height:var(--px);margin:0;background:#e9c46333;border:0;border-image:none;box-shadow:none;overflow:hidden}
+html #kload .kl-bar i{display:block;height:100%;background:#e9c463;box-shadow:none}
 /* ===== fim v62 HUD ===== */

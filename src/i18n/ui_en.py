@@ -11,8 +11,8 @@ UI = [
  ('Cenário', 'Scenery'), ('Pixelado', 'Pixelated'), ('Liso', 'Smooth'), ('Figuras', 'Figures'), ('Leves', 'Light'), ('Nítidas', 'Sharp'),
  ('Idioma', 'Language'), ('Voltar', 'Back'),
  ('Toque na tela para ligar o som', 'Tap the screen to turn on the sound'),
- ('“Dumbarton’s Drums”, a marcha dos Royal Scots, em pífaro e tambor · sons gravados: BigSoundBank.com (CC0)',
-  '“Dumbarton’s Drums”, the march of the Royal Scots, on fife and drum · recorded sounds: BigSoundBank.com (CC0)'),
+ ('Música: “Luto”, feita no Eleven Music · sons gravados: BigSoundBank.com (CC0)',
+  'Music: “Mourning”, made with Eleven Music · recorded sounds: BigSoundBank.com (CC0)'),
  ('Royal Scots contra os infectados · 3D renderizado em pixel art', 'Royal Scots against the infected · 3D rendered as pixel art'),
  ('Menu', 'Menu'), ('Modelos', 'Models'), ('Gameplay', 'Gameplay'), ('Mapa', 'Map'),
  # campanha: abertura, avisos, carregamento
@@ -83,7 +83,7 @@ UI = [
  # comandos da campanha
  ('Ordens', 'Orders'), ('toque no chão: ir · num infectado: atacar · num ferido: socorrer · numa casa: revistar',
   'tap the ground: go · an infected: attack · a wounded man: aid · a house: search'),
- ('Gire o celular', 'Turn your phone'), ('Form Square! se joga deitado.', 'Form Square! is played in landscape.'), ('Mais', 'More'), ('Menos', 'Less'), ('Tela cheia', 'Full screen'), ('Sair', 'Exit'), ('Continuar', 'Resume'), ('Pausar', 'Pause'),
+ ('Gire o celular', 'Turn your phone'), ('Progresso salvo', 'Progress saved'), ('Último ponto salvo', 'Last saved point'), ('Carregando', 'Loading'), ('Form Square! se joga deitado.', 'Form Square! is played in landscape.'), ('Mais', 'More'), ('Menos', 'Less'), ('Tela cheia', 'Full screen'), ('Sair', 'Exit'), ('Continuar', 'Resume'), ('Pausar', 'Pause'),
  ('Formação', 'Formation'), ('Linha', 'Line'), ('Coluna', 'Column'), ('Quadrado', 'Square'), ('Fileiras', 'Ranks'),
  ('Uma', 'One'), ('Duas', 'Two'), ('Três', 'Three'), ('Pelotões', 'Platoons'), ('Um', 'One'), ('Dois', 'Two'),
  ('Fogo', 'Fire'), ('Correr', 'Run'), ('Parar', 'Halt'), ('Reunir', 'Rally'), ('Ocupar', 'Occupy'), ('Esquerda', 'Left'), ('Direita', 'Right'),
