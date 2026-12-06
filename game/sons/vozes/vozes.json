@@ -1,0 +1,2454 @@
+{
+ "gerado": "2026-12-06T14:41:02Z",
+ "motores": {
+  "kokoro": "0.9.4",
+  "misaki": "0.9.4",
+  "piper-tts": "1.3.0",
+  "faster-whisper": "1.2.1",
+  "torch": "2.15.0+cpu",
+  "licencas": {
+   "kokoro": "Apache-2.0 (hexgrad/Kokoro-82M)",
+   "piper-tts": "GPL-3.0 (só o programa; não vai no jogo)"
+  }
+ },
+ "elenco": {
+  "cap": {
+   "pt": [
+    "pm_alex",
+    0.95
+   ],
+   "en": [
+    "bm_george",
+    0.95
+   ]
+  },
+  "fer": {
+   "pt": [
+    "pm_alex,em_alex",
+    0.9
+   ],
+   "en": [
+    "bm_lewis",
+    0.9
+   ]
+  },
+  "sgt": {
+   "pt": [
+    "pm_santa",
+    0.93
+   ],
+   "en": [
+    "bm_daniel",
+    0.93
+   ]
+  },
+  "civ_m": {
+   "pt": [
+    "pm_santa,em_santa",
+    1.0
+   ],
+   "en": [
+    "bm_fable",
+    1.0
+   ]
+  },
+  "civ_f": {
+   "pt": [
+    "pf_dora",
+    1.0
+   ],
+   "en": [
+    "bf_emma",
+    1.0
+   ]
+  }
+ },
+ "piper": {
+  "de_DE-thorsten-high": {
+   "licenca": "CC0",
+   "livre": true,
+   "falantes": [],
+   "cartao": "# Model card for thorsten (high)\n\n* Language: de_DE (German, Germany)\n* Speakers: 1\n* Quality: high\n* Samplerate: 22,050Hz\n\n## Dataset\n\n* URL: https://github.com/thorstenMueller/Thorsten-Voice\n* License: CC0\n\n## Training\n\nFinetuned from U.S. English lessac voice (high quality).\n"
+  },
+  "de_DE-thorsten_emotional-medium": {
+   "licenca": "CC0",
+   "livre": true,
+   "falantes": [
+    "amused",
+    "angry",
+    "disgusted",
+    "drunk",
+    "neutral",
+    "sleepy",
+    "surprised",
+    "whisper"
+   ],
+   "cartao": "# Model card for thorsten_emotional (medium)\n\n* Language: de_DE (German, Germany)\n* Speakers: 8 (emotions)\n* Quality: medium\n* Samplerate: 22,050Hz\n\n## Dataset\n\n* URL: https://github.com/thorstenMueller/Thorsten-Voice\n* License: CC0\n\n## Training\n\nFinetuned from German thorsten voice (medium quality).\n"
+  },
+  "de_DE-karlsson-low": {
+   "licenca": "See URL",
+   "livre": false,
+   "falantes": [],
+   "cartao": "# Model card for karlsson (low)\n\n* Language: de_DE (German, Germany)\n* Speakers: 1\n* Quality: low\n* Samplerate: 16,000Hz\n\n## Dataset\n\n* URL: https://www.caito.de/2019/01/03/the-m-ailabs-speech-dataset/\n* License: See URL\n\n## Training\n\nFinetuned from U.S. English Ryan voice (low quality).\n"
+  },
+  "de_DE-pavoque-low": {
+   "licenca": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "livre": false,
+   "falantes": [],
+   "cartao": "# Model card for pavoque (low)\n\n* Language: de_DE (German, Germany)\n* Speakers: 1\n* Quality: low\n* Samplerate: 16,000Hz\n\n## Dataset\n\n* URL: https://github.com/marytts/pavoque-data\n* License: http://creativecommons.org/licenses/by-nc-sa/4.0/\n\n## Training\n\nFinetuned from U.S. English Ryan voice (low quality).\n"
+  },
+  "fr_FR-tom-medium": {
+   "licenca": "AGPLv3",
+   "livre": false,
+   "falantes": [],
+   "cartao": "# Model card for tom (medium)\n\n* Language: fr_FR (French, France)\n* Speakers: 1\n* Quality: medium\n* Samplerate: 44,100Hz\n\n## Dataset\n\n* URL: https://git.bksp.space/Tjiho/French-tts-model-piper\n* License: AGPLv3\n\n## Training\n\nSee URL\n"
+  },
+  "fr_FR-gilles-low": {
+   "licenca": "CC0",
+   "livre": true,
+   "falantes": [],
+   "cartao": "# Model card for gilles (low)\n\n* Language: fr_FR (French, France)\n* Speakers: 1\n* Quality: low\n* Samplerate: 16,000Hz\n\n## Dataset\n\n* URL: https://www.kaggle.com/datasets/bryanpark/french-single-speaker-speech-dataset\n* License: CC0\n\n## Training\n\nFinetuned from U.S. English Ryan voice (low quality).\n"
+  },
+  "fr_FR-upmc-medium": {
+   "licenca": "http://creativecommons.org/licenses/by-sa/4.0/",
+   "livre": false,
+   "falantes": [
+    "jessica",
+    "pierre"
+   ],
+   "cartao": "# Model card for upmc (medium)\n\n* Language: fr_FR (French, France)\n* Speakers: 2\n* Quality: medium\n* Samplerate: 22,050Hz\n\n## Dataset\n\n* URL: https://github.com/marytts/upmc-jessica-data\n* URL: https://github.com/marytts/upmc-pierre-data\n* License: http://creativecommons.org/licenses/by-sa/4.0/\n\nOnly the first take of each sentence was used; Jessica's retakes, which are often partial, were left out.\n\n## Training\n\nFinetuned from the U.S. English hifi_tts_92 base model (medium quality; the voice of Cori Samuel, Hi-Fi TTS reader 92), with MRD and SDP.\n\nDefault inference settings are noise_scale 0.5 and noise_w 0.333.\n\nRequires Piper 1.5 or higher.\n"
+  }
+ },
+ "falas": {
+  "CAP_ABRE_1": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Cátre-Brá foi um desastre. O front inteiro colapsou.",
+    "arq": "pt/CAP_ABRE_1.mp3",
+    "dur": 3.45,
+    "f0": 140.4,
+    "kb": 20.8,
+    "asr": "Catribra foi um desastre, o front inteiro colapsou.",
+    "nota": 0.931
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Katra-Brah was a disaster. The whole front collapsed.",
+    "arq": "en/CAP_ABRE_1.mp3",
+    "dur": 3.83,
+    "f0": 145.9,
+    "kb": 23.0,
+    "asr": "Catrabra was a disaster. The whole front collapsed.",
+    "nota": 0.931
+   }
+  },
+  "CAP_ABRE_2": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Nossa única esperança é Ugumôn. Vamos por Ofém e Brén-lalê.",
+    "arq": "pt/CAP_ABRE_2.mp3",
+    "dur": 3.79,
+    "f0": 137.1,
+    "kb": 22.7,
+    "asr": "Nossa única esperança é o gummão. Vamos por Ofen e Brém-la-lê.",
+    "nota": 0.822
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Our only hope is Hoogoomon. We go by Offan and Bren-la-Ler.",
+    "arq": "en/CAP_ABRE_2.mp3",
+    "dur": 4.51,
+    "f0": 145.5,
+    "kb": 26.9,
+    "asr": "Our only hope is Hougoumen. We go by often and Brenlalur.",
+    "nota": 0.831
+   }
+  },
+  "CAP_ABRE_3": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Protejam as carroças. Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+    "arq": "pt/CAP_ABRE_3.mp3",
+    "dur": 6.39,
+    "f0": 136.4,
+    "kb": 38.1,
+    "asr": "Protejam as carroças? Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason.",
+    "arq": "en/CAP_ABRE_3.mp3",
+    "dur": 5.88,
+    "f0": 145.5,
+    "kb": 35.0,
+    "asr": "Guard the wagons, we need those supplies intact if we don't want to be shot for treason.",
+    "nota": 1.0
+   }
+  },
+  "CAP_C1": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Ofém. Os canibais já passaram por aqui. Fiquem de olho nas casas.",
+    "arq": "pt/CAP_C1.mp3",
+    "dur": 4.18,
+    "f0": 136.4,
+    "kb": 25.1,
+    "asr": "Ofém, os canibais já passaram por aqui. Fiquem de olho nas casas.",
+    "nota": 0.937
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Offan. The cannibals have already been through here. Keep an eye on the houses.",
+    "arq": "en/CAP_C1.mp3",
+    "dur": 4.83,
+    "f0": 143.7,
+    "kb": 28.9,
+    "asr": "Often the cannibals have already been through here. Keep an eye on the houses.",
+    "nota": 0.954
+   }
+  },
+  "CAP_C2": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Brén-lalê. Se ainda tem alguém vivo, está escondido. Revistem as casas rápido e sigam.",
+    "arq": "pt/CAP_C2.mp3",
+    "dur": 5.3,
+    "f0": 135.6,
+    "kb": 31.6,
+    "asr": "Brém Lalece ainda tem alguém vivo, está escondido. Revistem as casas rápido e sigam.",
+    "nota": 0.935
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Bren-la-Ler. If anyone's still alive, they're hiding. Search the houses quickly and move on.",
+    "arq": "en/CAP_C2.mp3",
+    "dur": 6.1,
+    "f0": 142.0,
+    "kb": 36.4,
+    "asr": "Bren La Leur, if anyone's still alive, they're hiding. Search the houses quickly and move on.",
+    "nota": 0.95
+   }
+  },
+  "CAP_C3": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Gente de outros regimentos, o que sobrou deles. Quem ainda anda vem com a gente.",
+    "arq": "pt/CAP_C3.mp3",
+    "dur": 4.72,
+    "f0": 139.5,
+    "kb": 28.2,
+    "asr": "Gente de outros regimentos, o que sobrou deles, quem ainda anda vem com a gente.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Men from other regiments, what's left of them. Anyone who can still walk comes with us.",
+    "arq": "en/CAP_C3.mp3",
+    "dur": 5.89,
+    "f0": 144.6,
+    "kb": 35.1,
+    "asr": "Men from other regiments, what's left of them? Anyone who can still walk comes with us.",
+    "nota": 1.0
+   }
+  },
+  "CAP_C4": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Ugumôn ainda está de pé. Fechem a coluna e levem as carroças até o portão.",
+    "arq": "pt/CAP_C4.mp3",
+    "dur": 4.75,
+    "f0": 137.1,
+    "kb": 28.4,
+    "asr": "O gumão ainda está de pé. Fecha em a coluna e levem as carroças até o portão.",
+    "nota": 0.94
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Hoogoomon still stands. Close up the column and bring the wagons to the gate.",
+    "arq": "en/CAP_C4.mp3",
+    "dur": 5.28,
+    "f0": 141.2,
+    "kb": 31.4,
+    "asr": "Hougouman still stands, close up the column and bring the wagons to the gate.",
+    "nota": 0.98
+   }
+  },
+  "CAP_VE": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Canibais à frente! Esperem que cheguem perto e atirem.",
+    "arq": "pt/CAP_VE.mp3",
+    "dur": 3.42,
+    "f0": 144.6,
+    "kb": 20.6,
+    "asr": "Canibais à frente, esperem que cheguem perto e atirem.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Cannibals ahead! Wait till they're close, then fire.",
+    "arq": "en/CAP_VE.mp3",
+    "dur": 3.54,
+    "f0": 145.5,
+    "kb": 21.3,
+    "asr": "Cannibals ahead, wait till they're close then fire.",
+    "nota": 1.0
+   }
+  },
+  "CAP_VIR": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Um dos rápidos vem correndo! Derrubem antes que ele salte na linha.",
+    "arq": "pt/CAP_VIR.mp3",
+    "dur": 3.94,
+    "f0": 140.4,
+    "kb": 23.7,
+    "asr": "um dos rápidos vem correndo, derrubem antes que ele saute na linha.",
+    "nota": 0.985
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "One of the fast ones is coming! Bring him down before he leaps on the line.",
+    "arq": "en/CAP_VIR.mp3",
+    "dur": 4.58,
+    "f0": 143.7,
+    "kb": 27.4,
+    "asr": "One of the fast ones is coming. Bring him down before he leaps on the line.",
+    "nota": 1.0
+   }
+  },
+  "CAP_PIN": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Um canibal derrubou um homem! Matem a criatura antes que seja tarde.",
+    "arq": "pt/CAP_PIN.mp3",
+    "dur": 4.25,
+    "f0": 138.7,
+    "kb": 25.5,
+    "asr": "Um canibal derrubou um homem, matem a criatura antes que seja tarde.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "A cannibal's got a man down! Kill the thing before it's too late.",
+    "arq": "en/CAP_PIN.mp3",
+    "dur": 4.43,
+    "f0": 145.5,
+    "kb": 26.5,
+    "asr": "A cannibal's got a man down. Kill the thing before it's too late.",
+    "nota": 1.0
+   }
+  },
+  "CAP_FER": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Homem ferido! Cirurgião, aqui!",
+    "arq": "pt/CAP_FER.mp3",
+    "dur": 2.1,
+    "f0": 137.9,
+    "kb": 12.9,
+    "asr": "Homem ferido, cirurgião aqui.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Man wounded! Surgeon, here!",
+    "arq": "en/CAP_FER.mp3",
+    "dur": 2.34,
+    "f0": 148.1,
+    "kb": 14.3,
+    "asr": "Man wounded surgeon here.",
+    "nota": 1.0
+   }
+  },
+  "CAP_MOR": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Perdemos um homem. Fechem a fileira e continuem.",
+    "arq": "pt/CAP_MOR.mp3",
+    "dur": 2.97,
+    "f0": 131.1,
+    "kb": 17.9,
+    "asr": "perdemos um homem, fecha em a fileira e continue.",
+    "nota": 0.968
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "We've lost a man. Close the rank and carry on.",
+    "arq": "en/CAP_MOR.mp3",
+    "dur": 3.49,
+    "f0": 146.3,
+    "kb": 21.0,
+    "asr": "We've lost a man. Close the rank and carry on.",
+    "nota": 1.0
+   }
+  },
+  "CAP_MUN": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Pouca munição! Revistem as casas e só atirem com alvo certo.",
+    "arq": "pt/CAP_MUN.mp3",
+    "dur": 3.85,
+    "f0": 139.5,
+    "kb": 23.2,
+    "asr": "pouca munição, revistem as casas e só atirem com alvo certo.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Ammunition's low! Search the houses, and only fire at a sure target.",
+    "arq": "en/CAP_MUN.mp3",
+    "dur": 4.86,
+    "f0": 145.5,
+    "kb": 29.1,
+    "asr": "Ammunitions low, search the houses and only fire at a sure target.",
+    "nota": 0.992
+   }
+  },
+  "CAP_CAV": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Mataram um cavalo! Protejam as outras carroças.",
+    "arq": "pt/CAP_CAV.mp3",
+    "dur": 3.18,
+    "f0": 143.7,
+    "kb": 19.2,
+    "asr": "Mataram um cavalo? Protejam as outras carroças.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "They've killed a horse! Guard the other wagons.",
+    "arq": "en/CAP_CAV.mp3",
+    "dur": 3.16,
+    "f0": 149.1,
+    "kb": 19.1,
+    "asr": "They've killed a horse, guard the other wagons.",
+    "nota": 1.0
+   }
+  },
+  "CAP_CARRO": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Canibais em cima da carroça! Tirem eles de lá antes que matem os cavalos!",
+    "arq": "pt/CAP_CARRO.mp3",
+    "dur": 4.76,
+    "f0": 146.3,
+    "kb": 28.5,
+    "asr": "Canibais em cima da carroça, tirem eles de lá antes que matem os cavalos.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Cannibals on the wagon! Get them off before they kill the horses!",
+    "arq": "en/CAP_CARRO.mp3",
+    "dur": 4.22,
+    "f0": 148.1,
+    "kb": 25.3,
+    "asr": "Cannibals on the wagon. Get them off before they kill the horses.",
+    "nota": 1.0
+   }
+  },
+  "CAP_RODA": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Uma carroça quebrou a roda! Pioneiro, conserte. O resto, protejam a carroça até ela andar.",
+    "arq": "pt/CAP_RODA.mp3",
+    "dur": 5.5,
+    "f0": 137.9,
+    "kb": 32.9,
+    "asr": "Uma carroça quebrou a roda, pioneiro conserte. O resto proteja uma carroça até a andar.",
+    "nota": 0.97
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "A wagon's broken a wheel! Pioneer, fix it. The rest of you, guard that wagon till it's moving.",
+    "arq": "en/CAP_RODA.mp3",
+    "dur": 6.4,
+    "f0": 142.9,
+    "kb": 38.1,
+    "asr": "A wagon's broken a wheel, pioneer fix it. The rest of you guard that wagon till it's moving.",
+    "nota": 1.0
+   }
+  },
+  "CAP_RODAOK": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "A roda está consertada. Em frente.",
+    "arq": "pt/CAP_RODAOK.mp3",
+    "dur": 2.52,
+    "f0": 137.9,
+    "kb": 15.3,
+    "asr": "A roda está consertada em frente.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "The wheel's mended. Forward.",
+    "arq": "en/CAP_RODAOK.mp3",
+    "dur": 2.43,
+    "f0": 151.4,
+    "kb": 14.9,
+    "asr": "The wheels mended forward.",
+    "nota": 0.98
+   }
+  },
+  "CAP_CIVIS": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Civis fugindo para cá com um bando atrás! Atirem nos canibais, não neles.",
+    "arq": "pt/CAP_CIVIS.mp3",
+    "dur": 4.61,
+    "f0": 138.7,
+    "kb": 27.7,
+    "asr": "Se vis fugindo para cá com um bando atrás, atirem nos cannibais, não neles.",
+    "nota": 0.958
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Civilians running this way with a pack behind them! Shoot the cannibals, not them.",
+    "arq": "en/CAP_CIVIS.mp3",
+    "dur": 5.61,
+    "f0": 142.0,
+    "kb": 33.4,
+    "asr": "civilians running this way with a pack behind them. Shoot the cannibals, not them.",
+    "nota": 1.0
+   }
+  },
+  "CAP_FRANCESES": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Soldados franceses caídos ali. Mandem alguém ver se algum ainda respira.",
+    "arq": "pt/CAP_FRANCESES.mp3",
+    "dur": 4.57,
+    "f0": 140.4,
+    "kb": 27.4,
+    "asr": "Soldados franceses caídos ali. Manda em alguém ver se algum ainda respira.",
+    "nota": 0.986
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "French soldiers down over there. Send someone to see if any of them still breathe.",
+    "arq": "en/CAP_FRANCESES.mp3",
+    "dur": 5.66,
+    "f0": 144.6,
+    "kb": 33.7,
+    "asr": "French soldiers down over there, send someone to see if any of them still breathe.",
+    "nota": 1.0
+   }
+  },
+  "CAP_MILICIA": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Emboscada! Camponeses armados atrás da sebe! Alto! Fogo neles!",
+    "arq": "pt/CAP_MILICIA.mp3",
+    "dur": 4.13,
+    "f0": 136.4,
+    "kb": 24.8,
+    "asr": "Emboscada, camponeses armados atrás da SEB, auto fogo neles.",
+    "nota": 0.974
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Ambush! Armed peasants behind the hedge! Halt! Fire on them!",
+    "arq": "en/CAP_MILICIA.mp3",
+    "dur": 4.45,
+    "f0": 148.1,
+    "kb": 26.7,
+    "asr": "ambush armed peasants behind the hedge halt fire on them",
+    "nota": 1.0
+   }
+  },
+  "CAP_MILICIA2": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Emboscada! Camponeses armados no campo! Alto! Fogo neles!",
+    "arq": "pt/CAP_MILICIA2.mp3",
+    "dur": 3.84,
+    "f0": 140.4,
+    "kb": 23.0,
+    "asr": "Emboscada, camponeses armados no campo, auto-fogo neles.",
+    "nota": 0.981
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Ambush! Armed peasants in the field! Halt! Fire on them!",
+    "arq": "en/CAP_MILICIA2.mp3",
+    "dur": 4.23,
+    "f0": 149.1,
+    "kb": 25.4,
+    "asr": "ambush armed peasants in the field, halt fire on them.",
+    "nota": 1.0
+   }
+  },
+  "CAP_MILFIM": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Acabou a emboscada. Contem os feridos e voltem a marchar.",
+    "arq": "pt/CAP_MILFIM.mp3",
+    "dur": 3.62,
+    "f0": 137.1,
+    "kb": 21.7,
+    "asr": "Acabou a emboscada, contem os feridos e voltem a marchar.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "The ambush is over. Count the wounded and march on.",
+    "arq": "en/CAP_MILFIM.mp3",
+    "dur": 3.79,
+    "f0": 145.0,
+    "kb": 22.7,
+    "asr": "The ambush is over. Count the wounded and march on.",
+    "nota": 1.0
+   }
+  },
+  "CAP_PRUS": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Prussianos cercados naquela casa! Matem os canibais em volta e eles saem para se juntar a nós.",
+    "arq": "pt/CAP_PRUS.mp3",
+    "dur": 5.83,
+    "f0": 134.1,
+    "kb": 34.7,
+    "asr": "Pruscianos cercados naquela casa matem os canibais em volta e eles saem para se juntar a nós.",
+    "nota": 0.989
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Prussians trapped in that house! Kill the cannibals around it and they'll come out and join us.",
+    "arq": "en/CAP_PRUS.mp3",
+    "dur": 5.76,
+    "f0": 142.9,
+    "kb": 34.3,
+    "asr": "Prussians trapped in that house, kill the cannibals around it and they'll come out and join us.",
+    "nota": 1.0
+   }
+  },
+  "CAP_RESGATE": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Franceses cercados no campo! Matem o bando antes que chegue neles e eles vêm conosco.",
+    "arq": "pt/CAP_RESGATE.mp3",
+    "dur": 5.21,
+    "f0": 135.2,
+    "kb": 31.2,
+    "asr": "Franceses cercados no campo, matem o bando antes que chegue neles e eles veem conosco.",
+    "nota": 0.994
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Frenchmen surrounded in the field! Kill the pack before it reaches them and they'll come with us.",
+    "arq": "en/CAP_RESGATE.mp3",
+    "dur": 6.07,
+    "f0": 142.0,
+    "kb": 36.1,
+    "asr": "Frenchmen surrounded in the field kill the pack before it reaches them and they'll come with us.",
+    "nota": 1.0
+   }
+  },
+  "CAP_TARDE": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Chegamos tarde.",
+    "arq": "pt/CAP_TARDE.mp3",
+    "dur": 1.46,
+    "f0": 138.3,
+    "kb": 9.1,
+    "asr": "Chegamos tarde.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "We came too late.",
+    "arq": "en/CAP_TARDE.mp3",
+    "dur": 1.55,
+    "f0": 155.3,
+    "kb": 9.7,
+    "asr": "We came too late.",
+    "nota": 1.0
+   }
+  },
+  "CAP_PORTA": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "A porta cedeu! Baionetas na escada!",
+    "arq": "pt/CAP_PORTA.mp3",
+    "dur": 2.45,
+    "f0": 136.4,
+    "kb": 15.0,
+    "asr": "A porta cedeu bionetas na escada.",
+    "nota": 0.985
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "The door's given way! Bayonets on the stairs!",
+    "arq": "en/CAP_PORTA.mp3",
+    "dur": 3.34,
+    "f0": 150.0,
+    "kb": 20.2,
+    "asr": "The doors given way, bayonets on the stairs.",
+    "nota": 0.988
+   }
+  },
+  "CAP_FIM": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Chegamos com os suprimentos. Ninguém vai poder nos chamar de desertores.",
+    "arq": "pt/CAP_FIM.mp3",
+    "dur": 4.31,
+    "f0": 140.4,
+    "kb": 25.8,
+    "asr": "Chegamos com os suprimentos, ninguém vai poder nos chamar de desertores.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "We made it with the supplies. No one can call us deserters now.",
+    "arq": "en/CAP_FIM.mp3",
+    "dur": 4.23,
+    "f0": 149.1,
+    "kb": 25.4,
+    "asr": "We made it with the supplies, no one can call us deserters now.",
+    "nota": 1.0
+   }
+  },
+  "CAP_CHUVA": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Chuva! Cubram as caçoletas e guardem os cartuchos debaixo da casaca.",
+    "arq": "pt/CAP_CHUVA.mp3",
+    "dur": 4.49,
+    "f0": 135.2,
+    "kb": 26.9,
+    "asr": "chuva, cubram as cassoletas e guardem os cartuchos debaixo da casaca.",
+    "nota": 0.977
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Rain! Cover your pans and keep the cartridges under your coats.",
+    "arq": "en/CAP_CHUVA.mp3",
+    "dur": 4.3,
+    "f0": 144.6,
+    "kb": 25.8,
+    "asr": "Rain, cover your pans, and keep the cartridges under your coats.",
+    "nota": 1.0
+   }
+  },
+  "CAP_FALHA": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Pólvora molhada! Escorvem de novo e continuem atirando.",
+    "arq": "pt/CAP_FALHA.mp3",
+    "dur": 3.54,
+    "f0": 143.7,
+    "kb": 21.3,
+    "asr": "pólvora molhada, escorvem de novo e continuem atirando.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Wet powder! Prime again and keep firing.",
+    "arq": "en/CAP_FALHA.mp3",
+    "dur": 2.97,
+    "f0": 144.6,
+    "kb": 17.9,
+    "asr": "Wet powder, prime again and keep firing.",
+    "nota": 1.0
+   }
+  },
+  "TUT_MARCHA": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Antes de sairmos: toque no chão para onde a companhia deve ir.",
+    "arq": "pt/TUT_MARCHA.mp3",
+    "dur": 3.76,
+    "f0": 128.3,
+    "kb": 22.6,
+    "asr": "Antes de sairmos, toque no chão para onde a companhia deve ir.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Before we set off: tap the ground where the company should go.",
+    "arq": "en/TUT_MARCHA.mp3",
+    "dur": 3.97,
+    "f0": 142.9,
+    "kb": 23.9,
+    "asr": "Before we set off, tap the ground where the company should go.",
+    "nota": 1.0
+   }
+  },
+  "TUT_FRENTE": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Bom. Agora toque e segure no chão, e arraste para onde a frente deve olhar.",
+    "arq": "pt/TUT_FRENTE.mp3",
+    "dur": 4.42,
+    "f0": 137.1,
+    "kb": 26.5,
+    "asr": "Bom, agora toque e segure no chão e arraste para onde a frente deve olhar.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Good. Now tap and hold the ground, and drag towards where the front should face.",
+    "arq": "en/TUT_FRENTE.mp3",
+    "dur": 5.03,
+    "f0": 145.5,
+    "kb": 30.0,
+    "asr": "Good, now tap and hold the ground and drag towards where the front should face.",
+    "nota": 1.0
+   }
+  },
+  "TUT_PELOTAO": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "No alto, à esquerda, as flâmulas um e dois são os pelotões. Toque numa para mandar só nela.",
+    "arq": "pt/TUT_PELOTAO.mp3",
+    "dur": 5.61,
+    "f0": 142.0,
+    "kb": 33.4,
+    "asr": "No alto à esquerda, as flâmlas 1 e 2 são os pelotões. Toque numa para mandar só nela.",
+    "nota": 0.964
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Top left, the pennants one and two are the platoons. Tap one to command it alone.",
+    "arq": "en/TUT_PELOTAO.mp3",
+    "dur": 5.63,
+    "f0": 142.0,
+    "kb": 33.6,
+    "asr": "Top left, the penance 1 and 2 are the platoons. Tap 1 to command it alone.",
+    "nota": 0.904
+   }
+  },
+  "TUT_HOMEM": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Para mandar num homem só, toque nele.",
+    "arq": "pt/TUT_HOMEM.mp3",
+    "dur": 2.36,
+    "f0": 136.0,
+    "kb": 14.4,
+    "asr": "para mandar num homem só toque nele.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "To command a single man, tap him.",
+    "arq": "en/TUT_HOMEM.mp3",
+    "dur": 2.82,
+    "f0": 146.3,
+    "kb": 17.1,
+    "asr": "to command a single man, tap him.",
+    "nota": 1.0
+   }
+  },
+  "TUT_CIA": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "A bandeira, ao lado das flâmulas, chama a companhia inteira de volta. Toque nela.",
+    "arq": "pt/TUT_CIA.mp3",
+    "dur": 4.67,
+    "f0": 135.6,
+    "kb": 27.9,
+    "asr": "A bandeira ao lado das flâmelas chama a companhia inteira de volta. Toque nela.",
+    "nota": 0.987
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "The colour, beside the pennants, calls the whole company back. Tap it.",
+    "arq": "en/TUT_CIA.mp3",
+    "dur": 4.61,
+    "f0": 149.1,
+    "kb": 27.7,
+    "asr": "The color beside the penance calls the whole company back. Tap it.",
+    "nota": 0.954
+   }
+  },
+  "TUT_CASA": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "As casas escondem cartuchos e rações, às vezes canibais. Toque numa para revistá-la.",
+    "arq": "pt/TUT_CASA.mp3",
+    "dur": 5.48,
+    "f0": 142.9,
+    "kb": 32.7,
+    "asr": "As casas escondem cartuchos e rações às vezes canibais. Toque numa para revistá-la.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Houses hide cartridges and rations, sometimes cannibals. Tap one to search it.",
+    "arq": "en/TUT_CASA.mp3",
+    "dur": 5.73,
+    "f0": 146.3,
+    "kb": 34.1,
+    "asr": "Houses hide cartridges and rations, sometimes cannibals. Tap 1 to search it.",
+    "nota": 0.973
+   }
+  },
+  "TUT_ORDENS": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Os botões redondos dão as ordens: Fogo, Correr, Parar, Reunir e Ocupar.",
+    "arq": "pt/TUT_ORDENS.mp3",
+    "dur": 4.65,
+    "f0": 139.5,
+    "kb": 27.8,
+    "asr": "Os botões redondos dão as ordens, fogo, correr, parar, reunir e ocupar.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "The round buttons give the orders: Fire, Run, Halt, Rally and Occupy.",
+    "arq": "en/TUT_ORDENS.mp3",
+    "dur": 5.25,
+    "f0": 147.2,
+    "kb": 31.3,
+    "asr": "The round buttons give the orders, fire, run, halt, rally and occupy.",
+    "nota": 1.0
+   }
+  },
+  "TUT_CARROCA": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Se a munição acabar, toque numa carroça para tirar mais. Sem as carroças, nada disso vale.",
+    "arq": "pt/TUT_CARROCA.mp3",
+    "dur": 5.67,
+    "f0": 130.4,
+    "kb": 33.8,
+    "asr": "Se a munição acabar, toque numa carroça para tirar mais. Sem as carroças, nada disso vele.",
+    "nota": 0.988
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "If ammunition runs out, tap a wagon to take more. Without the wagons, none of this matters.",
+    "arq": "en/TUT_CARROCA.mp3",
+    "dur": 6.38,
+    "f0": 143.7,
+    "kb": 37.9,
+    "asr": "If ammunition runs out, tap a wagon to take more. Without the wagons, none of this matters.",
+    "nota": 1.0
+   }
+  },
+  "TUT_FIM": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "É isso. Em marcha, e ninguém fica para trás.",
+    "arq": "pt/TUT_FIM.mp3",
+    "dur": 2.78,
+    "f0": 146.8,
+    "kb": 16.8,
+    "asr": "É isso em marcha e ninguém fica para trás.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "That's all. Forward march, and no one gets left behind.",
+    "arq": "en/TUT_FIM.mp3",
+    "dur": 3.94,
+    "f0": 145.5,
+    "kb": 23.7,
+    "asr": "That's all, forward march, and no one gets left behind.",
+    "nota": 1.0
+   }
+  },
+  "FER_1": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex,em_alex",
+    "vel": 0.9,
+    "texto": "Inglês... não atire. Sou do quadragésimo quinto de Linha. Já não existe guerra nenhuma.",
+    "arq": "pt/FER_1.mp3",
+    "dur": 5.11,
+    "f0": 139.5,
+    "kb": 30.5,
+    "asr": "Inglês não atire, sou do quadragésimo quinto de linha, já não existe guerra nenhuma.",
+    "nota": 0.863
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_lewis",
+    "vel": 0.9,
+    "texto": "Englishman... don't shoot. I'm from the 45th of the Line. There is no war any more.",
+    "arq": "en/FER_1.mp3",
+    "dur": 5.97,
+    "f0": 111.6,
+    "kb": 35.5,
+    "asr": "Englishmen, don't shoot. I'm from the 45th of the line. There is no war anymore.",
+    "nota": 0.98
+   }
+  },
+  "FER_2": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex,em_alex",
+    "vel": 0.9,
+    "texto": "Nêi nos mandou atacar Cátre-Brá antes de clarear. Quando chegamos, o acampamento de vocês estava vazio... só tinha canibais.",
+    "arq": "pt/FER_2.mp3",
+    "dur": 7.71,
+    "f0": 135.6,
+    "kb": 45.8,
+    "asr": "Ney nos mandou atacar Catribraa antes de clarear. Quando chegamos, o acampamento de vocês estava vazio, só tinha cannibais.",
+    "nota": 0.962
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_lewis",
+    "vel": 0.9,
+    "texto": "Ney sent us to attack Katra-Brah before dawn. When we got there, your camp was empty... nothing but cannibals.",
+    "arq": "en/FER_2.mp3",
+    "dur": 7.82,
+    "f0": 112.1,
+    "kb": 46.4,
+    "asr": "Nei sent us to attack Catrabra before dawn. When we got there, your camp was empty. Nothing but cannibals.",
+    "nota": 0.957
+   }
+  },
+  "FER_3": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex,em_alex",
+    "vel": 0.9,
+    "texto": "Vocês, ingleses, foram os primeiros a fugir. Os camponeses viram tudo. É por isso que atiram em casaca vermelha.",
+    "arq": "pt/FER_3.mp3",
+    "dur": 7.17,
+    "f0": 134.1,
+    "kb": 42.6,
+    "asr": "Vocês ingleses foram os primeiros a fugir. Os camponeses viram tudo. É por isso que atiram em Casaca Vermelha.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_lewis",
+    "vel": 0.9,
+    "texto": "You English were the first to run. The peasants saw everything. That's why they shoot at red coats.",
+    "arq": "en/FER_3.mp3",
+    "dur": 6.56,
+    "f0": 117.1,
+    "kb": 39.0,
+    "asr": "You English were the first to run. The peasants saw everything. That's why they shoot at redcoats.",
+    "nota": 0.995
+   }
+  },
+  "FER_4A": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex,em_alex",
+    "vel": 0.9,
+    "texto": "Tem camponeses armados de tocaia mais adiante, perto da estrada. Cuidado quando passarem.",
+    "arq": "pt/FER_4A.mp3",
+    "dur": 5.63,
+    "f0": 136.4,
+    "kb": 33.6,
+    "asr": "Tem camponeses armados de tocaia mais adiante perto da estrada. Cuidado quando passarem.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_lewis",
+    "vel": 0.9,
+    "texto": "There are armed peasants lying in wait further on, near the road. Careful when you pass.",
+    "arq": "en/FER_4A.mp3",
+    "dur": 5.84,
+    "f0": 113.2,
+    "kb": 34.8,
+    "asr": "There are armed peasants lying in wait further on near the road. Careful when you pass.",
+    "nota": 1.0
+   }
+  },
+  "FER_4B_OPHAIN": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex,em_alex",
+    "vel": 0.9,
+    "texto": "Em Ofém há centenas de canibais. Não entrem pelas ruas.",
+    "arq": "pt/FER_4B_OPHAIN.mp3",
+    "dur": 3.68,
+    "f0": 136.4,
+    "kb": 22.2,
+    "asr": "Em Ofém, as centenas de canibais não entrem pelas ruas.",
+    "nota": 0.907
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_lewis",
+    "vel": 0.9,
+    "texto": "In Offan there are hundreds of cannibals. Don't go through the streets.",
+    "arq": "en/FER_4B_OPHAIN.mp3",
+    "dur": 4.49,
+    "f0": 108.1,
+    "kb": 26.9,
+    "asr": "In often there are hundreds of cannibals. Don't go through the streets.",
+    "nota": 0.95
+   }
+  },
+  "FER_4B_BRAINE": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex,em_alex",
+    "vel": 0.9,
+    "texto": "Em Brén-lalê há centenas de canibais. Não entrem pelas ruas.",
+    "arq": "pt/FER_4B_BRAINE.mp3",
+    "dur": 3.91,
+    "f0": 141.2,
+    "kb": 23.4,
+    "asr": "Em Brein-la-Lé, as centenas de canibais não entrem pelas ruas.",
+    "nota": 0.919
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_lewis",
+    "vel": 0.9,
+    "texto": "In Bren-la-Ler there are hundreds of cannibals. Don't go through the streets.",
+    "arq": "en/FER_4B_BRAINE.mp3",
+    "dur": 5.1,
+    "f0": 112.4,
+    "kb": 30.5,
+    "asr": "In Brenlala there are hundreds of cannibals. Don't go through the streets.",
+    "nota": 0.927
+   }
+  },
+  "FER_4B_MERBE": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex,em_alex",
+    "vel": 0.9,
+    "texto": "Em Mérbe-Brén há centenas de canibais. Não entrem pelas ruas.",
+    "arq": "pt/FER_4B_MERBE.mp3",
+    "dur": 4.01,
+    "f0": 142.0,
+    "kb": 24.1,
+    "asr": "Em Mérbibrem, as centenas de canibais não entrem pelas ruas.",
+    "nota": 0.924
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_lewis",
+    "vel": 0.9,
+    "texto": "In Merb-Bren there are hundreds of cannibals. Don't go through the streets.",
+    "arq": "en/FER_4B_MERBE.mp3",
+    "dur": 4.87,
+    "f0": 110.6,
+    "kb": 29.1,
+    "asr": "In Merb Bren there are hundreds of cannibals. Don't go through the streets.",
+    "nota": 0.966
+   }
+  },
+  "FER_4B_HOUGOUMONT": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex,em_alex",
+    "vel": 0.9,
+    "texto": "Em Ugumôn há centenas de canibais. Não entrem pelas ruas.",
+    "arq": "pt/FER_4B_HOUGOUMONT.mp3",
+    "dur": 3.76,
+    "f0": 142.0,
+    "kb": 22.6,
+    "asr": "Em Yugumon, as centenas de canibais não entrem pelas ruas.",
+    "nota": 0.939
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_lewis",
+    "vel": 0.9,
+    "texto": "In Hoogoomon there are hundreds of cannibals. Don't go through the streets.",
+    "arq": "en/FER_4B_HOUGOUMONT.mp3",
+    "dur": 4.73,
+    "f0": 114.3,
+    "kb": 28.4,
+    "asr": "In Hougoumen, there are hundreds of cannibals. Don't go through the streets.",
+    "nota": 0.98
+   }
+  },
+  "CAP_R_FERIDO": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Não fomos os únicos a fugir. Descanse, soldado.",
+    "arq": "pt/CAP_R_FERIDO.mp3",
+    "dur": 3.34,
+    "f0": 142.9,
+    "kb": 20.2,
+    "asr": "Não fomos os únicos a fugir. Descanse, soldado.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "We weren't the only ones who ran. Rest, soldier.",
+    "arq": "en/CAP_R_FERIDO.mp3",
+    "dur": 3.45,
+    "f0": 147.2,
+    "kb": 20.8,
+    "asr": "We weren't the only ones who ran. Rest, soldier.",
+    "nota": 1.0
+   }
+  },
+  "SGT_GRITO": {
+   "fr": {
+    "motor": "piper",
+    "voz": "fr_FR-gilles-low",
+    "texto": "À moi ! Par ici, les Anglais !",
+    "arq": "fr/SGT_GRITO.mp3",
+    "dur": 2.15,
+    "f0": 98.8,
+    "kb": 13.2,
+    "asr": "À moi, par ici, les Anglais.",
+    "nota": 1.0
+   }
+  },
+  "SGT_1": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_santa",
+    "vel": 0.93,
+    "texto": "Quadragésimo quinto de Linha. O que sobrou dele.",
+    "arq": "pt/SGT_1.mp3",
+    "dur": 3.09,
+    "f0": 151.9,
+    "kb": 18.7,
+    "asr": "quadragésimo quinto de linha, o que sobrou dele.",
+    "nota": 0.737
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_daniel",
+    "vel": 0.93,
+    "texto": "45th of the Line. What's left of it.",
+    "arq": "en/SGT_1.mp3",
+    "dur": 2.83,
+    "f0": 127.7,
+    "kb": 17.1,
+    "asr": "45th of the line, what's left of it?",
+    "nota": 1.0
+   }
+  },
+  "SGT_2": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_santa",
+    "vel": 0.93,
+    "texto": "Ontem éramos inimigos. Hoje só existem os vivos e eles.",
+    "arq": "pt/SGT_2.mp3",
+    "dur": 3.87,
+    "f0": 140.4,
+    "kb": 23.3,
+    "asr": "Ontem eram os inimigos, hoje só existem os vivos e eles.",
+    "nota": 0.991
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_daniel",
+    "vel": 0.93,
+    "texto": "Yesterday we were enemies. Today there are only the living, and them.",
+    "arq": "en/SGT_2.mp3",
+    "dur": 3.75,
+    "f0": 127.0,
+    "kb": 22.6,
+    "asr": "Yesterday we were enemies, today there are only the living and them.",
+    "nota": 1.0
+   }
+  },
+  "SGT_3": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_santa",
+    "vel": 0.93,
+    "texto": "Temos pólvora e pernas. Levem-nos a Ugumôn.",
+    "arq": "pt/SGT_3.mp3",
+    "dur": 2.95,
+    "f0": 143.7,
+    "kb": 17.8,
+    "asr": "Temos pálvara e pernas, leve-nos algum mundo.",
+    "nota": 0.795
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_daniel",
+    "vel": 0.93,
+    "texto": "We have powder and legs. Take us to Hoogoomon.",
+    "arq": "en/SGT_3.mp3",
+    "dur": 2.82,
+    "f0": 129.7,
+    "kb": 17.1,
+    "asr": "We have powder and legs take us to Hooghuman.",
+    "nota": 0.921
+   }
+  },
+  "CAP_R_FRANCESES": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Ninguém aqui pergunta de que lado estava ontem. Para a coluna.",
+    "arq": "pt/CAP_R_FRANCESES.mp3",
+    "dur": 3.71,
+    "f0": 133.7,
+    "kb": 22.3,
+    "asr": "Ninguém aqui pergunta de que lado estava ontem para a coluna.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Nobody here asks what side you were on yesterday. Into the column.",
+    "arq": "en/CAP_R_FRANCESES.mp3",
+    "dur": 4.76,
+    "f0": 145.5,
+    "kb": 28.5,
+    "asr": "Nobody here asks what side you were on yesterday into the column.",
+    "nota": 1.0
+   }
+  },
+  "PRU_1": {
+   "de": {
+    "motor": "piper",
+    "voz": "de_DE-thorsten-high",
+    "texto": "Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.",
+    "arq": "de/PRU_1.mp3",
+    "dur": 3.85,
+    "f0": 114.8,
+    "kb": 23.2,
+    "asr": "Danke, Englander, noch eine Stunde und sie wären docks Dach gekommen.",
+    "nota": 0.962
+   }
+  },
+  "PRU_2": {
+   "de": {
+    "motor": "piper",
+    "voz": "de_DE-thorsten-high",
+    "texto": "Wir sind vom Bataillon Lützow. Der Rest ist bei Linnji geblieben, oder bei dem, was aus Linnji geworden ist.",
+    "arq": "de/PRU_2.mp3",
+    "dur": 5.75,
+    "f0": 126.0,
+    "kb": 34.3,
+    "asr": "Wir sind vom Parteilumitzhof. Der Rest ist bei Linie geblieben oder bei dem, was aus Linie geworden ist.",
+    "nota": 0.887
+   }
+  },
+  "PRU_3": {
+   "de": {
+    "motor": "piper",
+    "voz": "de_DE-thorsten-high",
+    "texto": "Wenn ihr nach Hugumong geht, kommen wir mit. Allein schaffen wir es nicht.",
+    "arq": "de/PRU_3.mp3",
+    "dur": 3.7,
+    "f0": 136.1,
+    "kb": 22.3,
+    "asr": "Wenn je nach Ruhgumung geht, kommen wir mit. Allein schaffen wir es nicht.",
+    "nota": 0.903
+   }
+  },
+  "CAP_R_PRUS": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Entrem na coluna. Atirem quando eu mandar.",
+    "arq": "pt/CAP_R_PRUS.mp3",
+    "dur": 2.81,
+    "f0": 134.5,
+    "kb": 17.1,
+    "asr": "Entrem na coluna, atirem quando eu mandar.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Fall into the column. Fire when I give the word.",
+    "arq": "en/CAP_R_PRUS.mp3",
+    "dur": 3.43,
+    "f0": 145.5,
+    "kb": 20.6,
+    "asr": "Fall into the column. Fire when I give the word.",
+    "nota": 1.0
+   }
+  },
+  "CIV_1": {
+   "pt_m": {
+    "motor": "kokoro",
+    "voz": "pm_santa,em_santa",
+    "vel": 1.0,
+    "texto": "Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.",
+    "arq": "pt/CIV_1_m.mp3",
+    "dur": 5.44,
+    "f0": 142.4,
+    "kb": 32.4,
+    "asr": "Deus de Pague, capitão, os canibais entraram de noite pela igreja, ninguém tocou o sino.",
+    "nota": 0.982
+   },
+   "pt_f": {
+    "motor": "kokoro",
+    "voz": "pf_dora",
+    "vel": 1.0,
+    "texto": "Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.",
+    "arq": "pt/CIV_1_f.mp3",
+    "dur": 5.25,
+    "f0": 175.8,
+    "kb": 31.3,
+    "asr": "Deus de Pag, capitão, os canibais entraram de noite pela igreja. Ninguém tocou o sino.",
+    "nota": 0.97
+   },
+   "en_m": {
+    "motor": "kokoro",
+    "voz": "bm_fable",
+    "vel": 1.0,
+    "texto": "God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+    "arq": "en/CIV_1_m.mp3",
+    "dur": 5.53,
+    "f0": 127.0,
+    "kb": 33.0,
+    "asr": "God bless you captain, the cannibals came in at night through the church, nobody rang the bell.",
+    "nota": 1.0
+   },
+   "en_f": {
+    "motor": "kokoro",
+    "voz": "bf_emma",
+    "vel": 1.0,
+    "texto": "God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+    "arq": "en/CIV_1_f.mp3",
+    "dur": 5.14,
+    "f0": 181.8,
+    "kb": 30.7,
+    "asr": "God bless you, Captain. The cannibals came in at night through the church. Nobody rang the bell.",
+    "nota": 1.0
+   }
+  },
+  "CIV_2": {
+   "pt_m": {
+    "motor": "kokoro",
+    "voz": "pm_santa,em_santa",
+    "vel": 1.0,
+    "texto": "Leve isto. Para os seus homens.",
+    "arq": "pt/CIV_2_m.mp3",
+    "dur": 2.0,
+    "f0": 134.8,
+    "kb": 12.3,
+    "asr": "Leve isto para os seus homens.",
+    "nota": 1.0
+   },
+   "pt_f": {
+    "motor": "kokoro",
+    "voz": "pf_dora",
+    "vel": 1.0,
+    "texto": "Leve isto. Para os seus homens.",
+    "arq": "pt/CIV_2_f.mp3",
+    "dur": 2.03,
+    "f0": 179.1,
+    "kb": 12.5,
+    "asr": "Leve isto para os seus homens.",
+    "nota": 1.0
+   },
+   "en_m": {
+    "motor": "kokoro",
+    "voz": "bm_fable",
+    "vel": 1.0,
+    "texto": "Take this. For your men.",
+    "arq": "en/CIV_2_m.mp3",
+    "dur": 2.27,
+    "f0": 120.6,
+    "kb": 13.9,
+    "asr": "Take this for your men.",
+    "nota": 1.0
+   },
+   "en_f": {
+    "motor": "kokoro",
+    "voz": "bf_emma",
+    "vel": 1.0,
+    "texto": "Take this. For your men.",
+    "arq": "en/CIV_2_f.mp3",
+    "dur": 1.6,
+    "f0": 173.9,
+    "kb": 9.9,
+    "asr": "Take this for your men.",
+    "nota": 1.0
+   }
+  },
+  "CAP_R_CIVIS": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Fiquem atrás das carroças e não se afastem.",
+    "arq": "pt/CAP_R_CIVIS.mp3",
+    "dur": 2.91,
+    "f0": 145.5,
+    "kb": 17.7,
+    "asr": "Fiquem atrás das carroças e não se afastem.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Stay behind the wagons and don't stray.",
+    "arq": "en/CAP_R_CIVIS.mp3",
+    "dur": 3.01,
+    "f0": 147.2,
+    "kb": 18.2,
+    "asr": "Stay behind the wagons and don't stray.",
+    "nota": 1.0
+   }
+  },
+  "SOB_1": {
+   "pt_m": {
+    "motor": "kokoro",
+    "voz": "pm_santa,em_santa",
+    "vel": 1.0,
+    "texto": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
+    "arq": "pt/SOB_1_m.mp3",
+    "dur": 5.2,
+    "f0": 139.5,
+    "kb": 31.0,
+    "asr": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
+    "nota": 1.0
+   },
+   "pt_f": {
+    "motor": "kokoro",
+    "voz": "pf_dora",
+    "vel": 1.0,
+    "texto": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
+    "arq": "pt/SOB_1_f.mp3",
+    "dur": 5.04,
+    "f0": 183.2,
+    "kb": 30.0,
+    "asr": "Fiquei dois dias no sótão, eles arranhavam a porta de noite e de dia iam embora.",
+    "nota": 1.0
+   },
+   "en_m": {
+    "motor": "kokoro",
+    "voz": "bm_fable",
+    "vel": 1.0,
+    "texto": "I spent two days in the attic. They scratched at the door all night, and by day they went away.",
+    "arq": "en/SOB_1_m.mp3",
+    "dur": 5.42,
+    "f0": 115.9,
+    "kb": 32.3,
+    "asr": "I spent two days in the attic. They scratched at the door all night and by day they went away.",
+    "nota": 1.0
+   },
+   "en_f": {
+    "motor": "kokoro",
+    "voz": "bf_emma",
+    "vel": 1.0,
+    "texto": "I spent two days in the attic. They scratched at the door all night, and by day they went away.",
+    "arq": "en/SOB_1_f.mp3",
+    "dur": 4.93,
+    "f0": 179.1,
+    "kb": 29.5,
+    "asr": "I spent two days in the attic. They scratched at the door all night and by day they went away.",
+    "nota": 1.0
+   }
+  },
+  "CAP_R_SOB_1": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Fique atrás da coluna. Não pare.",
+    "arq": "pt/CAP_R_SOB_1.mp3",
+    "dur": 2.26,
+    "f0": 138.7,
+    "kb": 13.9,
+    "asr": "Fique atrás da coluna, não pare.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Stay behind the column. Don't stop.",
+    "arq": "en/CAP_R_SOB_1.mp3",
+    "dur": 2.61,
+    "f0": 152.9,
+    "kb": 15.8,
+    "asr": "Stay behind the column, don't stop.",
+    "nota": 1.0
+   }
+  },
+  "SOB_2": {
+   "pt_m": {
+    "motor": "kokoro",
+    "voz": "pm_santa,em_santa",
+    "vel": 1.0,
+    "texto": "Os meus foram para a igreja quando o sino tocou. O sino parou primeiro.",
+    "arq": "pt/SOB_2_m.mp3",
+    "dur": 4.11,
+    "f0": 144.6,
+    "kb": 24.7,
+    "asr": "Os meus foram para a igreja quando o sino tocou. O sino parou primeiro.",
+    "nota": 1.0
+   },
+   "pt_f": {
+    "motor": "kokoro",
+    "voz": "pf_dora",
+    "vel": 1.0,
+    "texto": "Os meus foram para a igreja quando o sino tocou. O sino parou primeiro.",
+    "arq": "pt/SOB_2_f.mp3",
+    "dur": 4.07,
+    "f0": 175.2,
+    "kb": 24.4,
+    "asr": "Os meus foram para a igreja quando o sino tocou, o sino parou primeiro.",
+    "nota": 1.0
+   },
+   "en_m": {
+    "motor": "kokoro",
+    "voz": "bm_fable",
+    "vel": 1.0,
+    "texto": "My family went to the church when the bell rang. The bell stopped first.",
+    "arq": "en/SOB_2_m.mp3",
+    "dur": 4.47,
+    "f0": 127.0,
+    "kb": 26.8,
+    "asr": "My family went to the church when the bell rang. The bell stopped first.",
+    "nota": 1.0
+   },
+   "en_f": {
+    "motor": "kokoro",
+    "voz": "bf_emma",
+    "vel": 1.0,
+    "texto": "My family went to the church when the bell rang. The bell stopped first.",
+    "arq": "en/SOB_2_f.mp3",
+    "dur": 3.95,
+    "f0": 183.2,
+    "kb": 23.7,
+    "asr": "My family went to the church when the bell rang. The bell stopped first.",
+    "nota": 1.0
+   }
+  },
+  "CAP_R_SOB_2": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Venha conosco. Ninguém fica aqui.",
+    "arq": "pt/CAP_R_SOB_2.mp3",
+    "dur": 2.36,
+    "f0": 144.6,
+    "kb": 14.4,
+    "asr": "Venha conosco, ninguém fica aqui.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Come with us. No one stays here.",
+    "arq": "en/CAP_R_SOB_2.mp3",
+    "dur": 2.63,
+    "f0": 152.9,
+    "kb": 16.0,
+    "asr": "Come with us, no one stays here.",
+    "nota": 1.0
+   }
+  },
+  "SOB_3": {
+   "pt_m": {
+    "motor": "kokoro",
+    "voz": "pm_santa,em_santa",
+    "vel": 1.0,
+    "texto": "Vi soldados ingleses passarem a correr, sem armas. Achei que vocês também corriam.",
+    "arq": "pt/SOB_3_m.mp3",
+    "dur": 5.01,
+    "f0": 137.9,
+    "kb": 29.9,
+    "asr": "Ves soldados ingleses passarem a correr sem armas. Achei que vocês também corriam.",
+    "nota": 0.981
+   },
+   "pt_f": {
+    "motor": "kokoro",
+    "voz": "pf_dora",
+    "vel": 1.0,
+    "texto": "Vi soldados ingleses passarem a correr, sem armas. Achei que vocês também corriam.",
+    "arq": "pt/SOB_3_f.mp3",
+    "dur": 4.89,
+    "f0": 175.2,
+    "kb": 29.2,
+    "asr": "Vis soldados ingleses passarem a correr sem armas. Achei que vocês também corriam.",
+    "nota": 0.994
+   },
+   "en_m": {
+    "motor": "kokoro",
+    "voz": "bm_fable",
+    "vel": 1.0,
+    "texto": "I saw English soldiers run past, without their muskets. I thought you were running too.",
+    "arq": "en/SOB_3_m.mp3",
+    "dur": 5.3,
+    "f0": 117.6,
+    "kb": 31.6,
+    "asr": "I saw English soldiers run past without their muskets. I thought you were running too.",
+    "nota": 1.0
+   },
+   "en_f": {
+    "motor": "kokoro",
+    "voz": "bf_emma",
+    "vel": 1.0,
+    "texto": "I saw English soldiers run past, without their muskets. I thought you were running too.",
+    "arq": "en/SOB_3_f.mp3",
+    "dur": 4.81,
+    "f0": 180.5,
+    "kb": 28.8,
+    "asr": "I saw English soldiers run past without their muskets. I thought you were running too.",
+    "nota": 1.0
+   }
+  },
+  "CAP_R_SOB_3": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Nós não. Para trás da coluna.",
+    "arq": "pt/CAP_R_SOB_3.mp3",
+    "dur": 2.09,
+    "f0": 135.6,
+    "kb": 12.9,
+    "asr": "Nós não para trás da coluna.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Not us. Get behind the column.",
+    "arq": "en/CAP_R_SOB_3.mp3",
+    "dur": 2.27,
+    "f0": 150.9,
+    "kb": 13.9,
+    "asr": "Not us, get behind the column.",
+    "nota": 1.0
+   }
+  },
+  "SOB_4": {
+   "pt_m": {
+    "motor": "kokoro",
+    "voz": "pm_santa,em_santa",
+    "vel": 1.0,
+    "texto": "A adega tem pão e um pouco de vinho. Levem. Eu vou com vocês.",
+    "arq": "pt/SOB_4_m.mp3",
+    "dur": 3.69,
+    "f0": 146.3,
+    "kb": 22.2,
+    "asr": "Adega a tempão e um pouco de vinho, levem eu vou com vocês.",
+    "nota": 0.957
+   },
+   "pt_f": {
+    "motor": "kokoro",
+    "voz": "pf_dora",
+    "vel": 1.0,
+    "texto": "A adega tem pão e um pouco de vinho. Levem. Eu vou com vocês.",
+    "arq": "pt/SOB_4_f.mp3",
+    "dur": 3.79,
+    "f0": 183.2,
+    "kb": 22.7,
+    "asr": "Adega a tempão e um pouco de vinho. Levem eu vou com vocês.",
+    "nota": 0.957
+   },
+   "en_m": {
+    "motor": "kokoro",
+    "voz": "bm_fable",
+    "vel": 1.0,
+    "texto": "There's bread in the cellar and a little wine. Take it. I'm coming with you.",
+    "arq": "en/SOB_4_m.mp3",
+    "dur": 4.46,
+    "f0": 123.1,
+    "kb": 26.7,
+    "asr": "There's bread in the cellar and a little wine. Take it. I'm coming with you.",
+    "nota": 1.0
+   },
+   "en_f": {
+    "motor": "kokoro",
+    "voz": "bf_emma",
+    "vel": 1.0,
+    "texto": "There's bread in the cellar and a little wine. Take it. I'm coming with you.",
+    "arq": "en/SOB_4_f.mp3",
+    "dur": 3.8,
+    "f0": 179.1,
+    "kb": 22.9,
+    "asr": "There's bread in the cellar and a little wine. Take it, I'm coming with you.",
+    "nota": 1.0
+   }
+  },
+  "CAP_R_SOB_4": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "Rações para os homens. Fique perto das carroças.",
+    "arq": "pt/CAP_R_SOB_4.mp3",
+    "dur": 3.21,
+    "f0": 141.2,
+    "kb": 19.4,
+    "asr": "Rações para os homens, fique perto das carroças.",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "Rations for the men. Stay close to the wagons.",
+    "arq": "en/CAP_R_SOB_4.mp3",
+    "dur": 3.28,
+    "f0": 148.1,
+    "kb": 19.8,
+    "asr": "Rations for the men, stay close to the wagons.",
+    "nota": 1.0
+   }
+  },
+  "SOB_5": {
+   "pt_m": {
+    "motor": "kokoro",
+    "voz": "pm_santa,em_santa",
+    "vel": 1.0,
+    "texto": "Ouvi tiros para os lados de Ugumôn. Ainda há gente lá.",
+    "arq": "pt/SOB_5_m.mp3",
+    "dur": 3.29,
+    "f0": 153.4,
+    "kb": 19.9,
+    "asr": "Ouvi tiros para os lados de Ugo-Mon, ainda a gente lá.",
+    "nota": 0.944
+   },
+   "pt_f": {
+    "motor": "kokoro",
+    "voz": "pf_dora",
+    "vel": 1.0,
+    "texto": "Ouvi tiros para os lados de Ugumôn. Ainda há gente lá.",
+    "arq": "pt/SOB_5_f.mp3",
+    "dur": 3.21,
+    "f0": 179.8,
+    "kb": 19.4,
+    "asr": "Ouve tiros para os lados de Ugo-Mon, ainda a gente lá.",
+    "nota": 0.926
+   },
+   "en_m": {
+    "motor": "kokoro",
+    "voz": "bm_fable",
+    "vel": 1.0,
+    "texto": "I heard shots over Hoogoomon way. There are still people there.",
+    "arq": "en/SOB_5_m.mp3",
+    "dur": 4.08,
+    "f0": 123.7,
+    "kb": 24.4,
+    "asr": "I heard shots over Hougouman Way. There are still people there.",
+    "nota": 0.976
+   },
+   "en_f": {
+    "motor": "kokoro",
+    "voz": "bf_emma",
+    "vel": 1.0,
+    "texto": "I heard shots over Hoogoomon way. There are still people there.",
+    "arq": "en/SOB_5_f.mp3",
+    "dur": 3.5,
+    "f0": 179.1,
+    "kb": 21.0,
+    "asr": "I heard shots over Hougum and Wei, there are still people there.",
+    "nota": 0.919
+   }
+  },
+  "CAP_R_SOB_5": {
+   "pt": {
+    "motor": "kokoro",
+    "voz": "pm_alex",
+    "vel": 0.95,
+    "texto": "É para lá que vamos.",
+    "arq": "pt/CAP_R_SOB_5.mp3",
+    "dur": 1.62,
+    "f0": 130.4,
+    "kb": 10.1,
+    "asr": "É para lá que vamos!",
+    "nota": 1.0
+   },
+   "en": {
+    "motor": "kokoro",
+    "voz": "bm_george",
+    "vel": 0.95,
+    "texto": "That's where we're going.",
+    "arq": "en/CAP_R_SOB_5.mp3",
+    "dur": 1.85,
+    "f0": 150.9,
+    "kb": 11.5,
+    "asr": "That's where we're going.",
+    "nota": 1.0
+   }
+  }
+ },
+ "testes": [
+  {
+   "motor": "kokoro",
+   "voz": "pm_alex",
+   "fala": "CAP_ABRE_3",
+   "lg": "pt",
+   "sexo": "m",
+   "texto": "Protejam as carroças. Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+   "arq": "testes/m_pt_pm_alex.mp3",
+   "dur": 6.39,
+   "f0": 136.8,
+   "kb": 38.1,
+   "asr": "Protejam as carroças? Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "pm_santa",
+   "fala": "CAP_ABRE_3",
+   "lg": "pt",
+   "sexo": "m",
+   "texto": "Protejam as carroças. Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+   "arq": "testes/m_pt_pm_santa.mp3",
+   "dur": 6.48,
+   "f0": 148.1,
+   "kb": 38.5,
+   "asr": "Protejam as carroças? Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "pm_alex,em_alex",
+   "fala": "CAP_ABRE_3",
+   "lg": "pt",
+   "sexo": "m",
+   "texto": "Protejam as carroças. Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+   "arq": "testes/m_pt_pm_alex+em_alex.mp3",
+   "dur": 6.34,
+   "f0": 135.6,
+   "kb": 37.8,
+   "asr": "protejam as carroças? Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "pm_santa,em_santa",
+   "fala": "CAP_ABRE_3",
+   "lg": "pt",
+   "sexo": "m",
+   "texto": "Protejam as carroças. Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+   "arq": "testes/m_pt_pm_santa+em_santa.mp3",
+   "dur": 6.43,
+   "f0": 142.9,
+   "kb": 38.2,
+   "asr": "Protejam as carroças? Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "pm_alex,pm_santa",
+   "fala": "CAP_ABRE_3",
+   "lg": "pt",
+   "sexo": "m",
+   "texto": "Protejam as carroças. Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+   "arq": "testes/m_pt_pm_alex+pm_santa.mp3",
+   "dur": 6.41,
+   "f0": 140.8,
+   "kb": 38.2,
+   "asr": "Protejam as carroças? Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "em_alex",
+   "fala": "CAP_ABRE_3",
+   "lg": "pt",
+   "sexo": "m",
+   "texto": "Protejam as carroças. Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+   "arq": "testes/m_pt_em_alex.mp3",
+   "dur": 6.26,
+   "f0": 134.8,
+   "kb": 37.2,
+   "asr": "protejam as carroças, precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "bm_george",
+   "fala": "CAP_ABRE_3",
+   "lg": "en",
+   "sexo": "m",
+   "texto": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason.",
+   "arq": "testes/m_en_bm_george.mp3",
+   "dur": 5.88,
+   "f0": 145.5,
+   "kb": 35.0,
+   "asr": "Guard the wagons, we need those supplies intact if we don't want to be shot for treason.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "bm_lewis",
+   "fala": "CAP_ABRE_3",
+   "lg": "en",
+   "sexo": "m",
+   "texto": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason.",
+   "arq": "testes/m_en_bm_lewis.mp3",
+   "dur": 5.62,
+   "f0": 113.2,
+   "kb": 33.6,
+   "asr": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "bm_daniel",
+   "fala": "CAP_ABRE_3",
+   "lg": "en",
+   "sexo": "m",
+   "texto": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason.",
+   "arq": "testes/m_en_bm_daniel.mp3",
+   "dur": 4.78,
+   "f0": 127.7,
+   "kb": 28.6,
+   "asr": "Guard the wagons, we need those supplies intact if we don't want to be shot for treason.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "bm_fable",
+   "fala": "CAP_ABRE_3",
+   "lg": "en",
+   "sexo": "m",
+   "texto": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason.",
+   "arq": "testes/m_en_bm_fable.mp3",
+   "dur": 5.44,
+   "f0": 139.9,
+   "kb": 32.4,
+   "asr": "Guard the wagons, we need those supplies intact if we don't want to be shot for treason.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "am_michael",
+   "fala": "CAP_ABRE_3",
+   "lg": "en",
+   "sexo": "m",
+   "texto": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason.",
+   "arq": "testes/m_en_am_michael.mp3",
+   "dur": 5.72,
+   "f0": 123.7,
+   "kb": 34.1,
+   "asr": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "am_fenrir",
+   "fala": "CAP_ABRE_3",
+   "lg": "en",
+   "sexo": "m",
+   "texto": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason.",
+   "arq": "testes/m_en_am_fenrir.mp3",
+   "dur": 5.04,
+   "f0": 152.4,
+   "kb": 30.0,
+   "asr": "God the wagons, we need those supplies intact if we don't want to be shot for treason.",
+   "nota": 0.976
+  },
+  {
+   "motor": "kokoro",
+   "voz": "am_onyx",
+   "fala": "CAP_ABRE_3",
+   "lg": "en",
+   "sexo": "m",
+   "texto": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason.",
+   "arq": "testes/m_en_am_onyx.mp3",
+   "dur": 5.17,
+   "f0": 93.8,
+   "kb": 30.9,
+   "asr": "Guard the wagons, we need those supplies intact if we don't want to be shot for treason.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "pf_dora",
+   "fala": "SOB_1",
+   "lg": "pt",
+   "sexo": "f",
+   "texto": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
+   "arq": "testes/f_pt_pf_dora.mp3",
+   "dur": 5.04,
+   "f0": 183.9,
+   "kb": 30.0,
+   "asr": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "pf_dora,ef_dora",
+   "fala": "SOB_1",
+   "lg": "pt",
+   "sexo": "f",
+   "texto": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
+   "arq": "testes/f_pt_pf_dora+ef_dora.mp3",
+   "dur": 5.02,
+   "f0": 183.2,
+   "kb": 30.0,
+   "asr": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "pf_dora,if_sara",
+   "fala": "SOB_1",
+   "lg": "pt",
+   "sexo": "f",
+   "texto": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
+   "arq": "testes/f_pt_pf_dora+if_sara.mp3",
+   "dur": 4.9,
+   "f0": 201.7,
+   "kb": 29.3,
+   "asr": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "ff_siwis",
+   "fala": "SOB_1",
+   "lg": "pt",
+   "sexo": "f",
+   "texto": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
+   "arq": "testes/f_pt_ff_siwis.mp3",
+   "dur": 5.57,
+   "f0": 203.4,
+   "kb": 33.3,
+   "asr": "Fiquei dois dias no soton, eles arranhavam a porta de noite e de dia iam embora.",
+   "nota": 0.987
+  },
+  {
+   "motor": "kokoro",
+   "voz": "bf_emma",
+   "fala": "SOB_1",
+   "lg": "en",
+   "sexo": "f",
+   "texto": "I spent two days in the attic. They scratched at the door all night, and by day they went away.",
+   "arq": "testes/f_en_bf_emma.mp3",
+   "dur": 4.93,
+   "f0": 179.1,
+   "kb": 29.5,
+   "asr": "I spent two days in the attic. They scratched at the door all night and by day they went away.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "bf_isabella",
+   "fala": "SOB_1",
+   "lg": "en",
+   "sexo": "f",
+   "texto": "I spent two days in the attic. They scratched at the door all night, and by day they went away.",
+   "arq": "testes/f_en_bf_isabella.mp3",
+   "dur": 4.97,
+   "f0": 201.7,
+   "kb": 29.8,
+   "asr": "I spent two days in the attic. They scratched at the door all night, and by day they went away.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "bf_alice",
+   "fala": "SOB_1",
+   "lg": "en",
+   "sexo": "f",
+   "texto": "I spent two days in the attic. They scratched at the door all night, and by day they went away.",
+   "arq": "testes/f_en_bf_alice.mp3",
+   "dur": 5.16,
+   "f0": 210.5,
+   "kb": 30.7,
+   "asr": "I spent two days in the attic. They scratched at the door all night and by day they went away.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "bf_lily",
+   "fala": "SOB_1",
+   "lg": "en",
+   "sexo": "f",
+   "texto": "I spent two days in the attic. They scratched at the door all night, and by day they went away.",
+   "arq": "testes/f_en_bf_lily.mp3",
+   "dur": 5.11,
+   "f0": 188.2,
+   "kb": 30.5,
+   "asr": "I spent two days in the attic. They scratched at the door all night and by day they went away.",
+   "nota": 1.0
+  },
+  {
+   "motor": "kokoro",
+   "voz": "af_heart",
+   "fala": "SOB_1",
+   "lg": "en",
+   "sexo": "f",
+   "texto": "I spent two days in the attic. They scratched at the door all night, and by day they went away.",
+   "arq": "testes/f_en_af_heart.mp3",
+   "dur": 5.1,
+   "f0": 193.5,
+   "kb": 30.5,
+   "asr": "I spent two days in the attic. They scratched at the door all night, and by day they went away.",
+   "nota": 1.0
+  },
+  {
+   "motor": "piper",
+   "voz": "de_DE-thorsten-high",
+   "fala": "PRU_1",
+   "lg": "de",
+   "texto": "Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.",
+   "licenca": "CC0",
+   "livre": true,
+   "arq": "testes/de_de_DE-thorsten-high.mp3",
+   "dur": 4.06,
+   "f0": 120.2,
+   "kb": 24.4,
+   "asr": "Danke Englander, noch eine Stunde und Sie wären docks Dach gekommen.",
+   "nota": 0.962
+  },
+  {
+   "motor": "piper",
+   "voz": "de_DE-thorsten_emotional-medium#neutral",
+   "fala": "PRU_1",
+   "lg": "de",
+   "texto": "Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.",
+   "licenca": "CC0",
+   "livre": true,
+   "arq": "testes/de_de_DE-thorsten_emotional-medium_neutral.mp3",
+   "dur": 3.96,
+   "f0": 118.5,
+   "kb": 23.9,
+   "asr": "Danke, Ende der Noch-Eine-Stunde, und Sie wären doxtach gekommen.",
+   "nota": 0.868
+  },
+  {
+   "motor": "piper",
+   "voz": "de_DE-karlsson-low",
+   "fala": "PRU_1",
+   "lg": "de",
+   "texto": "Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.",
+   "licenca": "See URL",
+   "livre": false,
+   "arq": "testes/de_de_DE-karlsson-low.mp3",
+   "dur": 4.43,
+   "f0": 108.8,
+   "kb": 26.5,
+   "asr": "Danke Engländer, noch eine Stunde und Sie wären Durx dach gekommen.",
+   "nota": 0.97
+  },
+  {
+   "motor": "piper",
+   "voz": "de_DE-pavoque-low",
+   "fala": "PRU_1",
+   "lg": "de",
+   "texto": "Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.",
+   "licenca": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+   "livre": false,
+   "arq": "testes/de_de_DE-pavoque-low.mp3",
+   "dur": 5.03,
+   "f0": 127.0,
+   "kb": 30.0,
+   "asr": "Danke, Enländer. Noch eine Stunde und Sie wären duxt dachgekommen.",
+   "nota": 0.938
+  },
+  {
+   "motor": "piper",
+   "voz": "fr_FR-tom-medium",
+   "fala": "SGT_GRITO",
+   "lg": "fr",
+   "texto": "À moi ! Par ici, les Anglais !",
+   "licenca": "AGPLv3",
+   "livre": false,
+   "arq": "testes/fr_fr_FR-tom-medium.mp3",
+   "dur": 2.07,
+   "f0": 138.5,
+   "kb": 12.7,
+   "asr": "À moi, par ici, les Anglais.",
+   "nota": 1.0
+  },
+  {
+   "motor": "piper",
+   "voz": "fr_FR-gilles-low",
+   "fala": "SGT_GRITO",
+   "lg": "fr",
+   "texto": "À moi ! Par ici, les Anglais !",
+   "licenca": "CC0",
+   "livre": true,
+   "arq": "testes/fr_fr_FR-gilles-low.mp3",
+   "dur": 2.35,
+   "f0": 100.6,
+   "kb": 14.3,
+   "asr": "À moi, par ici les Anglais.",
+   "nota": 1.0
+  },
+  {
+   "motor": "piper",
+   "voz": "fr_FR-upmc-medium#pierre",
+   "fala": "SGT_GRITO",
+   "lg": "fr",
+   "texto": "À moi ! Par ici, les Anglais !",
+   "licenca": "http://creativecommons.org/licenses/by-sa/4.0/",
+   "livre": false,
+   "arq": "testes/fr_fr_FR-upmc-medium_pierre.mp3",
+   "dur": 2.94,
+   "f0": 124.2,
+   "kb": 17.8,
+   "asr": "À moi, par ici, les Anglais.",
+   "nota": 1.0
+  }
+ ],
+ "original": {
+  "de": "de_DE-thorsten-high",
+  "fr": "fr_FR-gilles-low"
+ },
+ "erros": []
+}
