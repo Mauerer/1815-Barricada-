@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-06T19:52:05Z",
+ "gerado": "2026-12-06T19:54:04Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -604,18 +604,13 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "NFG5qt843uXKj4pFvR7C",
-    "texto": "[instructive, the last words lower and serious] Houses hide cartridges and rations, sometimes cannibals. Tap one to search it.",
+    "texto": "[instructive, serious] Houses hide cartridges and rations, sometimes cannibals. Tap one to search it.",
     "arq": "en/TUT_CASA.mp3",
     "lingua": "en",
-    "dur": 9.44,
-    "kb": 148.6,
-    "asr": "The last words. Houses hide cartridges and rations, sometimes cannibals. Tap 1 to search it. Tap 1 to search it.",
-    "nota": 0.688,
-    "marca_lida": [
-     "last",
-     "the",
-     "words"
-    ]
+    "dur": 5.6,
+    "kb": 88.6,
+    "asr": "Houses hide cartridges and rations, sometimes cannibals. Tap one to search it.",
+    "nota": 1.0
    }
   },
   "TUT_ORDENS": {
@@ -1896,6 +1891,18 @@
     "kb": 23.7,
     "asr": "Un homme à terre !",
     "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[shouting] Un homme à terre !",
+    "arq": "fr/SOL_CAI_1_3.mp3",
+    "lingua": "fr",
+    "dur": 1.36,
+    "kb": 22.5,
+    "asr": "Hé non ma terre !",
+    "nota": 0.25
    }
   },
   "SOL_CAI_2": {
@@ -2544,6 +2551,18 @@
     "kb": 39.6,
     "asr": "J'ai les pieds en sang.",
     "nota": 0.727
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[grumbling] J’ai les pieds en sang.",
+    "arq": "fr/SOL_MAR_1_3.mp3",
+    "lingua": "fr",
+    "dur": 2.4,
+    "kb": 38.4,
+    "asr": "J'ai les pieds en sang.",
+    "nota": 0.727
    }
   },
   "SOL_MAR_2": {
@@ -3072,6 +3091,18 @@
     "kb": 53.5,
     "asr": "Hum... Cette pluie va tremper toute la poudre.",
     "nota": 0.933
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[grumbling] Cette pluie va tremper toute la poudre.",
+    "arq": "fr/SOL_CHU_1_3.mp3",
+    "lingua": "fr",
+    "dur": 2.88,
+    "kb": 46.2,
+    "asr": "Humm, cet pluie va tremper toute la poudre.",
+    "nota": 0.8
    }
   },
   "SOL_CHU_2": {
@@ -3897,5 +3928,5 @@
    ]
   }
  },
- "eleven_gastos": 6196
+ "eleven_gastos": 0
 }
