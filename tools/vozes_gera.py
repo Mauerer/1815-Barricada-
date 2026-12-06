@@ -17,11 +17,14 @@ SR = 24000
 TMP = '/tmp/vozes'
 os.makedirs(TMP, exist_ok=True)
 
-# o elenco: voz do Kokoro (várias separadas por vírgula = a média delas) e velocidade, por personagem e idioma
+# o elenco: voz do Kokoro (várias separadas por vírgula = a média delas), velocidade e, se houver, o tom em semitons
+# (mudado depois, sem mexer no timbre). Em português só há duas vozes de homem (Alex e Santa), quase da mesma altura: o
+# francês ferido usa o Alex espanhol (fala o português com sotaque de fora) um pouco mais agudo, e o sargento o Santa
+# mais grave, para nenhum dos dois soar como o capitão
 ELENCO = {
     'cap':   {'pt': ('pm_alex', .95),          'en': ('bm_george', .95)},
-    'fer':   {'pt': ('pm_alex,em_alex', .9),    'en': ('bm_lewis', .9)},
-    'sgt':   {'pt': ('pm_santa', .93),          'en': ('bm_daniel', .93)},
+    'fer':   {'pt': ('em_alex', .9, 1.5),       'en': ('bm_lewis', .9)},
+    'sgt':   {'pt': ('pm_santa', .93, -2),      'en': ('bm_daniel', .93)},
     'civ_m': {'pt': ('pm_santa,em_santa', 1.0), 'en': ('bm_fable', 1.0)},
     'civ_f': {'pt': ('pf_dora', 1.0),           'en': ('bf_emma', 1.0)},
 }
@@ -107,6 +110,18 @@ def altura(a, sr):
         if c[k] > .5:
             f0.append(sr / k)
     return round(float(np.median(f0)), 1) if f0 else 0.
+
+
+def tom(a, sr, st):
+    # muda o tom em st semitons sem mudar a duração nem o timbre (rubberband, com os formantes preservados); sem o
+    # rubberband, muda junto o timbre (asetrate), o que em 1 ou 2 semitons ainda soa natural
+    w = os.path.join(TMP, 't.wav'); o = os.path.join(TMP, 't2.wav'); grava_wav(w, a, sr); k = 2 ** (st / 12)
+    for af in ('rubberband=pitch=%.5f:formant=preserved:pitchq=quality' % k, 'asetrate=%d,aresample=%d,atempo=%.5f' % (round(sr * k), sr, 1 / k)):
+        r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-af', af, '-ar', str(sr), o], capture_output=True, text=True)
+        if not r.returncode:
+            MAN.setdefault('tom', af.split('=')[0]); return ler_wav(o)[0]
+        log('tom: %s falhou: %s' % (af.split('=')[0], r.stderr[-200:]))
+    raise RuntimeError('ffmpeg não mudou o tom')
 
 
 def mp3(a, sr, dest):
@@ -214,6 +229,8 @@ def transcreve(path, lg, ref):
 def faz(nome_arq, gera, lg, ref, extra):
     t0 = time.time()
     a, sr = gera()
+    if extra.get('tom'):
+        a = tom(a, sr, extra['tom'])
     a = limpa(a, sr)
     dest = os.path.join(OUT, nome_arq)
     mp3(a, sr, dest)
@@ -232,7 +249,16 @@ def tenta(nome_arq, *a):
 
 
 def main():
-    so = set(sys.argv[1:])   # ids, para gerar só algumas (testes locais)
+    # sem argumentos, gera tudo; com argumentos (ids de fala ou personagens: cap, fer, sgt, pru, civ), só essas falas, e
+    # o resto do manifesto fica como estava
+    pedidos = ' '.join(sys.argv[1:]).replace(',', ' ').split()
+    so = {f['id'] for f in F if f['id'] in pedidos or f['quem'] in pedidos}
+    if pedidos and not so:
+        log('nada a gerar para', pedidos); return
+    mp = os.path.join(OUT, 'vozes.json')
+    if so and os.path.exists(mp):
+        velho = json.load(open(mp))
+        MAN['falas'] = velho.get('falas', {}); MAN['testes'] = velho.get('testes', []); MAN['piper'] = velho.get('piper', {})
     try:
         import importlib.metadata as md
         MAN['motores'] = {p: md.version(p) for p in ('kokoro', 'misaki', 'piper-tts', 'faster-whisper', 'torch') if _tem(md, p)}
@@ -255,7 +281,7 @@ def main():
     for f in F:
         if so and f['id'] not in so:
             continue
-        reg = MAN['falas'].setdefault(f['id'], {})
+        reg = MAN['falas'][f['id']] = {}
         if f.get('orig'):
             lg = f['orig']
             if lg not in esc:
@@ -269,10 +295,10 @@ def main():
         for lg in ('pt', 'en'):
             for g in (('m', 'f') if f.get('g') else ('',)):
                 papel = (f['quem'] + '_' + g) if g else f['quem']
-                voz, vel = ELENCO[papel][lg]
+                voz, vel, st = (tuple(ELENCO[papel][lg]) + (0,))[:3]
                 arq = '%s/%s%s.mp3' % (lg, f['id'], ('_' + g) if g else '')
                 d = tenta(arq, lambda: kokoro(f['voz'][lg], lg, voz, vel), lg, f[lg],
-                          {'motor': 'kokoro', 'voz': voz, 'vel': vel, 'texto': f['voz'][lg]})
+                          dict({'motor': 'kokoro', 'voz': voz, 'vel': vel, 'texto': f['voz'][lg]}, **({'tom': st} if st else {})))
                 if d:
                     reg[lg + (('_' + g) if g else '')] = d
     if not so:
@@ -302,6 +328,7 @@ def main():
                 if d:
                     MAN['testes'].append(d)
     MAN['erros'] = ERROS
+    MAN['parcial'] = sorted(so) if so else []
     os.makedirs(OUT, exist_ok=True)
     json.dump(MAN, open(os.path.join(OUT, 'vozes.json'), 'w'), ensure_ascii=False, indent=1)
     # o resumo

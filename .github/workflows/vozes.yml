@@ -6,6 +6,11 @@ on:
     branches: [main]
     paths: ['tools/vozes_gera.py', 'src/i18n/falas.json', '.github/workflows/vozes.yml']
   workflow_dispatch:
+    inputs:
+      falas:
+        description: 'Só estas falas (ids ou personagens: cap, fer, sgt, pru, civ); vazio gera todas'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -32,7 +37,9 @@ jobs:
           pip install -q "kokoro>=0.9.4" soundfile "piper-tts==1.3.0" faster-whisper
           pip list 2>/dev/null | grep -i -E "^(kokoro|misaki|piper|torch|faster|ctranslate|spacy|phonemizer|espeak|numpy|onnx)" || true
       - name: Gerar as vozes
-        run: python tools/vozes_gera.py
+        env:
+          FALAS: ${{ github.event.inputs.falas }}
+        run: python tools/vozes_gera.py $FALAS
       - name: Guardar no repositório
         run: |
           git config user.name "github-actions"
