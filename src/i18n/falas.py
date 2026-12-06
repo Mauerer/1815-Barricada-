@@ -157,7 +157,7 @@ TAG = {
  'CAP_RESGATE': 'commanding', 'CAP_TARDE': 'low, bitter', 'CAP_PORTA': 'shouting', 'CAP_FIM': 'exhausted, quiet pride',
  'CAP_CHUVA': 'shouting over wind and rain', 'CAP_FALHA': 'irritated but in control',
  'TUT_MARCHA': 'calm, instructive', 'TUT_FRENTE': 'approving, then explaining slowly', 'TUT_PELOTAO': 'instructive', 'TUT_HOMEM': 'curt',
- 'TUT_CIA': 'instructive', 'TUT_CASA': 'instructive, the last words lower and serious', 'TUT_ORDENS': 'listing, short pauses',
+ 'TUT_CIA': 'instructive', 'TUT_CASA': 'instructive, serious', 'TUT_ORDENS': 'listing, short pauses',
  'TUT_MAPA': 'practical', 'TUT_CARROCA': 'practical, the last sentence graver', 'TUT_FIM': 'decisive',
  'FER_1': 'weak, wary', 'FER_2': 'bitter, remembering', 'FER_3': 'accusing, quiet', 'FER_4A': 'sincere warning',
  'FER_4B_OPHAIN': 'sincere warning', 'FER_4B_BRAINE': 'sincere warning', 'FER_4B_MERBE': 'sincere warning', 'FER_4B_HOUGOUMONT': 'sincere warning',

@@ -1896,18 +1896,6 @@
     "kb": 23.7,
     "asr": "Un homme à terre !",
     "nota": 1.0
-   },
-   "fr_3": {
-    "motor": "eleven",
-    "modelo": "eleven_v4",
-    "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[shouting] Un homme à terre !",
-    "arq": "fr/SOL_CAI_1_3.mp3",
-    "lingua": "fr",
-    "dur": 1.36,
-    "kb": 22.5,
-    "asr": "Et non, Bataire !",
-    "nota": 0.0
    }
   },
   "SOL_CAI_2": {
@@ -2556,18 +2544,6 @@
     "kb": 39.6,
     "asr": "J'ai les pieds en sang.",
     "nota": 0.727
-   },
-   "fr_3": {
-    "motor": "eleven",
-    "modelo": "eleven_v4",
-    "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[grumbling] J’ai les pieds en sang.",
-    "arq": "fr/SOL_MAR_1_3.mp3",
-    "lingua": "fr",
-    "dur": 2.32,
-    "kb": 37.2,
-    "asr": "C'est une pioceau.",
-    "nota": 0.0
    }
   },
   "SOL_MAR_2": {
@@ -3096,18 +3072,6 @@
     "kb": 53.5,
     "asr": "Hum... Cette pluie va tremper toute la poudre.",
     "nota": 0.933
-   },
-   "fr_3": {
-    "motor": "eleven",
-    "modelo": "eleven_v4",
-    "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[grumbling] Cette pluie va tremper toute la poudre.",
-    "arq": "fr/SOL_CHU_1_3.mp3",
-    "lingua": "fr",
-    "dur": 2.88,
-    "kb": 46.2,
-    "asr": "Cette pluie va te remplir tout capoudre.",
-    "nota": 0.429
    }
   },
   "SOL_CHU_2": {
