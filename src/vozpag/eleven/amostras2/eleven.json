@@ -1,0 +1,776 @@
+{
+ "gerado": "2026-12-06T19:03:40Z",
+ "antes": {
+  "plano": "starter",
+  "usados": 911,
+  "limite": 40000,
+  "vozes": 0,
+  "vozes_max": 10,
+  "renova": 1799258222
+ },
+ "papeis": {
+  "cap_en": {
+   "nome": "Capitão (inglês) · escolhido",
+   "filtro": "fixas",
+   "vozes": [
+    {
+     "name": "Adam Stone - Smooth, Deep and Relaxed",
+     "voice_id": "NFG5qt843uXKj4pFvR7C",
+     "public_owner_id": "4baf3553f3f179389c6aafc6ee6c379fffeaac5c23b45594520b34f3da96c825",
+     "accent": "british",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "meditative",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-GB",
+     "description": "A middle aged 'Brit' with a velvety laid back, late night talk show host timbre.",
+     "cloned_by_count": 1570433,
+     "arquivos": [
+      {
+       "arq": "cap_en_1_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[dry, firm] I didn't come to apologise for the men who ran. I came for anyone who can still shoot. Into the column.",
+       "erro": null
+      }
+     ]
+    }
+   ]
+  },
+  "cap_pt": {
+   "nome": "Capitão (português)",
+   "filtro": "fixas",
+   "vozes": [
+    {
+     "name": "Will - Deep, Smooth and Affectionate",
+     "voice_id": "CstacWqMhJQlnfLPxRG4",
+     "public_owner_id": "f8d3329a385cb2dc80d1d53ff767f6026653e41f1ec29fc7060c17ee71948dca",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "Narration voice for Brazilian children, with a friendly and warm touch. Designed to capture the attention of children, it has smooth and expressive intonations. Ideal for audiobooks, children's storie",
+     "cloned_by_count": 304938,
+     "arquivos": [
+      {
+       "arq": "cap_pt_1_1_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[tired, grave] Quatre-Bras foi um desastre. O front inteiro colapsou.",
+       "erro": null
+      },
+      {
+       "arq": "cap_pt_1_2_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] Canibais à frente! Esperem que cheguem perto e atirem!",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Victor Power - Wise, Dramatic and Deep",
+     "voice_id": "YNOujSUmHtgN6anjqXPf",
+     "public_owner_id": "c13edcecc90397285bfa50ac6284c4a5c1ed3ea16625abe2d15638cda1932042",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "Voice of a middle-aged man, ideal for reading books, ebooks and documentaries.",
+     "cloned_by_count": 151311,
+     "arquivos": [
+      {
+       "arq": "cap_pt_2_1_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[tired, grave] Quatre-Bras foi um desastre. O front inteiro colapsou.",
+       "erro": null
+      },
+      {
+       "arq": "cap_pt_2_2_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] Canibais à frente! Esperem que cheguem perto e atirem!",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Adriano - Deep, Gravelly and Rugged",
+     "voice_id": "hwnuNyWkl9DjdTFykrN6",
+     "public_owner_id": "d916fcfa060b6620c9e279a28ec37dd9a05cce12a8d69a080a572875bc7c5594",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "Middle age Brazilian male with a deep, masculine voice. Perfect for storytelling or solemn narrations and film trailers.",
+     "cloned_by_count": 140659,
+     "arquivos": [
+      {
+       "arq": "cap_pt_3_1_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[tired, grave] Quatre-Bras foi um desastre. O front inteiro colapsou.",
+       "erro": null
+      },
+      {
+       "arq": "cap_pt_3_2_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] Canibais à frente! Esperem que cheguem perto e atirem!",
+       "erro": null
+      }
+     ]
+    }
+   ]
+  },
+  "fer": {
+   "nome": "Francês ferido",
+   "filtro": "fixas",
+   "vozes": [
+    {
+     "name": "Jean Petit - Audiobook Narrator",
+     "voice_id": "4p5WXd3ZuWR9pPtRQuxC",
+     "public_owner_id": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
+     "accent": "standard",
+     "gender": "male",
+     "age": "young",
+     "descriptive": "serious",
+     "use_case": "narrative_story",
+     "language": "fr",
+     "locale": "fr-FR",
+     "description": "Young and serious male voice. Perfect for audiobooks.",
+     "cloned_by_count": 106547,
+     "arquivos": [
+      {
+       "arq": "fer_1_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[weak, wary] Englishman... don't shoot. I'm from the 45th of the Line. There's been no war between us since 1813.",
+       "erro": null
+      },
+      {
+       "arq": "fer_1_2_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[weak, wary] Inglês... não atire. Sou do quadragésimo quinto de Linha. Desde 1813 não há guerra entre nós.",
+       "erro": null
+      },
+      {
+       "arq": "fer_1_3_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[bitter, remembering] Ney put us beside you at Quatre-Bras. They came before dawn... your flank ran, and we were left alone with them.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Peter - Clear, Engaging and Professional",
+     "voice_id": "GgV5QStPLpmkN7FOHJtY",
+     "public_owner_id": "828e0d2b7af68ff91bd863fc705995d6e8b4df971008a78aeece8e295659144e",
+     "accent": "swiss",
+     "gender": "male",
+     "age": "young",
+     "descriptive": "gentle",
+     "use_case": "narrative_story",
+     "language": "fr",
+     "locale": "fr-CH",
+     "description": "A crisp, young adult male voice, both curious and gently feminine, ideal for engaging and thoughtful educational content. It's friendly and insightful, designed to captivate.",
+     "cloned_by_count": 95127,
+     "arquivos": [
+      {
+       "arq": "fer_2_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[weak, wary] Englishman... don't shoot. I'm from the 45th of the Line. There's been no war between us since 1813.",
+       "erro": null
+      },
+      {
+       "arq": "fer_2_2_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[weak, wary] Inglês... não atire. Sou do quadragésimo quinto de Linha. Desde 1813 não há guerra entre nós.",
+       "erro": null
+      },
+      {
+       "arq": "fer_2_3_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[bitter, remembering] Ney put us beside you at Quatre-Bras. They came before dawn... your flank ran, and we were left alone with them.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Louis Boutin - Confident and Sympathetic",
+     "voice_id": "j9RedbMRSNQ74PyikQwD",
+     "public_owner_id": "a1254f9da709d4a8ae8b568746606d2ef3418390a67380e88423da83da5a874e",
+     "accent": "quebec",
+     "gender": "male",
+     "age": "young",
+     "descriptive": "casual",
+     "use_case": "informative_educational",
+     "language": "fr",
+     "locale": "fr-CA",
+     "description": "Experience the authentic, rich tone of a French Canadian voice with a native Quebec accent, ideal for projects requiring a genuine local sound. Voice is well-suited for training videos, animations, ph",
+     "cloned_by_count": 74943,
+     "arquivos": [
+      {
+       "arq": "fer_3_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[weak, wary] Englishman... don't shoot. I'm from the 45th of the Line. There's been no war between us since 1813.",
+       "erro": null
+      },
+      {
+       "arq": "fer_3_2_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[weak, wary] Inglês... não atire. Sou do quadragésimo quinto de Linha. Desde 1813 não há guerra entre nós.",
+       "erro": null
+      },
+      {
+       "arq": "fer_3_3_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[bitter, remembering] Ney put us beside you at Quatre-Bras. They came before dawn... your flank ran, and we were left alone with them.",
+       "erro": null
+      }
+     ]
+    }
+   ]
+  },
+  "sgt": {
+   "nome": "Sargento francês",
+   "filtro": {
+    "language": "fr",
+    "gender": "male",
+    "age": "old"
+   },
+   "vozes": [
+    {
+     "name": "Peter - Podcast Narrator",
+     "voice_id": "t4fHUMAMZxaaV2inHOnb",
+     "public_owner_id": "95f5a498fc098d91ca593e492f463bb054cb10bcac7dc38a45a0f58e5a2eaed9",
+     "accent": "standard",
+     "gender": "male",
+     "age": "old",
+     "descriptive": "professional",
+     "use_case": "narrative_story",
+     "language": "fr",
+     "locale": "fr-FR",
+     "description": "Older male voice, ideal for narration, story, & podcast.",
+     "cloned_by_count": 24130,
+     "arquivos": [
+      {
+       "arq": "sgt_1_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[cold, tired] At Quatre-Bras we stood beside you. Until your flank ran.",
+       "erro": null
+      },
+      {
+       "arq": "sgt_1_2_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[cold, tired] Em Quatre-Bras ficamos ao lado de vocês. Até o flanco de vocês correr.",
+       "erro": null
+      },
+      {
+       "arq": "sgt_1_3_fr_v4.mp3",
+       "lingua": "fr",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] À moi ! Par ici, les Anglais !",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Santa - Gentle and Heartwarming",
+     "voice_id": "s6w9aeDifUqNIV5QeIBE",
+     "public_owner_id": "a1254f9da709d4a8ae8b568746606d2ef3418390a67380e88423da83da5a874e",
+     "accent": "quebec",
+     "gender": "male",
+     "age": "old",
+     "descriptive": "soft",
+     "use_case": "narrative_story",
+     "language": "fr",
+     "locale": "fr-CA",
+     "description": "A premium Santa Claus voice that is warm, gentle and full of heartfelt Christmas spirit. Perfect for holiday stories, personalized messages, festive videos and creative projects for children and adult",
+     "cloned_by_count": 21712,
+     "arquivos": [
+      {
+       "arq": "sgt_2_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[cold, tired] At Quatre-Bras we stood beside you. Until your flank ran.",
+       "erro": null
+      },
+      {
+       "arq": "sgt_2_2_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[cold, tired] Em Quatre-Bras ficamos ao lado de vocês. Até o flanco de vocês correr.",
+       "erro": null
+      },
+      {
+       "arq": "sgt_2_3_fr_v4.mp3",
+       "lingua": "fr",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] À moi ! Par ici, les Anglais !",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "HenryD",
+     "voice_id": "59dhv4BKONM60oDSKECM",
+     "public_owner_id": "347f6d2a5eb4a99431e77bc2d2173e7c033d830ff1c7c6df2d4ef2fa18324e6c",
+     "accent": "standard",
+     "gender": "male",
+     "age": "old",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "fr",
+     "locale": "fr-FR",
+     "description": "An old French guy.",
+     "cloned_by_count": 16221,
+     "arquivos": [
+      {
+       "arq": "sgt_3_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[cold, tired] At Quatre-Bras we stood beside you. Until your flank ran.",
+       "erro": null
+      },
+      {
+       "arq": "sgt_3_2_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[cold, tired] Em Quatre-Bras ficamos ao lado de vocês. Até o flanco de vocês correr.",
+       "erro": null
+      },
+      {
+       "arq": "sgt_3_3_fr_v4.mp3",
+       "lingua": "fr",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] À moi ! Par ici, les Anglais !",
+       "erro": null
+      }
+     ]
+    }
+   ]
+  },
+  "pru": {
+   "nome": "Prussiano",
+   "filtro": "fixas",
+   "vozes": [
+    {
+     "name": "Otto - Casual and Normal",
+     "voice_id": "FTNCalFNG5bRnkkaP5Ug",
+     "public_owner_id": "80d9191368f6824d0aacf4080a0894aecb0c4bdd82928eb623e585caf54a84b7",
+     "accent": "standard",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "de",
+     "locale": "de-DE",
+     "description": "A calm male German studio-quality voice. Perfect for German language and English with a German accent. Otto's clear, easy-to-understand narration is excellent for German voiceovers, audiobooks and pod",
+     "cloned_by_count": 385259,
+     "arquivos": [
+      {
+       "arq": "pru_1_1_de_v4.mp3",
+       "lingua": "de",
+       "modelo": "eleven_v4",
+       "texto": "[relieved, out of breath] Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Leon Stern - Rich and Deep",
+     "voice_id": "re2r5d74PqDzicySNW0I",
+     "public_owner_id": "bc00a8580b93152a9f05dfd2a01d208731202b2105a3e9ba65e30362c8b0cb92",
+     "accent": "standard",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "modulated",
+     "use_case": "narrative_story",
+     "language": "de",
+     "locale": "de-DE",
+     "description": "A rich, deep voice for fantasy and epic adventure novels that captivates listeners until the very last second.",
+     "cloned_by_count": 318532,
+     "arquivos": [
+      {
+       "arq": "pru_2_1_de_v4.mp3",
+       "lingua": "de",
+       "modelo": "eleven_v4",
+       "texto": "[relieved, out of breath] Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Alexander - Deep TV Narrator",
+     "voice_id": "kkJxCnlRCckmfFvzDW5Q",
+     "public_owner_id": "7f5f6797dc19f764d2d5f33b4974cc522609b9f773c25730bfc7c8a7ba54b61a",
+     "accent": "standard",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "pleasant",
+     "use_case": "narrative_story",
+     "language": "de",
+     "locale": "de-DE",
+     "description": "Male, pleasant, adult and a deep, familiar TV voice - perfect for audio books, magazines, descriptions. Listeners have immediate confidence. ",
+     "cloned_by_count": 263124,
+     "arquivos": [
+      {
+       "arq": "pru_3_1_de_v4.mp3",
+       "lingua": "de",
+       "modelo": "eleven_v4",
+       "texto": "[relieved, out of breath] Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.",
+       "erro": null
+      }
+     ]
+    }
+   ]
+  },
+  "sol_en": {
+   "nome": "Soldados escoceses (inglês)",
+   "filtro": {
+    "language": "en",
+    "accent": "scottish",
+    "gender": "male"
+   },
+   "vozes": [
+    {
+     "name": "Adam - Classic Scottish Storyteller",
+     "voice_id": "U5UjeJMsOvyhYhXfZdvZ",
+     "public_owner_id": "751e6916d6bff1264667b343c7f8e26abae82993b855c1d5aef615063d60d0d3",
+     "accent": "scottish",
+     "gender": "male",
+     "age": "old",
+     "descriptive": "crisp",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-GB",
+     "description": "A deep, gravelly, and seasoned Scottish male voice. Robert sounds like a wise historian or a clan elder imparting ancient knowledge. The accent is distinctive yet clear, with a rich, \"earthy\" texture ",
+     "cloned_by_count": 58165,
+     "arquivos": [
+      {
+       "arq": "sol_en_1_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] Here they come!",
+       "erro": null
+      },
+      {
+       "arq": "sol_en_1_2_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[quiet, grim] If I turn into one of those things, you shoot me. Aye?",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Hugh - Rhythmic and Engaging Storyteller",
+     "voice_id": "y6p0SvBlfEe2MH4XN7BP",
+     "public_owner_id": "ab6a19f7e073e7bdfcbc2e42ab1767433084f94e68a67437182c7125771e8311",
+     "accent": "scottish",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "casual",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-GB",
+     "description": "A Scottish, Middle aged, Male. Voice works well for Podcast Presentation.",
+     "cloned_by_count": 10488,
+     "arquivos": [
+      {
+       "arq": "sol_en_2_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] Here they come!",
+       "erro": null
+      },
+      {
+       "arq": "sol_en_2_2_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[quiet, grim] If I turn into one of those things, you shoot me. Aye?",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Simon - Balanced, Casual and Calm",
+     "voice_id": "Yb3ZTfswWNw4bvhJ05Fx",
+     "public_owner_id": "459a3df3b5de8f35c15ca2a5a165b43860aa9541ec2aaf37872045ca104b13dc",
+     "accent": "scottish",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-GB",
+     "description": "A Scottish male, perfect for telling stories or talking about facts..",
+     "cloned_by_count": 8008,
+     "arquivos": [
+      {
+       "arq": "sol_en_3_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] Here they come!",
+       "erro": null
+      },
+      {
+       "arq": "sol_en_3_2_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[quiet, grim] If I turn into one of those things, you shoot me. Aye?",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Lewis - Friendly, Calm, and Full",
+     "voice_id": "gUbIduqGzBP438teh4ZA",
+     "public_owner_id": "9d5697d0a6122f4f60f7c5856412802be9866e6ee21e6640eed46df6e7d1bbb1",
+     "accent": "scottish",
+     "gender": "male",
+     "age": "young",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-GB",
+     "description": "Young and calm Scottish Male. Perfect for voiceovers and audiobooks.",
+     "cloned_by_count": 7217,
+     "arquivos": [
+      {
+       "arq": "sol_en_4_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] Here they come!",
+       "erro": null
+      },
+      {
+       "arq": "sol_en_4_2_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[quiet, grim] If I turn into one of those things, you shoot me. Aye?",
+       "erro": null
+      }
+     ]
+    }
+   ]
+  },
+  "sol_pt": {
+   "nome": "Soldados (português)",
+   "filtro": {
+    "language": "pt",
+    "accent": "brazilian",
+    "gender": "male",
+    "age": "young"
+   },
+   "vozes": [
+    {
+     "name": "Lax - Funny, Sarcastic and Smooth",
+     "voice_id": "tS45q0QcrDHqHoaWdCDR",
+     "public_owner_id": "cafe304c4de57306f4e3fdbca4b97afb21be387b77b5d6f8bfc9760db3289934",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "young",
+     "descriptive": "casual",
+     "use_case": "entertainment_tv",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "A young man with a Cheerful and relaxing Portuguese voice. Works well for News broadcast.",
+     "cloned_by_count": 278284,
+     "arquivos": [
+      {
+       "arq": "sol_pt_1_1_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] Lá vêm eles!",
+       "erro": null
+      },
+      {
+       "arq": "sol_pt_1_2_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[quiet, grim] Se eu virar uma daquelas coisas, você atira em mim. Combinado?",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Otto - Intimidating and Aggressive",
+     "voice_id": "ycxdm1PRMs962FxyyuJ0",
+     "public_owner_id": "5e03f44c89e94859c8482d6758ec0d7bbc024364d5c67c19f6b18bd720d1087a",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "young",
+     "descriptive": "professional",
+     "use_case": "characters_animation",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "A young and epic voice. Perfect and excited to record videos talking about anime.",
+     "cloned_by_count": 132896,
+     "arquivos": [
+      {
+       "arq": "sol_pt_2_1_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] Lá vêm eles!",
+       "erro": null
+      },
+      {
+       "arq": "sol_pt_2_2_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[quiet, grim] Se eu virar uma daquelas coisas, você atira em mim. Combinado?",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Will - Slow, Confident and Distant",
+     "voice_id": "IKpiSijWzlhOL6uX83EH",
+     "public_owner_id": "114af2b32272f8f76d7a29ff611830bfe120d0ad39636ddaf4a86e25a468dd53",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "young",
+     "descriptive": "professional",
+     "use_case": "informative_educational",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "Young Brazilian male and professional voice for your institutional videos.\n\nCredibility and impact for the institutional sector, but not only that!",
+     "cloned_by_count": 91005,
+     "arquivos": [
+      {
+       "arq": "sol_pt_3_1_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] Lá vêm eles!",
+       "erro": null
+      },
+      {
+       "arq": "sol_pt_3_2_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[quiet, grim] Se eu virar uma daquelas coisas, você atira em mim. Combinado?",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Borges - Slow, Calm and Confident",
+     "voice_id": "9pDzHy2OpOgeXM8SeL0t",
+     "public_owner_id": "664087a39b1ad9a5f663b823fdb0724ffed710be6de9ee4f956022a6b0587c58",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "young",
+     "descriptive": "confident",
+     "use_case": "entertainment_tv",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "Young Brazilian man with a light, standard voice, ideal for audio books, journalism and commercials.",
+     "cloned_by_count": 73971,
+     "arquivos": [
+      {
+       "arq": "sol_pt_4_1_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] Lá vêm eles!",
+       "erro": null
+      },
+      {
+       "arq": "sol_pt_4_2_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[quiet, grim] Se eu virar uma daquelas coisas, você atira em mim. Combinado?",
+       "erro": null
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "depois": {
+  "plano": "starter",
+  "usados": 1893,
+  "limite": 40000,
+  "vozes": 0,
+  "vozes_max": 10,
+  "renova": 1799258222
+ },
+ "gastos": 982,
+ "log": [
+  "créditos antes: {'plano': 'starter', 'usados': 911, 'limite': 40000, 'vozes': 0, 'vozes_max': 10, 'renova': 1799258222}",
+  "== cap_en",
+  "   cap_en_1_1_en_v4.mp3 Adam Stone - Smooth, Deep and Relaxed | british middle_aged meditative | ok",
+  "== cap_pt",
+  "   cap_pt_1_1_pt_v4.mp3 Will - Deep, Smooth and Affectionate | brazilian middle_aged calm | ok",
+  "   cap_pt_1_2_pt_v4.mp3 Will - Deep, Smooth and Affectionate | brazilian middle_aged calm | ok",
+  "   cap_pt_2_1_pt_v4.mp3 Victor Power - Wise, Dramatic and Deep | brazilian middle_aged calm | ok",
+  "   cap_pt_2_2_pt_v4.mp3 Victor Power - Wise, Dramatic and Deep | brazilian middle_aged calm | ok",
+  "   cap_pt_3_1_pt_v4.mp3 Adriano - Deep, Gravelly and Rugged | brazilian middle_aged calm | ok",
+  "   cap_pt_3_2_pt_v4.mp3 Adriano - Deep, Gravelly and Rugged | brazilian middle_aged calm | ok",
+  "== fer",
+  "   fer_1_1_en_v4.mp3 Jean Petit - Audiobook Narrator | standard young serious | ok",
+  "   fer_1_2_pt_v4.mp3 Jean Petit - Audiobook Narrator | standard young serious | ok",
+  "   fer_1_3_en_v4.mp3 Jean Petit - Audiobook Narrator | standard young serious | ok",
+  "   fer_2_1_en_v4.mp3 Peter - Clear, Engaging and Professional | swiss young gentle | ok",
+  "   fer_2_2_pt_v4.mp3 Peter - Clear, Engaging and Professional | swiss young gentle | ok",
+  "   fer_2_3_en_v4.mp3 Peter - Clear, Engaging and Professional | swiss young gentle | ok",
+  "   fer_3_1_en_v4.mp3 Louis Boutin - Confident and Sympathetic | quebec young casual | ok",
+  "   fer_3_2_pt_v4.mp3 Louis Boutin - Confident and Sympathetic | quebec young casual | ok",
+  "   fer_3_3_en_v4.mp3 Louis Boutin - Confident and Sympathetic | quebec young casual | ok",
+  "== sgt",
+  "   sgt_1_1_en_v4.mp3 Peter - Podcast Narrator | standard old professional | ok",
+  "   sgt_1_2_pt_v4.mp3 Peter - Podcast Narrator | standard old professional | ok",
+  "   sgt_1_3_fr_v4.mp3 Peter - Podcast Narrator | standard old professional | ok",
+  "   sgt_2_1_en_v4.mp3 Santa - Gentle and Heartwarming | quebec old soft | ok",
+  "   sgt_2_2_pt_v4.mp3 Santa - Gentle and Heartwarming | quebec old soft | ok",
+  "   sgt_2_3_fr_v4.mp3 Santa - Gentle and Heartwarming | quebec old soft | ok",
+  "   sgt_3_1_en_v4.mp3 HenryD | standard old calm | ok",
+  "   sgt_3_2_pt_v4.mp3 HenryD | standard old calm | ok",
+  "   sgt_3_3_fr_v4.mp3 HenryD | standard old calm | ok",
+  "== pru",
+  "   pru_1_1_de_v4.mp3 Otto - Casual and Normal | standard middle_aged calm | ok",
+  "   pru_2_1_de_v4.mp3 Leon Stern - Rich and Deep | standard middle_aged modulated | ok",
+  "   pru_3_1_de_v4.mp3 Alexander - Deep TV Narrator | standard middle_aged pleasant | ok",
+  "== sol_en",
+  "   sol_en_1_1_en_v4.mp3 Adam - Classic Scottish Storyteller | scottish old crisp | ok",
+  "   sol_en_1_2_en_v4.mp3 Adam - Classic Scottish Storyteller | scottish old crisp | ok",
+  "   sol_en_2_1_en_v4.mp3 Hugh - Rhythmic and Engaging Storyteller | scottish middle_aged casual | ok",
+  "   sol_en_2_2_en_v4.mp3 Hugh - Rhythmic and Engaging Storyteller | scottish middle_aged casual | ok",
+  "   sol_en_3_1_en_v4.mp3 Simon - Balanced, Casual and Calm | scottish middle_aged calm | ok",
+  "   sol_en_3_2_en_v4.mp3 Simon - Balanced, Casual and Calm | scottish middle_aged calm | ok",
+  "   sol_en_4_1_en_v4.mp3 Lewis - Friendly, Calm, and Full | scottish young calm | ok",
+  "   sol_en_4_2_en_v4.mp3 Lewis - Friendly, Calm, and Full | scottish young calm | ok",
+  "== sol_pt",
+  "   sol_pt_1_1_pt_v4.mp3 Lax - Funny, Sarcastic and Smooth | brazilian young casual | ok",
+  "   sol_pt_1_2_pt_v4.mp3 Lax - Funny, Sarcastic and Smooth | brazilian young casual | ok",
+  "   sol_pt_2_1_pt_v4.mp3 Otto - Intimidating and Aggressive | brazilian young professional | ok",
+  "   sol_pt_2_2_pt_v4.mp3 Otto - Intimidating and Aggressive | brazilian young professional | ok",
+  "   sol_pt_3_1_pt_v4.mp3 Will - Slow, Confident and Distant | brazilian young professional | ok",
+  "   sol_pt_3_2_pt_v4.mp3 Will - Slow, Confident and Distant | brazilian young professional | ok",
+  "   sol_pt_4_1_pt_v4.mp3 Borges - Slow, Calm and Confident | brazilian young confident | ok",
+  "   sol_pt_4_2_pt_v4.mp3 Borges - Slow, Calm and Confident | brazilian young confident | ok",
+  "créditos gastos: 982 · restam 38107 de 40000"
+ ]
+}
