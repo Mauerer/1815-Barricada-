@@ -88,12 +88,12 @@ F = [
  ('TUT_FIM', CAP, 'Tutorial: fim', 'É isso. Em marcha, e ninguém fica para trás.',
   "That's all. Forward march, and no one gets left behind.", 'Decidido, ordem de partida.'),
  # o francês ferido (a companhia manda alguém até ele)
- ('FER_1', FER, 'Um soldado chega perto do francês ferido', 'Inglês… não atire. Sou do 45º de Linha. Já não existe guerra nenhuma.',
-  "Englishman… don't shoot. I'm from the 45th of the Line. There is no war any more.", 'Fraco, ferido, sotaque francês leve.'),
- ('FER_2', FER, 'Continuação', 'Ney nos mandou atacar Quatre-Bras antes de clarear. Quando chegamos, o acampamento de vocês estava vazio… só tinha canibais.',
-  'Ney sent us to attack Quatre-Bras before dawn. When we got there, your camp was empty… nothing but cannibals.', 'Lembrança que dói; pausa nas reticências.'),
- ('FER_3', FER, 'Continuação', 'Vocês, ingleses, foram os primeiros a fugir. Os camponeses viram tudo. É por isso que atiram em casaca vermelha.',
-  "You English were the first to run. The peasants saw everything. That's why they shoot at red coats.", 'Amargo, acusando.'),
+ ('FER_1', FER, 'Um soldado chega perto do francês ferido', 'Inglês… não atire. Sou do 45º de Linha. Desde 1813 não há guerra entre nós.',
+  "Englishman… don't shoot. I'm from the 45th of the Line. There's been no war between us since 1813.", 'Fraco, ferido, desconfiado; sotaque francês leve.'),
+ ('FER_2', FER, 'Continuação', 'Ney nos pôs ao lado de vocês em Quatre-Bras. Eles vieram antes de clarear… o flanco de vocês correu, e ficamos sozinhos com eles.',
+  'Ney put us beside you at Quatre-Bras. They came before dawn… your flank ran, and we were left alone with them.', 'Amargo, lembrando; pausa nas reticências.'),
+ ('FER_3', FER, 'Continuação', 'Os camponeses viram as casacas vermelhas fugindo. É por isso que atiram em vocês agora.',
+  "The peasants saw the red coats running. That's why they shoot at you now.", 'Acusando, sem gritar.'),
  ('FER_4A', FER, 'Aviso: há uma emboscada adiante', 'Tem camponeses armados de tocaia mais adiante, perto da estrada. Cuidado quando passarem.',
   'There are armed peasants lying in wait further on, near the road. Careful when you pass.', 'Aviso sincero.'),
  ('FER_4B_OPHAIN', FER, 'Aviso: um bando grande no próximo lugar', 'Em Ophain há centenas de canibais. Não entrem pelas ruas.',
@@ -110,11 +110,11 @@ F = [
  ('SGT_GRITO', SGT, 'Os franceses cercados pedem socorro (em francês, nas duas versões)', 'À moi! Par ici, les Anglais! (Socorro! Aqui, ingleses!)',
   'À moi! Par ici, les Anglais! (Help! Over here, English!)', 'Gritado em francês: "À moi ! Par ici, les Anglais !". O que está entre parênteses é só legenda.'),
  ('SGT_1', SGT, 'Depois do resgate', '45º de Linha. O que sobrou dele.', "45th of the Line. What's left of it.", 'Cansado, digno, sotaque francês.'),
- ('SGT_2', SGT, 'Continuação', 'Ontem éramos inimigos. Hoje só existem os vivos e eles.',
-  'Yesterday we were enemies. Today there are only the living, and them.', 'Grave.'),
- ('SGT_3', SGT, 'Continuação', 'Temos pólvora e pernas. Levem-nos a Hougoumont.', 'We have powder and legs. Take us to Hougoumont.', 'Firme, quase um pedido.'),
- ('CAP_R_FRANCESES', CAP, 'Resposta aos franceses', 'Ninguém aqui pergunta de que lado estava ontem. Para a coluna.',
-  'Nobody here asks what side you were on yesterday. Into the column.', 'Seco; aceita sem cerimônia.'),
+ ('SGT_2', SGT, 'Continuação', 'Em Quatre-Bras ficamos ao lado de vocês. Até o flanco de vocês correr.',
+  'At Quatre-Bras we stood beside you. Until your flank ran.', 'Frio, cansado; ressentido sem gritar.'),
+ ('SGT_3', SGT, 'Continuação', 'Mesmo assim, temos pólvora e pernas. Levem-nos a Hougoumont.', 'Even so, we have powder and legs. Take us to Hougoumont.', 'Firme, quase um pedido; "mesmo assim" engolindo o orgulho.'),
+ ('CAP_R_FRANCESES', CAP, 'Resposta aos franceses', 'Não vim pedir perdão pelos que correram. Vim buscar quem ainda atira. Para a coluna.',
+  "I didn't come to apologise for the men who ran. I came for anyone who can still shoot. Into the column.", 'Seco, firme; sem pedir desculpa.'),
  # os prussianos da casa cercada
  ('PRU_1', PRU, 'Os prussianos saem da casa', 'Danke, Engländer. Mais uma hora e entravam pelo telhado.',
   "Danke, Engländer. Another hour and they'd have come through the roof.", 'Em alemão (a caixa de fala mostra a tradução). Aliviado, ofegante.'),
@@ -145,6 +145,53 @@ F = [
   "I heard shots over Hougoumont way. There are still people there.", 'Esperança.'),
  ('CAP_R_SOB_5', CAP, 'Resposta', 'É para lá que vamos.', "That's where we're going.", 'Decidido.'),
 ]
+# v73: as marcas de atuação para a ElevenLabs (Eleven v4), em inglês, que é o que o modelo entende; vão na frente da fala, entre
+# colchetes, e não são lidas em voz alta
+TAG = {
+ 'CAP_ABRE_1': 'tired, grave', 'CAP_ABRE_2': 'determined, unhurried', 'CAP_ABRE_3': 'firm, then darker and lower',
+ 'CAP_C1': 'alert, low voice', 'CAP_C2': 'dry, practical', 'CAP_C3': 'sorrowful but firm', 'CAP_C4': 'restrained relief',
+ 'CAP_VE': 'shouting to the line, controlled', 'CAP_VIR': 'urgent', 'CAP_PIN': 'urgent, almost desperate', 'CAP_FER': 'shouting',
+ 'CAP_MOR': 'cold, short pause', 'CAP_MUN': 'worried, firm', 'CAP_CAV': 'angry, urgent', 'CAP_CARRO': 'shouting',
+ 'CAP_RODA': 'quick commands', 'CAP_RODAOK': 'curt', 'CAP_CIVIS': 'urgent', 'CAP_FRANCESES': 'calm', 'CAP_MILICIA': 'shouting, surprised',
+ 'CAP_MILICIA2': 'shouting, surprised', 'CAP_MILFIM': 'out of breath, regaining control', 'CAP_PRUS': 'commanding',
+ 'CAP_RESGATE': 'commanding', 'CAP_TARDE': 'low, bitter', 'CAP_PORTA': 'shouting', 'CAP_FIM': 'exhausted, quiet pride',
+ 'CAP_CHUVA': 'shouting over wind and rain', 'CAP_FALHA': 'irritated but in control',
+ 'TUT_MARCHA': 'calm, instructive', 'TUT_FRENTE': 'approving, then explaining slowly', 'TUT_PELOTAO': 'instructive', 'TUT_HOMEM': 'curt',
+ 'TUT_CIA': 'instructive', 'TUT_CASA': 'instructive, the last words lower and serious', 'TUT_ORDENS': 'listing, short pauses',
+ 'TUT_MAPA': 'practical', 'TUT_CARROCA': 'practical, the last sentence graver', 'TUT_FIM': 'decisive',
+ 'FER_1': 'weak, wary', 'FER_2': 'bitter, remembering', 'FER_3': 'accusing, quiet', 'FER_4A': 'sincere warning',
+ 'FER_4B_OPHAIN': 'sincere warning', 'FER_4B_BRAINE': 'sincere warning', 'FER_4B_MERBE': 'sincere warning', 'FER_4B_HOUGOUMONT': 'sincere warning',
+ 'CAP_R_FERIDO': 'without anger, almost gentle', 'SGT_GRITO': 'shouting', 'SGT_1': 'tired, dignified', 'SGT_2': 'cold, tired',
+ 'SGT_3': 'firm, swallowing his pride', 'CAP_R_FRANCESES': 'dry, firm', 'PRU_1': 'relieved, out of breath', 'PRU_2': 'grim',
+ 'PRU_3': 'practical', 'CAP_R_PRUS': 'commanding', 'CIV_1': 'out of breath, in shock', 'CIV_2': 'offering, grateful',
+ 'CAP_R_CIVIS': 'firm, protective', 'SOB_1': 'exhausted, hoarse', 'CAP_R_SOB_1': 'curt', 'SOB_2': 'restrained grief',
+ 'CAP_R_SOB_2': 'firm', 'SOB_3': 'suspicious', 'CAP_R_SOB_3': 'offended, dry', 'SOB_4': 'hopeful', 'CAP_R_SOB_4': 'practical',
+ 'SOB_5': 'hopeful', 'CAP_R_SOB_5': 'decisive',
+}
+# v73: os comentários dos soldados (curtos, cada um gravado por três vozes de soldado em cada língua; o jogo escolhe a voz pelo
+# soldado que fala, e ele fala de onde está): (id, quando, português, inglês, marca)
+BARK = [
+ ('SOL_VE_1', 've', 'Lá vêm eles!', 'Here they come!', 'shouting'),
+ ('SOL_VE_2', 've', 'Firmes, rapazes. Esperem a ordem.', 'Steady, lads. Wait for the word.', 'tense'),
+ ('SOL_VE_3', 've', 'Deus do céu, são dezenas…', "God above, there's dozens of them…", 'afraid'),
+ ('SOL_VE_4', 've', 'Olhem os olhos deles. Não tem mais ninguém lá dentro.', "Look at their eyes. There's nobody left in there.", 'quiet, horrified'),
+ ('SOL_CAI_1', 'cai', 'Homem no chão!', 'Man down!', 'shouting'),
+ ('SOL_CAI_2', 'cai', 'Levanta ele, levanta!', 'Get him up, get him up!', 'urgent'),
+ ('SOL_CAI_3', 'cai', 'Tirem essa coisa de cima dele!', 'Get that thing off him!', 'desperate shout'),
+ ('SOL_FIM_1', 'fim', 'Acabou… acho que acabou.', "That's… that's the last of them, I think.", 'out of breath'),
+ ('SOL_FIM_2', 'fim', 'Alguém tem um gole de rum?', 'Anyone got a drop of rum?', 'shaky laugh'),
+ ('SOL_FIM_3', 'fim', 'Minhas mãos não param de tremer.', "My hands won't stop shaking.", 'quiet'),
+ ('SOL_MAR_1', 'mar', 'Meus pés estão em carne viva.', 'My feet are raw.', 'grumbling'),
+ ('SOL_MAR_2', 'mar', 'Lembra do porto de Leith? Do cheiro do mar?', 'Remember Leith harbour? The smell of the sea?', 'wistful'),
+ ('SOL_MAR_3', 'mar', 'Dizem que em Hougoumont ainda tem pão.', "They say there's still bread at Hougoumont.", 'hopeful'),
+ ('SOL_MAR_4', 'mar', 'Eu vi o flanco correr em Quatre-Bras. Eu vi.', 'I saw the flank break at Quatre-Bras. I saw it.', 'haunted'),
+ ('SOL_MAR_5', 'mar', 'Silêncio demais. Não gosto disso.', "Too quiet. I don't like it.", 'uneasy'),
+ ('SOL_MAR_6', 'mar', 'Se eu virar uma daquelas coisas, você atira em mim. Combinado?', 'If I turn into one of those things, you shoot me. Aye?', 'quiet, grim'),
+ ('SOL_CHU_1', 'chu', 'Essa chuva vai encharcar a pólvora toda.', "This rain'll soak every grain of powder.", 'grumbling'),
+ ('SOL_CHU_2', 'chu', 'Pelo menos a chuva lava o cheiro.', 'At least the rain washes the smell off.', 'dry humour'),
+ ('SOL_CAR_1', 'car', 'Estão nas carroças!', "They're at the wagons!", 'shouting'),
+ ('SOL_CAR_2', 'car', 'Os cavalos! Protejam os cavalos!', 'The horses! Mind the horses!', 'urgent shout'),
+]
 # v71: o prussiano fala alemão e o grito do sargento é em francês, nas duas versões do jogo (a caixa de fala mostra a tradução
 # em português ou inglês); a voz destas é só a do idioma original
 ORIG = {
@@ -174,6 +221,8 @@ QUEM = {CAP: 'cap', FER: 'fer', SGT: 'sgt', PRU: 'pru', CIV: 'civ', SOB: 'civ'}
 ids = [f[0] for f in F]
 assert len(ids) == len(set(ids)), 'id repetido'
 assert set(ORIG) <= set(ids) and GEN <= set(ids)
+assert set(TAG) == set(ids), sorted(set(ids) ^ set(TAG))
+assert len({b[0] for b in BARK}) == len(BARK)
 J = []
 for f in F:
     j = {'id': f[0], 'pt': f[3], 'en': f[4], 'quem': QUEM[f[1]], 'nome': f[1], 'quando': f[2], 'dir': f[5]}
@@ -182,11 +231,17 @@ for f in F:
     else:
         j['voz'] = {'pt': falado(f[3], 'pt'), 'en': falado(f[4], 'en')}
     if f[0] in GEN: j['g'] = 1
+    j['tag'] = TAG[f[0]]
     J.append(j)
+for b in BARK:
+    J.append({'id': b[0], 'pt': b[2], 'en': b[3], 'quem': 'sol', 'nome': 'Soldado', 'quando': 'Comentário (' + b[1] + ')', 'cat': b[1], 'tag': b[4],
+              'voz': {'pt': falado(b[2], 'pt'), 'en': falado(b[3], 'en')}})
 json.dump(J, open(os.path.join(D, 'falas.json'), 'w'), ensure_ascii=False, indent=0)
 with open(os.path.join(D, 'roteiro.csv'), 'w', newline='') as fh:
     w = csv.writer(fh)
     w.writerow(['Arquivo', 'Personagem', 'Quando toca no jogo', 'Fala (português)', 'Fala (inglês)', 'Fala no idioma original (alemão, francês)', 'Direção', 'Gravado PT', 'Gravado EN'])
     for f in F:
         w.writerow([f[0], f[1], f[2], f[3], f[4], ORIG.get(f[0], ('', ''))[1], f[5], '', ''])
-print(len(F), 'falas;', sum(1 for f in F if f[1] == CAP), 'do capitão')
+    for b in BARK:
+        w.writerow([b[0], 'Soldado (três vozes)', 'Comentário (' + b[1] + ')', b[2], b[3], '', b[4], '', ''])
+print(len(F), 'falas;', sum(1 for f in F if f[1] == CAP), 'do capitão;', len(BARK), 'comentários dos soldados')

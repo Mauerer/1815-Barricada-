@@ -10,7 +10,8 @@
 "voz": {
 "pt": "Cátre-Brá foi um desastre. O front inteiro colapsou.",
 "en": "Katra-Brah was a disaster. The whole front collapsed."
-}
+},
+"tag": "tired, grave"
 },
 {
 "id": "CAP_ABRE_2",
@@ -23,7 +24,8 @@
 "voz": {
 "pt": "Nossa única esperança é Ugumôn. Vamos por Ofém e Brén-lalê.",
 "en": "Our only hope is Hoogoomon. We go by Offan and Bren-la-Ler."
-}
+},
+"tag": "determined, unhurried"
 },
 {
 "id": "CAP_ABRE_3",
@@ -36,7 +38,8 @@
 "voz": {
 "pt": "Protejam as carroças. Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
 "en": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason."
-}
+},
+"tag": "firm, then darker and lower"
 },
 {
 "id": "CAP_C1",
@@ -49,7 +52,8 @@
 "voz": {
 "pt": "Ofém. Os canibais já passaram por aqui. Fiquem de olho nas casas.",
 "en": "Offan. The cannibals have already been through here. Keep an eye on the houses."
-}
+},
+"tag": "alert, low voice"
 },
 {
 "id": "CAP_C2",
@@ -62,7 +66,8 @@
 "voz": {
 "pt": "Brén-lalê. Se ainda tem alguém vivo, está escondido. Revistem as casas rápido e sigam.",
 "en": "Bren-la-Ler. If anyone's still alive, they're hiding. Search the houses quickly and move on."
-}
+},
+"tag": "dry, practical"
 },
 {
 "id": "CAP_C3",
@@ -75,7 +80,8 @@
 "voz": {
 "pt": "Gente de outros regimentos, o que sobrou deles. Quem ainda anda vem com a gente.",
 "en": "Men from other regiments, what's left of them. Anyone who can still walk comes with us."
-}
+},
+"tag": "sorrowful but firm"
 },
 {
 "id": "CAP_C4",
@@ -88,7 +94,8 @@
 "voz": {
 "pt": "Ugumôn ainda está de pé. Fechem a coluna e levem as carroças até o portão.",
 "en": "Hoogoomon still stands. Close up the column and bring the wagons to the gate."
-}
+},
+"tag": "restrained relief"
 },
 {
 "id": "CAP_VE",
@@ -101,7 +108,8 @@
 "voz": {
 "pt": "Canibais à frente! Esperem que cheguem perto e atirem.",
 "en": "Cannibals ahead! Wait till they're close, then fire."
-}
+},
+"tag": "shouting to the line, controlled"
 },
 {
 "id": "CAP_VIR",
@@ -114,7 +122,8 @@
 "voz": {
 "pt": "Um dos rápidos vem correndo! Derrubem antes que ele salte na linha.",
 "en": "One of the fast ones is coming! Bring him down before he leaps on the line."
-}
+},
+"tag": "urgent"
 },
 {
 "id": "CAP_PIN",
@@ -127,7 +136,8 @@
 "voz": {
 "pt": "Um canibal derrubou um homem! Matem a criatura antes que seja tarde.",
 "en": "A cannibal's got a man down! Kill the thing before it's too late."
-}
+},
+"tag": "urgent, almost desperate"
 },
 {
 "id": "CAP_FER",
@@ -140,7 +150,8 @@
 "voz": {
 "pt": "Homem ferido! Cirurgião, aqui!",
 "en": "Man wounded! Surgeon, here!"
-}
+},
+"tag": "shouting"
 },
 {
 "id": "CAP_MOR",
@@ -153,7 +164,8 @@
 "voz": {
 "pt": "Perdemos um homem. Fechem a fileira e continuem.",
 "en": "We've lost a man. Close the rank and carry on."
-}
+},
+"tag": "cold, short pause"
 },
 {
 "id": "CAP_MUN",
@@ -166,7 +178,8 @@
 "voz": {
 "pt": "Pouca munição! Revistem as casas e só atirem com alvo certo.",
 "en": "Ammunition's low! Search the houses, and only fire at a sure target."
-}
+},
+"tag": "worried, firm"
 },
 {
 "id": "CAP_CAV",
@@ -179,7 +192,8 @@
 "voz": {
 "pt": "Mataram um cavalo! Protejam as outras carroças.",
 "en": "They've killed a horse! Guard the other wagons."
-}
+},
+"tag": "angry, urgent"
 },
 {
 "id": "CAP_CARRO",
@@ -192,7 +206,8 @@
 "voz": {
 "pt": "Canibais em cima da carroça! Tirem eles de lá antes que matem os cavalos!",
 "en": "Cannibals on the wagon! Get them off before they kill the horses!"
-}
+},
+"tag": "shouting"
 },
 {
 "id": "CAP_RODA",
@@ -205,7 +220,8 @@
 "voz": {
 "pt": "Uma carroça quebrou a roda! Pioneiro, conserte. O resto, protejam a carroça até ela andar.",
 "en": "A wagon's broken a wheel! Pioneer, fix it. The rest of you, guard that wagon till it's moving."
-}
+},
+"tag": "quick commands"
 },
 {
 "id": "CAP_RODAOK",
@@ -218,7 +234,8 @@
 "voz": {
 "pt": "A roda está consertada. Em frente.",
 "en": "The wheel's mended. Forward."
-}
+},
+"tag": "curt"
 },
 {
 "id": "CAP_CIVIS",
@@ -231,7 +248,8 @@
 "voz": {
 "pt": "Civis fugindo para cá com um bando atrás! Atirem nos canibais, não neles.",
 "en": "Civilians running this way with a pack behind them! Shoot the cannibals, not them."
-}
+},
+"tag": "urgent"
 },
 {
 "id": "CAP_FRANCESES",
@@ -244,7 +262,8 @@
 "voz": {
 "pt": "Soldados franceses caídos ali. Mandem alguém ver se algum ainda respira.",
 "en": "French soldiers down over there. Send someone to see if any of them still breathe."
-}
+},
+"tag": "calm"
 },
 {
 "id": "CAP_MILICIA",
@@ -257,7 +276,8 @@
 "voz": {
 "pt": "Emboscada! Camponeses armados atrás da sebe! Alto! Fogo neles!",
 "en": "Ambush! Armed peasants behind the hedge! Halt! Fire on them!"
-}
+},
+"tag": "shouting, surprised"
 },
 {
 "id": "CAP_MILICIA2",
@@ -270,7 +290,8 @@
 "voz": {
 "pt": "Emboscada! Camponeses armados no campo! Alto! Fogo neles!",
 "en": "Ambush! Armed peasants in the field! Halt! Fire on them!"
-}
+},
+"tag": "shouting, surprised"
 },
 {
 "id": "CAP_MILFIM",
@@ -283,7 +304,8 @@
 "voz": {
 "pt": "Acabou a emboscada. Contem os feridos e voltem a marchar.",
 "en": "The ambush is over. Count the wounded and march on."
-}
+},
+"tag": "out of breath, regaining control"
 },
 {
 "id": "CAP_PRUS",
@@ -296,7 +318,8 @@
 "voz": {
 "pt": "Prussianos cercados naquela casa! Matem os canibais em volta e eles saem para se juntar a nós.",
 "en": "Prussians trapped in that house! Kill the cannibals around it and they'll come out and join us."
-}
+},
+"tag": "commanding"
 },
 {
 "id": "CAP_RESGATE",
@@ -309,7 +332,8 @@
 "voz": {
 "pt": "Franceses cercados no campo! Matem o bando antes que chegue neles e eles vêm conosco.",
 "en": "Frenchmen surrounded in the field! Kill the pack before it reaches them and they'll come with us."
-}
+},
+"tag": "commanding"
 },
 {
 "id": "CAP_TARDE",
@@ -322,7 +346,8 @@
 "voz": {
 "pt": "Chegamos tarde.",
 "en": "We came too late."
-}
+},
+"tag": "low, bitter"
 },
 {
 "id": "CAP_PORTA",
@@ -335,7 +360,8 @@
 "voz": {
 "pt": "A porta cedeu! Baionetas na escada!",
 "en": "The door's given way! Bayonets on the stairs!"
-}
+},
+"tag": "shouting"
 },
 {
 "id": "CAP_FIM",
@@ -348,7 +374,8 @@
 "voz": {
 "pt": "Chegamos com os suprimentos. Ninguém vai poder nos chamar de desertores.",
 "en": "We made it with the supplies. No one can call us deserters now."
-}
+},
+"tag": "exhausted, quiet pride"
 },
 {
 "id": "CAP_CHUVA",
@@ -361,7 +388,8 @@
 "voz": {
 "pt": "Chuva! Cubram as caçoletas e guardem os cartuchos debaixo da casaca.",
 "en": "Rain! Cover your pans and keep the cartridges under your coats."
-}
+},
+"tag": "shouting over wind and rain"
 },
 {
 "id": "CAP_FALHA",
@@ -374,7 +402,8 @@
 "voz": {
 "pt": "Pólvora molhada! Escorvem de novo e continuem atirando.",
 "en": "Wet powder! Prime again and keep firing."
-}
+},
+"tag": "irritated but in control"
 },
 {
 "id": "TUT_MARCHA",
@@ -387,7 +416,8 @@
 "voz": {
 "pt": "Antes de sairmos: toque no chão para onde a companhia deve ir.",
 "en": "Before we set off: tap the ground where the company should go."
-}
+},
+"tag": "calm, instructive"
 },
 {
 "id": "TUT_FRENTE",
@@ -400,7 +430,8 @@
 "voz": {
 "pt": "Bom. Agora toque e segure no chão, e arraste para onde a frente deve olhar.",
 "en": "Good. Now tap and hold the ground, and drag towards where the front should face."
-}
+},
+"tag": "approving, then explaining slowly"
 },
 {
 "id": "TUT_PELOTAO",
@@ -413,7 +444,8 @@
 "voz": {
 "pt": "Embaixo, à esquerda, os cartões um e dois são os pelotões, com quantos homens cada um tem de pé. Toque num para mandar só nele.",
 "en": "Bottom left, cards one and two are the platoons, with how many men each has standing. Tap one to command it alone."
-}
+},
+"tag": "instructive"
 },
 {
 "id": "TUT_HOMEM",
@@ -426,7 +458,8 @@
 "voz": {
 "pt": "Para mandar num homem só, toque nele.",
 "en": "To command a single man, tap him."
-}
+},
+"tag": "curt"
 },
 {
 "id": "TUT_CIA",
@@ -439,7 +472,8 @@
 "voz": {
 "pt": "O cartão da bandeira, antes dos pelotões, chama a companhia inteira de volta. Toque nele.",
 "en": "The colour card, before the platoons, calls the whole company back. Tap it."
-}
+},
+"tag": "instructive"
 },
 {
 "id": "TUT_CASA",
@@ -452,7 +486,8 @@
 "voz": {
 "pt": "As casas escondem cartuchos e rações, às vezes canibais. Toque numa para revistá-la.",
 "en": "Houses hide cartridges and rations, sometimes cannibals. Tap one to search it."
-}
+},
+"tag": "instructive, the last words lower and serious"
 },
 {
 "id": "TUT_ORDENS",
@@ -465,7 +500,8 @@
 "voz": {
 "pt": "Embaixo, à direita, ficam as ordens: Fogo, Correr, Parar, Reunir e Ocupar; e, em cima delas, a formação.",
 "en": "Bottom right are the orders: Fire, Run, Halt, Rally and Occupy; and above them, the formation."
-}
+},
+"tag": "listing, short pauses"
 },
 {
 "id": "TUT_MAPA",
@@ -478,7 +514,8 @@
 "voz": {
 "pt": "No canto de cima, o mapa: toque nele para olhar lá. E o botão dois vezes acelera o tempo quando a estrada estiver calma.",
 "en": "Top corner, the map: tap it to look there. And the two times button speeds things up when the road is quiet."
-}
+},
+"tag": "practical"
 },
 {
 "id": "TUT_CARROCA",
@@ -491,7 +528,8 @@
 "voz": {
 "pt": "Se a munição acabar, toque numa carroça para tirar mais. Sem as carroças, nada disso vale.",
 "en": "If ammunition runs out, tap a wagon to take more. Without the wagons, none of this matters."
-}
+},
+"tag": "practical, the last sentence graver"
 },
 {
 "id": "TUT_FIM",
@@ -504,46 +542,50 @@
 "voz": {
 "pt": "É isso. Em marcha, e ninguém fica para trás.",
 "en": "That's all. Forward march, and no one gets left behind."
-}
+},
+"tag": "decisive"
 },
 {
 "id": "FER_1",
-"pt": "Inglês… não atire. Sou do 45º de Linha. Já não existe guerra nenhuma.",
-"en": "Englishman… don't shoot. I'm from the 45th of the Line. There is no war any more.",
+"pt": "Inglês… não atire. Sou do 45º de Linha. Desde 1813 não há guerra entre nós.",
+"en": "Englishman… don't shoot. I'm from the 45th of the Line. There's been no war between us since 1813.",
 "quem": "fer",
 "nome": "Soldado francês ferido (45º de Linha)",
 "quando": "Um soldado chega perto do francês ferido",
-"dir": "Fraco, ferido, sotaque francês leve.",
+"dir": "Fraco, ferido, desconfiado; sotaque francês leve.",
 "voz": {
-"pt": "Inglês... não atire. Sou do quadragésimo quinto de Linha. Já não existe guerra nenhuma.",
-"en": "Englishman... don't shoot. I'm from the 45th of the Line. There is no war any more."
-}
+"pt": "Inglês... não atire. Sou do quadragésimo quinto de Linha. Desde 1813 não há guerra entre nós.",
+"en": "Englishman... don't shoot. I'm from the 45th of the Line. There's been no war between us since 1813."
+},
+"tag": "weak, wary"
 },
 {
 "id": "FER_2",
-"pt": "Ney nos mandou atacar Quatre-Bras antes de clarear. Quando chegamos, o acampamento de vocês estava vazio… só tinha canibais.",
-"en": "Ney sent us to attack Quatre-Bras before dawn. When we got there, your camp was empty… nothing but cannibals.",
+"pt": "Ney nos pôs ao lado de vocês em Quatre-Bras. Eles vieram antes de clarear… o flanco de vocês correu, e ficamos sozinhos com eles.",
+"en": "Ney put us beside you at Quatre-Bras. They came before dawn… your flank ran, and we were left alone with them.",
 "quem": "fer",
 "nome": "Soldado francês ferido (45º de Linha)",
 "quando": "Continuação",
-"dir": "Lembrança que dói; pausa nas reticências.",
+"dir": "Amargo, lembrando; pausa nas reticências.",
 "voz": {
-"pt": "Nêi nos mandou atacar Cátre-Brá antes de clarear. Quando chegamos, o acampamento de vocês estava vazio... só tinha canibais.",
-"en": "Ney sent us to attack Katra-Brah before dawn. When we got there, your camp was empty... nothing but cannibals."
-}
+"pt": "Nêi nos pôs ao lado de vocês em Cátre-Brá. Eles vieram antes de clarear... o flanco de vocês correu, e ficamos sozinhos com eles.",
+"en": "Ney put us beside you at Katra-Brah. They came before dawn... your flank ran, and we were left alone with them."
+},
+"tag": "bitter, remembering"
 },
 {
 "id": "FER_3",
-"pt": "Vocês, ingleses, foram os primeiros a fugir. Os camponeses viram tudo. É por isso que atiram em casaca vermelha.",
-"en": "You English were the first to run. The peasants saw everything. That's why they shoot at red coats.",
+"pt": "Os camponeses viram as casacas vermelhas fugindo. É por isso que atiram em vocês agora.",
+"en": "The peasants saw the red coats running. That's why they shoot at you now.",
 "quem": "fer",
 "nome": "Soldado francês ferido (45º de Linha)",
 "quando": "Continuação",
-"dir": "Amargo, acusando.",
+"dir": "Acusando, sem gritar.",
 "voz": {
-"pt": "Vocês, ingleses, foram os primeiros a fugir. Os camponeses viram tudo. É por isso que atiram em casaca vermelha.",
-"en": "You English were the first to run. The peasants saw everything. That's why they shoot at red coats."
-}
+"pt": "Os camponeses viram as casacas vermelhas fugindo. É por isso que atiram em vocês agora.",
+"en": "The peasants saw the red coats running. That's why they shoot at you now."
+},
+"tag": "accusing, quiet"
 },
 {
 "id": "FER_4A",
@@ -556,7 +598,8 @@
 "voz": {
 "pt": "Tem camponeses armados de tocaia mais adiante, perto da estrada. Cuidado quando passarem.",
 "en": "There are armed peasants lying in wait further on, near the road. Careful when you pass."
-}
+},
+"tag": "sincere warning"
 },
 {
 "id": "FER_4B_OPHAIN",
@@ -569,7 +612,8 @@
 "voz": {
 "pt": "Em Ofém há centenas de canibais. Não entrem pelas ruas.",
 "en": "In Offan there are hundreds of cannibals. Don't go through the streets."
-}
+},
+"tag": "sincere warning"
 },
 {
 "id": "FER_4B_BRAINE",
@@ -582,7 +626,8 @@
 "voz": {
 "pt": "Em Brén-lalê há centenas de canibais. Não entrem pelas ruas.",
 "en": "In Bren-la-Ler there are hundreds of cannibals. Don't go through the streets."
-}
+},
+"tag": "sincere warning"
 },
 {
 "id": "FER_4B_MERBE",
@@ -595,7 +640,8 @@
 "voz": {
 "pt": "Em Mérbe-Brén há centenas de canibais. Não entrem pelas ruas.",
 "en": "In Merb-Bren there are hundreds of cannibals. Don't go through the streets."
-}
+},
+"tag": "sincere warning"
 },
 {
 "id": "FER_4B_HOUGOUMONT",
@@ -608,7 +654,8 @@
 "voz": {
 "pt": "Em Ugumôn há centenas de canibais. Não entrem pelas ruas.",
 "en": "In Hoogoomon there are hundreds of cannibals. Don't go through the streets."
-}
+},
+"tag": "sincere warning"
 },
 {
 "id": "CAP_R_FERIDO",
@@ -621,7 +668,8 @@
 "voz": {
 "pt": "Não fomos os únicos a fugir. Descanse, soldado.",
 "en": "We weren't the only ones who ran. Rest, soldier."
-}
+},
+"tag": "without anger, almost gentle"
 },
 {
 "id": "SGT_GRITO",
@@ -635,7 +683,8 @@
 "fr": "À moi ! Par ici, les Anglais !",
 "voz": {
 "fr": "À moi ! Par ici, les Anglais !"
-}
+},
+"tag": "shouting"
 },
 {
 "id": "SGT_1",
@@ -648,46 +697,50 @@
 "voz": {
 "pt": "Quadragésimo quinto de Linha. O que sobrou dele.",
 "en": "45th of the Line. What's left of it."
-}
+},
+"tag": "tired, dignified"
 },
 {
 "id": "SGT_2",
-"pt": "Ontem éramos inimigos. Hoje só existem os vivos e eles.",
-"en": "Yesterday we were enemies. Today there are only the living, and them.",
+"pt": "Em Quatre-Bras ficamos ao lado de vocês. Até o flanco de vocês correr.",
+"en": "At Quatre-Bras we stood beside you. Until your flank ran.",
 "quem": "sgt",
 "nome": "Sargento francês (45º de Linha)",
 "quando": "Continuação",
-"dir": "Grave.",
+"dir": "Frio, cansado; ressentido sem gritar.",
 "voz": {
-"pt": "Ontem éramos inimigos. Hoje só existem os vivos e eles.",
-"en": "Yesterday we were enemies. Today there are only the living, and them."
-}
+"pt": "Em Cátre-Brá ficamos ao lado de vocês. Até o flanco de vocês correr.",
+"en": "At Katra-Brah we stood beside you. Until your flank ran."
+},
+"tag": "cold, tired"
 },
 {
 "id": "SGT_3",
-"pt": "Temos pólvora e pernas. Levem-nos a Hougoumont.",
-"en": "We have powder and legs. Take us to Hougoumont.",
+"pt": "Mesmo assim, temos pólvora e pernas. Levem-nos a Hougoumont.",
+"en": "Even so, we have powder and legs. Take us to Hougoumont.",
 "quem": "sgt",
 "nome": "Sargento francês (45º de Linha)",
 "quando": "Continuação",
-"dir": "Firme, quase um pedido.",
+"dir": "Firme, quase um pedido; \"mesmo assim\" engolindo o orgulho.",
 "voz": {
-"pt": "Temos pólvora e pernas. Levem-nos a Ugumôn.",
-"en": "We have powder and legs. Take us to Hoogoomon."
-}
+"pt": "Mesmo assim, temos pólvora e pernas. Levem-nos a Ugumôn.",
+"en": "Even so, we have powder and legs. Take us to Hoogoomon."
+},
+"tag": "firm, swallowing his pride"
 },
 {
 "id": "CAP_R_FRANCESES",
-"pt": "Ninguém aqui pergunta de que lado estava ontem. Para a coluna.",
-"en": "Nobody here asks what side you were on yesterday. Into the column.",
+"pt": "Não vim pedir perdão pelos que correram. Vim buscar quem ainda atira. Para a coluna.",
+"en": "I didn't come to apologise for the men who ran. I came for anyone who can still shoot. Into the column.",
 "quem": "cap",
 "nome": "Capitão William Buckley",
 "quando": "Resposta aos franceses",
-"dir": "Seco; aceita sem cerimônia.",
+"dir": "Seco, firme; sem pedir desculpa.",
 "voz": {
-"pt": "Ninguém aqui pergunta de que lado estava ontem. Para a coluna.",
-"en": "Nobody here asks what side you were on yesterday. Into the column."
-}
+"pt": "Não vim pedir perdão pelos que correram. Vim buscar quem ainda atira. Para a coluna.",
+"en": "I didn't come to apologise for the men who ran. I came for anyone who can still shoot. Into the column."
+},
+"tag": "dry, firm"
 },
 {
 "id": "PRU_1",
@@ -701,7 +754,8 @@
 "de": "Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.",
 "voz": {
 "de": "Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen."
-}
+},
+"tag": "relieved, out of breath"
 },
 {
 "id": "PRU_2",
@@ -715,7 +769,8 @@
 "de": "Wir sind vom Bataillon Lützow. Der Rest ist bei Ligny geblieben, oder bei dem, was aus Ligny geworden ist.",
 "voz": {
 "de": "Wir sind vom Battaljon Lützo. Der Rest ist bei Linnji geblieben, oder bei dem, was aus Linnji geworden ist."
-}
+},
+"tag": "grim"
 },
 {
 "id": "PRU_3",
@@ -729,7 +784,8 @@
 "de": "Wenn ihr nach Hougoumont geht, kommen wir mit. Allein schaffen wir es nicht.",
 "voz": {
 "de": "Wenn ihr nach Hugumong geht, kommen wir mit. Allein schaffen wir es nicht."
-}
+},
+"tag": "practical"
 },
 {
 "id": "CAP_R_PRUS",
@@ -742,7 +798,8 @@
 "voz": {
 "pt": "Entrem na coluna. Atirem quando eu mandar.",
 "en": "Fall into the column. Fire when I give the word."
-}
+},
+"tag": "commanding"
 },
 {
 "id": "CIV_1",
@@ -756,7 +813,8 @@
 "pt": "Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.",
 "en": "God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell."
 },
-"g": 1
+"g": 1,
+"tag": "out of breath, in shock"
 },
 {
 "id": "CIV_2",
@@ -770,7 +828,8 @@
 "pt": "Leve isto. Para os seus homens.",
 "en": "Take this. For your men."
 },
-"g": 1
+"g": 1,
+"tag": "offering, grateful"
 },
 {
 "id": "CAP_R_CIVIS",
@@ -783,7 +842,8 @@
 "voz": {
 "pt": "Fiquem atrás das carroças e não se afastem.",
 "en": "Stay behind the wagons and don't stray."
-}
+},
+"tag": "firm, protective"
 },
 {
 "id": "SOB_1",
@@ -797,7 +857,8 @@
 "pt": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
 "en": "I spent two days in the attic. They scratched at the door all night, and by day they went away."
 },
-"g": 1
+"g": 1,
+"tag": "exhausted, hoarse"
 },
 {
 "id": "CAP_R_SOB_1",
@@ -810,7 +871,8 @@
 "voz": {
 "pt": "Fique atrás da coluna. Não pare.",
 "en": "Stay behind the column. Don't stop."
-}
+},
+"tag": "curt"
 },
 {
 "id": "SOB_2",
@@ -824,7 +886,8 @@
 "pt": "Os meus foram para a igreja quando o sino tocou. O sino parou primeiro.",
 "en": "My family went to the church when the bell rang. The bell stopped first."
 },
-"g": 1
+"g": 1,
+"tag": "restrained grief"
 },
 {
 "id": "CAP_R_SOB_2",
@@ -837,7 +900,8 @@
 "voz": {
 "pt": "Venha conosco. Ninguém fica aqui.",
 "en": "Come with us. No one stays here."
-}
+},
+"tag": "firm"
 },
 {
 "id": "SOB_3",
@@ -851,7 +915,8 @@
 "pt": "Vi soldados ingleses passarem a correr, sem armas. Achei que vocês também corriam.",
 "en": "I saw English soldiers run past, without their muskets. I thought you were running too."
 },
-"g": 1
+"g": 1,
+"tag": "suspicious"
 },
 {
 "id": "CAP_R_SOB_3",
@@ -864,7 +929,8 @@
 "voz": {
 "pt": "Nós não. Para trás da coluna.",
 "en": "Not us. Get behind the column."
-}
+},
+"tag": "offended, dry"
 },
 {
 "id": "SOB_4",
@@ -878,7 +944,8 @@
 "pt": "A adega tem pão e um pouco de vinho. Levem. Eu vou com vocês.",
 "en": "There's bread in the cellar and a little wine. Take it. I'm coming with you."
 },
-"g": 1
+"g": 1,
+"tag": "hopeful"
 },
 {
 "id": "CAP_R_SOB_4",
@@ -891,7 +958,8 @@
 "voz": {
 "pt": "Rações para os homens. Fique perto das carroças.",
 "en": "Rations for the men. Stay close to the wagons."
-}
+},
+"tag": "practical"
 },
 {
 "id": "SOB_5",
@@ -905,7 +973,8 @@
 "pt": "Ouvi tiros para os lados de Ugumôn. Ainda há gente lá.",
 "en": "I heard shots over Hoogoomon way. There are still people there."
 },
-"g": 1
+"g": 1,
+"tag": "hopeful"
 },
 {
 "id": "CAP_R_SOB_5",
@@ -918,6 +987,287 @@
 "voz": {
 "pt": "É para lá que vamos.",
 "en": "That's where we're going."
+},
+"tag": "decisive"
+},
+{
+"id": "SOL_VE_1",
+"pt": "Lá vêm eles!",
+"en": "Here they come!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (ve)",
+"cat": "ve",
+"tag": "shouting",
+"voz": {
+"pt": "Lá vêm eles!",
+"en": "Here they come!"
+}
+},
+{
+"id": "SOL_VE_2",
+"pt": "Firmes, rapazes. Esperem a ordem.",
+"en": "Steady, lads. Wait for the word.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (ve)",
+"cat": "ve",
+"tag": "tense",
+"voz": {
+"pt": "Firmes, rapazes. Esperem a ordem.",
+"en": "Steady, lads. Wait for the word."
+}
+},
+{
+"id": "SOL_VE_3",
+"pt": "Deus do céu, são dezenas…",
+"en": "God above, there's dozens of them…",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (ve)",
+"cat": "ve",
+"tag": "afraid",
+"voz": {
+"pt": "Deus do céu, são dezenas...",
+"en": "God above, there's dozens of them..."
+}
+},
+{
+"id": "SOL_VE_4",
+"pt": "Olhem os olhos deles. Não tem mais ninguém lá dentro.",
+"en": "Look at their eyes. There's nobody left in there.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (ve)",
+"cat": "ve",
+"tag": "quiet, horrified",
+"voz": {
+"pt": "Olhem os olhos deles. Não tem mais ninguém lá dentro.",
+"en": "Look at their eyes. There's nobody left in there."
+}
+},
+{
+"id": "SOL_CAI_1",
+"pt": "Homem no chão!",
+"en": "Man down!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (cai)",
+"cat": "cai",
+"tag": "shouting",
+"voz": {
+"pt": "Homem no chão!",
+"en": "Man down!"
+}
+},
+{
+"id": "SOL_CAI_2",
+"pt": "Levanta ele, levanta!",
+"en": "Get him up, get him up!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (cai)",
+"cat": "cai",
+"tag": "urgent",
+"voz": {
+"pt": "Levanta ele, levanta!",
+"en": "Get him up, get him up!"
+}
+},
+{
+"id": "SOL_CAI_3",
+"pt": "Tirem essa coisa de cima dele!",
+"en": "Get that thing off him!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (cai)",
+"cat": "cai",
+"tag": "desperate shout",
+"voz": {
+"pt": "Tirem essa coisa de cima dele!",
+"en": "Get that thing off him!"
+}
+},
+{
+"id": "SOL_FIM_1",
+"pt": "Acabou… acho que acabou.",
+"en": "That's… that's the last of them, I think.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (fim)",
+"cat": "fim",
+"tag": "out of breath",
+"voz": {
+"pt": "Acabou... acho que acabou.",
+"en": "That's... that's the last of them, I think."
+}
+},
+{
+"id": "SOL_FIM_2",
+"pt": "Alguém tem um gole de rum?",
+"en": "Anyone got a drop of rum?",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (fim)",
+"cat": "fim",
+"tag": "shaky laugh",
+"voz": {
+"pt": "Alguém tem um gole de rum?",
+"en": "Anyone got a drop of rum?"
+}
+},
+{
+"id": "SOL_FIM_3",
+"pt": "Minhas mãos não param de tremer.",
+"en": "My hands won't stop shaking.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (fim)",
+"cat": "fim",
+"tag": "quiet",
+"voz": {
+"pt": "Minhas mãos não param de tremer.",
+"en": "My hands won't stop shaking."
+}
+},
+{
+"id": "SOL_MAR_1",
+"pt": "Meus pés estão em carne viva.",
+"en": "My feet are raw.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (mar)",
+"cat": "mar",
+"tag": "grumbling",
+"voz": {
+"pt": "Meus pés estão em carne viva.",
+"en": "My feet are raw."
+}
+},
+{
+"id": "SOL_MAR_2",
+"pt": "Lembra do porto de Leith? Do cheiro do mar?",
+"en": "Remember Leith harbour? The smell of the sea?",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (mar)",
+"cat": "mar",
+"tag": "wistful",
+"voz": {
+"pt": "Lembra do porto de Leith? Do cheiro do mar?",
+"en": "Remember Leith harbour? The smell of the sea?"
+}
+},
+{
+"id": "SOL_MAR_3",
+"pt": "Dizem que em Hougoumont ainda tem pão.",
+"en": "They say there's still bread at Hougoumont.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (mar)",
+"cat": "mar",
+"tag": "hopeful",
+"voz": {
+"pt": "Dizem que em Ugumôn ainda tem pão.",
+"en": "They say there's still bread at Hoogoomon."
+}
+},
+{
+"id": "SOL_MAR_4",
+"pt": "Eu vi o flanco correr em Quatre-Bras. Eu vi.",
+"en": "I saw the flank break at Quatre-Bras. I saw it.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (mar)",
+"cat": "mar",
+"tag": "haunted",
+"voz": {
+"pt": "Eu vi o flanco correr em Cátre-Brá. Eu vi.",
+"en": "I saw the flank break at Katra-Brah. I saw it."
+}
+},
+{
+"id": "SOL_MAR_5",
+"pt": "Silêncio demais. Não gosto disso.",
+"en": "Too quiet. I don't like it.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (mar)",
+"cat": "mar",
+"tag": "uneasy",
+"voz": {
+"pt": "Silêncio demais. Não gosto disso.",
+"en": "Too quiet. I don't like it."
+}
+},
+{
+"id": "SOL_MAR_6",
+"pt": "Se eu virar uma daquelas coisas, você atira em mim. Combinado?",
+"en": "If I turn into one of those things, you shoot me. Aye?",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (mar)",
+"cat": "mar",
+"tag": "quiet, grim",
+"voz": {
+"pt": "Se eu virar uma daquelas coisas, você atira em mim. Combinado?",
+"en": "If I turn into one of those things, you shoot me. Aye?"
+}
+},
+{
+"id": "SOL_CHU_1",
+"pt": "Essa chuva vai encharcar a pólvora toda.",
+"en": "This rain'll soak every grain of powder.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (chu)",
+"cat": "chu",
+"tag": "grumbling",
+"voz": {
+"pt": "Essa chuva vai encharcar a pólvora toda.",
+"en": "This rain'll soak every grain of powder."
+}
+},
+{
+"id": "SOL_CHU_2",
+"pt": "Pelo menos a chuva lava o cheiro.",
+"en": "At least the rain washes the smell off.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (chu)",
+"cat": "chu",
+"tag": "dry humour",
+"voz": {
+"pt": "Pelo menos a chuva lava o cheiro.",
+"en": "At least the rain washes the smell off."
+}
+},
+{
+"id": "SOL_CAR_1",
+"pt": "Estão nas carroças!",
+"en": "They're at the wagons!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (car)",
+"cat": "car",
+"tag": "shouting",
+"voz": {
+"pt": "Estão nas carroças!",
+"en": "They're at the wagons!"
+}
+},
+{
+"id": "SOL_CAR_2",
+"pt": "Os cavalos! Protejam os cavalos!",
+"en": "The horses! Mind the horses!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (car)",
+"cat": "car",
+"tag": "urgent shout",
+"voz": {
+"pt": "Os cavalos! Protejam os cavalos!",
+"en": "The horses! Mind the horses!"
 }
 }
 ]

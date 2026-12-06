@@ -1,0 +1,10 @@
+{
+ "_leia": "elenco das vozes da ElevenLabs: papel -> voz (voice_id da biblioteca); \"voz\" vale para as duas línguas; sol: três vozes de soldado por língua",
+ "modelo": "eleven_v4",
+ "cap": {
+  "en": "NFG5qt843uXKj4pFvR7C"
+ },
+ "_nomes": {
+  "cap.en": "Adam Stone - Smooth, Deep and Relaxed"
+ }
+}
