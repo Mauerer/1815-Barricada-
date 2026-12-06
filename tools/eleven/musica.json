@@ -1,0 +1,20 @@
+{
+ "modelo": "music_v2_5",
+ "faixas": [
+  {
+   "nome": "Luto",
+   "ms": 100000,
+   "prompt": "Instrumental orchestral menu theme for a dark strategy game set in Flanders, June 1815, during a plague of cannibal undead. No vocals, no choir lyrics, no modern instruments. Slow and mournful, 60 BPM, D minor. Low cellos and double basses carry a grieving melody, a distant muffled military snare keeps a funeral rhythm, soft timpani rolls, a lone horn answers. Dark, solemn and tired, like soldiers resting by a fire after a lost battle. Builds gently and fades back, so it can loop."
+  },
+  {
+   "nome": "Marcha fúnebre",
+   "ms": 100000,
+   "prompt": "Instrumental orchestral menu theme for a dark strategy game set in Flanders, June 1815, during a plague of cannibal undead. No vocals, no choir lyrics, no modern instruments. Dark funeral march, 70 BPM, C minor. Deep string ostinato, slow timpani and bass drum, a low brass chorale, a fife-like flute melody very far away, ominous and heavy. Tension without action, restrained, ends quietly so it can loop."
+  },
+  {
+   "nome": "Vigília",
+   "ms": 100000,
+   "prompt": "Instrumental orchestral menu theme for a dark strategy game set in Flanders, June 1815, during a plague of cannibal undead. No vocals, no choir lyrics, no modern instruments. Brooding dark orchestral piece, 55 BPM, A minor. Sustained low strings with tremolo, sparse harp and piano notes, a solo viola melody full of sorrow, distant soft snare rolls like thunder. Night vigil before marching into danger. Slow swell in the middle, quiet ending for looping."
+  }
+ ]
+}

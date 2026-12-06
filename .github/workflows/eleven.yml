@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: 'amostras2, amostras3… ou falas'
+        description: 'amostras2, amostras3…, falas ou musica'
         required: false
         default: 'falas'
       falas:

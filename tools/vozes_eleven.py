@@ -310,6 +310,46 @@ def falas(filtro):
         sys.exit(1)
 
 
+# ---- música (Eleven Music): python tools/vozes_eleven.py musica  (tools/eleven/musica.json -> src/vozpag/eleven/musica/)
+def musica():
+    cfg = json.load(open(os.path.join(CFG, 'musica.json')))
+    out = os.path.join(RAIZ, 'src', 'vozpag', 'eleven', 'musica')
+    os.makedirs(out, exist_ok=True)
+    c0 = creditos()
+    log('créditos antes:', c0)
+    man = {'gerado': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'faixas': []}
+    for k, f in enumerate(cfg['faixas'], 1):
+        corpo = {'prompt': f['prompt'], 'music_length_ms': int(f.get('ms', 90000)), 'force_instrumental': True}
+        erro = None
+        for modelo in ([cfg['modelo']] if cfg.get('modelo') else []) + [None]:
+            if modelo:
+                corpo['model_id'] = modelo
+            else:
+                corpo.pop('model_id', None)
+            st, b = req('POST', '/v1/music', corpo, q={'output_format': 'mp3_44100_128'}, bruto=True)
+            if st == 200 and isinstance(b, bytes) and len(b) > 20000:
+                nome = 'menu_%d.mp3' % k
+                open(os.path.join(out, nome), 'wb').write(b)
+                man['faixas'].append({'arq': nome, 'nome': f['nome'], 'prompt': f['prompt'], 'modelo': modelo, 'dur': dur(os.path.join(out, nome))})
+                log('  ok', nome, f['nome'], modelo, len(b) // 1024, 'kB')
+                erro = None
+                break
+            erro = '%s %s' % (st, b if isinstance(b, str) else len(b))
+            log('  erro', f['nome'], modelo, erro)
+            if st in (401, 403):
+                break
+        if erro:
+            man['faixas'].append({'nome': f['nome'], 'erro': erro})
+        c = creditos()
+        if c and c0 and c.get('usados') is not None:
+            log('  créditos gastos até aqui:', c['usados'] - c0['usados'], '· restam', c['limite'] - c['usados'])
+    man['depois'] = creditos()
+    man['log'] = LOG
+    json.dump(man, open(os.path.join(out, 'musica.json'), 'w'), ensure_ascii=False, indent=1)
+    if not any('arq' in f for f in man['faixas']):
+        sys.exit(1)
+
+
 if __name__ == '__main__':
     if not KEY:
         print('falta o segredo ELEVENLABS_API_KEY')
@@ -319,6 +359,8 @@ if __name__ == '__main__':
         amostras(modo)
     elif modo == 'falas':
         falas(sys.argv[2:])
+    elif modo == 'musica':
+        musica()
     else:
         print('modo desconhecido:', modo)
         sys.exit(1)
