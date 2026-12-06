@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-06T14:58:48Z",
+ "gerado": "2026-12-06T15:02:15Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -1478,10 +1478,10 @@
     "voz": "de_DE-thorsten-high",
     "texto": "Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.",
     "arq": "de/PRU_1.mp3",
-    "dur": 3.85,
-    "f0": 114.8,
-    "kb": 23.2,
-    "asr": "Danke, Englander, noch eine Stunde und sie wären docks Dach gekommen.",
+    "dur": 4.2,
+    "f0": 122.2,
+    "kb": 25.3,
+    "asr": "Danke Engländer. Noch eine Stunde und sie wären docks Dach gekommen.",
     "nota": 0.962
    }
   },
@@ -1489,13 +1489,13 @@
    "de": {
     "motor": "piper",
     "voz": "de_DE-thorsten-high",
-    "texto": "Wir sind vom Bataillon Lützow. Der Rest ist bei Linnji geblieben, oder bei dem, was aus Linnji geworden ist.",
+    "texto": "Wir sind vom Battaljon Lützo. Der Rest ist bei Linnji geblieben, oder bei dem, was aus Linnji geworden ist.",
     "arq": "de/PRU_2.mp3",
-    "dur": 5.75,
-    "f0": 126.0,
-    "kb": 34.3,
-    "asr": "Wir sind vom Parteilumitzhof. Der Rest ist bei Linie geblieben oder bei dem, was aus Linie geworden ist.",
-    "nota": 0.887
+    "dur": 6.07,
+    "f0": 123.2,
+    "kb": 36.1,
+    "asr": "Wir sind vom Battalion dazu. Der Rest ist bei Linie gebieben oder bei dem was aus Linie geworden ist.",
+    "nota": 0.896
    }
   },
   "PRU_3": {
@@ -1504,11 +1504,11 @@
     "voz": "de_DE-thorsten-high",
     "texto": "Wenn ihr nach Hugumong geht, kommen wir mit. Allein schaffen wir es nicht.",
     "arq": "de/PRU_3.mp3",
-    "dur": 3.7,
-    "f0": 136.1,
-    "kb": 22.3,
-    "asr": "Wenn je nach Ruhgumung geht, kommen wir mit. Allein schaffen wir es nicht.",
-    "nota": 0.903
+    "dur": 3.75,
+    "f0": 133.2,
+    "kb": 22.6,
+    "asr": "Wenn ihr nach Hugo Mon geht, kommen wir mit. Allein schaffen wir es nicht.",
+    "nota": 0.972
    }
   },
   "CAP_R_PRUS": {
@@ -2463,20 +2463,10 @@
   "de": "de_DE-thorsten-high",
   "fr": "fr_FR-gilles-low"
  },
- "tom": "rubberband",
  "erros": [],
  "parcial": [
-  "FER_1",
-  "FER_2",
-  "FER_3",
-  "FER_4A",
-  "FER_4B_BRAINE",
-  "FER_4B_HOUGOUMONT",
-  "FER_4B_MERBE",
-  "FER_4B_OPHAIN",
-  "SGT_1",
-  "SGT_2",
-  "SGT_3",
-  "SGT_GRITO"
+  "PRU_1",
+  "PRU_2",
+  "PRU_3"
  ]
 }
