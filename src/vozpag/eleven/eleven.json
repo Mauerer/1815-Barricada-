@@ -1,66 +1,579 @@
 {
- "gerado": "2026-12-06T18:44:55Z",
- "antes": null,
+ "gerado": "2026-12-06T18:47:47Z",
+ "antes": {
+  "plano": "starter",
+  "usados": 0,
+  "limite": 40000,
+  "vozes": 0,
+  "vozes_max": 10,
+  "renova": 1799258222
+ },
  "papeis": {
   "cap_en": {
    "nome": "Capitão (inglês)",
-   "erro": "nenhuma voz"
+   "filtro": {
+    "language": "en",
+    "accent": "british",
+    "gender": "male",
+    "age": "middle_aged"
+   },
+   "vozes": [
+    {
+     "name": "Adam Stone - Smooth, Deep and Relaxed",
+     "voice_id": "NFG5qt843uXKj4pFvR7C",
+     "public_owner_id": "4baf3553f3f179389c6aafc6ee6c379fffeaac5c23b45594520b34f3da96c825",
+     "accent": "british",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "meditative",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-GB",
+     "description": "A middle aged 'Brit' with a velvety laid back, late night talk show host timbre.",
+     "cloned_by_count": 1570433,
+     "arquivos": [
+      {
+       "arq": "cap_en_1_1_en.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v3",
+       "texto": "[tired] Quatre-Bras was a disaster. The whole front collapsed.",
+       "erro": null
+      },
+      {
+       "arq": "cap_en_1_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[tired] Quatre-Bras was a disaster. The whole front collapsed.",
+       "erro": null
+      },
+      {
+       "arq": "cap_en_1_2_en.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v3",
+       "texto": "[shouting] Cannibals ahead! Wait till they're close, then fire!",
+       "erro": null
+      },
+      {
+       "arq": "cap_en_1_2_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[shouting] Cannibals ahead! Wait till they're close, then fire!",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Christopher - Gentle and Trustworthy",
+     "voice_id": "G17SuINrv2H9FC6nvetn",
+     "public_owner_id": "f13913702490da75fc7c40d5df4c32442d935af25a575fccb96c63096f992025",
+     "accent": "british",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-GB",
+     "description": "British male narrator, English, well-spoken, gentle and trustworthy voice. Great for audiobooks, podcasts and voiceovers.",
+     "cloned_by_count": 1387696,
+     "arquivos": [
+      {
+       "arq": "cap_en_2_1_en.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v3",
+       "texto": "[tired] Quatre-Bras was a disaster. The whole front collapsed.",
+       "erro": null
+      },
+      {
+       "arq": "cap_en_2_2_en.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v3",
+       "texto": "[shouting] Cannibals ahead! Wait till they're close, then fire!",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Edward - British, Dark, Seductive, Low",
+     "voice_id": "goT3UYdM9bhm0n2lmKQx",
+     "public_owner_id": "c882580d1c31442030184de536c04f6849c66e1acaa082bf7c3f4479ca5d53a0",
+     "accent": "british",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "serious",
+     "use_case": "characters_animation",
+     "language": "en",
+     "locale": "en-GB",
+     "description": "A deep, low, seductive strong British man. ",
+     "cloned_by_count": 827964,
+     "arquivos": [
+      {
+       "arq": "cap_en_3_1_en.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v3",
+       "texto": "[tired] Quatre-Bras was a disaster. The whole front collapsed.",
+       "erro": null
+      },
+      {
+       "arq": "cap_en_3_2_en.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v3",
+       "texto": "[shouting] Cannibals ahead! Wait till they're close, then fire!",
+       "erro": null
+      }
+     ]
+    }
+   ]
   },
   "cap_pt": {
    "nome": "Capitão (português)",
-   "erro": "nenhuma voz"
+   "filtro": {
+    "language": "pt",
+    "accent": "brazilian",
+    "gender": "male",
+    "age": "middle_aged"
+   },
+   "vozes": [
+    {
+     "name": "Will - Deep, Smooth and Affectionate",
+     "voice_id": "CstacWqMhJQlnfLPxRG4",
+     "public_owner_id": "f8d3329a385cb2dc80d1d53ff767f6026653e41f1ec29fc7060c17ee71948dca",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "Narration voice for Brazilian children, with a friendly and warm touch. Designed to capture the attention of children, it has smooth and expressive intonations. Ideal for audiobooks, children's storie",
+     "cloned_by_count": 304938,
+     "arquivos": [
+      {
+       "arq": "cap_pt_1_1_pt.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v3",
+       "texto": "[cansado] Quatre-Bras foi um desastre. O front inteiro colapsou.",
+       "erro": null
+      },
+      {
+       "arq": "cap_pt_1_2_pt.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v3",
+       "texto": "[gritando] Canibais à frente! Esperem que cheguem perto e atirem!",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Victor Power - Wise, Dramatic and Deep",
+     "voice_id": "YNOujSUmHtgN6anjqXPf",
+     "public_owner_id": "c13edcecc90397285bfa50ac6284c4a5c1ed3ea16625abe2d15638cda1932042",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "Voice of a middle-aged man, ideal for reading books, ebooks and documentaries.",
+     "cloned_by_count": 151311,
+     "arquivos": [
+      {
+       "arq": "cap_pt_2_1_pt.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v3",
+       "texto": "[cansado] Quatre-Bras foi um desastre. O front inteiro colapsou.",
+       "erro": null
+      },
+      {
+       "arq": "cap_pt_2_2_pt.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v3",
+       "texto": "[gritando] Canibais à frente! Esperem que cheguem perto e atirem!",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Adriano - Deep, Gravelly and Rugged",
+     "voice_id": "hwnuNyWkl9DjdTFykrN6",
+     "public_owner_id": "d916fcfa060b6620c9e279a28ec37dd9a05cce12a8d69a080a572875bc7c5594",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "Middle age Brazilian male with a deep, masculine voice. Perfect for storytelling or solemn narrations and film trailers.",
+     "cloned_by_count": 140659,
+     "arquivos": [
+      {
+       "arq": "cap_pt_3_1_pt.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v3",
+       "texto": "[cansado] Quatre-Bras foi um desastre. O front inteiro colapsou.",
+       "erro": null
+      },
+      {
+       "arq": "cap_pt_3_2_pt.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v3",
+       "texto": "[gritando] Canibais à frente! Esperem que cheguem perto e atirem!",
+       "erro": null
+      }
+     ]
+    }
+   ]
   },
   "fer": {
    "nome": "Francês ferido",
-   "erro": "nenhuma voz"
+   "filtro": {
+    "language": "fr",
+    "gender": "male",
+    "age": "young"
+   },
+   "vozes": [
+    {
+     "name": "Jean Petit - Audiobook Narrator",
+     "voice_id": "4p5WXd3ZuWR9pPtRQuxC",
+     "public_owner_id": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
+     "accent": "standard",
+     "gender": "male",
+     "age": "young",
+     "descriptive": "serious",
+     "use_case": "narrative_story",
+     "language": "fr",
+     "locale": "fr-FR",
+     "description": "Young and serious male voice. Perfect for audiobooks.",
+     "cloned_by_count": 106547,
+     "arquivos": [
+      {
+       "arq": "fer_1_1_en.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v3",
+       "texto": "[weak, in pain] Englishman... don't shoot. I'm from the 45th of the Line. There is no war any more.",
+       "erro": null
+      },
+      {
+       "arq": "fer_1_2_pt.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v3",
+       "texto": "[fraco, com dor] Inglês... não atire. Sou do quadragésimo quinto de Linha. Já não existe guerra nenhuma.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Peter - Clear, Engaging and Professional",
+     "voice_id": "GgV5QStPLpmkN7FOHJtY",
+     "public_owner_id": "828e0d2b7af68ff91bd863fc705995d6e8b4df971008a78aeece8e295659144e",
+     "accent": "swiss",
+     "gender": "male",
+     "age": "young",
+     "descriptive": "gentle",
+     "use_case": "narrative_story",
+     "language": "fr",
+     "locale": "fr-CH",
+     "description": "A crisp, young adult male voice, both curious and gently feminine, ideal for engaging and thoughtful educational content. It's friendly and insightful, designed to captivate.",
+     "cloned_by_count": 95127,
+     "arquivos": [
+      {
+       "arq": "fer_2_1_en.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v3",
+       "texto": "[weak, in pain] Englishman... don't shoot. I'm from the 45th of the Line. There is no war any more.",
+       "erro": null
+      },
+      {
+       "arq": "fer_2_2_pt.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v3",
+       "texto": "[fraco, com dor] Inglês... não atire. Sou do quadragésimo quinto de Linha. Já não existe guerra nenhuma.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Louis Boutin - Confident and Sympathetic",
+     "voice_id": "j9RedbMRSNQ74PyikQwD",
+     "public_owner_id": "a1254f9da709d4a8ae8b568746606d2ef3418390a67380e88423da83da5a874e",
+     "accent": "quebec",
+     "gender": "male",
+     "age": "young",
+     "descriptive": "casual",
+     "use_case": "informative_educational",
+     "language": "fr",
+     "locale": "fr-CA",
+     "description": "Experience the authentic, rich tone of a French Canadian voice with a native Quebec accent, ideal for projects requiring a genuine local sound. Voice is well-suited for training videos, animations, ph",
+     "cloned_by_count": 74943,
+     "arquivos": [
+      {
+       "arq": "fer_3_1_en.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v3",
+       "texto": "[weak, in pain] Englishman... don't shoot. I'm from the 45th of the Line. There is no war any more.",
+       "erro": null
+      },
+      {
+       "arq": "fer_3_2_pt.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v3",
+       "texto": "[fraco, com dor] Inglês... não atire. Sou do quadragésimo quinto de Linha. Já não existe guerra nenhuma.",
+       "erro": null
+      }
+     ]
+    }
+   ]
   },
   "sgt": {
    "nome": "Sargento francês",
-   "erro": "nenhuma voz"
+   "filtro": {
+    "language": "fr",
+    "gender": "male",
+    "age": "old"
+   },
+   "vozes": [
+    {
+     "name": "Spuds Oxley - Grandpa ",
+     "voice_id": "NOpBlnGInO9m6vDvFkFC",
+     "public_owner_id": "ae23ca715ed6b339e4ad22f2d45dd40b36a6449e031b4f8970bfe29524bd1bbc",
+     "accent": "american",
+     "gender": "male",
+     "age": "old",
+     "descriptive": "gentle",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-US",
+     "description": "A friendly Southern grandpa who knows how to enthrall his audience with tall tales and fun adventures! A warm, friendly, stylized baritone voice that is great for these categories: characters, educati",
+     "cloned_by_count": 3075594,
+     "arquivos": [
+      {
+       "arq": "sgt_1_1_en.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v3",
+       "texto": "[tired, dignified] 45th of the Line. What's left of it.",
+       "erro": null
+      },
+      {
+       "arq": "sgt_1_2_pt.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v3",
+       "texto": "[cansado, digno] Quadragésimo quinto de Linha. O que sobrou dele.",
+       "erro": null
+      },
+      {
+       "arq": "sgt_1_3_fr.mp3",
+       "lingua": "fr",
+       "modelo": "eleven_v3",
+       "texto": "[criant] À moi ! Par ici, les Anglais !",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Sully - Mature, Deep and Intriguing",
+     "voice_id": "wAGzRVkxKEs8La0lmdrE",
+     "public_owner_id": "4c70de23dafb03ed39c93f321b71fbf03de8d7b000ebcf26d0b75777ff704efb",
+     "accent": "american",
+     "gender": "male",
+     "age": "old",
+     "descriptive": "deep",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-US",
+     "description": "Deep mature American male",
+     "cloned_by_count": 491935,
+     "arquivos": [
+      {
+       "arq": "sgt_2_1_en.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v3",
+       "texto": "[tired, dignified] 45th of the Line. What's left of it.",
+       "erro": null
+      },
+      {
+       "arq": "sgt_2_2_pt.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v3",
+       "texto": "[cansado, digno] Quadragésimo quinto de Linha. O que sobrou dele.",
+       "erro": null
+      },
+      {
+       "arq": "sgt_2_3_fr.mp3",
+       "lingua": "fr",
+       "modelo": "eleven_v3",
+       "texto": "[criant] À moi ! Par ici, les Anglais !",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Oliver - Clean, British and Steady",
+     "voice_id": "L1aJrPa7pLJEyYlh3Ilq",
+     "public_owner_id": "4e120f88d43f125a4c1f56885db63990e17568c80c5cca2f9f3a6459230fbeb1",
+     "accent": "british",
+     "gender": "male",
+     "age": "old",
+     "descriptive": "mature",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-GB",
+     "description": "A mature voice which is warm and kind with just a hint of whimsical humor wrapped in a distinctly indistinct British accent. ",
+     "cloned_by_count": 442356,
+     "arquivos": [
+      {
+       "arq": "sgt_3_1_en.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v3",
+       "texto": "[tired, dignified] 45th of the Line. What's left of it.",
+       "erro": null
+      },
+      {
+       "arq": "sgt_3_2_pt.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v3",
+       "texto": "[cansado, digno] Quadragésimo quinto de Linha. O que sobrou dele.",
+       "erro": null
+      },
+      {
+       "arq": "sgt_3_3_fr.mp3",
+       "lingua": "fr",
+       "modelo": "eleven_v3",
+       "texto": "[criant] À moi ! Par ici, les Anglais !",
+       "erro": null
+      }
+     ]
+    }
+   ]
   },
   "pru": {
    "nome": "Prussiano",
-   "erro": "nenhuma voz"
+   "filtro": {
+    "language": "de",
+    "gender": "male",
+    "age": "middle_aged"
+   },
+   "vozes": [
+    {
+     "name": "Otto - Casual and Normal",
+     "voice_id": "FTNCalFNG5bRnkkaP5Ug",
+     "public_owner_id": "80d9191368f6824d0aacf4080a0894aecb0c4bdd82928eb623e585caf54a84b7",
+     "accent": "standard",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "de",
+     "locale": "de-DE",
+     "description": "A calm male German studio-quality voice. Perfect for German language and English with a German accent. Otto's clear, easy-to-understand narration is excellent for German voiceovers, audiobooks and pod",
+     "cloned_by_count": 385259,
+     "arquivos": [
+      {
+       "arq": "pru_1_1_de.mp3",
+       "lingua": "de",
+       "modelo": "eleven_v3",
+       "texto": "[erleichtert, außer Atem] Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Leon Stern - Rich and Deep",
+     "voice_id": "re2r5d74PqDzicySNW0I",
+     "public_owner_id": "bc00a8580b93152a9f05dfd2a01d208731202b2105a3e9ba65e30362c8b0cb92",
+     "accent": "standard",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "modulated",
+     "use_case": "narrative_story",
+     "language": "de",
+     "locale": "de-DE",
+     "description": "A rich, deep voice for fantasy and epic adventure novels that captivates listeners until the very last second.",
+     "cloned_by_count": 318532,
+     "arquivos": [
+      {
+       "arq": "pru_2_1_de.mp3",
+       "lingua": "de",
+       "modelo": "eleven_v3",
+       "texto": "[erleichtert, außer Atem] Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Alexander - Deep TV Narrator",
+     "voice_id": "kkJxCnlRCckmfFvzDW5Q",
+     "public_owner_id": "7f5f6797dc19f764d2d5f33b4974cc522609b9f773c25730bfc7c8a7ba54b61a",
+     "accent": "standard",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "pleasant",
+     "use_case": "narrative_story",
+     "language": "de",
+     "locale": "de-DE",
+     "description": "Male, pleasant, adult and a deep, familiar TV voice - perfect for audio books, magazines, descriptions. Listeners have immediate confidence. ",
+     "cloned_by_count": 263124,
+     "arquivos": [
+      {
+       "arq": "pru_3_1_de.mp3",
+       "lingua": "de",
+       "modelo": "eleven_v3",
+       "texto": "[erleichtert, außer Atem] Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.",
+       "erro": null
+      }
+     ]
+    }
+   ]
   }
  },
- "depois": null,
+ "depois": {
+  "plano": "starter",
+  "usados": 794,
+  "limite": 40000,
+  "vozes": 0,
+  "vozes_max": 10,
+  "renova": 1799258222
+ },
+ "gastos": 794,
  "log": [
-  "assinatura: erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission user_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"d918a9b94cbd1ea0c24170b2d461b8cd\"}}",
-  "créditos antes: None",
+  "créditos antes: {'plano': 'starter', 'usados': 0, 'limite': 40000, 'vozes': 0, 'vozes_max': 10, 'renova': 1799258222}",
   "== cap_en",
-  "  busca {'language': 'en', 'accent': 'british', 'gender': 'male', 'age': 'middle_aged'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"1a328c8ffa1e39af33b0f74dd9ffb7f5\"}}",
-  "  busca {'language': 'en', 'accent': 'british', 'gender': 'male', 'age': 'middle_aged'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"782dd1217b6fb85678ffb609d02cc966\"}}",
-  "  busca {'language': 'en', 'accent': 'british', 'gender': 'male'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"1d996a6ec28088a924af9a4451090e3f\"}}",
-  "  busca {'language': 'en', 'accent': 'british', 'gender': 'male'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"16b24f4256f1f6fba61713c75e4f476b\"}}",
-  "  nenhuma voz achada",
+  "   cap_en_1_1_en.mp3 Adam Stone - Smooth, Deep and Relaxed | british middle_aged meditative | ok",
+  "   cap_en_1_1_en_v4.mp3 Adam Stone - Smooth, Deep and Relaxed | british middle_aged meditative | ok",
+  "   cap_en_1_2_en.mp3 Adam Stone - Smooth, Deep and Relaxed | british middle_aged meditative | ok",
+  "   cap_en_1_2_en_v4.mp3 Adam Stone - Smooth, Deep and Relaxed | british middle_aged meditative | ok",
+  "   cap_en_2_1_en.mp3 Christopher - Gentle and Trustworthy | british middle_aged calm | ok",
+  "   cap_en_2_2_en.mp3 Christopher - Gentle and Trustworthy | british middle_aged calm | ok",
+  "   cap_en_3_1_en.mp3 Edward - British, Dark, Seductive, Low | british middle_aged serious | ok",
+  "   cap_en_3_2_en.mp3 Edward - British, Dark, Seductive, Low | british middle_aged serious | ok",
   "== cap_pt",
-  "  busca {'language': 'pt', 'accent': 'brazilian', 'gender': 'male', 'age': 'middle_aged'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"ad17672a7c48fadc8297b7d7b51f917b\"}}",
-  "  busca {'language': 'pt', 'accent': 'brazilian', 'gender': 'male', 'age': 'middle_aged'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"76abb663829f2d3e4a227005570fd0d5\"}}",
-  "  busca {'language': 'pt', 'accent': 'brazilian', 'gender': 'male'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"f86be8d40c5fb014e814876e641f4b63\"}}",
-  "  busca {'language': 'pt', 'accent': 'brazilian', 'gender': 'male'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"3553ce77fa8295aa7e8eeca2eaea0cee\"}}",
-  "  busca {'language': 'pt', 'gender': 'male'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"c9113869deb7806eea01f887e8c5b245\"}}",
-  "  busca {'language': 'pt', 'gender': 'male'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"1117865237f06b8adfe2440b11a84553\"}}",
-  "  nenhuma voz achada",
+  "   cap_pt_1_1_pt.mp3 Will - Deep, Smooth and Affectionate | brazilian middle_aged calm | ok",
+  "   cap_pt_1_2_pt.mp3 Will - Deep, Smooth and Affectionate | brazilian middle_aged calm | ok",
+  "   cap_pt_2_1_pt.mp3 Victor Power - Wise, Dramatic and Deep | brazilian middle_aged calm | ok",
+  "   cap_pt_2_2_pt.mp3 Victor Power - Wise, Dramatic and Deep | brazilian middle_aged calm | ok",
+  "   cap_pt_3_1_pt.mp3 Adriano - Deep, Gravelly and Rugged | brazilian middle_aged calm | ok",
+  "   cap_pt_3_2_pt.mp3 Adriano - Deep, Gravelly and Rugged | brazilian middle_aged calm | ok",
   "== fer",
-  "  busca {'language': 'fr', 'gender': 'male', 'age': 'young'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"f1a59bf1438548fca34d9e80a514dc69\"}}",
-  "  busca {'language': 'fr', 'gender': 'male', 'age': 'young'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"61161332b10fe217143db6e494d3b418\"}}",
-  "  busca {'language': 'fr', 'gender': 'male'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"b07c885bed0738c7eee1f80f2433afe0\"}}",
-  "  busca {'language': 'fr', 'gender': 'male'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"bb491557ffbed194a35491a4b3acf4c7\"}}",
-  "  nenhuma voz achada",
+  "   fer_1_1_en.mp3 Jean Petit - Audiobook Narrator | standard young serious | ok",
+  "   fer_1_2_pt.mp3 Jean Petit - Audiobook Narrator | standard young serious | ok",
+  "   fer_2_1_en.mp3 Peter - Clear, Engaging and Professional | swiss young gentle | ok",
+  "   fer_2_2_pt.mp3 Peter - Clear, Engaging and Professional | swiss young gentle | ok",
+  "   fer_3_1_en.mp3 Louis Boutin - Confident and Sympathetic | quebec young casual | ok",
+  "   fer_3_2_pt.mp3 Louis Boutin - Confident and Sympathetic | quebec young casual | ok",
   "== sgt",
-  "  busca {'language': 'fr', 'gender': 'male', 'age': 'old'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"760bc33255cc418ecd0290585a8eb32e\"}}",
-  "  busca {'language': 'fr', 'gender': 'male', 'age': 'old'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"734fe902bcae84c3d4773eac921e7798\"}}",
-  "  busca {'language': 'fr', 'gender': 'male', 'age': 'middle_aged'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"644b3c50cc30325dcaf6c1f4f98e8ffe\"}}",
-  "  busca {'language': 'fr', 'gender': 'male', 'age': 'middle_aged'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"bf3a76c0f7eade9c9ea5baa092138602\"}}",
-  "  busca {'language': 'fr', 'gender': 'male'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"531667bd45a4647825b5b21d9deef50c\"}}",
-  "  busca {'language': 'fr', 'gender': 'male'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"b869b0ea7c5da1ff864a3c6c26ad544e\"}}",
-  "  nenhuma voz achada",
+  "   sgt_1_1_en.mp3 Spuds Oxley - Grandpa  | american old gentle | ok",
+  "   sgt_1_2_pt.mp3 Spuds Oxley - Grandpa  | american old gentle | ok",
+  "   sgt_1_3_fr.mp3 Spuds Oxley - Grandpa  | american old gentle | ok",
+  "   sgt_2_1_en.mp3 Sully - Mature, Deep and Intriguing | american old deep | ok",
+  "   sgt_2_2_pt.mp3 Sully - Mature, Deep and Intriguing | american old deep | ok",
+  "   sgt_2_3_fr.mp3 Sully - Mature, Deep and Intriguing | american old deep | ok",
+  "   sgt_3_1_en.mp3 Oliver - Clean, British and Steady | british old mature | ok",
+  "   sgt_3_2_pt.mp3 Oliver - Clean, British and Steady | british old mature | ok",
+  "   sgt_3_3_fr.mp3 Oliver - Clean, British and Steady | british old mature | ok",
   "== pru",
-  "  busca {'language': 'de', 'gender': 'male', 'age': 'middle_aged'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"e8b8865a0ce1d799e65a9a39e8d22229\"}}",
-  "  busca {'language': 'de', 'gender': 'male', 'age': 'middle_aged'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"ced7d2868d8b2c5bfbde8eebc642505d\"}}",
-  "  busca {'language': 'de', 'gender': 'male'} usage_character_count_1y erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"6a0033579a975bab72bb784b406478a8\"}}",
-  "  busca {'language': 'de', 'gender': 'male'} None erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission voices_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"bed0ff77c788f2e7539d0ae160ea55b0\"}}",
-  "  nenhuma voz achada",
-  "assinatura: erro 401 {\"detail\":{\"type\":\"authentication_error\",\"code\":\"unauthorized\",\"message\":\"The API key you used is missing the permission user_read to execute this operation.\",\"status\":\"missing_permissions\",\"request_id\":\"f9585c4244a346120f5642c30c7eb692\"}}"
+  "   pru_1_1_de.mp3 Otto - Casual and Normal | standard middle_aged calm | ok",
+  "   pru_2_1_de.mp3 Leon Stern - Rich and Deep | standard middle_aged modulated | ok",
+  "   pru_3_1_de.mp3 Alexander - Deep TV Narrator | standard middle_aged pleasant | ok",
+  "créditos gastos: 794 · restam 39206 de 40000"
  ]
 }
