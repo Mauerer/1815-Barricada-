@@ -161,7 +161,7 @@ PRON = {
  'en': [('Quatre-Bras', 'Katra-Brah'), ('Hougoumont', 'Hoogoomon'), ("Braine-l'Alleud", 'Bren-la-Ler'), ('Braine-l’Alleud', 'Bren-la-Ler'),
         ('Merbe-Braine', 'Merb-Bren'), ('Ophain', 'Offan'), ('Ligny', 'Leenyee'), ('pennants I and II', 'pennants one and two'),
         ('…', '...'), ('’', "'")],
- 'de': [('Hougoumont', 'Hugumong'), ('Ligny', 'Linnji')],
+ 'de': [('Hougoumont', 'Hugumong'), ('Ligny', 'Linnji'), ('Bataillon', 'Battaljon'), ('Lützow', 'Lützo')],
  'fr': [],
 }
 def falado(t, lg):
