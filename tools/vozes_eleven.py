@@ -43,40 +43,25 @@ def creditos():
             'vozes': s.get('voice_slots_used', s.get('voice_count')), 'vozes_max': s.get('voice_limit'), 'renova': s.get('next_character_count_reset_unix')}
 
 
-# papel: filtros na biblioteca (do mais justo ao mais solto) e as falas de teste [(lingua, modelo, texto)]
-PAPEIS = {
-    'cap_en': {'nome': 'Capitão (inglês)', 'filtros': [
-        {'language': 'en', 'accent': 'british', 'gender': 'male', 'age': 'middle_aged'},
-        {'language': 'en', 'accent': 'british', 'gender': 'male'}],
-        'falas': [('en', 'eleven_v3', '[tired] Quatre-Bras was a disaster. The whole front collapsed.'),
-                  ('en', 'eleven_v3', "[shouting] Cannibals ahead! Wait till they're close, then fire!")]},
-    'cap_pt': {'nome': 'Capitão (português)', 'filtros': [
-        {'language': 'pt', 'accent': 'brazilian', 'gender': 'male', 'age': 'middle_aged'},
-        {'language': 'pt', 'accent': 'brazilian', 'gender': 'male'},
-        {'language': 'pt', 'gender': 'male'}],
-        'falas': [('pt', 'eleven_v3', '[cansado] Quatre-Bras foi um desastre. O front inteiro colapsou.'),
-                  ('pt', 'eleven_v3', '[gritando] Canibais à frente! Esperem que cheguem perto e atirem!')]},
-    'fer': {'nome': 'Francês ferido', 'filtros': [
-        {'language': 'fr', 'gender': 'male', 'age': 'young'},
-        {'language': 'fr', 'gender': 'male'}],
-        'falas': [('en', 'eleven_v3', "[weak, in pain] Englishman... don't shoot. I'm from the 45th of the Line. There is no war any more."),
-                  ('pt', 'eleven_v3', '[fraco, com dor] Inglês... não atire. Sou do quadragésimo quinto de Linha. Já não existe guerra nenhuma.')]},
-    'sgt': {'nome': 'Sargento francês', 'filtros': [
-        {'language': 'fr', 'gender': 'male', 'age': 'old'},
-        {'language': 'fr', 'gender': 'male', 'age': 'middle_aged'},
-        {'language': 'fr', 'gender': 'male'}],
-        'falas': [('en', 'eleven_v3', "[tired, dignified] 45th of the Line. What's left of it."),
-                  ('pt', 'eleven_v3', '[cansado, digno] Quadragésimo quinto de Linha. O que sobrou dele.'),
-                  ('fr', 'eleven_v3', '[criant] À moi ! Par ici, les Anglais !')]},
-    'pru': {'nome': 'Prussiano', 'filtros': [
-        {'language': 'de', 'gender': 'male', 'age': 'middle_aged'},
-        {'language': 'de', 'gender': 'male'}],
-        'falas': [('de', 'eleven_v3', '[erleichtert, außer Atem] Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen.')]},
-}
 POR_PAPEL = 3
+PAPEIS = {}
+CFG = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'eleven')
 
 
-def busca(filtros, ja):
+def local_ok(v, loc):
+    # a biblioteca devolve vozes que "falam" a língua pedida mas são de outro sotaque (pedindo francês, vieram americanos):
+    # aqui fica só quem é da língua de verdade
+    if not loc:
+        return True
+    if loc.get('locale') and not str(v.get('locale') or '').startswith(loc['locale']):
+        return False
+    if v.get('accent') in loc.get('fora', []) or v.get('voice_id') in loc.get('fora_ids', []):
+        return False
+    return True
+
+
+def busca(filtros, ja, loc=None, n=None):
+    n = n or POR_PAPEL
     for f in filtros:
         for ordem in ('usage_character_count_1y', None):
             q = dict(f, page_size=30)
@@ -86,12 +71,12 @@ def busca(filtros, ja):
             if st != 200:
                 log('  busca', f, ordem, 'erro', st, r)
                 continue
-            vs = [v for v in r.get('voices', []) if v.get('voice_id') not in ja and v.get('free_users_allowed', True) is not False]
+            vs = [v for v in r.get('voices', []) if v.get('voice_id') not in ja and v.get('free_users_allowed', True) is not False and local_ok(v, loc)]
             # vozes de narração e de personagem primeiro; fora as de propaganda, meditação e notícias
             ruim = ('meditation', 'asmr', 'news', 'advertisement', 'conversational', 'social_media')
             vs.sort(key=lambda v: (str(v.get('use_case', '')).lower() in ruim, -(v.get('cloned_by_count') or 0)))
-            if len(vs) >= POR_PAPEL:
-                return vs[:POR_PAPEL], f
+            if len(vs) >= n:
+                return vs[:n], f
     return [], None
 
 
@@ -113,7 +98,11 @@ def fala(voz, lg, modelo, texto, dest):
     return erro
 
 
-def amostras():
+def amostras(rodada):
+    global OUT, PAPEIS
+    cfg = json.load(open(os.path.join(CFG, rodada + '.json')))
+    PAPEIS = cfg['papeis']
+    OUT = os.path.join(OUT, rodada)
     os.makedirs(OUT, exist_ok=True)
     c0 = creditos()
     log('créditos antes:', c0)
@@ -121,7 +110,10 @@ def amostras():
     ja = set()
     for papel, P in PAPEIS.items():
         log('==', papel)
-        vs, f = busca(P['filtros'], ja)
+        if P.get('fixas'):
+            vs, f = P['fixas'], 'fixas'
+        else:
+            vs, f = busca(P['filtros'], ja, P.get('local'), P.get('n'))
         if not vs:
             log('  nenhuma voz achada')
             man['papeis'][papel] = {'nome': P['nome'], 'erro': 'nenhuma voz'}
@@ -134,8 +126,10 @@ def amostras():
             info['arquivos'] = []
             vid = v['voice_id']
             adicionada = None
-            for j, (lg, modelo, texto) in enumerate(P['falas'], 1):
-                for mod in ([modelo, 'eleven_v4'] if papel == 'cap_en' and k == 1 else [modelo]):
+            for j, fl in enumerate(P['falas'], 1):
+                lg, texto = fl[0], fl[-1]
+                modelo = fl[1] if len(fl) > 2 else cfg.get('modelo', 'eleven_v4')
+                for mod in [modelo]:
                     nome = '%s_%d_%d_%s%s.mp3' % (papel, k, j, lg, '_v4' if mod == 'eleven_v4' else '')
                     erro = fala(vid, lg, mod, texto, os.path.join(OUT, nome))
                     if erro and adicionada is None and str(erro).startswith(('400', '403', '404', '422')):
@@ -167,8 +161,8 @@ if __name__ == '__main__':
         print('falta o segredo ELEVENLABS_API_KEY')
         sys.exit(1)
     modo = (sys.argv[1:] or ['amostras'])[0]
-    if modo == 'amostras':
-        amostras()
+    if modo.startswith('amostras'):
+        amostras(modo)
     else:
         print('modo desconhecido:', modo)
         sys.exit(1)

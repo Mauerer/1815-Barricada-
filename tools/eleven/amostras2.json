@@ -1,0 +1,301 @@
+{
+ "modelo": "eleven_v4",
+ "papeis": {
+  "cap_en": {
+   "nome": "Capitão (inglês) · escolhido",
+   "fixas": [
+    {
+     "name": "Adam Stone - Smooth, Deep and Relaxed",
+     "voice_id": "NFG5qt843uXKj4pFvR7C",
+     "public_owner_id": "4baf3553f3f179389c6aafc6ee6c379fffeaac5c23b45594520b34f3da96c825",
+     "accent": "british",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "meditative",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-GB",
+     "description": "A middle aged 'Brit' with a velvety laid back, late night talk show host timbre.",
+     "cloned_by_count": 1570433
+    }
+   ],
+   "falas": [
+    [
+     "en",
+     "[dry, firm] I didn't come to apologise for the men who ran. I came for anyone who can still shoot. Into the column."
+    ]
+   ]
+  },
+  "cap_pt": {
+   "nome": "Capitão (português)",
+   "fixas": [
+    {
+     "name": "Will - Deep, Smooth and Affectionate",
+     "voice_id": "CstacWqMhJQlnfLPxRG4",
+     "public_owner_id": "f8d3329a385cb2dc80d1d53ff767f6026653e41f1ec29fc7060c17ee71948dca",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "Narration voice for Brazilian children, with a friendly and warm touch. Designed to capture the attention of children, it has smooth and expressive intonations. Ideal for audiobooks, children's storie",
+     "cloned_by_count": 304938
+    },
+    {
+     "name": "Victor Power - Wise, Dramatic and Deep",
+     "voice_id": "YNOujSUmHtgN6anjqXPf",
+     "public_owner_id": "c13edcecc90397285bfa50ac6284c4a5c1ed3ea16625abe2d15638cda1932042",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "Voice of a middle-aged man, ideal for reading books, ebooks and documentaries.",
+     "cloned_by_count": 151311
+    },
+    {
+     "name": "Adriano - Deep, Gravelly and Rugged",
+     "voice_id": "hwnuNyWkl9DjdTFykrN6",
+     "public_owner_id": "d916fcfa060b6620c9e279a28ec37dd9a05cce12a8d69a080a572875bc7c5594",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "Middle age Brazilian male with a deep, masculine voice. Perfect for storytelling or solemn narrations and film trailers.",
+     "cloned_by_count": 140659
+    }
+   ],
+   "falas": [
+    [
+     "pt",
+     "[tired, grave] Quatre-Bras foi um desastre. O front inteiro colapsou."
+    ],
+    [
+     "pt",
+     "[shouting] Canibais à frente! Esperem que cheguem perto e atirem!"
+    ]
+   ]
+  },
+  "fer": {
+   "nome": "Francês ferido",
+   "fixas": [
+    {
+     "name": "Jean Petit - Audiobook Narrator",
+     "voice_id": "4p5WXd3ZuWR9pPtRQuxC",
+     "public_owner_id": "e9a6840c69b79812b77ea81fa11d55aaf80dcf1938fa0137bf7f514f67f75c99",
+     "accent": "standard",
+     "gender": "male",
+     "age": "young",
+     "descriptive": "serious",
+     "use_case": "narrative_story",
+     "language": "fr",
+     "locale": "fr-FR",
+     "description": "Young and serious male voice. Perfect for audiobooks.",
+     "cloned_by_count": 106547
+    },
+    {
+     "name": "Peter - Clear, Engaging and Professional",
+     "voice_id": "GgV5QStPLpmkN7FOHJtY",
+     "public_owner_id": "828e0d2b7af68ff91bd863fc705995d6e8b4df971008a78aeece8e295659144e",
+     "accent": "swiss",
+     "gender": "male",
+     "age": "young",
+     "descriptive": "gentle",
+     "use_case": "narrative_story",
+     "language": "fr",
+     "locale": "fr-CH",
+     "description": "A crisp, young adult male voice, both curious and gently feminine, ideal for engaging and thoughtful educational content. It's friendly and insightful, designed to captivate.",
+     "cloned_by_count": 95127
+    },
+    {
+     "name": "Louis Boutin - Confident and Sympathetic",
+     "voice_id": "j9RedbMRSNQ74PyikQwD",
+     "public_owner_id": "a1254f9da709d4a8ae8b568746606d2ef3418390a67380e88423da83da5a874e",
+     "accent": "quebec",
+     "gender": "male",
+     "age": "young",
+     "descriptive": "casual",
+     "use_case": "informative_educational",
+     "language": "fr",
+     "locale": "fr-CA",
+     "description": "Experience the authentic, rich tone of a French Canadian voice with a native Quebec accent, ideal for projects requiring a genuine local sound. Voice is well-suited for training videos, animations, ph",
+     "cloned_by_count": 74943
+    }
+   ],
+   "falas": [
+    [
+     "en",
+     "[weak, wary] Englishman... don't shoot. I'm from the 45th of the Line. There's been no war between us since 1813."
+    ],
+    [
+     "pt",
+     "[weak, wary] Inglês... não atire. Sou do quadragésimo quinto de Linha. Desde 1813 não há guerra entre nós."
+    ],
+    [
+     "en",
+     "[bitter, remembering] Ney put us beside you at Quatre-Bras. They came before dawn... your flank ran, and we were left alone with them."
+    ]
+   ]
+  },
+  "sgt": {
+   "nome": "Sargento francês",
+   "n": 3,
+   "local": {
+    "locale": "fr",
+    "fora": [
+     "american",
+     "british"
+    ]
+   },
+   "filtros": [
+    {
+     "language": "fr",
+     "gender": "male",
+     "age": "old"
+    },
+    {
+     "language": "fr",
+     "gender": "male",
+     "age": "middle_aged"
+    },
+    {
+     "language": "fr",
+     "gender": "male"
+    }
+   ],
+   "falas": [
+    [
+     "en",
+     "[cold, tired] At Quatre-Bras we stood beside you. Until your flank ran."
+    ],
+    [
+     "pt",
+     "[cold, tired] Em Quatre-Bras ficamos ao lado de vocês. Até o flanco de vocês correr."
+    ],
+    [
+     "fr",
+     "[shouting] À moi ! Par ici, les Anglais !"
+    ]
+   ]
+  },
+  "pru": {
+   "nome": "Prussiano",
+   "fixas": [
+    {
+     "name": "Otto - Casual and Normal",
+     "voice_id": "FTNCalFNG5bRnkkaP5Ug",
+     "public_owner_id": "80d9191368f6824d0aacf4080a0894aecb0c4bdd82928eb623e585caf54a84b7",
+     "accent": "standard",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "de",
+     "locale": "de-DE",
+     "description": "A calm male German studio-quality voice. Perfect for German language and English with a German accent. Otto's clear, easy-to-understand narration is excellent for German voiceovers, audiobooks and pod",
+     "cloned_by_count": 385259
+    },
+    {
+     "name": "Leon Stern - Rich and Deep",
+     "voice_id": "re2r5d74PqDzicySNW0I",
+     "public_owner_id": "bc00a8580b93152a9f05dfd2a01d208731202b2105a3e9ba65e30362c8b0cb92",
+     "accent": "standard",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "modulated",
+     "use_case": "narrative_story",
+     "language": "de",
+     "locale": "de-DE",
+     "description": "A rich, deep voice for fantasy and epic adventure novels that captivates listeners until the very last second.",
+     "cloned_by_count": 318532
+    },
+    {
+     "name": "Alexander - Deep TV Narrator",
+     "voice_id": "kkJxCnlRCckmfFvzDW5Q",
+     "public_owner_id": "7f5f6797dc19f764d2d5f33b4974cc522609b9f773c25730bfc7c8a7ba54b61a",
+     "accent": "standard",
+     "gender": "male",
+     "age": "middle_aged",
+     "descriptive": "pleasant",
+     "use_case": "narrative_story",
+     "language": "de",
+     "locale": "de-DE",
+     "description": "Male, pleasant, adult and a deep, familiar TV voice - perfect for audio books, magazines, descriptions. Listeners have immediate confidence. ",
+     "cloned_by_count": 263124
+    }
+   ],
+   "falas": [
+    [
+     "de",
+     "[relieved, out of breath] Danke, Engländer. Noch eine Stunde, und sie wären durchs Dach gekommen."
+    ]
+   ]
+  },
+  "sol_en": {
+   "nome": "Soldados escoceses (inglês)",
+   "n": 4,
+   "local": {
+    "locale": "en"
+   },
+   "filtros": [
+    {
+     "language": "en",
+     "accent": "scottish",
+     "gender": "male"
+    }
+   ],
+   "falas": [
+    [
+     "en",
+     "[shouting] Here they come!"
+    ],
+    [
+     "en",
+     "[quiet, grim] If I turn into one of those things, you shoot me. Aye?"
+    ]
+   ]
+  },
+  "sol_pt": {
+   "nome": "Soldados (português)",
+   "n": 4,
+   "local": {
+    "locale": "pt-BR",
+    "fora_ids": [
+     "CstacWqMhJQlnfLPxRG4",
+     "YNOujSUmHtgN6anjqXPf",
+     "hwnuNyWkl9DjdTFykrN6"
+    ]
+   },
+   "filtros": [
+    {
+     "language": "pt",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "young"
+    },
+    {
+     "language": "pt",
+     "accent": "brazilian",
+     "gender": "male"
+    }
+   ],
+   "falas": [
+    [
+     "pt",
+     "[shouting] Lá vêm eles!"
+    ],
+    [
+     "pt",
+     "[quiet, grim] Se eu virar uma daquelas coisas, você atira em mim. Combinado?"
+    ]
+   ]
+  }
+ }
+}
