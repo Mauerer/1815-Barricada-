@@ -192,6 +192,44 @@ BARK = [
  ('SOL_CAR_1', 'car', 'Estão nas carroças!', "They're at the wagons!", 'shouting'),
  ('SOL_CAR_2', 'car', 'Os cavalos! Protejam os cavalos!', 'The horses! Mind the horses!', 'urgent shout'),
 ]
+# v73: os soldados falam a própria língua: os escoceses inglês (as falas em inglês acima), e os prussianos e os franceses do
+# pelotão misto alemão e francês (estes; o 'Leith' e o flanco de Quatre-Bras são coisa de escocês e ficam só em inglês)
+BARK_DE = {'SOL_VE_1': 'Da kommen sie!',
+ 'SOL_VE_2': 'Ruhig, Jungs. Wartet auf den Befehl.',
+ 'SOL_VE_3': 'Herrgott, das sind Dutzende…',
+ 'SOL_VE_4': 'Seht euch ihre Augen an. Da ist keiner mehr drin.',
+ 'SOL_CAI_1': 'Mann am Boden!',
+ 'SOL_CAI_2': 'Hoch mit ihm, hoch!',
+ 'SOL_CAI_3': 'Holt das Ding von ihm runter!',
+ 'SOL_FIM_1': 'Das… das waren die letzten, glaube ich.',
+ 'SOL_FIM_2': 'Hat einer noch einen Schluck Rum?',
+ 'SOL_FIM_3': 'Meine Hände hören nicht auf zu zittern.',
+ 'SOL_MAR_1': 'Meine Füße sind wund gelaufen.',
+ 'SOL_MAR_3': 'Es heißt, in Hougoumont gibt es noch Brot.',
+ 'SOL_MAR_5': 'Zu still. Das gefällt mir nicht.',
+ 'SOL_MAR_6': 'Wenn ich zu so einem Ding werde, erschießt du mich. Abgemacht?',
+ 'SOL_CHU_1': 'Der Regen weicht das ganze Pulver auf.',
+ 'SOL_CHU_2': 'Wenigstens wäscht der Regen den Gestank weg.',
+ 'SOL_CAR_1': 'Sie sind an den Wagen!',
+ 'SOL_CAR_2': 'Die Pferde! Passt auf die Pferde auf!'}
+BARK_FR = {'SOL_VE_1': 'Les voilà !',
+ 'SOL_VE_2': 'Du calme, les gars. Attendez l’ordre.',
+ 'SOL_VE_3': 'Mon Dieu, ils sont des dizaines…',
+ 'SOL_VE_4': 'Regardez leurs yeux. Il n’y a plus personne là-dedans.',
+ 'SOL_CAI_1': 'Un homme à terre !',
+ 'SOL_CAI_2': 'Relevez-le, relevez-le !',
+ 'SOL_CAI_3': 'Enlevez-lui cette chose de dessus !',
+ 'SOL_FIM_1': 'C’est… c’est les derniers, je crois.',
+ 'SOL_FIM_2': 'Quelqu’un a une goutte de rhum ?',
+ 'SOL_FIM_3': 'Mes mains n’arrêtent pas de trembler.',
+ 'SOL_MAR_1': 'J’ai les pieds en sang.',
+ 'SOL_MAR_3': 'On dit qu’il reste du pain à Hougoumont.',
+ 'SOL_MAR_5': 'Trop calme. Ça ne me plaît pas.',
+ 'SOL_MAR_6': 'Si je deviens une de ces choses, tu me tires dessus. D’accord ?',
+ 'SOL_CHU_1': 'Cette pluie va tremper toute la poudre.',
+ 'SOL_CHU_2': 'Au moins, la pluie lave l’odeur.',
+ 'SOL_CAR_1': 'Ils sont aux chariots !',
+ 'SOL_CAR_2': 'Les chevaux ! Protégez les chevaux !'}
 # v71: o prussiano fala alemão e o grito do sargento é em francês, nas duas versões do jogo (a caixa de fala mostra a tradução
 # em português ou inglês); a voz destas é só a do idioma original
 ORIG = {
@@ -199,7 +237,23 @@ ORIG = {
  'PRU_2': ('de', 'Wir sind vom Bataillon Lützow. Der Rest ist bei Ligny geblieben, oder bei dem, was aus Ligny geworden ist.'),
  'PRU_3': ('de', 'Wenn ihr nach Hougoumont geht, kommen wir mit. Allein schaffen wir es nicht.'),
  'SGT_GRITO': ('fr', 'À moi ! Par ici, les Anglais !'),
+ # v73: os franceses falam francês, como o prussiano fala alemão
+ 'FER_1': ('fr', 'Anglais… ne tirez pas. Je suis du 45e de Ligne. Il n’y a plus de guerre entre nous depuis 1813.'),
+ 'FER_2': ('fr', 'Ney nous a mis à côté de vous à Quatre-Bras. Ils sont venus avant l’aube… votre flanc s’est enfui, et nous sommes restés seuls avec eux.'),
+ 'FER_3': ('fr', 'Les paysans ont vu les habits rouges s’enfuir. C’est pour ça qu’ils vous tirent dessus maintenant.'),
+ 'FER_4A': ('fr', 'Il y a des paysans armés en embuscade plus loin, près de la route. Faites attention en passant.'),
+ 'FER_4B_OPHAIN': ('fr', 'À Ophain, il y a des centaines de cannibales. N’entrez pas dans les rues.'),
+ 'FER_4B_BRAINE': ('fr', 'À Braine-l’Alleud, il y a des centaines de cannibales. N’entrez pas dans les rues.'),
+ 'FER_4B_MERBE': ('fr', 'À Merbe-Braine, il y a des centaines de cannibales. N’entrez pas dans les rues.'),
+ 'FER_4B_HOUGOUMONT': ('fr', 'À Hougoumont, il y a des centaines de cannibales. N’entrez pas dans les rues.'),
+ 'SGT_1': ('fr', '45e de Ligne. Ce qu’il en reste.'),
+ 'SGT_2': ('fr', 'À Quatre-Bras, nous étions à vos côtés. Jusqu’à ce que votre flanc s’enfuie.'),
+ 'SGT_3': ('fr', 'Malgré tout, nous avons de la poudre et des jambes. Emmenez-nous à Hougoumont.'),
 }
+# v73: o capitão é escocês e fala inglês nas duas versões do jogo, como os soldados (a caixa mostra a tradução)
+for _f in F:
+    if _f[1] == CAP:
+        ORIG[_f[0]] = ('en', _f[4])
 # quem pode ser homem ou mulher: uma voz de cada (arquivos ID_m e ID_f); o jogo escolhe pela figura de quem fala
 GEN = {'CIV_1', 'CIV_2', 'SOB_1', 'SOB_2', 'SOB_3', 'SOB_4', 'SOB_5'}
 # o texto que vai para a voz sintética: os nomes de lugar franceses e o que a máquina leria errado, escritos como se falam
@@ -222,7 +276,7 @@ ids = [f[0] for f in F]
 assert len(ids) == len(set(ids)), 'id repetido'
 assert set(ORIG) <= set(ids) and GEN <= set(ids)
 assert set(TAG) == set(ids), sorted(set(ids) ^ set(TAG))
-assert len({b[0] for b in BARK}) == len(BARK)
+assert len({b[0] for b in BARK}) == len(BARK) and set(BARK_DE) <= {b[0] for b in BARK} and set(BARK_FR) <= {b[0] for b in BARK}
 J = []
 for f in F:
     j = {'id': f[0], 'pt': f[3], 'en': f[4], 'quem': QUEM[f[1]], 'nome': f[1], 'quando': f[2], 'dir': f[5]}
@@ -234,8 +288,10 @@ for f in F:
     j['tag'] = TAG[f[0]]
     J.append(j)
 for b in BARK:
-    J.append({'id': b[0], 'pt': b[2], 'en': b[3], 'quem': 'sol', 'nome': 'Soldado', 'quando': 'Comentário (' + b[1] + ')', 'cat': b[1], 'tag': b[4],
-              'voz': {'pt': falado(b[2], 'pt'), 'en': falado(b[3], 'en')}})
+    j = {'id': b[0], 'pt': b[2], 'en': b[3], 'quem': 'sol', 'nome': 'Soldado', 'quando': 'Comentário (' + b[1] + ')', 'cat': b[1], 'tag': b[4]}
+    if b[0] in BARK_DE: j['de'] = BARK_DE[b[0]]
+    if b[0] in BARK_FR: j['fr'] = BARK_FR[b[0]]
+    J.append(j)
 json.dump(J, open(os.path.join(D, 'falas.json'), 'w'), ensure_ascii=False, indent=0)
 with open(os.path.join(D, 'roteiro.csv'), 'w', newline='') as fh:
     w = csv.writer(fh)
@@ -243,5 +299,5 @@ with open(os.path.join(D, 'roteiro.csv'), 'w', newline='') as fh:
     for f in F:
         w.writerow([f[0], f[1], f[2], f[3], f[4], ORIG.get(f[0], ('', ''))[1], f[5], '', ''])
     for b in BARK:
-        w.writerow([b[0], 'Soldado (três vozes)', 'Comentário (' + b[1] + ')', b[2], b[3], '', b[4], '', ''])
+        w.writerow([b[0], 'Soldado (escocês, prussiano ou francês)', 'Comentário (' + b[1] + ')', b[2], b[3], ' / '.join(x for x in (BARK_DE.get(b[0]), BARK_FR.get(b[0])) if x), b[4], '', ''])
 print(len(F), 'falas;', sum(1 for f in F if f[1] == CAP), 'do capitão;', len(BARK), 'comentários dos soldados')

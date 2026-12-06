@@ -7,8 +7,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Abertura: saindo do acampamento",
 "dir": "Grave, cansado, contido. Quem já viu tudo dar errado.",
+"orig": "en",
 "voz": {
-"pt": "Cátre-Brá foi um desastre. O front inteiro colapsou.",
 "en": "Katra-Brah was a disaster. The whole front collapsed."
 },
 "tag": "tired, grave"
@@ -21,8 +21,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Abertura",
 "dir": "Decidido, sem pressa. \"Braine-l’Alleud\": brén-lalê.",
+"orig": "en",
 "voz": {
-"pt": "Nossa única esperança é Ugumôn. Vamos por Ofém e Brén-lalê.",
 "en": "Our only hope is Hoogoomon. We go by Offan and Bren-la-Ler."
 },
 "tag": "determined, unhurried"
@@ -35,8 +35,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Abertura",
 "dir": "Ordem firme; a última frase mais baixa, sombria.",
+"orig": "en",
 "voz": {
-"pt": "Protejam as carroças. Precisamos dos suprimentos inteiros se não quisermos ser fuzilados por traição.",
 "en": "Guard the wagons. We need those supplies intact if we don't want to be shot for treason."
 },
 "tag": "firm, then darker and lower"
@@ -49,8 +49,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Chegada a Ophain (capítulo II)",
 "dir": "Atento, voz de comando baixa.",
+"orig": "en",
 "voz": {
-"pt": "Ofém. Os canibais já passaram por aqui. Fiquem de olho nas casas.",
 "en": "Offan. The cannibals have already been through here. Keep an eye on the houses."
 },
 "tag": "alert, low voice"
@@ -63,8 +63,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Chegada a Braine-l'Alleud (capítulo III)",
 "dir": "Seco, prático.",
+"orig": "en",
 "voz": {
-"pt": "Brén-lalê. Se ainda tem alguém vivo, está escondido. Revistem as casas rápido e sigam.",
 "en": "Bren-la-Ler. If anyone's still alive, they're hiding. Search the houses quickly and move on."
 },
 "tag": "dry, practical"
@@ -77,8 +77,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Chegada a Merbe-Braine (capítulo IV)",
 "dir": "Pesaroso, mas firme.",
+"orig": "en",
 "voz": {
-"pt": "Gente de outros regimentos, o que sobrou deles. Quem ainda anda vem com a gente.",
 "en": "Men from other regiments, what's left of them. Anyone who can still walk comes with us."
 },
 "tag": "sorrowful but firm"
@@ -91,8 +91,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Chegada a Hougoumont (capítulo V)",
 "dir": "Alívio contido; logo volta ao comando.",
+"orig": "en",
 "voz": {
-"pt": "Ugumôn ainda está de pé. Fechem a coluna e levem as carroças até o portão.",
 "en": "Hoogoomon still stands. Close up the column and bring the wagons to the gate."
 },
 "tag": "restrained relief"
@@ -105,8 +105,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Os primeiros infectados aparecem",
 "dir": "Gritado para a linha, controlado.",
+"orig": "en",
 "voz": {
-"pt": "Canibais à frente! Esperem que cheguem perto e atirem.",
 "en": "Cannibals ahead! Wait till they're close, then fire."
 },
 "tag": "shouting to the line, controlled"
@@ -119,8 +119,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Um infectado rápido corre para a companhia",
 "dir": "Urgente.",
+"orig": "en",
 "voz": {
-"pt": "Um dos rápidos vem correndo! Derrubem antes que ele salte na linha.",
 "en": "One of the fast ones is coming! Bring him down before he leaps on the line."
 },
 "tag": "urgent"
@@ -133,8 +133,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Um infectado derruba um soldado",
 "dir": "Urgente, quase desesperado.",
+"orig": "en",
 "voz": {
-"pt": "Um canibal derrubou um homem! Matem a criatura antes que seja tarde.",
 "en": "A cannibal's got a man down! Kill the thing before it's too late."
 },
 "tag": "urgent, almost desperate"
@@ -147,8 +147,8 @@
 "nome": "Capitão William Buckley",
 "quando": "O primeiro ferido",
 "dir": "Gritado.",
+"orig": "en",
 "voz": {
-"pt": "Homem ferido! Cirurgião, aqui!",
 "en": "Man wounded! Surgeon, here!"
 },
 "tag": "shouting"
@@ -161,8 +161,8 @@
 "nome": "Capitão William Buckley",
 "quando": "O primeiro morto",
 "dir": "Frio por fora; uma pausa curta depois de \"homem\".",
+"orig": "en",
 "voz": {
-"pt": "Perdemos um homem. Fechem a fileira e continuem.",
 "en": "We've lost a man. Close the rank and carry on."
 },
 "tag": "cold, short pause"
@@ -175,8 +175,8 @@
 "nome": "Capitão William Buckley",
 "quando": "A munição está acabando",
 "dir": "Preocupado, firme.",
+"orig": "en",
 "voz": {
-"pt": "Pouca munição! Revistem as casas e só atirem com alvo certo.",
 "en": "Ammunition's low! Search the houses, and only fire at a sure target."
 },
 "tag": "worried, firm"
@@ -189,8 +189,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Um cavalo do comboio morre",
 "dir": "Irritado, urgente.",
+"orig": "en",
 "voz": {
-"pt": "Mataram um cavalo! Protejam as outras carroças.",
 "en": "They've killed a horse! Guard the other wagons."
 },
 "tag": "angry, urgent"
@@ -203,8 +203,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Infectados em cima de uma carroça",
 "dir": "Gritado.",
+"orig": "en",
 "voz": {
-"pt": "Canibais em cima da carroça! Tirem eles de lá antes que matem os cavalos!",
 "en": "Cannibals on the wagon! Get them off before they kill the horses!"
 },
 "tag": "shouting"
@@ -217,8 +217,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Uma carroça quebra a roda",
 "dir": "Comando rápido, em duas partes.",
+"orig": "en",
 "voz": {
-"pt": "Uma carroça quebrou a roda! Pioneiro, conserte. O resto, protejam a carroça até ela andar.",
 "en": "A wagon's broken a wheel! Pioneer, fix it. The rest of you, guard that wagon till it's moving."
 },
 "tag": "quick commands"
@@ -231,8 +231,8 @@
 "nome": "Capitão William Buckley",
 "quando": "A roda foi consertada",
 "dir": "Curto.",
+"orig": "en",
 "voz": {
-"pt": "A roda está consertada. Em frente.",
 "en": "The wheel's mended. Forward."
 },
 "tag": "curt"
@@ -245,8 +245,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Civis fogem de um bando em direção à companhia",
 "dir": "Urgente; ênfase em \"não neles\".",
+"orig": "en",
 "voz": {
-"pt": "Civis fugindo para cá com um bando atrás! Atirem nos canibais, não neles.",
 "en": "Civilians running this way with a pack behind them! Shoot the cannibals, not them."
 },
 "tag": "urgent"
@@ -259,8 +259,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Soldados franceses caídos à beira do caminho",
 "dir": "Calmo.",
+"orig": "en",
 "voz": {
-"pt": "Soldados franceses caídos ali. Mandem alguém ver se algum ainda respira.",
 "en": "French soldiers down over there. Send someone to see if any of them still breathe."
 },
 "tag": "calm"
@@ -273,8 +273,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Emboscada: camponeses atiram de trás de uma sebe",
 "dir": "Gritado, surpresa.",
+"orig": "en",
 "voz": {
-"pt": "Emboscada! Camponeses armados atrás da sebe! Alto! Fogo neles!",
 "en": "Ambush! Armed peasants behind the hedge! Halt! Fire on them!"
 },
 "tag": "shouting, surprised"
@@ -287,8 +287,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Emboscada: camponeses atiram deitados no campo",
 "dir": "Gritado, surpresa.",
+"orig": "en",
 "voz": {
-"pt": "Emboscada! Camponeses armados no campo! Alto! Fogo neles!",
 "en": "Ambush! Armed peasants in the field! Halt! Fire on them!"
 },
 "tag": "shouting, surprised"
@@ -301,8 +301,8 @@
 "nome": "Capitão William Buckley",
 "quando": "A emboscada acabou",
 "dir": "Ofegante, retomando o controle.",
+"orig": "en",
 "voz": {
-"pt": "Acabou a emboscada. Contem os feridos e voltem a marchar.",
 "en": "The ambush is over. Count the wounded and march on."
 },
 "tag": "out of breath, regaining control"
@@ -315,8 +315,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Prussianos cercados numa casa",
 "dir": "Comando, apontando.",
+"orig": "en",
 "voz": {
-"pt": "Prussianos cercados naquela casa! Matem os canibais em volta e eles saem para se juntar a nós.",
 "en": "Prussians trapped in that house! Kill the cannibals around it and they'll come out and join us."
 },
 "tag": "commanding"
@@ -329,8 +329,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Franceses cercados num campo",
 "dir": "Comando, apontando.",
+"orig": "en",
 "voz": {
-"pt": "Franceses cercados no campo! Matem o bando antes que chegue neles e eles vêm conosco.",
 "en": "Frenchmen surrounded in the field! Kill the pack before it reaches them and they'll come with us."
 },
 "tag": "commanding"
@@ -343,8 +343,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Os aliados morreram antes de a companhia chegar",
 "dir": "Baixo, amargo.",
+"orig": "en",
 "voz": {
-"pt": "Chegamos tarde.",
 "en": "We came too late."
 },
 "tag": "low, bitter"
@@ -357,8 +357,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Os infectados arrombam a porta da casa ocupada",
 "dir": "Gritado.",
+"orig": "en",
 "voz": {
-"pt": "A porta cedeu! Baionetas na escada!",
 "en": "The door's given way! Bayonets on the stairs!"
 },
 "tag": "shouting"
@@ -371,8 +371,8 @@
 "nome": "Capitão William Buckley",
 "quando": "A companhia chega a Hougoumont com as carroças",
 "dir": "Exausto, orgulho seco.",
+"orig": "en",
 "voz": {
-"pt": "Chegamos com os suprimentos. Ninguém vai poder nos chamar de desertores.",
 "en": "We made it with the supplies. No one can call us deserters now."
 },
 "tag": "exhausted, quiet pride"
@@ -385,8 +385,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Começa a chover (antes de Braine-l'Alleud)",
 "dir": "Gritado contra o vento e a chuva; urgente.",
+"orig": "en",
 "voz": {
-"pt": "Chuva! Cubram as caçoletas e guardem os cartuchos debaixo da casaca.",
 "en": "Rain! Cover your pans and keep the cartridges under your coats."
 },
 "tag": "shouting over wind and rain"
@@ -399,8 +399,8 @@
 "nome": "Capitão William Buckley",
 "quando": "O primeiro tiro que falha na chuva",
 "dir": "Irritado, mas no controle.",
+"orig": "en",
 "voz": {
-"pt": "Pólvora molhada! Escorvem de novo e continuem atirando.",
 "en": "Wet powder! Prime again and keep firing."
 },
 "tag": "irritated but in control"
@@ -413,8 +413,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: marchar",
 "dir": "Calmo, didático, voz de oficial.",
+"orig": "en",
 "voz": {
-"pt": "Antes de sairmos: toque no chão para onde a companhia deve ir.",
 "en": "Before we set off: tap the ground where the company should go."
 },
 "tag": "calm, instructive"
@@ -427,8 +427,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: virar a frente",
 "dir": "Aprovando; depois explica devagar.",
+"orig": "en",
 "voz": {
-"pt": "Bom. Agora toque e segure no chão, e arraste para onde a frente deve olhar.",
 "en": "Good. Now tap and hold the ground, and drag towards where the front should face."
 },
 "tag": "approving, then explaining slowly"
@@ -441,8 +441,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: comandar um pelotão",
 "dir": "Didático. \"I e II\": um e dois.",
+"orig": "en",
 "voz": {
-"pt": "Embaixo, à esquerda, os cartões um e dois são os pelotões, com quantos homens cada um tem de pé. Toque num para mandar só nele.",
 "en": "Bottom left, cards one and two are the platoons, with how many men each has standing. Tap one to command it alone."
 },
 "tag": "instructive"
@@ -455,8 +455,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: comandar um homem",
 "dir": "Curto.",
+"orig": "en",
 "voz": {
-"pt": "Para mandar num homem só, toque nele.",
 "en": "To command a single man, tap him."
 },
 "tag": "curt"
@@ -469,8 +469,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: voltar à companhia",
 "dir": "Didático.",
+"orig": "en",
 "voz": {
-"pt": "O cartão da bandeira, antes dos pelotões, chama a companhia inteira de volta. Toque nele.",
 "en": "The colour card, before the platoons, calls the whole company back. Tap it."
 },
 "tag": "instructive"
@@ -483,8 +483,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: revistar uma casa",
 "dir": "Didático; \"às vezes canibais\" mais baixo, sério.",
+"orig": "en",
 "voz": {
-"pt": "As casas escondem cartuchos e rações, às vezes canibais. Toque numa para revistá-la.",
 "en": "Houses hide cartridges and rations, sometimes cannibals. Tap one to search it."
 },
 "tag": "instructive, the last words lower and serious"
@@ -497,8 +497,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: os botões de ordem",
 "dir": "Enumerando, com pausa curta entre as ordens.",
+"orig": "en",
 "voz": {
-"pt": "Embaixo, à direita, ficam as ordens: Fogo, Correr, Parar, Reunir e Ocupar; e, em cima delas, a formação.",
 "en": "Bottom right are the orders: Fire, Run, Halt, Rally and Occupy; and above them, the formation."
 },
 "tag": "listing, short pauses"
@@ -511,8 +511,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: o minimapa e a velocidade",
 "dir": "Prático; \"2×\" se lê \"dois vezes\".",
+"orig": "en",
 "voz": {
-"pt": "No canto de cima, o mapa: toque nele para olhar lá. E o botão dois vezes acelera o tempo quando a estrada estiver calma.",
 "en": "Top corner, the map: tap it to look there. And the two times button speeds things up when the road is quiet."
 },
 "tag": "practical"
@@ -525,8 +525,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: as carroças",
 "dir": "Prático; a última frase mais grave.",
+"orig": "en",
 "voz": {
-"pt": "Se a munição acabar, toque numa carroça para tirar mais. Sem as carroças, nada disso vale.",
 "en": "If ammunition runs out, tap a wagon to take more. Without the wagons, none of this matters."
 },
 "tag": "practical, the last sentence graver"
@@ -539,8 +539,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: fim",
 "dir": "Decidido, ordem de partida.",
+"orig": "en",
 "voz": {
-"pt": "É isso. Em marcha, e ninguém fica para trás.",
 "en": "That's all. Forward march, and no one gets left behind."
 },
 "tag": "decisive"
@@ -553,9 +553,10 @@
 "nome": "Soldado francês ferido (45º de Linha)",
 "quando": "Um soldado chega perto do francês ferido",
 "dir": "Fraco, ferido, desconfiado; sotaque francês leve.",
+"orig": "fr",
+"fr": "Anglais… ne tirez pas. Je suis du 45e de Ligne. Il n’y a plus de guerre entre nous depuis 1813.",
 "voz": {
-"pt": "Inglês... não atire. Sou do quadragésimo quinto de Linha. Desde 1813 não há guerra entre nós.",
-"en": "Englishman... don't shoot. I'm from the 45th of the Line. There's been no war between us since 1813."
+"fr": "Anglais… ne tirez pas. Je suis du 45e de Ligne. Il n’y a plus de guerre entre nous depuis 1813."
 },
 "tag": "weak, wary"
 },
@@ -567,9 +568,10 @@
 "nome": "Soldado francês ferido (45º de Linha)",
 "quando": "Continuação",
 "dir": "Amargo, lembrando; pausa nas reticências.",
+"orig": "fr",
+"fr": "Ney nous a mis à côté de vous à Quatre-Bras. Ils sont venus avant l’aube… votre flanc s’est enfui, et nous sommes restés seuls avec eux.",
 "voz": {
-"pt": "Nêi nos pôs ao lado de vocês em Cátre-Brá. Eles vieram antes de clarear... o flanco de vocês correu, e ficamos sozinhos com eles.",
-"en": "Ney put us beside you at Katra-Brah. They came before dawn... your flank ran, and we were left alone with them."
+"fr": "Ney nous a mis à côté de vous à Quatre-Bras. Ils sont venus avant l’aube… votre flanc s’est enfui, et nous sommes restés seuls avec eux."
 },
 "tag": "bitter, remembering"
 },
@@ -581,9 +583,10 @@
 "nome": "Soldado francês ferido (45º de Linha)",
 "quando": "Continuação",
 "dir": "Acusando, sem gritar.",
+"orig": "fr",
+"fr": "Les paysans ont vu les habits rouges s’enfuir. C’est pour ça qu’ils vous tirent dessus maintenant.",
 "voz": {
-"pt": "Os camponeses viram as casacas vermelhas fugindo. É por isso que atiram em vocês agora.",
-"en": "The peasants saw the red coats running. That's why they shoot at you now."
+"fr": "Les paysans ont vu les habits rouges s’enfuir. C’est pour ça qu’ils vous tirent dessus maintenant."
 },
 "tag": "accusing, quiet"
 },
@@ -595,9 +598,10 @@
 "nome": "Soldado francês ferido (45º de Linha)",
 "quando": "Aviso: há uma emboscada adiante",
 "dir": "Aviso sincero.",
+"orig": "fr",
+"fr": "Il y a des paysans armés en embuscade plus loin, près de la route. Faites attention en passant.",
 "voz": {
-"pt": "Tem camponeses armados de tocaia mais adiante, perto da estrada. Cuidado quando passarem.",
-"en": "There are armed peasants lying in wait further on, near the road. Careful when you pass."
+"fr": "Il y a des paysans armés en embuscade plus loin, près de la route. Faites attention en passant."
 },
 "tag": "sincere warning"
 },
@@ -609,9 +613,10 @@
 "nome": "Soldado francês ferido (45º de Linha)",
 "quando": "Aviso: um bando grande no próximo lugar",
 "dir": "Aviso sincero.",
+"orig": "fr",
+"fr": "À Ophain, il y a des centaines de cannibales. N’entrez pas dans les rues.",
 "voz": {
-"pt": "Em Ofém há centenas de canibais. Não entrem pelas ruas.",
-"en": "In Offan there are hundreds of cannibals. Don't go through the streets."
+"fr": "À Ophain, il y a des centaines de cannibales. N’entrez pas dans les rues."
 },
 "tag": "sincere warning"
 },
@@ -623,9 +628,10 @@
 "nome": "Soldado francês ferido (45º de Linha)",
 "quando": "Aviso: um bando grande no próximo lugar",
 "dir": "Aviso sincero.",
+"orig": "fr",
+"fr": "À Braine-l’Alleud, il y a des centaines de cannibales. N’entrez pas dans les rues.",
 "voz": {
-"pt": "Em Brén-lalê há centenas de canibais. Não entrem pelas ruas.",
-"en": "In Bren-la-Ler there are hundreds of cannibals. Don't go through the streets."
+"fr": "À Braine-l’Alleud, il y a des centaines de cannibales. N’entrez pas dans les rues."
 },
 "tag": "sincere warning"
 },
@@ -637,9 +643,10 @@
 "nome": "Soldado francês ferido (45º de Linha)",
 "quando": "Aviso: um bando grande no próximo lugar",
 "dir": "Aviso sincero.",
+"orig": "fr",
+"fr": "À Merbe-Braine, il y a des centaines de cannibales. N’entrez pas dans les rues.",
 "voz": {
-"pt": "Em Mérbe-Brén há centenas de canibais. Não entrem pelas ruas.",
-"en": "In Merb-Bren there are hundreds of cannibals. Don't go through the streets."
+"fr": "À Merbe-Braine, il y a des centaines de cannibales. N’entrez pas dans les rues."
 },
 "tag": "sincere warning"
 },
@@ -651,9 +658,10 @@
 "nome": "Soldado francês ferido (45º de Linha)",
 "quando": "Aviso: um bando grande no próximo lugar",
 "dir": "Aviso sincero.",
+"orig": "fr",
+"fr": "À Hougoumont, il y a des centaines de cannibales. N’entrez pas dans les rues.",
 "voz": {
-"pt": "Em Ugumôn há centenas de canibais. Não entrem pelas ruas.",
-"en": "In Hoogoomon there are hundreds of cannibals. Don't go through the streets."
+"fr": "À Hougoumont, il y a des centaines de cannibales. N’entrez pas dans les rues."
 },
 "tag": "sincere warning"
 },
@@ -665,8 +673,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Resposta ao francês ferido",
 "dir": "Sem raiva; quase gentil.",
+"orig": "en",
 "voz": {
-"pt": "Não fomos os únicos a fugir. Descanse, soldado.",
 "en": "We weren't the only ones who ran. Rest, soldier."
 },
 "tag": "without anger, almost gentle"
@@ -694,9 +702,10 @@
 "nome": "Sargento francês (45º de Linha)",
 "quando": "Depois do resgate",
 "dir": "Cansado, digno, sotaque francês.",
+"orig": "fr",
+"fr": "45e de Ligne. Ce qu’il en reste.",
 "voz": {
-"pt": "Quadragésimo quinto de Linha. O que sobrou dele.",
-"en": "45th of the Line. What's left of it."
+"fr": "45e de Ligne. Ce qu’il en reste."
 },
 "tag": "tired, dignified"
 },
@@ -708,9 +717,10 @@
 "nome": "Sargento francês (45º de Linha)",
 "quando": "Continuação",
 "dir": "Frio, cansado; ressentido sem gritar.",
+"orig": "fr",
+"fr": "À Quatre-Bras, nous étions à vos côtés. Jusqu’à ce que votre flanc s’enfuie.",
 "voz": {
-"pt": "Em Cátre-Brá ficamos ao lado de vocês. Até o flanco de vocês correr.",
-"en": "At Katra-Brah we stood beside you. Until your flank ran."
+"fr": "À Quatre-Bras, nous étions à vos côtés. Jusqu’à ce que votre flanc s’enfuie."
 },
 "tag": "cold, tired"
 },
@@ -722,9 +732,10 @@
 "nome": "Sargento francês (45º de Linha)",
 "quando": "Continuação",
 "dir": "Firme, quase um pedido; \"mesmo assim\" engolindo o orgulho.",
+"orig": "fr",
+"fr": "Malgré tout, nous avons de la poudre et des jambes. Emmenez-nous à Hougoumont.",
 "voz": {
-"pt": "Mesmo assim, temos pólvora e pernas. Levem-nos a Ugumôn.",
-"en": "Even so, we have powder and legs. Take us to Hoogoomon."
+"fr": "Malgré tout, nous avons de la poudre et des jambes. Emmenez-nous à Hougoumont."
 },
 "tag": "firm, swallowing his pride"
 },
@@ -736,8 +747,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Resposta aos franceses",
 "dir": "Seco, firme; sem pedir desculpa.",
+"orig": "en",
 "voz": {
-"pt": "Não vim pedir perdão pelos que correram. Vim buscar quem ainda atira. Para a coluna.",
 "en": "I didn't come to apologise for the men who ran. I came for anyone who can still shoot. Into the column."
 },
 "tag": "dry, firm"
@@ -795,8 +806,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Resposta aos prussianos",
 "dir": "Comando.",
+"orig": "en",
 "voz": {
-"pt": "Entrem na coluna. Atirem quando eu mandar.",
 "en": "Fall into the column. Fire when I give the word."
 },
 "tag": "commanding"
@@ -839,8 +850,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Resposta aos civis",
 "dir": "Firme, protetor.",
+"orig": "en",
 "voz": {
-"pt": "Fiquem atrás das carroças e não se afastem.",
 "en": "Stay behind the wagons and don't stray."
 },
 "tag": "firm, protective"
@@ -868,8 +879,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Resposta",
 "dir": "Curto.",
+"orig": "en",
 "voz": {
-"pt": "Fique atrás da coluna. Não pare.",
 "en": "Stay behind the column. Don't stop."
 },
 "tag": "curt"
@@ -897,8 +908,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Resposta",
 "dir": "Firme.",
+"orig": "en",
 "voz": {
-"pt": "Venha conosco. Ninguém fica aqui.",
 "en": "Come with us. No one stays here."
 },
 "tag": "firm"
@@ -926,8 +937,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Resposta",
 "dir": "Ofendido, seco.",
+"orig": "en",
 "voz": {
-"pt": "Nós não. Para trás da coluna.",
 "en": "Not us. Get behind the column."
 },
 "tag": "offended, dry"
@@ -955,8 +966,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Resposta",
 "dir": "Prático.",
+"orig": "en",
 "voz": {
-"pt": "Rações para os homens. Fique perto das carroças.",
 "en": "Rations for the men. Stay close to the wagons."
 },
 "tag": "practical"
@@ -984,8 +995,8 @@
 "nome": "Capitão William Buckley",
 "quando": "Resposta",
 "dir": "Decidido.",
+"orig": "en",
 "voz": {
-"pt": "É para lá que vamos.",
 "en": "That's where we're going."
 },
 "tag": "decisive"
@@ -999,10 +1010,8 @@
 "quando": "Comentário (ve)",
 "cat": "ve",
 "tag": "shouting",
-"voz": {
-"pt": "Lá vêm eles!",
-"en": "Here they come!"
-}
+"de": "Da kommen sie!",
+"fr": "Les voilà !"
 },
 {
 "id": "SOL_VE_2",
@@ -1013,10 +1022,8 @@
 "quando": "Comentário (ve)",
 "cat": "ve",
 "tag": "tense",
-"voz": {
-"pt": "Firmes, rapazes. Esperem a ordem.",
-"en": "Steady, lads. Wait for the word."
-}
+"de": "Ruhig, Jungs. Wartet auf den Befehl.",
+"fr": "Du calme, les gars. Attendez l’ordre."
 },
 {
 "id": "SOL_VE_3",
@@ -1027,10 +1034,8 @@
 "quando": "Comentário (ve)",
 "cat": "ve",
 "tag": "afraid",
-"voz": {
-"pt": "Deus do céu, são dezenas...",
-"en": "God above, there's dozens of them..."
-}
+"de": "Herrgott, das sind Dutzende…",
+"fr": "Mon Dieu, ils sont des dizaines…"
 },
 {
 "id": "SOL_VE_4",
@@ -1041,10 +1046,8 @@
 "quando": "Comentário (ve)",
 "cat": "ve",
 "tag": "quiet, horrified",
-"voz": {
-"pt": "Olhem os olhos deles. Não tem mais ninguém lá dentro.",
-"en": "Look at their eyes. There's nobody left in there."
-}
+"de": "Seht euch ihre Augen an. Da ist keiner mehr drin.",
+"fr": "Regardez leurs yeux. Il n’y a plus personne là-dedans."
 },
 {
 "id": "SOL_CAI_1",
@@ -1055,10 +1058,8 @@
 "quando": "Comentário (cai)",
 "cat": "cai",
 "tag": "shouting",
-"voz": {
-"pt": "Homem no chão!",
-"en": "Man down!"
-}
+"de": "Mann am Boden!",
+"fr": "Un homme à terre !"
 },
 {
 "id": "SOL_CAI_2",
@@ -1069,10 +1070,8 @@
 "quando": "Comentário (cai)",
 "cat": "cai",
 "tag": "urgent",
-"voz": {
-"pt": "Levanta ele, levanta!",
-"en": "Get him up, get him up!"
-}
+"de": "Hoch mit ihm, hoch!",
+"fr": "Relevez-le, relevez-le !"
 },
 {
 "id": "SOL_CAI_3",
@@ -1083,10 +1082,8 @@
 "quando": "Comentário (cai)",
 "cat": "cai",
 "tag": "desperate shout",
-"voz": {
-"pt": "Tirem essa coisa de cima dele!",
-"en": "Get that thing off him!"
-}
+"de": "Holt das Ding von ihm runter!",
+"fr": "Enlevez-lui cette chose de dessus !"
 },
 {
 "id": "SOL_FIM_1",
@@ -1097,10 +1094,8 @@
 "quando": "Comentário (fim)",
 "cat": "fim",
 "tag": "out of breath",
-"voz": {
-"pt": "Acabou... acho que acabou.",
-"en": "That's... that's the last of them, I think."
-}
+"de": "Das… das waren die letzten, glaube ich.",
+"fr": "C’est… c’est les derniers, je crois."
 },
 {
 "id": "SOL_FIM_2",
@@ -1111,10 +1106,8 @@
 "quando": "Comentário (fim)",
 "cat": "fim",
 "tag": "shaky laugh",
-"voz": {
-"pt": "Alguém tem um gole de rum?",
-"en": "Anyone got a drop of rum?"
-}
+"de": "Hat einer noch einen Schluck Rum?",
+"fr": "Quelqu’un a une goutte de rhum ?"
 },
 {
 "id": "SOL_FIM_3",
@@ -1125,10 +1118,8 @@
 "quando": "Comentário (fim)",
 "cat": "fim",
 "tag": "quiet",
-"voz": {
-"pt": "Minhas mãos não param de tremer.",
-"en": "My hands won't stop shaking."
-}
+"de": "Meine Hände hören nicht auf zu zittern.",
+"fr": "Mes mains n’arrêtent pas de trembler."
 },
 {
 "id": "SOL_MAR_1",
@@ -1139,10 +1130,8 @@
 "quando": "Comentário (mar)",
 "cat": "mar",
 "tag": "grumbling",
-"voz": {
-"pt": "Meus pés estão em carne viva.",
-"en": "My feet are raw."
-}
+"de": "Meine Füße sind wund gelaufen.",
+"fr": "J’ai les pieds en sang."
 },
 {
 "id": "SOL_MAR_2",
@@ -1152,11 +1141,7 @@
 "nome": "Soldado",
 "quando": "Comentário (mar)",
 "cat": "mar",
-"tag": "wistful",
-"voz": {
-"pt": "Lembra do porto de Leith? Do cheiro do mar?",
-"en": "Remember Leith harbour? The smell of the sea?"
-}
+"tag": "wistful"
 },
 {
 "id": "SOL_MAR_3",
@@ -1167,10 +1152,8 @@
 "quando": "Comentário (mar)",
 "cat": "mar",
 "tag": "hopeful",
-"voz": {
-"pt": "Dizem que em Ugumôn ainda tem pão.",
-"en": "They say there's still bread at Hoogoomon."
-}
+"de": "Es heißt, in Hougoumont gibt es noch Brot.",
+"fr": "On dit qu’il reste du pain à Hougoumont."
 },
 {
 "id": "SOL_MAR_4",
@@ -1180,11 +1163,7 @@
 "nome": "Soldado",
 "quando": "Comentário (mar)",
 "cat": "mar",
-"tag": "haunted",
-"voz": {
-"pt": "Eu vi o flanco correr em Cátre-Brá. Eu vi.",
-"en": "I saw the flank break at Katra-Brah. I saw it."
-}
+"tag": "haunted"
 },
 {
 "id": "SOL_MAR_5",
@@ -1195,10 +1174,8 @@
 "quando": "Comentário (mar)",
 "cat": "mar",
 "tag": "uneasy",
-"voz": {
-"pt": "Silêncio demais. Não gosto disso.",
-"en": "Too quiet. I don't like it."
-}
+"de": "Zu still. Das gefällt mir nicht.",
+"fr": "Trop calme. Ça ne me plaît pas."
 },
 {
 "id": "SOL_MAR_6",
@@ -1209,10 +1186,8 @@
 "quando": "Comentário (mar)",
 "cat": "mar",
 "tag": "quiet, grim",
-"voz": {
-"pt": "Se eu virar uma daquelas coisas, você atira em mim. Combinado?",
-"en": "If I turn into one of those things, you shoot me. Aye?"
-}
+"de": "Wenn ich zu so einem Ding werde, erschießt du mich. Abgemacht?",
+"fr": "Si je deviens une de ces choses, tu me tires dessus. D’accord ?"
 },
 {
 "id": "SOL_CHU_1",
@@ -1223,10 +1198,8 @@
 "quando": "Comentário (chu)",
 "cat": "chu",
 "tag": "grumbling",
-"voz": {
-"pt": "Essa chuva vai encharcar a pólvora toda.",
-"en": "This rain'll soak every grain of powder."
-}
+"de": "Der Regen weicht das ganze Pulver auf.",
+"fr": "Cette pluie va tremper toute la poudre."
 },
 {
 "id": "SOL_CHU_2",
@@ -1237,10 +1210,8 @@
 "quando": "Comentário (chu)",
 "cat": "chu",
 "tag": "dry humour",
-"voz": {
-"pt": "Pelo menos a chuva lava o cheiro.",
-"en": "At least the rain washes the smell off."
-}
+"de": "Wenigstens wäscht der Regen den Gestank weg.",
+"fr": "Au moins, la pluie lave l’odeur."
 },
 {
 "id": "SOL_CAR_1",
@@ -1251,10 +1222,8 @@
 "quando": "Comentário (car)",
 "cat": "car",
 "tag": "shouting",
-"voz": {
-"pt": "Estão nas carroças!",
-"en": "They're at the wagons!"
-}
+"de": "Sie sind an den Wagen!",
+"fr": "Ils sont aux chariots !"
 },
 {
 "id": "SOL_CAR_2",
@@ -1265,9 +1234,7 @@
 "quando": "Comentário (car)",
 "cat": "car",
 "tag": "urgent shout",
-"voz": {
-"pt": "Os cavalos! Protejam os cavalos!",
-"en": "The horses! Mind the horses!"
-}
+"de": "Die Pferde! Passt auf die Pferde auf!",
+"fr": "Les chevaux ! Protégez les chevaux !"
 }
 ]

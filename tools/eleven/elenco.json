@@ -1,10 +1,66 @@
 {
- "_leia": "elenco das vozes da ElevenLabs: papel -> voz (voice_id da biblioteca); \"voz\" vale para as duas línguas; sol: três vozes de soldado por língua",
+ "_leia": "elenco das vozes da ElevenLabs: papel -> voz (voice_id da biblioteca); \"voz\" vale para qualquer língua; sol: as vozes dos soldados de cada língua (escoceses en, prussianos de, franceses fr)",
  "modelo": "eleven_v4",
  "cap": {
   "en": "NFG5qt843uXKj4pFvR7C"
  },
+ "fer": {
+  "voz": "4p5WXd3ZuWR9pPtRQuxC"
+ },
+ "sgt": {
+  "voz": "59dhv4BKONM60oDSKECM"
+ },
+ "pru": {
+  "voz": "re2r5d74PqDzicySNW0I"
+ },
+ "civ_m": {
+  "pt": "rnJZLKxtlBZt77uIED10",
+  "en": "a5n9pJUnAhX4fn7lx3uo"
+ },
+ "civ_f": {
+  "pt": "QJd9SLe6MVCdF6DR0EAu",
+  "en": "hFgOzpmS0CMtL2to8sAl"
+ },
+ "sol": {
+  "en": [
+   "U5UjeJMsOvyhYhXfZdvZ",
+   "y6p0SvBlfEe2MH4XN7BP",
+   "Yb3ZTfswWNw4bvhJ05Fx",
+   "gUbIduqGzBP438teh4ZA"
+  ],
+  "de": [
+   "FTNCalFNG5bRnkkaP5Ug",
+   "kkJxCnlRCckmfFvzDW5Q"
+  ],
+  "fr": [
+   "GgV5QStPLpmkN7FOHJtY",
+   "j9RedbMRSNQ74PyikQwD",
+   "t4fHUMAMZxaaV2inHOnb"
+  ]
+ },
  "_nomes": {
-  "cap.en": "Adam Stone - Smooth, Deep and Relaxed"
+  "cap.en": "Adam Stone - Smooth, Deep and Relaxed",
+  "fer.voz": "Jean Petit - Audiobook Narrator",
+  "sgt.voz": "HenryD",
+  "pru.voz": "Leon Stern - Rich and Deep",
+  "civ_m.pt": "Sergio - Deep, Resonant and Clear",
+  "civ_f.pt": "Gabby - Calming, Smooth and Soft",
+  "civ_m.en": "Martin Dupont - Deep, Warm and Aged",
+  "civ_f.en": "Camille Martin - Calm, Deep and Aged",
+  "sol.en": [
+   "Adam - Classic Scottish Storyteller",
+   "Hugh - Rhythmic and Engaging Storyteller",
+   "Simon - Balanced, Casual and Calm",
+   "Lewis - Friendly, Calm, and Full"
+  ],
+  "sol.de": [
+   "Otto - Casual and Normal",
+   "Alexander - Deep TV Narrator"
+  ],
+  "sol.fr": [
+   "Peter - Clear, Engaging and Professional",
+   "Louis Boutin - Confident and Sympathetic",
+   "Peter - Podcast Narrator"
+  ]
  }
 }

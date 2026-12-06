@@ -199,7 +199,10 @@ def pedidos(F, E, filtro):
             if v: P.append((f['id'], lg, '%s/%s.mp3' % (lg, f['id']), lg, v, tx(lg, f[lg])))
             continue
         if f.get('cat'):
-            for lg in ('pt', 'en'):
+            # os soldados falam a própria língua: escoceses inglês, prussianos alemão, franceses francês
+            for lg in ('en', 'de', 'fr'):
+                if not f.get(lg):
+                    continue
                 for k, v in enumerate((E.get('sol') or {}).get(lg, []), 1):
                     P.append((f['id'], '%s_%d' % (lg, k), '%s/%s_%d.mp3' % (lg, f['id'], k), lg, v, tx(lg, f[lg])))
             continue
@@ -262,6 +265,20 @@ def falas(filtro):
     if c0 and c0.get('limite') and c0.get('usados') is not None and nchar > (c0['limite'] - c0['usados']):
         log('PAROU: os caracteres passam do que resta de créditos')
         sys.exit(1)
+    # o que o elenco não cobre mais (o capitão em português, os franceses em português e inglês…) sai do manifesto e do disco
+    plano = {}
+    for x in P:
+        plano.setdefault(x[0], set()).add(x[1])
+    tirados = 0
+    for fid, ks in plano.items():
+        reg = MAN['falas'].get(fid, {})
+        for k in [k for k in reg if k not in ks]:
+            arq = reg[k].get('arq')
+            if arq and os.path.exists(os.path.join(VOZES, arq)):
+                os.remove(os.path.join(VOZES, arq))
+            del reg[k]
+            tirados += 1
+    log('tirados do manifesto (não são mais desta voz ou desta língua):', tirados)
     novos, erros = [], []
     for n, (fid, chave, arq, lg, v, texto) in enumerate(falta, 1):
         dest = os.path.join(VOZES, arq)
