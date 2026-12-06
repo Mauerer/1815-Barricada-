@@ -1,0 +1,360 @@
+{
+ "gerado": "2026-12-06T19:10:57Z",
+ "antes": {
+  "plano": "starter",
+  "usados": 2197,
+  "limite": 40000,
+  "vozes": 0,
+  "vozes_max": 10,
+  "renova": 1799258222
+ },
+ "papeis": {
+  "civ_m_en": {
+   "nome": "Civil homem (inglês)",
+   "filtro": {
+    "language": "en",
+    "gender": "male",
+    "age": "old"
+   },
+   "vozes": [
+    {
+     "name": "Julian - Deep, Rich and Mature",
+     "voice_id": "7p1Ofvcwsv7UBPoFNcpI",
+     "public_owner_id": "5950b4bbcd7f674c5fc1f6d2a7aea6b66c9a94c8e3c5a00093b6dc405fe4461a",
+     "accent": "british",
+     "gender": "male",
+     "age": "old",
+     "descriptive": "mature",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-GB",
+     "description": "A mature British male voice with a hint of roughness  - yet soothing enough to melt butter. Works well for Narrations.",
+     "cloned_by_count": 360069,
+     "arquivos": [
+      {
+       "arq": "civ_m_en_1_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Wyatt- Wise Rustic Cowboy",
+     "voice_id": "YXpFCvM1S3JbWEJhoskW",
+     "public_owner_id": "4e120f88d43f125a4c1f56885db63990e17568c80c5cca2f9f3a6459230fbeb1",
+     "accent": "american",
+     "gender": "male",
+     "age": "old",
+     "descriptive": "wise",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-US",
+     "description": "Weathered wisdom from a Cowboy who's lived a hard life on the range.  An older American Deep Male voice with a Southern flavor.  Excellent for reading stories of the Wild West or American history.  ",
+     "cloned_by_count": 272920,
+     "arquivos": [
+      {
+       "arq": "civ_m_en_2_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Victor - Deep, Malevolent and Ancient",
+     "voice_id": "cPoqAvGWCPfCfyPMwe4z",
+     "public_owner_id": "5dde3271b3f8e68cc8618e67773db224acbb661e197e6312e07fd245fa79872c",
+     "accent": "american",
+     "gender": "male",
+     "age": "old",
+     "descriptive": "deep",
+     "use_case": "characters_animation",
+     "language": "en",
+     "locale": "en-US",
+     "description": "A deep ancient malevolence voice. Great for character & Animations.",
+     "cloned_by_count": 244638,
+     "arquivos": [
+      {
+       "arq": "civ_m_en_3_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+       "erro": null
+      }
+     ]
+    }
+   ]
+  },
+  "civ_f_en": {
+   "nome": "Civil mulher (inglês)",
+   "filtro": {
+    "language": "en",
+    "gender": "female",
+    "age": "middle_aged"
+   },
+   "vozes": [
+    {
+     "name": "Jessica Anne Bogart - A VO Professional; now cloned!",
+     "voice_id": "lxYfHSkYm1EzQzGhdbfc",
+     "public_owner_id": "066125d0c3eac062cd6655ed319d2347c29d07eab96ee22c6ebe7ef1841c3b1a",
+     "accent": "american",
+     "gender": "female",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-US",
+     "description": "A credited VoiceOver actor, now cloned. Confident, Conversational.",
+     "cloned_by_count": 981141,
+     "arquivos": [
+      {
+       "arq": "civ_f_en_1_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Jessica Anne Bogart - Eloquent Villain",
+     "voice_id": "flHkNRp1BlvT73UL6gyz",
+     "public_owner_id": "066125d0c3eac062cd6655ed319d2347c29d07eab96ee22c6ebe7ef1841c3b1a",
+     "accent": "american",
+     "gender": "female",
+     "age": "middle_aged",
+     "descriptive": "crisp",
+     "use_case": "characters_animation",
+     "language": "en",
+     "locale": "en-US",
+     "description": "The Villain! Wickedly eloquent. Calculating. Cruel and calm.",
+     "cloned_by_count": 381476,
+     "arquivos": [
+      {
+       "arq": "civ_f_en_2_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Victoria - Warm, Trustworthy, and Relatable",
+     "voice_id": "qSeXEcewz7tA0Q0qk9fH",
+     "public_owner_id": "58a5f76980f0b3db1d9d23fbe598ebff118ad113cf99d1b5afdd78d50666b46e",
+     "accent": "american",
+     "gender": "female",
+     "age": "middle_aged",
+     "descriptive": "professional",
+     "use_case": "narrative_story",
+     "language": "en",
+     "locale": "en-US",
+     "description": "Conversational and friendly VO for explainer videos, viral social media and modern brand ads. Warm, upbeat, and relatable.",
+     "cloned_by_count": 286789,
+     "arquivos": [
+      {
+       "arq": "civ_f_en_3_1_en_v4.mp3",
+       "lingua": "en",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.",
+       "erro": null
+      }
+     ]
+    }
+   ]
+  },
+  "civ_m_pt": {
+   "nome": "Civil homem (português)",
+   "filtro": {
+    "language": "pt",
+    "accent": "brazilian",
+    "gender": "male",
+    "age": "old"
+   },
+   "vozes": [
+    {
+     "name": "Sergio - Deep, Resonant and Clear",
+     "voice_id": "rnJZLKxtlBZt77uIED10",
+     "public_owner_id": "961b12604a3e19cb6ed9575c7da3bc78b23c7ac8f21e171307f3c046b6e83ed6",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "old",
+     "descriptive": "deep",
+     "use_case": "narrative_story",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "A Senior Brazilian voice — Powerful, Deep, Decisive, and Serious. \nIdeal for narrations, headlines, documentaries, films, characters, and YouTube videos.",
+     "cloned_by_count": 36016,
+     "arquivos": [
+      {
+       "arq": "civ_m_pt_1_1_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Sergio - Friendly and Encouraging",
+     "voice_id": "RGbeQtiShYRDVCrd9b9w",
+     "public_owner_id": "a199ae0144fe0cc9d5af91ad3d20996fcddf5ff2e3088cff74e1b537a742bee9",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "old",
+     "descriptive": "upbeat",
+     "use_case": "characters_animation",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "A goofy and grumpy Brazilian old man, ideal for humorist characters and funny situations.",
+     "cloned_by_count": 18838,
+     "arquivos": [
+      {
+       "arq": "civ_m_pt_2_1_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Moutella - Brazilian Mentor",
+     "voice_id": "X3j2R63Qu4Gdv6dsU2hB",
+     "public_owner_id": "95e9241225182cd4b3f6130a09429455b78bdfd3ad77a54ce41895f2f0731a80",
+     "accent": "brazilian",
+     "gender": "male",
+     "age": "old",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "Mature male voice—rich, full-bodied, and mid-to-low in pitch—sounding natural and confident. Conversational, intimate, and seasoned tone, with a moderate pace, good expressiveness, and calm authority,",
+     "cloned_by_count": 6909,
+     "arquivos": [
+      {
+       "arq": "civ_m_pt_3_1_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.",
+       "erro": null
+      }
+     ]
+    }
+   ]
+  },
+  "civ_f_pt": {
+   "nome": "Civil mulher (português)",
+   "filtro": {
+    "language": "pt",
+    "accent": "brazilian",
+    "gender": "female",
+    "age": "middle_aged"
+   },
+   "vozes": [
+    {
+     "name": "Bia - Direct and Assertive",
+     "voice_id": "Eyspt3SYhZzXd1Jd3J8O",
+     "public_owner_id": "d8f3ecd08ae89e838eea45c7fdfeb28726d7a9acba3a777867a640d27df4c347",
+     "accent": "brazilian",
+     "gender": "female",
+     "age": "middle_aged",
+     "descriptive": "confident",
+     "use_case": "narrative_story",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "Middle age Brazilian female voice., direct and assertive. Works well for Narrations.",
+     "cloned_by_count": 71060,
+     "arquivos": [
+      {
+       "arq": "civ_f_pt_1_1_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Gabby - Calming, Smooth and Soft",
+     "voice_id": "QJd9SLe6MVCdF6DR0EAu",
+     "public_owner_id": "249fef4d5bee47e70e74cb6136449ff4c7ca0434172fd9a54b2d45593c41d887",
+     "accent": "brazilian",
+     "gender": "female",
+     "age": "middle_aged",
+     "descriptive": "calm",
+     "use_case": "narrative_story",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "Middle-aged Female with Brazilian accent.\r\nYoung, soft, sweet, Brazilian female voice. Perfect for narrating entertainment, and News.",
+     "cloned_by_count": 28966,
+     "arquivos": [
+      {
+       "arq": "civ_f_pt_2_1_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.",
+       "erro": null
+      }
+     ]
+    },
+    {
+     "name": "Daiane Candido - Calm and Didatic",
+     "voice_id": "nHNZWlqUWtEKPr3hhFQP",
+     "public_owner_id": "1a856d3b1e04ace7dee9f395f4d2fe74db9cf19cf8672c56233459865db48ba2",
+     "accent": "brazilian",
+     "gender": "female",
+     "age": "middle_aged",
+     "descriptive": "formal",
+     "use_case": "entertainment_tv",
+     "language": "pt",
+     "locale": "pt-BR",
+     "description": "\nYoung, soft, sweet, Brazilian female voice. Perfect for narrating entertainment, and News.",
+     "cloned_by_count": 25768,
+     "arquivos": [
+      {
+       "arq": "civ_f_pt_3_1_pt_v4.mp3",
+       "lingua": "pt",
+       "modelo": "eleven_v4",
+       "texto": "[out of breath, in shock] Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.",
+       "erro": null
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "depois": {
+  "plano": "starter",
+  "usados": 2491,
+  "limite": 40000,
+  "vozes": 0,
+  "vozes_max": 10,
+  "renova": 1799258222
+ },
+ "gastos": 294,
+ "log": [
+  "créditos antes: {'plano': 'starter', 'usados': 2197, 'limite': 40000, 'vozes': 0, 'vozes_max': 10, 'renova': 1799258222}",
+  "== civ_m_en",
+  "   civ_m_en_1_1_en_v4.mp3 Julian - Deep, Rich and Mature | british old mature | ok",
+  "   civ_m_en_2_1_en_v4.mp3 Wyatt- Wise Rustic Cowboy | american old wise | ok",
+  "   civ_m_en_3_1_en_v4.mp3 Victor - Deep, Malevolent and Ancient | american old deep | ok",
+  "== civ_f_en",
+  "   civ_f_en_1_1_en_v4.mp3 Jessica Anne Bogart - A VO Professional; now cloned! | american middle_aged calm | ok",
+  "   civ_f_en_2_1_en_v4.mp3 Jessica Anne Bogart - Eloquent Villain | american middle_aged crisp | ok",
+  "   civ_f_en_3_1_en_v4.mp3 Victoria - Warm, Trustworthy, and Relatable | american middle_aged professional | ok",
+  "== civ_m_pt",
+  "   civ_m_pt_1_1_pt_v4.mp3 Sergio - Deep, Resonant and Clear | brazilian old deep | ok",
+  "   civ_m_pt_2_1_pt_v4.mp3 Sergio - Friendly and Encouraging | brazilian old upbeat | ok",
+  "   civ_m_pt_3_1_pt_v4.mp3 Moutella - Brazilian Mentor | brazilian old calm | ok",
+  "== civ_f_pt",
+  "   civ_f_pt_1_1_pt_v4.mp3 Bia - Direct and Assertive | brazilian middle_aged confident | ok",
+  "   civ_f_pt_2_1_pt_v4.mp3 Gabby - Calming, Smooth and Soft | brazilian middle_aged calm | ok",
+  "   civ_f_pt_3_1_pt_v4.mp3 Daiane Candido - Calm and Didatic | brazilian middle_aged formal | ok",
+  "créditos gastos: 294 · restam 37509 de 40000"
+ ]
+}
