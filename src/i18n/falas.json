@@ -404,15 +404,15 @@
 },
 {
 "id": "TUT_PELOTAO",
-"pt": "No alto, à esquerda, as flâmulas I e II são os pelotões. Toque numa para mandar só nela.",
-"en": "Top left, the pennants I and II are the platoons. Tap one to command it alone.",
+"pt": "Embaixo, à esquerda, os cartões I e II são os pelotões, com quantos homens cada um tem de pé. Toque num para mandar só nele.",
+"en": "Bottom left, cards I and II are the platoons, with how many men each has standing. Tap one to command it alone.",
 "quem": "cap",
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: comandar um pelotão",
 "dir": "Didático. \"I e II\": um e dois.",
 "voz": {
-"pt": "No alto, à esquerda, as flâmulas um e dois são os pelotões. Toque numa para mandar só nela.",
-"en": "Top left, the pennants one and two are the platoons. Tap one to command it alone."
+"pt": "Embaixo, à esquerda, os cartões um e dois são os pelotões, com quantos homens cada um tem de pé. Toque num para mandar só nele.",
+"en": "Bottom left, cards one and two are the platoons, with how many men each has standing. Tap one to command it alone."
 }
 },
 {
@@ -430,15 +430,15 @@
 },
 {
 "id": "TUT_CIA",
-"pt": "A bandeira, ao lado das flâmulas, chama a companhia inteira de volta. Toque nela.",
-"en": "The colour, beside the pennants, calls the whole company back. Tap it.",
+"pt": "O cartão da bandeira, antes dos pelotões, chama a companhia inteira de volta. Toque nele.",
+"en": "The colour card, before the platoons, calls the whole company back. Tap it.",
 "quem": "cap",
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: voltar à companhia",
 "dir": "Didático.",
 "voz": {
-"pt": "A bandeira, ao lado das flâmulas, chama a companhia inteira de volta. Toque nela.",
-"en": "The colour, beside the pennants, calls the whole company back. Tap it."
+"pt": "O cartão da bandeira, antes dos pelotões, chama a companhia inteira de volta. Toque nele.",
+"en": "The colour card, before the platoons, calls the whole company back. Tap it."
 }
 },
 {
@@ -456,15 +456,28 @@
 },
 {
 "id": "TUT_ORDENS",
-"pt": "Os botões redondos dão as ordens: Fogo, Correr, Parar, Reunir e Ocupar.",
-"en": "The round buttons give the orders: Fire, Run, Halt, Rally and Occupy.",
+"pt": "Embaixo, à direita, ficam as ordens: Fogo, Correr, Parar, Reunir e Ocupar; e, em cima delas, a formação.",
+"en": "Bottom right are the orders: Fire, Run, Halt, Rally and Occupy; and above them, the formation.",
 "quem": "cap",
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: os botões de ordem",
 "dir": "Enumerando, com pausa curta entre as ordens.",
 "voz": {
-"pt": "Os botões redondos dão as ordens: Fogo, Correr, Parar, Reunir e Ocupar.",
-"en": "The round buttons give the orders: Fire, Run, Halt, Rally and Occupy."
+"pt": "Embaixo, à direita, ficam as ordens: Fogo, Correr, Parar, Reunir e Ocupar; e, em cima delas, a formação.",
+"en": "Bottom right are the orders: Fire, Run, Halt, Rally and Occupy; and above them, the formation."
+}
+},
+{
+"id": "TUT_MAPA",
+"pt": "No canto de cima, o mapa: toque nele para olhar lá. E o botão 2× acelera o tempo quando a estrada estiver calma.",
+"en": "Top corner, the map: tap it to look there. And the 2× button speeds things up when the road is quiet.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: o minimapa e a velocidade",
+"dir": "Prático; \"2×\" se lê \"dois vezes\".",
+"voz": {
+"pt": "No canto de cima, o mapa: toque nele para olhar lá. E o botão dois vezes acelera o tempo quando a estrada estiver calma.",
+"en": "Top corner, the map: tap it to look there. And the two times button speeds things up when the road is quiet."
 }
 },
 {
