@@ -971,12 +971,15 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
   // ---------- pano pendurado: colunas por ângulo (graus a partir da frente; + = o lado esquerdo dele), linhas por altura
   const AX=-.01,rc=new Map();
   const rAt=(deg,y)=>{const k=deg.toFixed(2)+'_'+y.toFixed(3);if(rc.has(k))return rc.get(k);const th=deg*Math.PI/180+.0011,d=[Math.sin(th),0,Math.cos(th)],h=ray(bodyTris,add([0,y,AX],mul(d,.7)),mul(d,-1)),r=h?Math.hypot(h.p[0],h.p[2]-AX):0;rc.set(k,r);return r};
-  const hang=o=>{const R=o.nr,NC=o.nc,rows=[],fn=v=>typeof v==='function'?v:()=>v,a0=fn(o.a0),a1=fn(o.a1),ncol=o.closed?NC:NC-1,O=[],I=[],Wt=[],DG=[];
+  const SAIAS=[],aperta=deg=>{const q=Math.abs(Math.sin(deg*Math.PI/180));return 1-.85*Math.max(0,Math.min(1,(q-.34)/.36))};
+  const saiaEm=(deg,y)=>{let ex=0;const dn=((deg+180)%360+360)%360-180;for(const q of SAIAS){if(y>q.y0+.02||y<q.y1-.02)continue;const f=v=>typeof v==='function'?v(y):v,A=f(q.a0),Bq=f(q.a1);if(!q.closed&&(dn<Math.min(A,Bq)-5||dn>Math.max(A,Bq)+5))continue;
+      const t=Math.max(0,Math.min(1,(q.y0-y)/(q.y0-q.y1)));ex=Math.max(ex,(q.gap===undefined?.013:q.gap)+(q.th||.009)+(q.flare?q.flare(t,dn)*(q.lados?aperta(dn):1):0))}return ex};
+  const hang=o=>{SAIAS.push(o);const R=o.nr,NC=o.nc,rows=[],fn=v=>typeof v==='function'?v:()=>v,a0=fn(o.a0),a1=fn(o.a1),ncol=o.closed?NC:NC-1,O=[],I=[],Wt=[],DG=[];
     for(let r=0;r<R;r++)rows.push(o.y0+(o.y1-o.y0)*r/(R-1));
     rows.forEach((y,r)=>{const t=r/(R-1),Or=[],Ir=[],Dr=[],Wr=[];
       for(let c=0;c<NC;c++){const u=o.closed?c/NC:c/(NC-1),deg=a0(y)+(a1(y)-a0(y))*u,th=deg*Math.PI/180,d=[Math.sin(th),0,Math.cos(th)];
-        let m=rAt(deg,y);for(let yy=o.y0;yy>y+1e-6;yy-=.03)m=Math.max(m,rAt(deg,yy));
-        const rad=m+(o.gap===undefined?.013:o.gap)+(o.flare?o.flare(t,deg):0),p=add([0,y,AX],mul(d,rad));
+        let m=rAt(deg,y);{const m0=m;for(let yy=o.y0;yy>y+1e-6;yy-=.03)m=Math.max(m,rAt(deg,yy));if(o.lados)m=m0+(m-m0)*aperta(deg)}
+        const rad=m+(o.gap===undefined?.013:o.gap)+(o.flare?o.flare(t,deg)*(o.lados?aperta(deg):1):0),p=add([0,y,AX],mul(d,rad));
         Ir.push(p);Or.push(add(p,mul(d,o.th||.009)));Dr.push(d);Wr.push(o.w(y,deg))}
       O.push(Or);I.push(Ir);DG.push(Dr);Wt.push(Wr)});
     M.tag={g:o.name};const cut=o.cut||(()=>false),isCut=(r,c)=>r<R&&cut(r,o.closed?(c+NC)%NC:c);
@@ -1025,7 +1028,7 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=G[j][i],b=G[j][i+1],c=G[j+1][i+1],d=G[j+1][i];if(!a||!b||!c||!d)continue;const col=o.col((i+.5)/nx,(j+.5)/ny),ref=add(avg([a.p,b.p,c.p,d.p]),[0,0,sg*.3]);
       M.tri(a.p,b.p,c.p,a.w,b.w,c.w,col,ref);M.tri(a.p,c.p,d.p,a.w,c.w,d.w,col,ref)}};
   // ponto no quadril: a 'deg' graus da frente, na altura y, afastado 'e' do corpo; e a base (para fora, tangente)
-  const hipAt=(deg,y,e)=>{const th=deg*Math.PI/180,d=[Math.sin(th),0,Math.cos(th)];let m=0;for(let yy=y-.06;yy<=y+.061;yy+=.03)m=Math.max(m,rAt(deg,+yy.toFixed(3)));return {p:add([0,y,AX],mul(d,m+e)),d,t:[Math.cos(th),0,-Math.sin(th)]}};
+  const hipAt=(deg,y,e)=>{const th=deg*Math.PI/180,d=[Math.sin(th),0,Math.cos(th)];let m=0;for(let yy=y-.06;yy<=y+.061;yy+=.03)m=Math.max(m,rAt(deg,+yy.toFixed(3)));e+=Math.max(0,saiaEm(deg,y)-.011);return {p:add([0,y,AX],mul(d,m+e)),d,t:[Math.cos(th),0,-Math.sin(th)]}};
   // caixa pendurada no quadril (patrona, bornal): meia largura, meia altura, meia espessura
   const hipBox=(deg,y,hw,hh,hd,col,e)=>{const q=hipAt(deg,y,(e||.016)+hd);M.tag={g:'bolsa'};box(M,q.p,mul(q.t,hw),[0,hh,0],mul(q.d,hd),col,wUp(y));return q};
   // ---------- cabeça: cabelo e chapéus
@@ -1124,7 +1127,7 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
     if(CAP){coat=upper('capote',{i0:2,sl:10,torn:VIVO?undefined:[1,7],holes,cuff:1,offA:.016,col:t=>stripe(t)?GT:BEG});neck('gola',1,BEG,.021);
       for(let i=0;i<6;i++){const y=1.0+i*.066;for(const sd of [1,-1])btn(coat,sd*(.048+.022*sm(1.0,1.36,y)),y,BR,.0058)}
       for(const sd of [1,-1])strap(coat,[.088,.12,.152,.184].map(x=>[sd*x,-.012,'t']),.04,.006,BEG);
-      hang({name:'aba',closed:true,y0:1.03,y1:.34,nr:9,nc:14,a0:-180,a1:180,flare:t=>.02+.075*t,w:wSkirt(.93,.85),col:(r,c)=>c===0||c===13?BEG2:BEG,colIn:()=>BEG2,cut:(r,c)=>!VIVO&&r===8&&(c===4||c===9)});
+      hang({name:'aba',closed:true,lados:1,y0:1.03,y1:.34,nr:9,nc:14,a0:-180,a1:180,flare:t=>.02+.075*t,w:wSkirt(.93,.85),col:(r,c)=>c===0||c===13?BEG2:BEG,colIn:()=>BEG2,cut:(r,c)=>!VIVO&&r===8&&(c===4||c===9)});
       trou=lower('calca',{iw:3,y1:.12,col:()=>TRC});hose('polaina',.12,GA,.019);shoes(BK)}
     else{coat=upper('coat',{i0:3,sl:10,torn:VIVO?undefined:[-1,6],holes,cuff:1,col:t=>t.part==='arm'&&t.i>=10?RD:stripe(t)?GT:BL});
       neck('gola',0,RD,.017);{const LG=SGT||!!Q.lg;trou=LG?calcaLonga(3,WH):lower('calca',{iw:3,y1:.4,col:()=>WH});if(!LG)hose('polaina',.4,GA,.02);shoes(BK)}
@@ -1155,7 +1158,7 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
     const coat=upper('litewka',{i0:2,sl:10,torn:VIVO?undefined:[1,7],holes,cuff:1,offA:.015,col:t=>t.part==='arm'?(t.i===9?PIP:t.i>=10?LI2:LI):LI});neck('gola',1,LI,.02);
     for(let i=0;i<6;i++){const y=1.0+i*.066;for(const sd of [1,-1])btn(coat,sd*(.046+.024*sm(1.0,1.36,y)),y,BR,.0056)}
     for(const sd of [1,-1])strap(coat,[.088,.12,.152,.184].map(x=>[sd*x,-.012,'t']),.04,.006,LI);
-    hang({name:'aba',closed:true,y0:1.03,y1:.5,nr:7,nc:14,a0:-180,a1:180,flare:t=>.018+.05*t,w:wSkirt(.93,.85),col:(r,c)=>c===0||c===13?LI2:LI,colIn:()=>D(0x1c1c1e),cut:(r,c)=>!VIVO&&r===6&&(c===3||c===10)});
+    hang({name:'aba',closed:true,lados:1,y0:1.03,y1:.5,nr:7,nc:14,a0:-180,a1:180,flare:t=>.018+.05*t,w:wSkirt(.93,.85),col:(r,c)=>c===0||c===13?LI2:LI,colIn:()=>D(0x1c1c1e),cut:(r,c)=>!VIVO&&r===6&&(c===3||c===10)});
     const LG=UF||!!Q.lg,trou=LG?calcaLonga(2,TR):lower('calca',{iw:2,y1:.13,col:()=>TR,boca:1});if(!LG)hose('polaina',.13,GS,.018);shoes(BKs);const all=coat.concat(trou);
     strap(all,loop(1),.032,.0045,BRw);strap(all,loop(-1),.032,.0045,BRw);strap(coat,lin([-.115,1.3],[.115,1.3],6,'f'),.016,.004,BRw);
     if(Q.rl||UF)strap(all,loop(1,.122,1.03),.07,.034,ROLL,true);
@@ -1357,7 +1360,7 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
     const bl=upper('blusa',{i0:2,sl:10,torn:[-1,8],holes,off:.02,offA:.017,cuff:1,puff:t=>.012*sm(.05,.3,t)*(1-sm(.36,.46,t)),col:t=>t.part==='arm'&&t.i>=10?SM2:SM});
     neck('lenco',0,NK,.024);lower('calca',{iw:2,y1:0,col:()=>TR});
     garment(M,info,{name:'sapato',sel:t=>t.part==='foot',off:()=>.021,col:()=>WD,band:false});
-    hang({name:'saia',closed:true,y0:1.0,y1:.64,nr:5,nc:16,a0:-180,a1:180,gap:.014,flare:t=>.01+.036*t,w:wSkirt(.9,0),col:(r,c)=>c%2?SM:SM2,colIn:()=>D(Q.sm,.6),cut:(r,c)=>r===4&&(c===2||c===9)});
+    hang({name:'saia',closed:true,lados:1,y0:1.0,y1:.64,nr:5,nc:16,a0:-180,a1:180,gap:.014,flare:t=>.01+.036*t,w:wSkirt(.9,0),col:(r,c)=>c%2?SM:SM2,colIn:()=>D(Q.sm,.6),cut:(r,c)=>r===4&&(c===2||c===9)});
     // bordado branco do peitilho (o franzido): duas fileiras de pontos em zigue-zague
     for(const y of [1.3,1.36])strap(bl,lin([-.075,y],[.075,y],8,'f').map((q,i)=>[q[0],q[1]+(i%2?.012:-.012),'f']),.005,.0045,ST);
     feltHat(D(Q.ht),th=>.05);hair('curto',HC(Q.hr),true);stains.push([.03,1.24,.12,.06],[-.04,.84,.13,.05])}
