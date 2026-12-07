@@ -565,7 +565,7 @@ function kVisStep(dt,S){const on=kHalf<(kVisOn?13.5:12)&&!!S;kVisOn=on;const alv
   for(let n=0;n<K_VIS_N;n++){if(n<L.length){const o=L[n][1];kVisA[n].set(o.x,o.z,o.c,o.s);kVisB[n].set(o.hx+L[n][2],o.hz+L[n][2],kHgt(o.x,o.z)+K_VIS_H,1)}else kVisB[n].set(0,0,0,0)}}
 CEN_MAT.onBeforeCompile=function(sh){sh.uniforms.uCutA={value:kCutA};sh.uniforms.uCutB={value:kCutB};sh.uniforms.uCutW={value:kCutW};sh.uniforms.uVisA={value:kVisA};sh.uniforms.uVisB={value:kVisB};sh.uniforms.uVisL=kVisL;
   sh.vertexShader='varying vec3 vCutP;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n#ifdef USE_INSTANCING\nvCutP=(modelMatrix*instanceMatrix*vec4(transformed,1.0)).xyz;\n#else\nvCutP=(modelMatrix*vec4(transformed,1.0)).xyz;\n#endif');
-  sh.fragmentShader='varying vec3 vCutP;uniform vec4 uCutA['+K_CUT_N+'];uniform vec4 uCutB['+K_CUT_N+'];uniform vec4 uCutW['+K_CUT_N+'];uniform vec4 uVisA['+K_VIS_N+'];uniform vec4 uVisB['+K_VIS_N+'];uniform float uVisL;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(uVisL<21.5){for(int k=0;k<'+K_VIS_N+';k++){vec4 A=uVisA[k],B=uVisB[k];if(B.x>0.&&vCutP.y>B.z+uVisL){vec2 d=vCutP.xz-A.xy;if(abs(d.x*A.z-d.y*A.w)<B.x&&abs(d.x*A.w+d.y*A.z)<B.y)discard;}}}\nfloat cutIn=0.;for(int k=0;k<'+K_CUT_N+';k++){vec4 A=uCutA[k],B=uCutB[k];if(B.x>0.){vec2 d=vCutP.xz-A.xy;float lx=d.x*A.z-d.y*A.w,lz=d.x*A.w+d.y*A.z,ax=abs(lx),az=abs(lz);if(ax<B.x+.35&&az<B.y+.35){if(ax<B.x&&az<B.y)cutIn=1.;if(vCutP.y>B.z){vec4 Wf=uCutW[k];float e=B.w+.14;if((Wf.x>.5&&lz>B.y-e)||(Wf.y>.5&&lz<e-B.y)||(Wf.z>.5&&lx>B.x-e)||(Wf.w>.5&&lx<e-B.x))discard;}}}}')
+  sh.fragmentShader='varying vec3 vCutP;uniform vec4 uCutA['+K_CUT_N+'];uniform vec4 uCutB['+K_CUT_N+'];uniform vec4 uCutW['+K_CUT_N+'];uniform vec4 uVisA['+K_VIS_N+'];uniform vec4 uVisB['+K_VIS_N+'];uniform float uVisL;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(uVisL<21.5){for(int k=0;k<'+K_VIS_N+';k++){vec4 A=uVisA[k],B=uVisB[k];if(B.x>0.&&vCutP.y>B.z+uVisL){vec2 d=vCutP.xz-A.xy;if(abs(d.x*A.z-d.y*A.w)<B.x&&abs(d.x*A.w+d.y*A.z)<B.y){vec2 fc=floor(gl_FragCoord.xy);if(mod(fc.x+fc.y,2.)<.5||(vCutP.y>B.z+uVisL+2.6&&mod(fc.x,2.)<.5))discard;}}}}\nfloat cutIn=0.;for(int k=0;k<'+K_CUT_N+';k++){vec4 A=uCutA[k],B=uCutB[k];if(B.x>0.){vec2 d=vCutP.xz-A.xy;float lx=d.x*A.z-d.y*A.w,lz=d.x*A.w+d.y*A.z,ax=abs(lx),az=abs(lz);if(ax<B.x+.35&&az<B.y+.35){if(ax<B.x&&az<B.y)cutIn=1.;if(vCutP.y>B.z){vec4 Wf=uCutW[k];float e=B.w+.14;if((Wf.x>.5&&lz>B.y-e)||(Wf.y>.5&&lz<e-B.y)||(Wf.z>.5&&lx>B.x-e)||(Wf.w>.5&&lx<e-B.x))discard;}}}}')
     .replace('#include <tonemapping_fragment>','gl_FragColor.rgb+=diffuseColor.rgb*vec3(.30,.27,.22)*cutIn;\n#include <tonemapping_fragment>')};
 // v83: o SINO: com um homem junto de uma igreja ou capela aparece o botão Sino; tocado, durante meio minuto chama para lá os
 // infectados de 170 m em volta (S.sino). Dois minutos e meio até poder tocar de novo
@@ -716,7 +716,7 @@ function kHg(V,u,v){return [V[0]+u*HG_C-v*HG_S,V[1]-u*HG_S-v*HG_C]}
 // para pôr os pelotões nos postos e erguer barricadas e parapeitos (o botão Começar dispensa o resto do tempo); (3) AS ONDAS.
 // A fazenda só tem duas entradas, o portão norte e a brecha da sebe do jardim: cada uma com uma peça e, no jogo de Hougoumont
 // sozinho, um pelotão. Os muros seguram os infectados, que dão a volta e entram por elas
-const K_PREP_HG=240,K_PREP=200,K_BAR_HP=185,K_F_ART='Temos duas peças e metralha para poucas descargas. Uma guarda o portão norte; a outra, a brecha na sebe do jardim.',
+const K_PREP_HG=240,K_PREP=200,K_BAR_HP=215,K_F_ART='Temos duas peças e metralha para poucas descargas. Uma guarda o portão norte; a outra, a brecha na sebe do jardim.',
   K_F_TEN3='Os muros aguentam. Eles dão a volta na fazenda e entram por esses dois lugares.',K_F_BAR='A barricada cedeu! Baionetas ali, já!';
 function kCap2Posto(S,k,u,v,f,rk){if(k<0||k>=S.nSec)return;const o=S.sel,om=S.man,q=kHg(kCap2.V,u,v);S.sel=k;S.man=-1;S.order(q[0],q[1],f);S.setSecForm(k,'linha');S.setSecRanks(k,rk||2);S.sax[k]=q[0];S.saz[k]=q[1];S.sel=o;S.man=om}
 // antes das ondas a fazenda fica vazia: em Hougoumont sozinho saem todos os infectados; na campanha, os que não estão em cima de
@@ -737,7 +737,7 @@ function kCap2Start(S,res){if(kCap2)return;const ST=CampSim.ST,V=kCap2V(S),onda0
     if(!tem(9)){const Pr=[27,28,29,27,28,29,27,31];Pr.forEach(function(set,k){const q=P(23+(k%2)*1,18.5+k*.4);S.recruit(q[0],q[1],HG_LESTE,set,2,set===31?2:0)})}}
   // v85: são soldados caídos (franceses, prussianos e do 95º), não figurantes: o cirurgião trata-os (sozinho, ou mandado) e eles
   // voltam à fileira do seu pelotão. Não sangram até lá (st muito negativo) e ninguém precisa arrastá-los (já estão a salvo)
-  {const ev0=S.events.length;[[22,1],[27,2],[37,0],[23,1],[28,2],[38,0],[24,1],[29,2]].forEach(function(d,k){const q=P(.9+(k%2)*1.9,39.5+(k>>1)*2.3),i=S.recruit(q[0],q[1],HG_LESTE,d[0],d[1],0,d[1]?undefined:{sec8:10,rif:1});if(i<0)return;S.wound(i);if(S.ss[i]===ST.S_DOWN){S.st[i]=-3000;S.sdk[i]=1+(k%3);S.ssafe[i]=1;S.sf[i]=HG_LESTE}});S.events.length=ev0}
+  {const ev0=S.events.length;[[22,1],[27,2],[37,0],[23,1],[28,2],[38,0],[24,1],[29,2]].forEach(function(d,k){const q=P(1.9+(k%2)*2.3,39.5+(k>>1)*2.3),i=S.recruit(q[0],q[1],HG_LESTE,d[0],d[1],0,d[1]?undefined:{sec8:10,rif:1});if(i<0)return;S.wound(i);if(S.ss[i]===ST.S_DOWN){S.st[i]=-3000;S.sdk[i]=1;S.ssafe[i]=1;S.sf[i]=HG_LESTE}});S.events.length=ev0}
   for(let i=0;i<S.nS;i++)if(S.sec8[i]===10&&S.kind[i]===CampSim.K.FUZ)S.srif[i]=1;S.sepNac=HG?1:0;if(HG&&kDiv<2)kDiv=2;S.setDiv(kDiv);S.farR=260;
   // os postos. Em Hougoumont sozinho a companhia já começa formada: o primeiro pelotão no pátio da quinta, de frente para o portão
   // norte; o segundo no jardim, de frente para a brecha da sebe (um terceiro fica de reserva no pátio); os franceses no portão
@@ -802,10 +802,10 @@ const K_ANEL=[[10,-7.5],[45,-9],[75,-9],[100,-9],[114,-5],[114.5,34],[113.5,72.5
 function kHgFora(u,v){return !((u>28&&u<110.3&&v>-1.3&&v<68.5)||(u>-.6&&u<=29.2&&v>28&&v<69.3)||(u>-5&&u<=28.3&&v>6.3&&v<=16.2)||(u>-5.9&&u<=28.3&&v>16.2&&v<=28))}
 function kCap2Avanca(S){const ST=CampSim.ST,V=kCap2.V;for(let i=0;i<S.nZ;i++){const z=S.zs[i];if((z!==ST.Z_IDLE&&z!==ST.Z_WALK&&z!==ST.Z_CHASE)||S.zin[i])continue;
     const dx=S.zx[i]-V[0],dz=S.zz[i]-V[1],u=dx*HG_C-dz*HG_S,v=-dx*HG_S-dz*HG_C,fora=kHgFora(u,v);
-    if(z===ST.Z_CHASE){const j=S.ztg[i];if(!fora||j===-1||Math.random()>.25)continue;const W=j<=-100?null:j<=-10?S.W[-10-j]:null,tx=j>=0?S.sx[j]:W?W.x:S.px[-100-j],tz=j>=0?S.sz[j]:W?W.z:S.pz[-100-j];if(!S.muroEntre(S.zx[i],S.zz[i],tx,tz))continue}
+    if(z===ST.Z_CHASE){const j=S.ztg[i];if(!fora||j===-1||S.navOn||Math.random()>.25)continue;const W=j<=-100?null:j<=-10?S.W[-10-j]:null,tx=j>=0?S.sx[j]:W?W.x:S.px[-100-j],tz=j>=0?S.sz[j]:W?W.z:S.pz[-100-j];if(!S.muroEntre(S.zx[i],S.zz[i],tx,tz))continue}
     else if(!fora){// lá dentro: parado, de vez em quando sente os homens e vai para o lado deles (a até 90 m)
       if(z===ST.Z_IDLE){S.zsur[i]=0;if(Math.random()<.35){let b=-1,bd=8100;for(let j=0;j<S.nS;j++){if(S.ss[j]>=ST.S_DYING||S.sup[j]>=1)continue;const ex=S.sx[j]-S.zx[i],ez=S.sz[j]-S.zz[i],e2=ex*ex+ez*ez;if(e2<bd){bd=e2;b=j}}
-        if(b>=0){S.zs[i]=ST.Z_WALK;S.zix[i]=S.sx[b]+(Math.random()-.5)*6;S.ziz[i]=S.sz[b]+(Math.random()-.5)*6;S.zit[i]=12;S.zc[i]=-1}}}continue}
+        if(b>=0){S.zs[i]=ST.Z_WALK;S.zix[i]=S.sx[b]+(Math.random()-.5)*6;S.ziz[i]=S.sz[b]+(Math.random()-.5)*6;S.zit[i]=12;S.zc[i]=-1;if(S.navOn)S.zsur[i]=1}}}continue}
     else if(z===ST.Z_WALK){if(S.zsur[i]&&S.zit[i]>2)continue}
     else if(Math.random()>.5)continue;
     // o ponto do anel mais perto; longe dele, vai até ele; junto dele, segue para o próximo (ou entra)
@@ -1038,8 +1038,8 @@ function kBegin(q){if(!kCrows){
     // sangue no chão: manchas que ficam (as mais antigas somem quando passam de 900)
     const bg=new THREE.CircleGeometry(1,7);bg.rotateX(-Math.PI/2);kBlood=kFlat(bg,900,0x4a0b0b,.8);const cs=new THREE.CircleGeometry(.55,7);cs.rotateX(-Math.PI/2);kCrowSh=kFlat(cs,9,0x000000,.2);
     // a mira da ordem (tocar e segurar): a barra tem a largura da formação e a seta mostra a frente
-    kAim=new THREE.Group();const am=new THREE.MeshBasicMaterial({color:0xe8c860,transparent:true,opacity:.8,depthWrite:false,depthTest:false,side:THREE.DoubleSide}),bar=new THREE.Mesh(new THREE.PlaneGeometry(1,.45),am);bar.rotation.x=-Math.PI/2;kAim.add(bar);kAim.bar=bar;
-    const ag=new THREE.BufferGeometry();ag.setAttribute('position',new THREE.Float32BufferAttribute([-.75,0,1.0,.75,0,1.0,0,0,2.6,-.26,0,.25,.26,0,.25,.26,0,1.0,-.26,0,.25,.26,0,1.0,-.26,0,1.0],3));kAim.add(new THREE.Mesh(ag,am));kAim.visible=false;kAim.position.y=.1;kAim.renderOrder=9;kScene.add(kAim)}
+    kAim=new THREE.Group();const am=new THREE.MeshBasicMaterial({color:0xe8c860,transparent:true,opacity:.8,depthWrite:false,depthTest:false,side:THREE.DoubleSide}),bar=new THREE.Mesh(new THREE.PlaneGeometry(1,.5),am);bar.rotation.x=-Math.PI/2;kAim.add(bar);kAim.bar=bar;
+    {const m2=am.clone();m2.opacity=.3;const pe=new THREE.Mesh(new THREE.PlaneGeometry(1,1),m2);pe.rotation.x=-Math.PI/2;kAim.add(pe);kAim.pe=pe;const m3=am.clone();m3.opacity=.5;const ag=new THREE.BufferGeometry();ag.setAttribute('position',new THREE.Float32BufferAttribute([-.5,0,0,.5,0,0,0,0,1],3));const st=new THREE.Mesh(ag,m3);kAim.add(st);kAim.seta=st}kAim.visible=false;kAim.position.y=.1;kAim.renderOrder=9;kScene.add(kAim)}
   if(kWorks)kScene.remove(kWorks);kWorks=grp(kScene);kWorkM.length=0;kObras.length=0;kObraUso.clear();kFort=null;kGrp.length=0;kGrpS.fill(0);kSelM=false;kBox=null;
   const st=q?[q[0]-kOx,q[1]-kOz,q[2],q[3]]:[kMap.start[0],kMap.start[1],0,-1];kFxG.children.slice().forEach(function(o){kFxG.remove(o)});
   CampSim.ZDT=ZDEATH.map(function(d){return d.T+1.2});if(!CampSim.FIN){try{CampSim.FIN=kFinTable()}catch(e){CampSim.FIN={};kPoseErr.push('fin: '+e.message)}}
@@ -1117,6 +1117,12 @@ function kMarkAt(x,z){kMark.position.set(x,kHgt(x,z)+.06,z);{const g=kGrad(x,z);
 function kSplat(x,z,r){const i=kBloodN%900,A=kBlood.A,o=i*16,a=Math.random()*6.283,c=Math.cos(a),sn=Math.sin(a),sx=r*(.7+Math.random()*.6),sz=r*(.45+Math.random()*.5);A[o]=c*sx;A[o+2]=-sn*sx;A[o+8]=sn*sz;A[o+10]=c*sz;kOnGnd(A,o,x,z,.03+(i%9)*.0005);kBloodN++;kBlood.m.count=Math.min(900,kBloodN);kBlood.m.instanceMatrix.needsUpdate=true}
 // largura da formação de quem está escolhido (para a barra da mira) e a frente que a ordem teria sem arrasto
 function kAimW(){const S=kS;if(kFort)return kFort==='trincheira'?3.7:3.1;if(kGrp.length)return Math.max(1,Math.ceil(Math.sqrt(kGrp.length*2)))*.8;if(S.man>=0)return .7;if(S.sel>=0)return S.secW();let m=0;for(let k=0;k<S.nSec;k++)if(!S.secOwn[k])m++;return S.form==='linha'?m*S.secW():S.form==='coluna'?(S.ranks+1)*.75+.5:Math.ceil(m/4)*S.secW()+3.2}
+// v86: o que a mira mostra: [largura, fundo, desvio de lado, desvio de fundo] das vagas de quem vai receber a ordem, medido nas vagas de agora
+function kAimBox(){const S=kS;if(kFort)return [kAimW(),1,0,0];if(kGrp.length){const w=kAimW(),nf=Math.max(1,Math.round(w/.8));return [w,Math.max(.8,Math.ceil(kGrp.length/nf)*.9),0,0]}if(S.man>=0)return [.7,.7,0,0];
+  const sel=S.sel,own=sel>=0&&S.secOwn[sel],f=own?S.secf[sel]:S.gf,ax=own?S.sax[sel]:S.ax,az=own?S.saz[sel]:S.az,Fx=Math.sin(f),Fz=Math.cos(f),Rx=Fz,Rz=-Fx;let l0=1e9,l1=-1e9,d0=1e9,d1=-1e9,n=0;
+  for(let i=0;i<S.nS;i++){if(S.ss[i]>=CampSim.ST.S_PIN||S.sown[i]||S.shs[i]>=0)continue;const sc=S.sec[i];if(sel>=0?sc!==sel:(sc<0||S.secOwn[sc]))continue;const ex=S.slx[i]-ax,ez=S.slz[i]-az,l=ex*Rx+ez*Rz,d=ex*Fx+ez*Fz;if(l<l0)l0=l;if(l>l1)l1=l;if(d<d0)d0=d;if(d>d1)d1=d;n++}
+  if(!n)return [Math.max(2.4,kAimW()),1.6,0,0];const cen=sel<0||own;return [l1-l0+.7,d1-d0+.7,cen?(l0+l1)/2:0,cen?(d0+d1)/2:0]}
+function kAimSet(){const B=kAimBox(),W=B[0],D=B[1],len=Math.max(1.5,Math.min(4.5,W*.28));kAim.bar.scale.x=W;kAim.bar.position.set(B[2],0,B[3]+D/2);kAim.pe.scale.set(W,D,1);kAim.pe.position.set(B[2],-.02,B[3]);kAim.seta.scale.set(W,1,len);kAim.seta.position.set(B[2],0,B[3]+D/2+.35)}
 function kAimF(p){const S=kS,i=S.man;if(kFort)return kObraFrente(S,p[0],p[1]);if(kGrp.length){const c=kGrpCentro(S);return Math.atan2(p[0]-c[0],p[1]-c[1])}if(i>=0)return Math.atan2(p[0]-S.sx[i],p[1]-S.sz[i]);if(S.sel>=0&&S.secOwn[S.sel]){const dx=p[0]-S.sax[S.sel],dz=p[1]-S.saz[S.sel];return dx*dx+dz*dz>4?Math.atan2(dx,dz):S.secf[S.sel]}const dx=p[0]-S.ax,dz=p[1]-S.az;return dx*dx+dz*dz>9?Math.atan2(dx,dz):S.gf}
 // ---------- v83: ESCOLHER POR QUADRO. O botão Escolher arma o modo; arrastar o dedo abre um quadro na tela e quem está dentro
 // dele (de pé, fora das casas e das carroças) passa a ser um grupo: o toque no chão manda só esses homens, que se arrumam em
@@ -1146,7 +1152,7 @@ function kGrpUi(){const el=kEl('kgrp'),bt=kEl('k-esc');if(bt)bt.setAttribute('ar
 function kPointer(kind,e){if(!kS)return;
   if(kSelM){if(kind==='down'){kBox={x0:e.clientX,y0:e.clientY,x1:e.clientX,y1:e.clientY};kBoxDraw()}else if(kind==='move'){if(kBox){kBox.x1=e.clientX;kBox.y1=e.clientY;kBoxDraw()}}else if(kind==='up'){const b=kBox;kBox=null;kBoxDraw();kSelM=false;if(b)kGrpPega(b);kGrpUi()}return}
   if(kind==='down'){kPan=null;const d=kDrag={x:e.clientX,y:e.clientY,tx:kTx,tz:kTz,t:performance.now(),pan:false,hold:false,f:undefined,p:null};
-    setTimeout(function(){if(kDrag!==d||d.pan||pinch||kS.over)return;d.hold=true;d.p=kRay(d.x,d.y);kAim.position.set(d.p[0],kHgt(d.p[0],d.p[1])+.1,d.p[1]);kAim.bar.scale.x=kAimW();kAim.rotation.y=kAimF(d.p);kAim.visible=true;try{if(navigator.vibrate)navigator.vibrate(10)}catch(_){}},240);return}
+    setTimeout(function(){if(kDrag!==d||d.pan||pinch||kS.over)return;d.hold=true;d.p=kRay(d.x,d.y);kAim.position.set(d.p[0],kHgt(d.p[0],d.p[1])+.1,d.p[1]);kAimSet();kAim.rotation.y=kAimF(d.p);kAim.visible=true;try{if(navigator.vibrate)navigator.vibrate(10)}catch(_){}},240);return}
   if(!kDrag)return;const dx=e.clientX-kDrag.x,dy=e.clientY-kDrag.y;
   if(kind==='move'){if(kDrag.hold){const p=kRay(e.clientX,e.clientY),ex=p[0]-kDrag.p[0],ez=p[1]-kDrag.p[1];if(ex*ex+ez*ez>1.2){kDrag.f=Math.atan2(ex,ez);kAim.rotation.y=kDrag.f}return}
     if(!kDrag.pan&&Math.hypot(dx,dy)>9)kDrag.pan=true;if(kDrag.pan){const mpp=2*kHalf/Math.max(1,stage.clientHeight),sa=Math.sin(kAz),ca=Math.cos(kAz),se=Math.sin(K_EL);
@@ -1300,7 +1306,7 @@ function kObraStep(dt,S){kObraT-=dt;if(kObraT>0)return;kObraT=.5;const ST=CampSi
   // cada pioneiro livre pega a obra sem dono mais perto dele
   for(let i=0;i<S.nS;i++){if(S.kind[i]!==PIO||ocup[i]||S.ss[i]>=ST.S_DOWN||S.sbk[i]>=0||S.sdrv[i]||S.shs[i]>=0)continue;const st=S.ss[i];if(st===ST.S_MELEE||st===ST.S_GRAB||st===ST.S_PIN)continue;
     let b=-1,bd=1e9;kObras.forEach(function(o,k){if(o.w>=0)return;const d=Math.hypot(S.sx[i]-o.x,S.sz[i]-o.z);if(d<bd){bd=d;b=k}});if(b<0)break;const o=kObras[b];
-    const gx=o.x-Math.sin(o.f)*.9,gz=o.z-Math.cos(o.f)*.9,via=kHgRota(S,S.sx[i],S.sz[i],gx,gz);
+    const gx=o.x-Math.sin(o.f)*.9,gz=o.z-Math.cos(o.f)*.9,via=S.navOn?[]:kHgRota(S,S.sx[i],S.sz[i],gx,gz);
     if(via.length){o.via=via;o.w=i;kObraUso.add(i);const r=kHg(kCap2.V,via[0][0],via[0][1]);kObraVai(S,i,r[0],r[1])}else if(S.build(i,o.x,o.z,o.f,o.t)){o.w=i;o.via=null;kObraUso.add(i)}}}
 // a barricada estala (perdeu um quarto) e cede (os infectados passam): a peça sai do chão, com o barulho da madeira
 function kBarEstala(x,z){SND.play('madeira',kVol(x,z)*.45,0,.3);kFx.puff(new THREE.Vector3(x,.7,z),0x8a7350,5,1,.8,.06,3)}
@@ -1311,9 +1317,9 @@ function kBarCede(S,x,z,tp){for(let k=kWorkM.length-1;k>=0;k--){const w=kWorkM[k
 // ficha dela (tocar na ficha encerra a marcação)
 function kPrepUi(){const el=kEl('kprep');if(!el)return;const S=kS,C=kCap2,base=tab==='campanha'&&!!S&&!S.over&&kReady&&!kLoadOn&&!kDlgPause,prep=base&&!!C&&!C.fim&&C.fase===2;if(!base)kFort=null;const on=prep||(base&&!!kFort);
   if(el.hidden===on)el.hidden=!on;if(!on)return;if(prep&&!kFortDica){kFortDica=1;kToast(trL('Para fortificar, toque no machado (embaixo): o pioneiro faz barricada, parapeito, estacas e tábuas','To fortify, tap the axe (bottom): the pioneer builds barricades, breastworks, stakes and boards'))}
-  const tx=prep?trL('Primeira onda em ','First wave in ')+kMinSeg(C.t):'',te=kEl('kprep-t'),go=kEl('kprep-go');if(te.textContent!==tx)te.textContent=tx;if(te.hidden===prep)te.hidden=!prep;if(go.hidden===prep)go.hidden=!prep;
+  const tx=prep?trL('Primeira onda em ','First wave in ')+kMinSeg(C.t):'',te=kEl('kprep-t'),go=kEl('kprep-go');if(te.textContent!==tx)te.textContent=tx;if(te.hidden===prep)te.hidden=!prep;{const v=prep&&!kFort,conf=v&&performance.now()-kGoT<4500,lb=go.querySelector('.lb'),t=conf?trL('Confirmar: a horda vem já','Confirm: horde comes now'):trL('Chamar a horda','Call the horde');if(go.hidden===v)go.hidden=!v;if(lb&&lb.textContent!==t)lb.textContent=t;if(go.classList.contains('conf')!==conf)go.classList.toggle('conf',conf)}
   [['kprep-b','barricada'],['kprep-p','trincheira'],['kprep-e','estacas']].forEach(function(q){const b=kEl(q[0]);if(!b)return;const v=kFort===q[1];if(b.hidden===v)b.hidden=!v;if(b.getAttribute('aria-pressed')!==String(v))b.setAttribute('aria-pressed',String(v))})}
-let kFight=false;const kDrumL={};
+let kFight=false;const kDrumL={},kZPulo=new Map();
 function kDrumSnd(i,x,walk){const S=kS,v=kVol(S.sx[i],S.sz[i])*.5,L=kDrumL[i];kDrumL[i]=x;if(L===undefined||v<.02)return;
   if(walk){const a=L%1,b=x%1,cross=function(h){return b>=a?(a<h&&b>=h):(a<h||b>=h)};if(cross(0)||cross(.999))SND.play('caixa1',v,.96+Math.random()*.06);else if(cross(.5))SND.play('caixa2',v*.9,.98+Math.random()*.06);return}
   const a=L,b=x;for(const h of DR_HITS){const t=h[0];if(b>=a?(t>a&&t<=b):(t>a||t<=b))SND.play(h[1]?'caixa2':'caixa1',v*Math.min(1,h[2]),1+(h[2]-.6)*.08)}}
@@ -1698,7 +1704,7 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtx
     else if(k===22){0}
     else if(k===7){kWork(e[1],e[2],e[3],e[4]);kObraFeita(e[1],e[2]);kFx.puff(new THREE.Vector3(e[1],.4,e[2]),0x8a7350,8,1.2,.9,.07,3)}
     else if(k===47)kBarCede(S,e[1],e[2],e[4]);else if(k===55){kFx.puff(new THREE.Vector3(e[1],kHgt(e[1],e[2])+.5,e[2]),0x8a7a5a,6,1.1,.8,.06,2);SND.play('queda',kVol(e[1],e[2])*.5,1.1,.5)}else if(k===56){if(e[4]===3)kFx.puff(new THREE.Vector3(e[1],kHgt(e[1],e[2])+1.2,e[2]),0x9a8a6a,2,.5,.4,.03,1)}else if(k===57)kIaEv(S,e);else if(k===53){kJanT=.05;kFx.puff(new THREE.Vector3(e[1],kHgt(e[1],e[2])+1.4,e[2]),0x8a7350,3,.6,.5,.04,1);if(!kJanSom||performance.now()-kJanSom>260){kJanSom=performance.now();SND.play('soco',kVol(e[1],e[2])*.7,1.5,.2)}}
-    else if(k===54){kJanT=.05;kFx.puff(new THREE.Vector3(e[1],kHgt(e[1],e[2])+1.4,e[2]),0x6a5236,9,1.4,.8,.06,5);SND.play('madeira',kVol(e[1],e[2])*.8,1.1,.4);if(kS.garrisonN(e[3])){const h=kS.H[e[3]];if(!h.avJan){h.avJan=1;kToast(trL('Quebraram uma janela! Estão entrando na casa','They broke a window! They are getting into the house'))}}}else if(k===51){kFx.puff(new THREE.Vector3(e[1],1.2,e[2]),0x8a7a5a,4,1,.7,.05,3)}else if(k===52){kFx.puff(new THREE.Vector3(e[1],.9,e[2]),0x8a1414,5,1.2,.9,.05,9);kSplat(e[1],e[2],.35+Math.random()*.3)}else if(k===48)kBarEstala(e[1],e[2]);else if(k===50){if(Math.random()<.4)SND.play('madeira',kVol(e[1],e[2])*.25,1.15,.5)}else if(k===49)kToast(trL('Uma das peças ficou sem metralha','One of the guns is out of canister'))});
+    else if(k===54){kJanT=.05;kFx.puff(new THREE.Vector3(e[1],kHgt(e[1],e[2])+1.4,e[2]),0x6a5236,9,1.4,.8,.06,5);SND.play('madeira',kVol(e[1],e[2])*.8,1.1,.4);if(kS.garrisonN(e[3])){const h=kS.H[e[3]];if(!h.avJan){h.avJan=1;kToast(trL('Quebraram uma janela! Estão entrando na casa','They broke a window! They are getting into the house'))}}}else if(k===51){kFx.puff(new THREE.Vector3(e[1],1.2,e[2]),0x8a7a5a,4,1,.7,.05,3);if(e.length>=7)kZPulo.set(e[3],[S.time,e[4],e[5],e[6]||0,e[1],e[2]])}else if(k===52){kFx.puff(new THREE.Vector3(e[1],.9,e[2]),0x8a1414,5,1.2,.9,.05,9);kSplat(e[1],e[2],.35+Math.random()*.3)}else if(k===48)kBarEstala(e[1],e[2]);else if(k===50){if(Math.random()<.4)SND.play('madeira',kVol(e[1],e[2])*.25,1.15,.5)}else if(k===49)kToast(trL('Uma das peças ficou sem metralha','One of the guns is out of canister'))});
   kObraStep(sim,S);kTabStep(sim,S);kSinoStep(sim,S);kPrepUi();if(kGrp.length&&!(kFrame%30))kGrpUi();
   kAvEv(S);kBarkStep(sim,dt,S);kSalvoStep(dt,S);const hadMan=S.man;S.events.length=0;if(sim>0)kSounds(dt,S);
   // câmera
@@ -1720,7 +1726,7 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtx
     if(st===ST.S_DYING){if(S.spr[i]===2){nm='pin';k=0}else if(S.sdw[i]){nm='ae'+w}else if(t<FT){nm='f'+w;k=t/FT*10}else nm='c'+w}
     else if(st===ST.S_PIN){nm='pin';k=Math.floor(S.time*7+i)%8;const r=Math.max(.35,1.75*(1-t/ST.PIN_T))*(1+.07*Math.sin(S.time*14));HA[nh*16]=HA[nh*16+10]=r;kOnGnd(HA,nh*16,S.sx[i]-Math.sin(S.sf[i])*.35,S.sz[i]-Math.cos(S.sf[i])*.35,.06);nh++}
     else if(st===ST.S_DOWN){HA[nh*16]=HA[nh*16+10]=1;const hb=S.sby[i],ht=hb>=0&&S.ss[hb]===ST.S_HEAL?S.st[hb]:-1;
-      if(ht>1.2){nm='care';k=(ht-1.2)/(CampSim.HEAL_T-1.2)*12}else if(t<FT){nm='f'+w;k=t/FT*10}else if(t<FT+AG_T){nm='a'+w;k=(t-FT)/AG_T*20}else nm='ae'+w;kOnGnd(HA,nh*16,S.sx[i],S.sz[i],.05);nh++}
+      if(ht>1.2){nm='care';k=(ht-1.2)/(CampSim.HEAL_T-1.2)*12}else if(t<0){nm='a'+w;k=12+(Math.sin(S.time*(.8+(i%5)*.13)+i*1.9)*.5+.5)*7}else if(t<FT){nm='f'+w;k=t/FT*10}else if(t<FT+AG_T){nm='a'+w;k=(t-FT)/AG_T*20}else nm='ae'+w;kOnGnd(HA,nh*16,S.sx[i],S.sz[i],.05);nh++}
     else if(st===ST.S_RISE){if(S.spr[i]){nm='pinup';k=t/1.2*6}else if(t<1.3){nm='rise';k=t/1.3*8}}else if(st===ST.S_GRAB){nm='grab';const ph=Math.floor(t*9)%10;k=ph<6?ph:10-ph}
     else if(st===ST.S_MELEE){const sf=S.sfin[i];if(sf&&CampSim.FIN&&CampSim.FIN[S.sfc[i]]){const F=CampSim.FIN[S.sfc[i]][sf-1];nm='g'+F[0];k=t/F[1]*20}else{nm='melee';k=t/CampSim.CLS[K].sw*(K?14:16)}}else if(st===ST.S_BUILD){if(K===3){if(S.sbk[i]===1){if(t<CampSim.BUILD_T*.5){nm='dig1';k=Math.floor(t/1.2*8)%8}else{nm='dig2';k=Math.floor(t/1.75*8)%8}}else{nm='build';k=Math.floor(t/1.1*8)%8}}else{nm='melee';k=Math.floor(t*14)%(K?14:16)}}
     else if(st===ST.S_OPEN){if(K===0){nm='kick';k=t/.9*6}else{nm='melee';k=K===3?Math.floor(t*12)%14:t/.6*14}}else if(st===ST.S_HEAL){if(K===5){if(t<1.2){nm='kn';k=t/1.2*6}else{nm='heal';k=(t-1.2)/(CampSim.HEAL_T-1.2)*12}}else{nm='rise';k=2}}
@@ -1738,9 +1744,11 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtx
     else if(st===ST.Z_FIN){nm='claw';k=(t/1.5*12)%12}
     else if(st===ST.Z_ATK){if(q){nm='swipe';k=(t/.75*10)%10}else{nm='claw';k=(t/1.5*12)%12}}else if(st===ST.Z_EAT||st===ST.Z_EATW){nm='eat';k=Math.floor(t*4+i)%8}
     else if(st===ST.Z_LEAP){const u=t/.5;nm='leap';k=u<.12?0:u<.24?1:u<.52?2:u<.8?3:u<.92?4:5;zy=S.zly[i]}else if(st===ST.Z_MOUNT){nm='mount';k=Math.floor(t*10)%8;zb=1}
+    else if(st!==ST.Z_IDLE&&S.zpr[i]){const fz=(i+Math.floor(S.time/1.7))%3;if(fz===1){nm='swipe';k=Math.floor(S.time*11+i*3)%10}else{nm='claw';k=Math.floor(S.time*(fz?9:12)+i*5)%12}}
     else if(st!==ST.Z_IDLE){if(S.zv[i]||S.zsp[i]>2.1){nm='run';k=Math.floor(S.zph[i]/8.3*12)%12}else{nm='walk';k=Math.floor(S.zph[i]/(Math.PI/6))%12}}
-    if(S.zpl[i]>0&&st<ST.Z_DYING&&st!==ST.Z_LEAP)zy=S.zpl[i];
-    const zin=S.zin[i]?kHin(S.zin[i]):undefined,gy=zy+(zin===undefined?kHgt(S.zx[i],S.zz[i]):zin);if(!kInView(S.zx[i],gy,S.zz[i]))continue;kCell(L,n,S.zx[i],S.zz[i],7+S.ztype[i],nm,k,S.zf[i],1,gy,zb,S.zv[i]);kOnGnd(SA,n*16,S.zx[i],S.zz[i],.03,zin);n++}
+    if(S.zpl[i]>0&&st<ST.Z_DYING&&st!==ST.Z_LEAP)zy=S.zpl[i];let zx=S.zx[i],zz=S.zz[i];
+    if(kZPulo.size){const pu=kZPulo.get(i);if(pu){const u=(S.time-pu[0])/.62;if(u>=1||u<0||st>=ST.Z_DYING)kZPulo.delete(i);else{const e=u*u*(3-2*u);zx=pu[1]+(pu[4]-pu[1])*e;zz=pu[2]+(pu[5]-pu[2])*e;zy=pu[3]*(1-e)+Math.sin(Math.PI*u)*.85;nm='leap';k=u<.12?0:u<.24?1:u<.52?2:u<.8?3:u<.92?4:5}}}
+    const zin=S.zin[i]?kHin(S.zin[i]):undefined,gy=zy+(zin===undefined?kHgt(zx,zz):zin);if(!kInView(zx,gy,zz))continue;kCell(L,n,zx,zz,7+S.ztype[i],nm,k,S.zf[i],1,gy,zb,S.zv[i]);kOnGnd(SA,n*16,zx,zz,.03,zin);n++}
   // v65: a gente da estrada (os de tocaia só aparecem quando se mostram, ou quando o francês avisou deles)
   for(let p=0;p<S.nP;p++){const st=S.ps[p];if(st===ST.P_DEAD||(st===ST.P_HIDE&&!S.pinfo[p])||(st===ST.P_LOAD&&S.pcob[p]&&S.pk[p]===ST.P_MIL))continue;if(kFogVis(S.px[p],S.pz[p])<.05)continue;const gp=kHgt(S.px[p],S.pz[p]);if(!kInView(S.px[p],gp,S.pz[p]))continue;const t=S.pt[p],w=S.pdk[p]||1;let nm='stand',k=0;
     if(st===ST.P_DYING){if(S.pk[p]===ST.P_FRA)nm='ae'+w;else{const FT=K_FT[w];if(t<FT){nm='f'+w;k=t/FT*10}else nm='c'+w}}
@@ -1895,10 +1903,11 @@ function kDeco(b,key){const t=b.textContent;b.setAttribute('aria-label',b.getAtt
   document.getElementById('ktempo').addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS)return;const o=b.dataset.o;
     if(o==='lento')kSlow=!kSlow;else if(o==='pausa')kPause=!kPause;else if(o==='ce')kAzT+=Math.PI/4;else if(o==='cd')kAzT-=Math.PI/4;else if(o==='cap'&&kS.cap>=0){kTx=kS.sx[kS.cap];kTz=kS.sz[kS.cap]}else if(o==='novo'){const n=performance.now();if(kS&&!kS.over&&n-kNovoT>3500){kNovoT=n;kToast('Toque de novo em Recomeçar para começar a marcha do zero');return}kNovoT=0;kStart()}else if(o==='menu'){location.hash='#menu';return}kUi()})})();
 // ---------- v82: o painel da preparação de Hougoumont
-(function(){const el=kEl('kprep');if(!el)return;kDeco(kEl('kprep-b'),'barricada');kDeco(kEl('kprep-p'),'trincheira');if(kEl('kprep-e'))kDeco(kEl('kprep-e'),'barricada');kDeco(kEl('kprep-go'),'fogo');
+let kGoT=0;
+(function(){const el=kEl('kprep');if(!el)return;kDeco(kEl('kprep-b'),'barricada');kDeco(kEl('kprep-p'),'trincheira');if(kEl('kprep-e'))kDeco(kEl('kprep-e'),'barricada');kDeco(kEl('kprep-go'),'');
   ['pointerdown','pointerup','pointermove'].forEach(function(n){el.addEventListener(n,function(e){e.stopPropagation()})});
   el.addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS||kS.over)return;const o=b.dataset.o;
-    if(o==='go'){if(kCap2&&kCap2.fase===2)kCap2.t=0}
+    if(o==='go'){if(kCap2&&kCap2.fase===2){const n=performance.now();if(n-kGoT>4500){kGoT=n;kToast(trL('A horda vem JÁ e a preparação acaba. Toque de novo para confirmar','The horde comes NOW and the preparation ends. Tap again to confirm'))}else{kGoT=0;kCap2.t=0}}}
     else{kFort=null;kArm=null;kToast(trL('Obra cancelada','Work cancelled'))}
     kPrepUi()})})();
 // ---------- v83: escolher por quadro: o botão e o cartão do grupo

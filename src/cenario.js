@@ -1310,6 +1310,18 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
       P(14.8,67.4,0,g=>celeiroF(g,{L:13.6,D:6,H:3.2,mat:'telha'},g),{hx:7.5,hz:3.1,nome:'cavalariça'});
       P(4.6,69.6,0,g=>portao(g,{W:3.6,aberto:1.25}),{passa:1,hx:.2,hz:.2,nome:'portão norte'});M(-.6,69.6,2.4,69.6,{H:3});M(-.6,67.7,-.6,69.6,{H:3});M(6.8,69.6,8,69.6,{H:3});M(22.4,56.8,22.4,57.4,{H:2.6});M(29,56.8,29,57.4,{H:2.6});
       P(12,46,0,g=>pombalHG(g),{r:1.5,nome:'poço e pombal'});P(17.5,41,.4,g=>carrocaF(g,{carga:'feno'}),{r:1.4,nome:'carroça'});P(6.5,58,0,g=>bebedouro(g),{hx:1,hz:.4,nome:'bebedouro'});
+      // v86: os VESTÍGIOS DO ACAMPAMENTO. Os Guardas e os de Nassau passaram a noite de 17 para 18 ao relento (não havia tendas na
+      // campanha): fogueiras de bivaque, camas de palha, armas ensarilhadas, mochilas e caixas de cartuchos; e, encostadas no
+      // celeiro grande, as macas dos feridos com a mesa do cirurgião
+      for(let k=0;k<8;k++)P(1.45+(k%2)*2.3,39.5+(k>>1)*2.3,0,g=>maca(g,60+k),{});
+      P(6.6,38.4,.2,g=>postoSocorro(g,6),{hx:1,hz:.45,nome:'mesa do cirurgião'});
+      P(18.4,59.2,0,g=>fogueiraCozinha(g,31),{r:.55,nome:'fogueira do bivaque'});
+      for(let k=0;k<3;k++)P(21.3,48.4+k*2.6,0,g=>ensarilhadas(g,[0,0,0]),{r:.3,nome:'armas ensarilhadas'});
+      for(let k=0;k<5;k++)P(21.2,31.8+k*2.3,(k%2?.12:-.1),g=>palhaCama(g,40+k),{});
+      P(13.2,62.6,.3,g=>mochilas(g,7),{});P(15.2,36.4,-.2,g=>mochilas(g,8),{});P(9.4,66.3,.4,g=>caixotes(g,9),{r:.5,nome:'caixotes'});P(10.4,65.5,0,g=>barril(g,[0,0,0],.8),{r:.35,nome:'barril de pólvora'});
+      for(const c of [[58,33.5,51],[90,33.5,52]]){P(c[0],c[1],0,g=>fogueiraCozinha(g,c[2]),{r:.55,nome:'fogueira do bivaque'});for(let k=0;k<5;k++){const a=k*1.2566+.4;P(c[0]+Math.cos(a)*3.4,c[1]+Math.sin(a)*3.4,-a,g=>palhaCama(g,c[2]+k),{})}
+        P(c[0]+5.4,c[1]-1.2,0,g=>ensarilhadas(g,[0,0,0]),{r:.3,nome:'armas ensarilhadas'});P(c[0]+5.4,c[1]+1.4,0,g=>ensarilhadas(g,[0,0,0]),{r:.3,nome:'armas ensarilhadas'});P(c[0]-5.2,c[1]+.4,1.4,g=>mochilas(g,c[2]+9),{})}
+      for(const u of [38,52,66,80,94,105])P(u,3.6,0,g=>caixaCartuchos(g,[0,0,0],.3),{});
       // o jardim (o "pomar" de Victor Hugo): à direita de quem entra, o muro de tijolo do sul, o único com seteiras (38, abertas
       // pelos Coldstream em alturas desiguais), escondido por fora por uma sebe alta; no fundo, o muro de pedra a leste; à esquerda, a
       // sebe ao norte. Do castelo se entra no jardim baixo, das groselheiras, que termina no terraço de pedra com a balaustrada
@@ -1604,6 +1616,19 @@ const VIT=[['terreno','Chão',6.5,0,9],['casa','Casa de fazenda',5,1.8,8],['case
   ['carvalho','Carvalho',5,3,6],['olmo','Olmo',6,4,6],['choupo','Choupo',6,4.4,4],['salgueiro','Salgueiro podado',3.6,2,4.5],['macieira','Macieira',3,1.6,4],['centeio','Centeio alto',3.4,.9,4.5],
   ['morta','Árvore partida',4,1.8,5],['arbusto','Arbustos',3,.8,4],['meda','Meda e lenha',3.2,1.4,4.5]];
 
+// ---------- v86: o bivaque e o posto de socorro. A maca de campanha (duas varas, a lona e um cobertor dobrado de travesseiro), a
+// cama de palha com a manta, as mochilas em fila e a mesa do cirurgião (uma tábua sobre dois barris, a bacia, as ataduras, o balde)
+function maca(g,seed){const R=rng(seed||9),c=K(LONAS[(seed||0)%4],.92+R()*.14);for(const s of [-1,1])prism(g,[-1.28,.1,s*.31],[1.28,.1,s*.31],.024,.024,5,MADF[1]);
+  box(g,[0,.105,0],[1.02,.012,.3],{top:c,side:K(c,.8),bot:K(c,.6)});box(g,[-.8,.15,0],[.15,.035,.21],{top:HEX(0x8f8a80),side:HEX(0x6f6a62),bot:HEX(0x5a564f)});
+  for(const x of [-1.04,1.04])box(g,[x,.05,0],[.03,.05,.35],MADF[0])}
+function palhaCama(g,seed){const R=rng(seed||3);blob(g,[0,.05,0],[.95,.07,.42],K(PALHA_C,.82+R()*.2),seed||3,.3);if(R()<.75)box(g,[.12,.125,0],[.62,.025,.34],K(HEX(0x5a5e66),.85+R()*.25),(R()-.5)*.25);
+  if(R()<.6){box(g,[-.78,.17,(R()-.5)*.2],[.17,.13,.2],HEX(0x2b2824),R()*.5);prism(g,[-.95,.33,-.2],[-.95,.33,.2],.07,.07,6,HEX(0x77797c),true)}}
+function mochilas(g,seed){const R=rng(seed||4);for(let i=0;i<4;i++){const x=(i-1.5)*.5+(R()-.5)*.08,a=(R()-.5)*.3;box(g,[x,.17,0],[.19,.17,.11],{top:HEX(0x2e2b27),side:HEX(0x262320),bot:HEX(0x1c1a18)},a);prism(g,[x-.19,.39,0],[x+.19,.39,0],.065,.065,6,HEX(0x7c7e80),true);
+    if(R()<.5)prism(g,[x+.05,.02,.2],[x+.05,.1,.2],.08,.07,7,HEX(0x8a8a86),true)}}
+function postoSocorro(g,seed){const R=rng(seed||6);for(const x of [-.55,.55])barril(g,[x,0,0],.72,{r:.27});box(g,[0,.75,0],[.95,.025,.38],MADF[2]);
+  prism(g,[-.45,.78,.02],[-.45,.86,.02],.17,.2,9,HEX(0x9a9a96),true);box(g,[-.45,.855,.02],[.14,.004,.14],HEX(0x6a1512));
+  for(let i=0;i<3;i++)prism(g,[.1+i*.17,.81,-.12],[.1+i*.17,.81,.0],.045,.045,6,HEX(0xd8d2c4),true);box(g,[.5,.785,.18],[.2,.008,.03],HEX(0x8a8c8e));
+  blob(g,[.15,.8,.2],[.14,.03,.09],HEX(0x7c1c18),seed||6,.3);prism(g,[1.25,0,.25],[1.25,.3,.25],.12,.15,8,MADF[1],true);blob(g,[1.3,.03,-.3],[.2,.03,.14],HEX(0x8a2a22),(seed||6)+1,.3)}
 // ---------- v80: peças de Hougoumont
 // o portão sul: dois pilares de tijolo, o arco e, em cima, o quarto da casa do jardineiro (o portão passa por baixo dela)
 function arcoHG(g){const W=3.2,D=6.2;for(const k of [-1,1])box(g,[k*(W/2+.3),1.6,0],[.3,1.6,D/2],TJ[(k+3)%4]);box(g,[0,3.55,0],[W/2+.6,.35,D/2],TJ[2]);

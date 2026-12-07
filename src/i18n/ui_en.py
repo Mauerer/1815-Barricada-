@@ -210,7 +210,7 @@ UI = [
     # v83: escolher por quadro
     ('Escolher', 'Select'), ('Escolher homens com um quadro', 'Select men with a box'), ('Devolver os homens escolhidos aos pelotões', 'Send the selected men back to their platoons'),
     # v82: a preparação de Hougoumont
-    ('Começar', 'Begin'), ('Começar a batalha agora', 'Begin the battle now'), ('Barricada: toque no chão onde erguer', 'Barricade: tap the ground where to build it'),
+    ('Começar', 'Begin'), ('Começar a batalha agora', 'Begin the battle now'), ('Chamar a horda', 'Call the horde'), ('Chamar a primeira onda agora (acaba a preparação)', 'Call the first wave now (ends the preparation)'), ('Barricada: toque no chão onde erguer', 'Barricade: tap the ground where to build it'),
     ('Parapeito: toque no chão onde erguer', 'Breastwork: tap the ground where to build it'),
 ]
 
