@@ -1268,20 +1268,20 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
         Hs=(u,v,rot,C,nome,id)=>{const q=L(u,v);if(!inW(q[0],q[1],Math.max(C.L,C.D)/2+2))return;R=rng(id);casaEm(q[0],q[1],A.ry+rot,C,nome);const H=casas[casas.length-1];H.wid=id;H.key='hg'+id;H.zumbis=0},
         // muro reto de (u0,v0) a (u1,v1): pedra alta (com seteiras se pedir) ou tijolo
         M=(u0,v0,u1,v1,o)=>{const len=Math.hypot(u1-u0,v1-v0);if(len<.3)return;const n=Math.max(1,Math.ceil(len/14)),du=(u1-u0)/n,dv=(v1-v0)/n,rot=Math.atan2(dv,du);for(let k=0;k<n;k++){const l=len/n,cu=u0+du*(k+.5),cv=v0+dv*(k+.5),sd=Math.round(cu*7+cv*3)+k;
-          P(cu,cv,rot,g=>o&&o.tijolo?muroTijolo(g,l,sd,o.H||1.9,o.seteira):muro(g,l,{seteira:o&&o.seteira?1:0,seed:sd,H:o&&o.H||2.6}),{hx:l/2,hz:.3,nome:o&&o.nome||'muro de Hougoumont'})}},
-        S=(u0,v0,u1,v1,sd)=>{const len=Math.hypot(u1-u0,v1-v0),n=Math.max(1,Math.ceil(len/12)),du=(u1-u0)/n,dv=(v1-v0)/n,rot=Math.atan2(dv,du);for(let k=0;k<n;k++)P(u0+du*(k+.5),v0+dv*(k+.5),rot,g=>sebe(g,len/n,sd+k),{hx:len/n/2,hz:.45,nome:'sebe'})};
+          P(cu,cv,rot,g=>o&&o.tijolo?muroTijolo(g,l,sd,o.H||1.9,o.seteira):muro(g,l,{seteira:o&&o.seteira?1:0,seed:sd,H:o&&o.H||2.6}),{hx:l/2+.35,hz:.3,nome:o&&o.nome||'muro de Hougoumont'})}},
+        S=(u0,v0,u1,v1,sd)=>{const len=Math.hypot(u1-u0,v1-v0),n=Math.max(1,Math.ceil(len/12)),du=(u1-u0)/n,dv=(v1-v0)/n,rot=Math.atan2(dv,du);for(let k=0;k<n;k++)P(u0+du*(k+.5),v0+dv*(k+.5),rot,g=>sebe(g,len/n,sd+k),{hx:len/n/2+.4,hz:.45,nome:'sebe'})};
       lugares.push(['Hougoumont',x,z]);{const q=L(6,32);yards.push({x:q[0],z:q[1],r:40})}
       // o pátio de cima (sul), o da casa
       P(-7.9,3.2,0,g=>celeiroF(g,{L:17.4,D:6,H:3.2,mat:'telha'},g),{hx:8.8,hz:3.1,nome:'estrebaria velha'});
-      P(5.1,3.15,0,g=>arcoHG(g),{hx:2.2,hz:.4,nome:'portão sul (fechado e escorado)'});M(.9,3.15,2.9,3.15,{H:3});
+      P(5.1,3.15,0,g=>arcoHG(g),{hx:2.6,hz:.5,nome:'portão sul (fechado e escorado)'});M(.9,3.15,2.9,3.15,{H:3});
       Hs(13,3.15,Math.PI,Object.assign({},CASAS.sobradoT,{L:11.6,D:6.2,H:5,cor:TJ,mat:'ardosia',portas:[[0,.3]],janelas:[[0,.7],[1,.2],[1,.5],[1,.8],[2,.5]]}),'casa do jardineiro',4801);
-      P(23.7,3.2,0,g=>celeiroF(g,{L:9,D:6,H:3,mat:'telha'},g),{hx:4.6,hz:3.1,nome:'estábulo'});
+      P(23.7,3.2,0,g=>celeiroF(g,{L:9,D:6,H:3,mat:'telha'},g),{hx:5.1,hz:3.1,nome:'estábulo'});
       P(26.2,11.3,Math.PI/2,g=>celeiroF(g,{L:10,D:4.2,H:3,mat:'telha'},g),{hx:5.1,hz:2.2,nome:'estrebaria'});
       Hs(3.6,22.6,0,{L:14.6,D:9.6,H:6.2,andar:1,k:1.05,cor:TJ,mat:'ardosia',piso:'tabuas',portas:[[0,.55,1.3],[1,.4]],janelas:[[0,.15],[0,.32],[0,.8],[1,.12],[1,.65],[1,.85],[3,.5]],porta:HEX(0x4a3626),portadas:HEX(0x6a3a2c),seed:41},'castelo de Hougoumont',4711);
       P(-4.5,17.4,0,g=>torreHG(g,11.5),{hx:1.7,hz:1.7,nome:'torre do castelo'});
       P(14.6,21.35,Math.PI/2,g=>capelaF(g,{},g),{hx:2.9,hz:3.6,nome:'capela de Hougoumont'});
       P(-11.5,26.3,Math.PI/2,g=>celeiroF(g,{L:22,D:11.6,H:3.8,mat:'palha'},g),{hx:11,hz:5.8,nome:'celeiro de oeste'});
-      M(-5,6.3,-5,15.2,{H:2.8});M(28.3,16.3,28.3,19.1,{H:2.8});M(28.3,21.4,28.3,30,{H:2.8});M(17.6,29,19,29,{H:2.6});M(22,29,22.6,29,{H:2.6});M(17.6,17.6,17.6,15.5,{H:2.4});
+      M(-5,6.3,-5,16.2,{H:2.8});M(28.3,16.3,28.3,19.1,{H:2.8});M(28.3,21.4,28.3,30.4,{H:2.8});M(17.6,29,19,29,{H:2.6});M(22,29,22.6,29,{H:2.6});M(17.6,17.6,17.6,15.5,{H:2.4});
       // a portinha em arco do pátio de cima para o jardim (aberta) e o caminho que passa por ela
       P(28.3,20.25,Math.PI/2,g=>portao(g,{W:2.2,aberto:1.4}),{passa:1,hx:.15,hz:.15,nome:'porta do jardim'});
       // o pátio de baixo (norte), a quinta
@@ -1292,15 +1292,15 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
       // o portão de carro entre os dois estábulos, do pátio de baixo para o jardim
       P(28.6,45,Math.PI/2,g=>portao(g,{W:2.8,aberto:1.3}),{passa:1,hx:.15,hz:.15,nome:'portão do jardim'});
       Hs(25.6,63.6,-Math.PI/2,Object.assign({},CASAS.casa,{L:12,D:7,H:3,portas:[[0,.5]],janelas:[[0,.2],[0,.8],[1,.3],[1,.7],[2,.5]]}),'casa do fazendeiro',4712);
-      P(14.8,67.4,0,g=>celeiroF(g,{L:13.6,D:6,H:3.2,mat:'telha'},g),{hx:6.8,hz:3.1,nome:'cavalariça'});
-      P(4.6,69.6,0,g=>portao(g,{W:3.6,aberto:1.25}),{passa:1,hx:.2,hz:.2,nome:'portão norte'});M(-.6,69.6,2.4,69.6,{H:3});M(6.8,69.6,8,69.6,{H:3});M(22.4,56.8,22.4,57.4,{H:2.6});M(29,56.8,29,57.4,{H:2.6});
+      P(14.8,67.4,0,g=>celeiroF(g,{L:13.6,D:6,H:3.2,mat:'telha'},g),{hx:7.5,hz:3.1,nome:'cavalariça'});
+      P(4.6,69.6,0,g=>portao(g,{W:3.6,aberto:1.25}),{passa:1,hx:.2,hz:.2,nome:'portão norte'});M(-.6,69.6,2.4,69.6,{H:3});M(-.6,67.7,-.6,69.6,{H:3});M(6.8,69.6,8,69.6,{H:3});M(22.4,56.8,22.4,57.4,{H:2.6});M(29,56.8,29,57.4,{H:2.6});
       P(12,46,0,g=>pombalHG(g),{r:1.5,nome:'poço e pombal'});P(17.5,41,.4,g=>carrocaF(g,{carga:'feno'}),{r:1.4,nome:'carroça'});P(6.5,58,0,g=>bebedouro(g),{hx:1,hz:.4,nome:'bebedouro'});
       // o jardim (o "pomar" de Victor Hugo): à direita de quem entra, o muro de tijolo do sul, o único com seteiras (38, abertas
       // pelos Coldstream em alturas desiguais), escondido por fora por uma sebe alta; no fundo, o muro de pedra a leste; à esquerda, a
       // sebe ao norte. Do castelo se entra no jardim baixo, das groselheiras, que termina no terraço de pedra com a balaustrada
       // (43 balaústres, pilastras com bolas de pedra); sobem-se uns degraus para os canteiros
-      M(28.3,-1,110,-1,{tijolo:1,seteira:1,H:2,nome:'muro do jardim'});
-      for(let k=0;k<7;k++){const l=81.7/7;P(28.3+l*(k+.5),-3.5,0,g=>g.at(0,0,0,0,()=>sebe(g,l/1.8,150+k),1.8),{hx:l/2,hz:.75,nome:'sebe alta'})}
+      M(28.3,-1,110,-1,{tijolo:1,seteira:1,H:2,nome:'muro do jardim'});M(28.3,-1.2,28.3,.6,{tijolo:1,H:2,nome:'muro do jardim'});
+      for(let k=0;k<7;k++){const l=81.7/7;P(28.3+l*(k+.5),-3.5,0,g=>g.at(0,0,0,0,()=>sebe(g,l/1.8,150+k),1.8),{hx:l/2+.4,hz:.75,nome:'sebe alta'})}
       M(110,-1,110,68,{H:2.1,nome:'muro do jardim'});S(29,68,58,68,70);S(62,68,110,68,80);
       for(const v of [15.1,25.1])P(40,v,Math.PI/2,g=>balaustradaHG(g,7.4),{hx:3.7,hz:.25,nome:'balaustrada'});
       for(let k=0;k<18;k++){const u=30.6+(k%3)*3,v=2.2+Math.floor(k/3)*11.6+(k%2)*2.4;if(v>12&&v<29)continue;P(u,v,k*.7,g=>arbusto(g,300+k,{s:.55}),{r:.35,nome:'groselheira'})}
@@ -1308,7 +1308,7 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
       {const a=L(41.5,20.1),b=L(109,20.1);paths.push([a[0],a[1],b[0],b[1],2.4]);const c=L(74,.5),d=L(74,67);paths.push([c[0],c[1],d[0],d[1],2.4])}
       for(let k=0;k<8;k++){const u=[46,102][k%2],v=[6,30,40,62][k>>1];P(u,v,k,g=>macieira(g,760+k),{r:.3,nome:'pereira'})}
       // o pomar grande a leste, cercado de sebe; o caminho fundo ao norte
-      S(112,-10,112,-2,90);S(112,70,112,110,95);S(112,-10,220,-10,100);S(220,-10,220,110,110);S(112,110,220,110,120);
+      S(112,77,112,110,95);S(118,-10,220,-10,100);S(220,-10,220,110,110);S(112,110,220,110,120);
       for(let i=0;i<14;i++)for(let j=0;j<15;j++){const u=118+i*7.6+(j%2)*2,v=-4+j*7.8;P(u,v,hash2(i,j)*6,g=>macieira(g,700+i*15+j),{r:.3,nome:'macieira'})}
       {const a0=L(2,80),a1=L(400,80);paths.push([a0[0],a0[1],a1[0],a1[1],3.4])}S(20,77,200,77,130);S(20,83.4,200,83.4,140);
       // a vereda de oeste com as hortas, as medas a sudoeste do portão sul; a avenida de olmos do portão norte
