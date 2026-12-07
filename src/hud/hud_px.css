@@ -516,4 +516,6 @@ html body.kfull #bar-campanha:not(.more)>#kvel button{height:calc(var(--px)*22)}
 html #mn-main>button b{display:block;font:inherit;font-weight:400}
 html #mn-main>button small{display:block;margin-top:calc(var(--px)*1);font:400 calc(var(--ps)*9)/calc(var(--ps)*11) "Barricada Px",monospace;color:#cbb88f;text-shadow:var(--ps) var(--ps) 0 #120b06;white-space:normal}
 html .mn-col>button[data-a="continuar"]{--i:34}
+/* v79: o cartão do 95º (flâmula verde) */
+html body.kfull #kros button.rif::before{filter:hue-rotate(-105deg) saturate(.75) brightness(.8)}
 /* ===== fim v62 HUD ===== */

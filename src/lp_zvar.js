@@ -9,7 +9,9 @@ const ZVARS=[{id:'frances',nome:'Soldado francês'},{id:'prussiano',nome:'Soldad
   {id:'padre',nome:'Padre'},{id:'dorminhoco',nome:'Homem de camisolão'},
   {id:'carroceiro',nome:'Carroceiro'},
   {id:'camponesa',nome:'Camponesa',fem:1},{id:'dama',nome:'Dama',fem:1},{id:'criada',nome:'Criada',fem:1},{id:'freira',nome:'Freira',fem:1},{id:'vivandeira',nome:'Vivandeira',fem:1},
-  {id:'lavadeira',nome:'Lavadeira',fem:1}];
+  {id:'lavadeira',nome:'Lavadeira',fem:1},
+  // v79: a guarnição de Hougoumont: o 95º de Fuzileiros (Rifles) e a Royal Artillery, das pranchas de Alexis Cabaret
+  {id:'rifle95',nome:'Fuzileiro do 95º'},{id:'rifle95_sgt',nome:'Sargento do 95º'},{id:'rifle95_ten',nome:'Tenente do 95º'},{id:'artilharia',nome:'Artilheiro'},{id:'artilharia_sgt',nome:'Sargento de artilharia'},{id:'artilharia_cap',nome:'Capitão de artilharia'}];
 // ---------- paletas: as cores de roupa de cada civil. Tudo tinta natural da época, já desbotada pelo uso: linho cru ou
 // alvejado, lã pisoada, anil (azuis), garança (vermelhos e ruivos), lírio-dos-tintureiros e gualda (amarelos e verdes,
 // quando misturados com anil), casca de nogueira (castanhos) e preto de sumagre. A primeira é a original de cada um.
@@ -24,6 +26,12 @@ const ZPAL={
   // o prussiano de Lützow: mochila (pk) ou capote enrolado a tiracolo (rl); barretina na capa (capa), boné (mutze) ou descoberta (nua)
   lutzow:[{pk:1,hd:'capa',hr:'loiro'},{rl:1,hd:'capa',hr:'castanho'},{pk:1,hd:'mutze',hr:'loiroEscuro'}],
   lutzow_uffz:[{rl:1,hd:'nua',hr:'loiro'}],
+  // v79: o 95º: calça verde (0, 3) ou cinza (1, 4), cabo (2, 3), corneteiro (5, de calça cinza); o tenente de calça cinza.
+  // A artilharia: barretina descoberta (0, 2) ou na capa de oleado preto (1, 3); cabo (2, 3)
+  rifle95:[{hr:'castanho'},{cinza:1,hr:'preto'},{cab:1,hr:'loiroEscuro'},{cab:1,hr:'ruivo'},{cinza:1,hr:'castanho'},{bug:1,cinza:1,hr:'loiro'}],
+  rifle95_sgt:[{hr:'preto'}],rifle95_ten:[{cinza:1,hr:'castanho'}],
+  artilharia:[{hr:'castanho'},{cv:1,hr:'loiroEscuro'},{cab:1,hr:'preto'},{cab:1,cv:1,hr:'ruivo'}],
+  artilharia_sgt:[{hr:'castanho'},{cv:1,hr:'preto'}],artilharia_cap:[{hr:'castanho'}],
   lavrador:[{sh:0xd9d2bf,wc:0x6c4b2e,br:0x5d5338,st:0x8b94a1,nk:0xa23b2e,ht:0x4c3b2a,hr:'castanho'},
     {sh:0xe0dccd,wc:0x7a3a26,br:0x3e3a34,st:0xd4cdbb,nk:0x34466e,ht:0x2a2724,hr:'loiro'},
     {sh:0xcdc5ae,wc:0x46523a,br:0x8a7a5a,st:0x6e6a62,nk:0xb08a3a,ht:0x5e564a,hr:'preto'},
@@ -157,6 +165,11 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
     if(o.cock){const y=yT-.032,disc=(r,e,col)=>{const c=F(0,y,e+.001),P=[];for(let k=0;k<8;k++){const a=2*Math.PI*k/8,x=Math.cos(a)*r,yy=y+Math.sin(a)*r;P.push(F(x,yy,e))}for(let k=0;k<8;k++)M.tri(c,P[k],P[(k+1)%8],wH,wH,wH,col,hc)};
       disc(.021,.004,D(0xe6e1d4,.9));disc(.014,.0055,D(0xb5312b,.9));disc(.007,.007,D(0x2a3f86,.9))}
     if(o.pom)blob(M,[0,yT+.026,zc+rz*.8],[.025,.028,.025],6,4,o.pom,wH);
+    // v79: a barretina britânica: o penacho (o tufo verde do 95º, o branco da artilharia) no alto da frente, a corneta de caça
+    // (o distintivo do 95º) e a cocarda preta; a capa de oleado (cv) cobre tudo
+    if(o.plume){blob(M,[0,yT+.045,zc+rz*.88],[.014,.046,.014],6,4,o.plume,wH);blob(M,[0,yT+.008,zc+rz*.9],[.011,.012,.011],6,4,o.plume,wH)}
+    if(o.horn){const c=F(0,yb+.085,.007);blob(M,c,[.026,.016,.005],6,4,o.horn,wH);blob(M,F(.026,yb+.1,.007),[.008,.008,.004],6,4,o.horn,wH)}
+    if(o.cockB){const y=yT-.03,c=F(-.05,y,.005);blob(M,c,[.014,.014,.004],6,4,D(0x121214,.95),wH)}
     // v66: a cocarda prussiana (branca com o miolo preto), no alto da frente, e a jugular de couro preto
     if(o.cockP){const y=yT-.034,disc=(r,e,col)=>{const c=F(0,y,e+.001),P=[];for(let k=0;k<8;k++){const a=2*Math.PI*k/8;P.push(F(Math.cos(a)*r,y+Math.sin(a)*r,e))}for(let k=0;k<8;k++)M.tri(c,P[k],P[(k+1)%8],wH,wH,wH,col,hc)};
       disc(.02,.004,D(0xe6e1d4,.9));disc(.012,.0055,D(0x18181a,.95))}
@@ -261,6 +274,48 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
     else if(Q.hd==='nua'||UF)shako({h:.19,flare:.012,col:BKs,cockP:1});
     else{shako({h:.2,flare:.02,col:CV});blob(M,[0,yb+.212,zc+rz*.72],[.019,.015,.019],6,4,CV,wH)}
     hair(Q.hd==='mutze'?'repartido':'curto',HC(Q.hr||'loiro'),true);stains.push([.05,1.2,.12,.04])}
+  // v79: o 95º DE FUZILEIROS (Rifles), 1815: jaqueta verde-escura curta, gola e canhões pretos, três fileiras de botões pretos;
+  // correame preto em cruz; cinturão com o sabre-baioneta na bainha preta à esquerda (o rifle Baker vai sem baioneta); calça verde
+  // ou cinza e meias-polainas pretas; barretina preta com o tufo verde e a corneta de caça; mochila com o capote cinza enrolado.
+  // O corneteiro tem a gola e os canhões vermelhos e a corneta de latão a tiracolo; o sargento, a faixa carmesim e três divisas
+  // brancas; o cabo, duas; o tenente, dólmã verde com alamares pretos, faixa carmesim, sabre de cavalaria e botas, de calça cinza
+  else if(vn==='rifle95'||vn==='rifle95_sgt'||vn==='rifle95_ten'){const SGT=vn==='rifle95_sgt',TEN=vn==='rifle95_ten',BUG=!!Q.bug,GR=D(0x24382a),GR2=D(0x1d2e23),
+      BKf=D(0x141416,.95),PIP=D(0xd8d4c4),RD=D(0xa32b26),CRIM=D(0x8e1b2c),GREY=D(0x707172),TRc=Q.cinza?GREY:GR2,HORN=D(0xb5903e),STEEL=D(0x8a8d90),CASE=D(0x2a2522,.95);
+    holes=H([[.12,1.22,-.1,.045],[-.14,1.06,.06,.04]]);
+    const stripe=t=>t.part==='arm'&&((SGT&&(t.i>=6&&t.i<=8))||(Q.cab&&(t.i===7||t.i===8)));
+    const coat=upper('jaqueta',{i0:3,sl:10,torn:VIVO?undefined:[1,6],holes,cuff:1,col:t=>t.part==='arm'&&t.i>=10?(BUG?RD:BKf):stripe(t)?PIP:GR});
+    neck('gola',0,BUG?RD:BKf,.017);const trou=lower('calca',{iw:3,y1:TEN?.1:.16,col:()=>TRc});hose('polaina',TEN?.36:.16,BKf,TEN?.017:.015);shoes(BK);
+    if(TEN){for(let i=0;i<6;i++){const y=1.08+i*.05;strap(coat,lin([-.068,y],[.068,y],4,'f'),.008,.004,BKf);for(const sd of [1,-1])btn(coat,sd*.07,y,BKf,.0055)}}
+    else for(let i=0;i<7;i++){const y=1.06+i*.05;for(const x of [-.074,0,.074])btn(coat,x,y,BKf,.0052)}
+    for(const sd of [1,-1])strap(coat,[.088,.12,.152,.184].map(x=>[sd*x,-.012,'t']),.036,.005,BKf);
+    const all=coat.concat(trou);if(!TEN){strap(all,loop(1),.03,.0045,BKf);strap(all,loop(-1),.026,.0045,BKf)}
+    strap(all,lin([-.17,.99],[.17,.99],10,'f'),.026,.005,(SGT||TEN)?CRIM:BKf);hipBox(-150,.965,.07,.05,.025,BKf);
+    {const a=hipAt(112,1.0,.03),b2=hipAt(118,TEN?.42:.66,.04),up=nrm(sub(a.p,b2.p)),wR=wb(B.root,1);M.tag={g:'bolsa'};cylinder(M,a.p,b2.p,TEN?.013:.011,6,BKf,wR,.008);cylinder(M,a.p,add(a.p,mul(up,TEN?.1:.07)),.011,6,TEN?BR:STEEL,wR,.012)}
+    if(BUG){const q=hipAt(-112,1.03,.05);M.tag={g:'bolsa'};blob(M,q.p,[.036,.03,.012],6,4,HORN,wb(B.root,1))}
+    if(VIVO&&!TEN)mochila(coat,CASE,D(0x7c7e80));
+    shako({h:.19,flare:.012,col:BKf,horn:HORN,plume:TEN?D(0x1c3420):D(0x2f5a32),cockB:1});
+    hair('curto',HC(Q.hr||'castanho'),true);stains.push([.05,1.2,.12,.04])}
+  // v79: a ROYAL ARTILLERY, 1815: casaca azul-escura de abas curtas, gola e canhões vermelhos, as presilhas amarelas no peito;
+  // bandoleiras brancas em cruz; calça cinza e polainas pretas; barretina preta com a placa de latão e o penacho branco, ou na
+  // capa de oleado preto. O sargento: a faixa carmesim e três divisas amarelas; o cabo, duas; o capitão, a dragona dourada, a
+  // faixa, o sabre e as botas
+  else if(vn==='artilharia'||vn==='artilharia_sgt'||vn==='artilharia_cap'){const SGT=vn==='artilharia_sgt',CAP=vn==='artilharia_cap',BL=D(0x1e2542),RD=D(0xa9241f),
+      YL=D(0xd4aa3c,.95),GREY=D(0x76777b),CRIM=D(0x8e1b2c),STEEL=D(0x8a8d90),CASE=D(0x2a2522,.95);
+    holes=H([[-.12,1.25,-.09,.05],[.15,1.05,.05,.04]]);
+    const stripe=t=>t.part==='arm'&&((SGT&&(t.i>=6&&t.i<=8))||(Q.cab&&(t.i===7||t.i===8)));
+    const coat=upper('casaca',{i0:3,sl:10,torn:VIVO?undefined:[1,6],holes,cuff:1,col:t=>t.part==='arm'&&t.i>=10?RD:stripe(t)?YL:BL});
+    neck('gola',0,RD,.017);const trou=lower('calca',{iw:3,y1:CAP?.1:.15,col:()=>GREY});hose('polaina',CAP?.36:.15,BK,CAP?.017:.015);shoes(BK);
+    tails(1.03,.82,5,BL,RD,!VIVO);
+    for(let i=0;i<8;i++){const y=1.06+i*.042;for(const sd of [1,-1]){strap(coat,lin([sd*.022,y],[sd*.068,y],3,'f'),.0068,.004,YL);btn(coat,sd*.07,y,YL,.005)}}
+    for(const sd of [1,-1])strap(coat,[.088,.12,.152,.184].map(x=>[sd*x,-.012,'t']),.036,.005,CAP&&sd>0?YL:BL);
+    const all=coat.concat(trou);if(!CAP){strap(all,loop(1),.034,.0045,WH);strap(all,loop(-1),.034,.0045,WH)}
+    if(SGT||CAP)strap(all,lin([-.17,.99],[.17,.99],10,'f'),.026,.005,CRIM);
+    if(CAP)blob(M,[.165,1.415,0],[.042,.012,.036],6,4,YL,wb(B.torso,1));
+    hipBox(-150,.965,.07,.05,.025,BK);
+    {const a=hipAt(112,1.0,.03),b2=hipAt(118,CAP?.42:.68,.04),up=nrm(sub(a.p,b2.p)),wR=wb(B.root,1);M.tag={g:'bolsa'};cylinder(M,a.p,b2.p,CAP?.013:.011,6,CAP?D(0x2b2019):BK,wR,.008);cylinder(M,a.p,add(a.p,mul(up,CAP?.1:.07)),.011,6,CAP?BR:STEEL,wR,.012)}
+    if(VIVO&&!CAP)mochila(coat,CASE,D(0x6a7080));
+    if(Q.cv)shako({h:.19,flare:.012,col:D(0x0e0e10,.98)});else shako({h:.19,flare:.014,col:BK,plate:BR,plume:WH,cockB:1});
+    hair('curto',HC(Q.hr||'castanho'),true);stains.push([.05,1.2,.12,.04])}
   else if(vn==='prussiano'){
     // mosqueteiro prussiano de linha, 1813-15: Kollet azul-escuro trespassado, duas fileiras de oito botões de latão, gola
     // fechada e canhões vermelhos (Brandemburgo), platinas brancas, abas curtas de forro vermelho; calça cinza de campanha por
