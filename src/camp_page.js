@@ -709,7 +709,7 @@ function kEvResg(S,x,z,nx,nz,e){const c=kEvLugar(S,x+nx*24,z+nz*24,10);if(!c)ret
 // com o campo limpo, Hougoumont resistiu: é a vitória da campanha
 let kCap2=null,kCap2Res=null;
 // v80: hordas grandes. Na campanha, quatro ondas; em Hougoumont sozinho (o APK da batalha), seis, maiores
-const K_ONDAS=[70,110,160,230],K_ONDAS_HG=[65,100,135,175,210,245],K_ONDA_T=[0,45,48,50,52,55],K_ONDA_T_HG=[0,55,60,60,65,70],HG_RY=28*Math.PI/180,HG_C=Math.cos(HG_RY),HG_S=Math.sin(HG_RY),HG_SUL=HG_RY,HG_LESTE=HG_RY+Math.PI/2;
+const K_ONDAS=[70,110,160,230],K_ONDAS_HG=[70,112,150,195,235,275],K_ONDA_T=[0,45,48,50,52,55],K_ONDA_T_HG=[0,55,60,60,65,70],HG_RY=28*Math.PI/180,HG_C=Math.cos(HG_RY),HG_S=Math.sin(HG_RY),HG_SUL=HG_RY,HG_LESTE=HG_RY+Math.PI/2;
 function kOndas(){return window.FSQ_HG?K_ONDAS_HG:K_ONDAS}
 // o centro da fazenda (a casa do jardineiro) a partir da meta (fora do portão norte), e um ponto (u, v) no eixo da fazenda
 function kCap2V(S){return [S.goal[0]-(4.6*HG_C-78*HG_S),S.goal[1]+4.6*HG_S+78*HG_C]}
@@ -999,7 +999,7 @@ function kDiz(L,p,who,at,foco){if(kAvOff||!kIntroDone)return;(L||[]).forEach(fun
 function kConversa(C,p,at){if(kAvOff||!kIntroDone)return;C.forEach(function(q){kDlgQ.push({t:q[1],p:!!p,who:q[0]||null,at:q[2]||at||null})})}
 // a guia da marcha: a flâmula fica 55 m adiante na rota e, se sair da tela, uma seta na borda aponta para ela
 let kFalta=0;function kDistTxt(f){return f>=1000?(f/1000).toFixed(1).replace('.',trL(',','.'))+' km':Math.max(0,Math.round(f/10)*10)+' m'}
-function kGuide(dt,S){kDirT-=dt;if(!kDirEl){kDirEl=document.createElement('div');kDirEl.id='kdir';kDirEl.hidden=true;kDirEl.innerHTML='<i class="kseta"></i><span></span>';
+function kGuide(dt,S){kAjudaAuto();kDirT-=dt;if(!kDirEl){kDirEl=document.createElement('div');kDirEl.id='kdir';kDirEl.hidden=true;kDirEl.innerHTML='<i class="kseta"></i><span></span>';
     kDirEl.style.cssText='position:absolute;left:0;top:0;z-index:3;pointer-events:none;display:flex;align-items:center;gap:4px;white-space:nowrap;will-change:transform';stage.appendChild(kDirEl)}
   if(!kMap.real||S.over){kDirEl.hidden=true;return}
   if(kCap2){kDirEl.hidden=true;kGoalG.visible=false;if(kDirT<=0){kDirT=.3;kEvStep(S);kEvVer(S);kEvRepVer(S)}return}
@@ -1912,6 +1912,11 @@ let kGoT=0;
     if(o==='go'){if(kCap2&&kCap2.fase===2){const n=performance.now();if(n-kGoT>4500){kGoT=n;kToast(trL('A horda vem JÁ e a preparação acaba. Toque de novo para confirmar','The horde comes NOW and the preparation ends. Tap again to confirm'))}else{kGoT=0;kCap2.t=0}}}
     else{kFort=null;kArm=null;kToast(trL('Obra cancelada','Work cancelled'))}
     kPrepUi()})})();
+// ---------- v88: como jogar
+let kAjudaP=false,kAjudaVista=0;
+function kAjuda(on){const el=kEl('kajuda');if(!el)return;if(on){if(kDlgPause&&el.hidden)return;if(el.hidden){kAjudaP=kPause;kPause=true;kDlgPause=true}el.hidden=false}else{if(!el.hidden){kPause=kAjudaP;kDlgPause=false}el.hidden=true;try{localStorage.setItem('barricada-ajuda','1')}catch(e){}}kUi()}
+function kAjudaAuto(){if(kAjudaVista||!kReady||kDlgPause||kLoadOn||!kS||kS.over||tab!=='campanha')return;kAjudaVista=1;if(navigator.webdriver)return;let v=null;try{v=localStorage.getItem('barricada-ajuda')}catch(e){}if(!v)kAjuda(true)}
+(function(){const b=kEl('k-ajuda'),el=kEl('kajuda');if(!b||!el)return;kDeco(b,'placa');b.addEventListener('click',function(e){e.stopPropagation();kAjuda(el.hidden)});el.addEventListener('click',function(e){e.stopPropagation();if(e.target.closest('button'))kAjuda(false)});['pointerdown','pointerup','pointermove','wheel','touchstart','touchmove'].forEach(function(n){el.addEventListener(n,function(e){e.stopPropagation()})})})();
 // ---------- v83: escolher por quadro: o botão e o cartão do grupo
 (function(){const b=kEl('ksino-b');if(!b)return;kDeco(b,'reunir');b.addEventListener('click',function(ev){ev.stopPropagation();kSinoToca()})})();
 (function(){const bt=kEl('k-esc'),el=kEl('kgrp');if(!bt||!el)return;kDeco(bt,'quadrado');kDeco(el.querySelector('button'),'fila');

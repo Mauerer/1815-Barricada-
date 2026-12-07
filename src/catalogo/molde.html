@@ -84,7 +84,7 @@ section>h2 .q{font-family:var(--f-mono);font-weight:400;font-size:12px;color:var
 </style>
 
 <header class="topo"><div class="wrap">
-  <div class="eyebrow">Form Square! · modelos da v87</div>
+  <div class="eyebrow">Form Square! · modelos da v88</div>
   <h1>Biblioteca de modelos</h1>
   <p class="lead"><b id="tot-f">50 figuras</b> em três vistas (frente, lado e costas) e <b id="tot-p">112 peças de cenário</b> em duas, fotografadas direto dos modelos do jogo. Toque numa prancha para ampliar. Marque as que quer rever e copie a lista para mandar no chat.</p>
 </div></header>
@@ -145,7 +145,7 @@ function filtra(){const q=norm($('busca').value.trim());let n=0;SEC.forEach(s=>s
 $('busca').addEventListener('input',filtra);
 
 // ---------- a lista das marcadas
-function texto(){const L=D.filter(d=>marc.has(d.id));return 'Modelos para rever (biblioteca da v87):\n'+L.map(d=>'- '+d.id+': '+rotulo(d)).join('\n')}
+function texto(){const L=D.filter(d=>marc.has(d.id));return 'Modelos para rever (biblioteca da v88):\n'+L.map(d=>'- '+d.id+': '+rotulo(d)).join('\n')}
 let limparT=0;
 function lista(){const n=marc.size,el=$('lista');el.hidden=!n;if(!n){$('lista-txt').hidden=true;$('lista-aviso').hidden=true;return}$('lista-n').textContent=n+(n===1?' prancha marcada':' pranchas marcadas');$('lista-txt').value=texto();$('lista-limpar').textContent='Limpar';limparT=0}
 $('lista-ver').addEventListener('click',()=>{const t=$('lista-txt');t.hidden=!t.hidden;$('lista-ver').textContent=t.hidden?'Ver lista':'Esconder lista'});

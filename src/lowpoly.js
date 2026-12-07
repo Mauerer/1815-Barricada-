@@ -1133,12 +1133,12 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
       neck('gola',0,RD,.017);{const LG=SGT||!!Q.lg;trou=LG?calcaLonga(3,WH):lower('calca',{iw:3,y1:.4,col:()=>WH});if(!LG)hose('polaina',.4,GA,.02);shoes(BK)}
       tails(1.03,.77,6,BL,WH,!VIVO);
       const lw=y=>y>1.36?.112-(y-1.36)*.95:.058+(y-1.05)*.174;
-      patch(coat,{name:'plastrao',y0:1.045,y1:1.405,ny:8,nx:6,x:y=>[-lw(y),lw(y)],col:()=>WH});
-      for(const sd of [1,-1])strap(coat,[0,1,2,3,4,5,6,7,8].map(i=>{const y=1.04+.37*i/8;return [sd*(lw(y)+.0065),y,'f']}),.0095,.0048,RD);
-      strap(coat,lin([-.066,1.039],[.066,1.039],4,'f'),.0095,.0048,RD);
+      patch(coat,{name:'plastrao',y0:1.045,y1:1.405,ny:18,nx:14,lift:.0056,x:y=>[-lw(y),lw(y)],col:()=>WH});
+      for(const sd of [1,-1])strap(coat,[0,1,2,3,4,5,6,7,8].map(i=>{const y=1.04+.37*i/8;return [sd*(lw(y)+.004),y,'f']}),.011,.0078,RD);
+      strap(coat,lin([-.066,1.039],[.066,1.039],4,'f'),.011,.0078,RD);
       for(let i=0;i<7;i++){const y=1.072+i*.046;for(const sd of [1,-1])btn(coat,sd*(lw(y)-.017),y,BR,.0062)}
       for(const sd of [1,-1]){const L=[.088,.12,.152,.184].map(x=>[sd*x,-.012,'t']);strap(coat,L,.042,.004,RD);strap(coat,L,.027,.0065,BL)}}
-    const all=coat.concat(trou);strap(all,loop(1),.034,.0045,WH);strap(all,loop(-1),.034,.0045,WH);
+    const all=coat.concat(trou);strap(all,loop(1),.038,.0095,WH);strap(all,loop(-1),.038,.0095,WH);
     hipBox(-150,.965,.072,.052,.026,BK);
     // a baioneta na bainha (e o sabre-briquet do sargento, com o punho de latão) no quadril esquerdo
     {const a=hipAt(118,.99,.022),b2=hipAt(121,.6,.03);M.tag={g:'bolsa'};cylinder(M,a.p,b2.p,.011,6,D(0x2b2019),wb(B.root,1),.007);
