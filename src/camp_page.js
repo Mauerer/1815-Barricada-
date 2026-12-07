@@ -5,7 +5,7 @@
 // só, todos os corpos noutra; por isso os corpos podem ficar no chão para sempre. O chão é uma textura pintada (Cenario.pinta).
 const kScene=new THREE.Scene();kScene.background=new THREE.Color(0x101415);kScene.fog=new THREE.Fog(0x101415,80,240);
 const kSun=lights(kScene,new THREE.Vector3(0,0,0),40);kSun.castShadow=false;
-const camK=new THREE.OrthographicCamera(-1,1,1,-1,1,1500),K_EL=.7,K_COLS=41,K_NSET=51,K_NPRE=17,K_HALF=1.3,K_CY=.8,K_ZT=[null,'frances','prussiano','lavrador','camponesa','dama','ferreiro'],K_ZD=[0,1,2,5,7,9,10],K_NSEC=8,
+const camK=new THREE.OrthographicCamera(-1,1,1,-1,1,1500),K_EL=.7,K_COLS=41,K_NSET=52,K_NPRE=17,K_HALF=1.3,K_CY=.8,K_ZT=[null,'frances','prussiano','lavrador','camponesa','dama','ferreiro'],K_ZD=[0,1,2,5,7,9,10],K_NSEC=8,
   K_KIND=[null,'capitao','sargento','pioneiro','tambor','cirurgiao','porta'],K_BIG=.65;let K_CW=CFG.figs;
 const K_VS='attribute vec3 aPos;attribute vec3 aCell;attribute vec4 aVar;varying vec4 vVar;uniform vec3 uToCam;uniform float uCy;uniform float uBias;uniform float uCols;uniform vec2 uRes;uniform float uCell;varying vec2 vUv;varying float vTint;varying float vFog;varying float vRed;'+
   'void main(){float bb=floor(aCell.z/100.0);float r1=aCell.z-100.0*bb;float ro=floor(r1/10.0);float r2=r1-10.0*ro;float rd=floor(r2/5.0);float bz=uBias+bb*0.9;vec4 mv=viewMatrix*vec4(aPos.x,uCy+aPos.y,aPos.z,1.0);vec4 c=projectionMatrix*mv;vec2 px=floor(c.xy/c.w*uRes*0.5+0.5)+vec2(0.0,floor(uCell+0.5)*ro);gl_Position=vec4((px+position.xy*uCell*0.5)/(uRes*0.5),0.0,1.0);'+
@@ -1008,7 +1008,7 @@ function kDiz(L,p,who,at,foco){if(kAvOff||!kIntroDone)return;(L||[]).forEach(fun
 function kConversa(C,p,at){if(kAvOff||!kIntroDone)return;C.forEach(function(q){kDlgQ.push({t:q[1],p:!!p,who:q[0]||null,at:q[2]||at||null})})}
 // a guia da marcha: a flâmula fica 55 m adiante na rota e, se sair da tela, uma seta na borda aponta para ela
 let kFalta=0;function kDistTxt(f){return f>=1000?(f/1000).toFixed(1).replace('.',trL(',','.'))+' km':Math.max(0,Math.round(f/10)*10)+' m'}
-function kGuide(dt,S){kAjudaAuto();kDirT-=dt;if(!kDirEl){kDirEl=document.createElement('div');kDirEl.id='kdir';kDirEl.hidden=true;kDirEl.innerHTML='<i class="kseta"></i><span></span>';
+function kGuide(dt,S){kDirT-=dt;if(!kDirEl){kDirEl=document.createElement('div');kDirEl.id='kdir';kDirEl.hidden=true;kDirEl.innerHTML='<i class="kseta"></i><span></span>';
     kDirEl.style.cssText='position:absolute;left:0;top:0;z-index:3;pointer-events:none;display:flex;align-items:center;gap:4px;white-space:nowrap;will-change:transform';stage.appendChild(kDirEl)}
   if(!kMap.real||S.over){kDirEl.hidden=true;return}
   if(kCap2){kDirEl.hidden=true;kGoalG.visible=false;if(kDirT<=0){kDirT=.3;kEvStep(S);kEvVer(S);kEvRepVer(S)}return}
@@ -1577,11 +1577,15 @@ const K_TUT=[['Antes de sairmos: toque no chão para onde a companhia deve ir.',
   ['Bom. Agora toque e segure no chão, e arraste para onde a frente deve olhar.','frente',null,0],
   ['Embaixo, à esquerda, os cartões I e II são os pelotões, com quantos homens cada um tem de pé. Toque num para mandar só nele.','pelotao','pel',0],
   ['Para mandar num homem só, toque nele.','homem',null,0],
+  ['Para pegar um grupo, toque em Escolher, no alto, e arraste um quadro em volta dos homens.',null,'esc',0],
   ['O cartão da bandeira, antes dos pelotões, chama a companhia inteira de volta. Toque nele.','cia','cia',0],
   ['As casas escondem cartuchos e suprimentos, às vezes canibais. Toque numa para revistá-la.','casa',null,35],
   ['Embaixo, à direita, ficam as ordens: Fogo, Correr, Parar, Reunir e Ocupar; e, em cima delas, a formação.',null,'ord',0],
+  ['O cartão do machado chama um pioneiro. Na ficha dele estão as obras: barricada, parapeito e estacas. Escolha uma, segure o dedo no lugar e arraste para a direção.',null,'pio',0],
+  ['Com Tábuas escolhida, toque numa casa: o pioneiro prega as janelas, e quem está dentro continua atirando pelas frestas.',null,null,0],
   ['No canto de cima, o mapa: toque nele para olhar lá. E o botão 2× acelera o tempo quando a estrada estiver calma.',null,'mapa',0],
   ['Se a munição acabar, toque numa carroça para tirar mais. Sem as carroças, nada disso vale.',null,'com',0],
+  ['Se esquecer alguma ordem, o botão Ajuda, no alto, mostra todas.',null,'aju',0],
   ['É isso. Em marcha, e ninguém fica para trás.',null,null,0]];
 let kTutOn=false,kTutSel=null;
 function kTutQueue(){kTutOn=true;K_TUT.forEach(function(q){kDlgQ.push({t:q[0],p:false,who:null,at:null,tut:1,w:q[1],alvo:q[2],wt:q[3]})})}
@@ -1934,7 +1938,7 @@ let kGoT=0;
 let kAjudaP=false,kAjudaVista=0;
 function kAjuda(on){const el=kEl('kajuda');if(!el)return;if(on){if(kDlgPause&&el.hidden)return;if(el.hidden){kAjudaP=kPause;kPause=true;kDlgPause=true}el.hidden=false}else{if(!el.hidden){kPause=kAjudaP;kDlgPause=false}el.hidden=true;try{localStorage.setItem('barricada-ajuda','1')}catch(e){}}kUi()}
 function kAjudaAuto(){if(kAjudaVista||!kReady||kDlgPause||kLoadOn||!kS||kS.over||tab!=='campanha')return;kAjudaVista=1;if(navigator.webdriver)return;let v=null;try{v=localStorage.getItem('barricada-ajuda')}catch(e){}if(!v)kAjuda(true)}
-(function(){const b=kEl('k-ajuda'),el=kEl('kajuda');if(!b||!el)return;kDeco(b,'placa');b.addEventListener('click',function(e){e.stopPropagation();kAjuda(el.hidden)});el.addEventListener('click',function(e){e.stopPropagation();if(e.target.closest('button'))kAjuda(false)});['pointerdown','pointerup','pointermove','wheel','touchstart','touchmove'].forEach(function(n){el.addEventListener(n,function(e){e.stopPropagation()})})})();
+(function(){const b=kEl('k-ajuda'),el=kEl('kajuda');if(!b||!el)return;kDeco(b,'placa');b.addEventListener('click',function(e){e.stopPropagation();kAjuda(el.hidden)});el.addEventListener('click',function(e){e.stopPropagation();kAjuda(false)});['pointerdown','pointerup','pointermove','wheel','touchstart','touchmove'].forEach(function(n){el.addEventListener(n,function(e){e.stopPropagation()})})})();
 // ---------- v83: escolher por quadro: o botão e o cartão do grupo
 (function(){const b=kEl('ksino-b');if(!b)return;kDeco(b,'reunir');b.addEventListener('click',function(ev){ev.stopPropagation();kSinoToca()})})();
 (function(){const bt=kEl('k-esc'),el=kEl('kgrp');if(!bt||!el)return;kDeco(bt,'quadrado');kDeco(el.querySelector('button'),'fila');

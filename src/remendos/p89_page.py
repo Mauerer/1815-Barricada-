@@ -93,4 +93,17 @@ rep("K_ONDA_T_HG=[0,55,60,60,65,70],","K_ONDA_T_HG=[0,85,90,95,100,105],")
 # ---- a conversa da chegada começa com a pergunta do capitão
 rep("kConversa(HG?[[ten,'O duque levou","kConversa(HG?[[null,'Tenente! Onde estão todos os outros?',cap],[ten,'O duque levou")
 rep(":[[ten,'Royal Scots! Achei que não sobrava ninguém do lado de lá.',pt],[ten,'Seguramos",":[[null,'Tenente! Onde estão todos os outros?',cap],[ten,'O duque levou o exército para Bruxelas. Ficamos de retaguarda, para cobrir a estrada.',pt],[ten,'Seguramos")
+# ---- v89b. (1) O fuzileiro de calça comprida (tipo 51, desde a v87c) ficava fora da tabela de figuras (K_NSET era 51: tipos 0 a
+# 50): nunca era fotografado no atlas e só se viam a sombra e o anel de uns 60% dos fuzileiros. (2) O painel Como jogar já não
+# abre sozinho (abria por cima do tutorial do capitão e não havia como fechá-lo no celular); só pelo botão Ajuda, e fecha com
+# um toque em qualquer lugar dele. (3) O tutorial do capitão ganha as ordens novas: Escolher, as obras do pioneiro, as tábuas e a Ajuda
+rep("K_NSET=51,","K_NSET=52,")
+rep("function kGuide(dt,S){kAjudaAuto();","function kGuide(dt,S){")
+rep("el.addEventListener('click',function(e){e.stopPropagation();if(e.target.closest('button'))kAjuda(false)});","el.addEventListener('click',function(e){e.stopPropagation();kAjuda(false)});")
+rep("  ['Para mandar num homem só, toque nele.','homem',null,0],\n","  ['Para mandar num homem só, toque nele.','homem',null,0],\n  ['Para pegar um grupo, toque em Escolher, no alto, e arraste um quadro em volta dos homens.',null,'esc',0],\n")
+rep("  ['Embaixo, à direita, ficam as ordens: Fogo, Correr, Parar, Reunir e Ocupar; e, em cima delas, a formação.',null,'ord',0],\n",
+    "  ['Embaixo, à direita, ficam as ordens: Fogo, Correr, Parar, Reunir e Ocupar; e, em cima delas, a formação.',null,'ord',0],\n"
+    "  ['O cartão do machado chama um pioneiro. Na ficha dele estão as obras: barricada, parapeito e estacas. Escolha uma, segure o dedo no lugar e arraste para a direção.',null,'pio',0],\n"
+    "  ['Com Tábuas escolhida, toque numa casa: o pioneiro prega as janelas, e quem está dentro continua atirando pelas frestas.',null,null,0],\n")
+rep("  ['É isso. Em marcha, e ninguém fica para trás.',null,null,0]];","  ['Se esquecer alguma ordem, o botão Ajuda, no alto, mostra todas.',null,'aju',0],\n  ['É isso. Em marcha, e ninguém fica para trás.',null,null,0]];")
 open('boneco/camp_page.js','w',encoding='utf-8').write(s);print('page v89 ok',len(s))

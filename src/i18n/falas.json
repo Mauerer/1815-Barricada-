@@ -462,6 +462,20 @@
 "tag": "curt"
 },
 {
+"id": "TUT_ESCOLHER",
+"pt": "Para pegar um grupo, toque em Escolher, no alto, e arraste um quadro em volta dos homens.",
+"en": "To take a group, tap Select at the top and drag a box around the men.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: escolher um grupo",
+"dir": "Didático.",
+"orig": "en",
+"voz": {
+"en": "To take a group, tap Select at the top and drag a box around the men."
+},
+"tag": "instructive"
+},
+{
 "id": "TUT_CIA",
 "pt": "O cartão da bandeira, antes dos pelotões, chama a companhia inteira de volta. Toque nele.",
 "en": "The colour card, before the platoons, calls the whole company back. Tap it.",
@@ -504,6 +518,34 @@
 "tag": "listing, short pauses"
 },
 {
+"id": "TUT_OBRAS",
+"pt": "O cartão do machado chama um pioneiro. Na ficha dele estão as obras: barricada, parapeito e estacas. Escolha uma, segure o dedo no lugar e arraste para a direção.",
+"en": "The axe card calls a pioneer. His card holds the works: barricade, breastwork and stakes. Pick one, hold your finger on the spot and drag towards its facing.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: as obras do pioneiro",
+"dir": "Didático, devagar.",
+"orig": "en",
+"voz": {
+"en": "The axe card calls a pioneer. His card holds the works: barricade, breastwork and stakes. Pick one, hold your finger on the spot and drag towards its facing."
+},
+"tag": "instructive, slowly"
+},
+{
+"id": "TUT_TABUAS",
+"pt": "Com Tábuas escolhida, toque numa casa: o pioneiro prega as janelas, e quem está dentro continua atirando pelas frestas.",
+"en": "With Boards picked, tap a house: the pioneer nails up the windows, and the men inside keep firing through the gaps.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: tábuas nas janelas",
+"dir": "Prático.",
+"orig": "en",
+"voz": {
+"en": "With Boards picked, tap a house: the pioneer nails up the windows, and the men inside keep firing through the gaps."
+},
+"tag": "practical"
+},
+{
 "id": "TUT_MAPA",
 "pt": "No canto de cima, o mapa: toque nele para olhar lá. E o botão 2× acelera o tempo quando a estrada estiver calma.",
 "en": "Top corner, the map: tap it to look there. And the 2× button speeds things up when the road is quiet.",
@@ -530,6 +572,20 @@
 "en": "If ammunition runs out, tap a wagon to take more. Without the wagons, none of this matters."
 },
 "tag": "practical, the last sentence graver"
+},
+{
+"id": "TUT_AJUDA",
+"pt": "Se esquecer alguma ordem, o botão Ajuda, no alto, mostra todas.",
+"en": "If you forget an order, the Help button at the top shows them all.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: a ajuda",
+"dir": "Curto.",
+"orig": "en",
+"voz": {
+"en": "If you forget an order, the Help button at the top shows them all."
+},
+"tag": "curt"
 },
 {
 "id": "TUT_FIM",
@@ -1081,6 +1137,20 @@
 },
 "g": 1,
 "tag": "panicked shouting from inside a house"
+},
+{
+"id": "CAP_HG0",
+"pt": "Tenente! Onde estão todos os outros?",
+"en": "Lieutenant! Where is everyone else?",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Chegada a Hougoumont",
+"dir": "Seco, cansado da marcha; quer saber já.",
+"orig": "en",
+"voz": {
+"en": "Lieutenant! Where is everyone else?"
+},
+"tag": "dry, tired from the march, wants to know now"
 },
 {
 "id": "TEN_1",

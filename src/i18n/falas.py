@@ -77,16 +77,24 @@ F = [
   'Bottom left, cards I and II are the platoons, with how many men each has standing. Tap one to command it alone.', 'Didático. "I e II": um e dois.'),
  ('TUT_HOMEM', CAP, 'Tutorial: comandar um homem', 'Para mandar num homem só, toque nele.',
   'To command a single man, tap him.', 'Curto.'),
+ ('TUT_ESCOLHER', CAP, 'Tutorial: escolher um grupo', 'Para pegar um grupo, toque em Escolher, no alto, e arraste um quadro em volta dos homens.',
+  'To take a group, tap Select at the top and drag a box around the men.', 'Didático.'),
  ('TUT_CIA', CAP, 'Tutorial: voltar à companhia', 'O cartão da bandeira, antes dos pelotões, chama a companhia inteira de volta. Toque nele.',
   'The colour card, before the platoons, calls the whole company back. Tap it.', 'Didático.'),
  ('TUT_CASA', CAP, 'Tutorial: revistar uma casa', 'As casas escondem cartuchos e suprimentos, às vezes canibais. Toque numa para revistá-la.',
   'Houses hide cartridges and supplies, sometimes cannibals. Tap one to search it.', 'Didático; "às vezes canibais" mais baixo, sério.'),
  ('TUT_ORDENS', CAP, 'Tutorial: os botões de ordem', 'Embaixo, à direita, ficam as ordens: Fogo, Correr, Parar, Reunir e Ocupar; e, em cima delas, a formação.',
   'Bottom right are the orders: Fire, Run, Halt, Rally and Occupy; and above them, the formation.', 'Enumerando, com pausa curta entre as ordens.'),
+ ('TUT_OBRAS', CAP, 'Tutorial: as obras do pioneiro', 'O cartão do machado chama um pioneiro. Na ficha dele estão as obras: barricada, parapeito e estacas. Escolha uma, segure o dedo no lugar e arraste para a direção.',
+  'The axe card calls a pioneer. His card holds the works: barricade, breastwork and stakes. Pick one, hold your finger on the spot and drag towards its facing.', 'Didático, devagar.'),
+ ('TUT_TABUAS', CAP, 'Tutorial: tábuas nas janelas', 'Com Tábuas escolhida, toque numa casa: o pioneiro prega as janelas, e quem está dentro continua atirando pelas frestas.',
+  'With Boards picked, tap a house: the pioneer nails up the windows, and the men inside keep firing through the gaps.', 'Prático.'),
  ('TUT_MAPA', CAP, 'Tutorial: o minimapa e a velocidade', 'No canto de cima, o mapa: toque nele para olhar lá. E o botão 2× acelera o tempo quando a estrada estiver calma.',
   'Top corner, the map: tap it to look there. And the 2× button speeds things up when the road is quiet.', 'Prático; "2×" se lê "dois vezes".'),
  ('TUT_CARROCA', CAP, 'Tutorial: as carroças', 'Se a munição acabar, toque numa carroça para tirar mais. Sem as carroças, nada disso vale.',
   'If ammunition runs out, tap a wagon to take more. Without the wagons, none of this matters.', 'Prático; a última frase mais grave.'),
+ ('TUT_AJUDA', CAP, 'Tutorial: a ajuda', 'Se esquecer alguma ordem, o botão Ajuda, no alto, mostra todas.',
+  'If you forget an order, the Help button at the top shows them all.', 'Curto.'),
  ('TUT_FIM', CAP, 'Tutorial: fim', 'É isso. Em marcha, e ninguém fica para trás.',
   "That's all. Forward march, and no one gets left behind.", 'Decidido, ordem de partida.'),
  # o francês ferido (a companhia manda alguém até ele)
@@ -193,6 +201,7 @@ F = [
 # v73: as marcas de atuação para a ElevenLabs (Eleven v4), em inglês, que é o que o modelo entende; vão na frente da fala, entre
 # colchetes, e não são lidas em voz alta
 TAG = {
+ 'CAP_HG0': 'dry, tired from the march, wants to know now', 'TUT_ESCOLHER': 'instructive', 'TUT_OBRAS': 'instructive, slowly', 'TUT_TABUAS': 'practical', 'TUT_AJUDA': 'curt',
  'CAP_ABRE_1': 'tired, grave', 'CAP_ABRE_2': 'determined, unhurried', 'CAP_ABRE_3': 'firm, then darker and lower',
  'CAP_C1': 'alert, low voice', 'CAP_C2': 'dry, practical', 'CAP_C3': 'sorrowful but firm', 'CAP_C4': 'restrained relief',
  'CAP_VE': 'shouting to the line, controlled', 'CAP_VIR': 'urgent', 'CAP_PIN': 'urgent, almost desperate', 'CAP_FER': 'shouting',
