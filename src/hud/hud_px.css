@@ -473,4 +473,15 @@ html #kload .kl-cap small{font-size:calc(var(--px)*9);line-height:calc(var(--px)
 html #kload .kl-cap span{font-size:calc(var(--px)*20);line-height:calc(var(--px)*22);color:#e9c463;text-shadow:calc(var(--px)*2) calc(var(--px)*2) 0 #000}
 html #kload .kl-bar{width:calc(var(--px)*120);max-width:70%;height:var(--px);margin:0;background:#e9c46333;border:0;border-image:none;box-shadow:none;overflow:hidden}
 html #kload .kl-bar i{display:block;height:100%;background:#e9c463;box-shadow:none}
+/* v75: a tela de abertura (o título e uma barra fina dourada; no fim, "Toque para começar"); o menu sem a oficina, em coluna */
+#kboot{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:#0b0908 radial-gradient(ellipse at 50% 45%,#17120d 0,#0b0908 72%);transition:opacity .9s;-webkit-user-select:none;user-select:none}
+#kboot[hidden]{display:none}#kboot.sai{opacity:0;pointer-events:none}
+#kboot .kb-in{display:flex;flex-direction:column;align-items:center;gap:min(4.5vh,24px)}
+#kboot h1{margin:0;font:400 min(12vh,66px)/1 "Barricada Titulo",serif;color:#e9c463;text-shadow:3px 3px 0 #000;letter-spacing:0;-webkit-font-smoothing:none;white-space:nowrap}
+#kboot .kb-bar{width:min(40vw,260px);height:2px;background:#e9c46333;overflow:hidden}
+#kboot .kb-bar i{display:block;height:100%;width:0;background:#e9c463;transition:width .25s}
+#kboot .kb-toque{margin:0;font:400 min(4.2vh,18px)/1.2 "Barricada Px",monospace;color:#e8d9b8;visibility:hidden}
+#kboot.pronto .kb-bar{visibility:hidden}#kboot.pronto .kb-toque{visibility:visible;animation:kbpisca 1.6s ease-in-out infinite}
+@keyframes kbpisca{0%,100%{opacity:.35}50%{opacity:1}}
+@media (orientation:landscape){html #menu>div:last-child{align-items:flex-start}html #mn-main{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--px)*2);width:max-content}html #mn-main>button{text-align:left;min-width:0}}
 /* ===== fim v62 HUD ===== */
