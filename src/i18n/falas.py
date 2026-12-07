@@ -191,6 +191,27 @@ BARK = [
  ('SOL_CHU_2', 'chu', 'Pelo menos a chuva lava o cheiro.', 'At least the rain washes the smell off.', 'dry humour'),
  ('SOL_CAR_1', 'car', 'Estão nas carroças!', "They're at the wagons!", 'shouting'),
  ('SOL_CAR_2', 'car', 'Os cavalos! Protejam os cavalos!', 'The horses! Mind the horses!', 'urgent shout'),
+ # v75: comentários contextuais: quem fala é quem está na situação (o que recarrega, o que falhou o tiro, o que arrasta o ferido…)
+ ('SOL_REC_1', 'rec', 'Recarregando! Me cubram!', 'Loading! Cover me!', 'urgent shout'),
+ ('SOL_REC_2', 'rec', 'Vamos, vamos… maldita vareta!', 'Come on, come on… blasted ramrod!', 'frantic, under breath'),
+ ('SOL_FAL_1', 'fal', 'Falhou! A pólvora está molhada!', "Misfire! The powder's wet!", 'angry shout'),
+ ('SOL_FAL_2', 'fal', 'Só um clarão na caçoleta. Maldição!', 'Flash in the pan! Damn it!', 'frustrated'),
+ ('SOL_MOR_1', 'mor', 'Não… ele se foi.', "No… he's gone.", 'shocked, quiet'),
+ ('SOL_MOR_2', 'mor', 'Deus o tenha. Continuem atirando!', 'God rest him. Keep firing!', 'grim, shouting'),
+ ('SOL_PER_1', 'per', 'Muito perto! Baionetas!', 'Too close! Bayonets!', 'shouting'),
+ ('SOL_PER_2', 'per', 'Para trás, demônio!', 'Get back, you devil!', 'snarling'),
+ ('SOL_MUN_1', 'mun', 'Estou quase sem cartuchos!', "I'm nearly out of cartridges!", 'worried'),
+ ('SOL_MUN_2', 'mun', 'Alguém tem pólvora sobrando?', 'Anyone got powder to spare?', 'anxious'),
+ ('SOL_CMU_1', 'cmu', 'Cartuchos! Uma caixa inteira!', 'Cartridges! A whole box of them!', 'excited'),
+ ('SOL_CRA_1', 'cra', 'Pão e queijo, rapazes! Pão de verdade!', 'Bread and cheese, lads! Real bread!', 'delighted'),
+ ('SOL_CNA_1', 'cna', 'Nada. Levaram tudo.', "Nothing. They've taken everything.", 'disappointed'),
+ ('SOL_CIV_1', 'civ', 'Fiquem atrás de nós. Agora estão seguros.', "Stay behind us. You're safe now.", 'kind, firm'),
+ ('SOL_MAT_1', 'mat', 'Peguei um!', 'Got one!', 'fierce'),
+ ('SOL_MAT_2', 'mat', 'Fica no chão!', 'Stay down!', 'snarling'),
+ ('SOL_ARR_1', 'arr', 'Aguenta firme, eu te tiro daqui!', "Hold on, I've got you!", 'straining, urgent'),
+ ('SOL_FER_1', 'fer', 'Não me deixem aqui… por favor…', "Don't leave me here… please…", 'weak, pleading'),
+ ('SOL_COR_1', 'cor', 'Coitados. Nem enterrar dá.', "Poor devils. Can't even bury them.", 'sombre'),
+ ('SOL_COR_2', 'cor', 'Não olhe, rapaz. Continue andando.', "Don't look, lad. Keep walking.", 'quiet, gruff'),
 ]
 # v73: os soldados falam a própria língua: os escoceses inglês (as falas em inglês acima), e os prussianos e os franceses do
 # pelotão misto alemão e francês (estes; o 'Leith' e o flanco de Quatre-Bras são coisa de escocês e ficam só em inglês)
@@ -211,7 +232,27 @@ BARK_DE = {'SOL_VE_1': 'Da kommen sie!',
  'SOL_CHU_1': 'Der Regen weicht das ganze Pulver auf.',
  'SOL_CHU_2': 'Wenigstens wäscht der Regen den Gestank weg.',
  'SOL_CAR_1': 'Sie sind an den Wagen!',
- 'SOL_CAR_2': 'Die Pferde! Passt auf die Pferde auf!'}
+ 'SOL_CAR_2': 'Die Pferde! Passt auf die Pferde auf!',
+ 'SOL_REC_1': 'Lade! Deckt mich!',
+ 'SOL_REC_2': 'Komm schon, komm schon… verfluchter Ladestock!',
+ 'SOL_FAL_1': 'Versager! Das Pulver ist nass!',
+ 'SOL_FAL_2': 'Nur ein Blitz auf der Pfanne! Verdammt!',
+ 'SOL_MOR_1': 'Nein… er ist tot.',
+ 'SOL_MOR_2': 'Gott hab ihn selig. Weiter feuern!',
+ 'SOL_PER_1': 'Zu nah! Bajonette!',
+ 'SOL_PER_2': 'Zurück, du Teufel!',
+ 'SOL_MUN_1': 'Ich hab kaum noch Patronen!',
+ 'SOL_MUN_2': 'Hat jemand Pulver übrig?',
+ 'SOL_CMU_1': 'Patronen! Eine ganze Kiste!',
+ 'SOL_CRA_1': 'Brot und Käse, Jungs! Richtiges Brot!',
+ 'SOL_CNA_1': 'Nichts. Die haben alles mitgenommen.',
+ 'SOL_CIV_1': 'Bleibt hinter uns. Jetzt seid ihr sicher.',
+ 'SOL_MAT_1': 'Einen erwischt!',
+ 'SOL_MAT_2': 'Bleib liegen!',
+ 'SOL_ARR_1': 'Halt durch, ich hab dich!',
+ 'SOL_FER_1': 'Lasst mich nicht hier liegen… bitte…',
+ 'SOL_COR_1': 'Arme Teufel. Nicht mal begraben kann man sie.',
+ 'SOL_COR_2': 'Schau nicht hin, Junge. Weitergehen.'}
 BARK_FR = {'SOL_VE_1': 'Les voilà !',
  'SOL_VE_2': 'Du calme, les gars. Attendez l’ordre.',
  'SOL_VE_3': 'Mon Dieu, ils sont des dizaines…',
@@ -229,7 +270,27 @@ BARK_FR = {'SOL_VE_1': 'Les voilà !',
  'SOL_CHU_1': 'Cette pluie va tremper toute la poudre.',
  'SOL_CHU_2': 'Au moins, la pluie lave l’odeur.',
  'SOL_CAR_1': 'Ils sont aux chariots !',
- 'SOL_CAR_2': 'Les chevaux ! Protégez les chevaux !'}
+ 'SOL_CAR_2': 'Les chevaux ! Protégez les chevaux !',
+ 'SOL_REC_1': 'Je recharge ! Couvrez-moi !',
+ 'SOL_REC_2': 'Allez, allez… maudite baguette !',
+ 'SOL_FAL_1': 'Raté ! La poudre est mouillée !',
+ 'SOL_FAL_2': 'Un éclair dans le bassinet ! Bon sang !',
+ 'SOL_MOR_1': 'Non… il est mort.',
+ 'SOL_MOR_2': 'Dieu ait son âme. Continuez à tirer !',
+ 'SOL_PER_1': 'Trop près ! Baïonnettes !',
+ 'SOL_PER_2': 'Arrière, démon !',
+ 'SOL_MUN_1': 'Je n’ai presque plus de cartouches !',
+ 'SOL_MUN_2': 'Quelqu’un a de la poudre en trop ?',
+ 'SOL_CMU_1': 'Des cartouches ! Une caisse entière !',
+ 'SOL_CRA_1': 'Du pain et du fromage, les gars ! Du vrai pain !',
+ 'SOL_CNA_1': 'Rien. Ils ont tout pris.',
+ 'SOL_CIV_1': 'Restez derrière nous. Vous êtes en sécurité maintenant.',
+ 'SOL_MAT_1': 'J’en ai eu un !',
+ 'SOL_MAT_2': 'Reste à terre !',
+ 'SOL_ARR_1': 'Tiens bon, je te tiens !',
+ 'SOL_FER_1': 'Ne me laissez pas ici… je vous en prie…',
+ 'SOL_COR_1': 'Pauvres diables. On ne peut même pas les enterrer.',
+ 'SOL_COR_2': 'Ne regarde pas, petit. Continue d’avancer.'}
 # v71: o prussiano fala alemão e o grito do sargento é em francês, nas duas versões do jogo (a caixa de fala mostra a tradução
 # em português ou inglês); a voz destas é só a do idioma original
 ORIG = {
@@ -250,6 +311,15 @@ ORIG = {
  'SGT_2': ('fr', 'À Quatre-Bras, nous étions à vos côtés. Jusqu’à ce que votre flanc s’enfuie.'),
  'SGT_3': ('fr', 'Malgré tout, nous avons de la poudre et des jambes. Emmenez-nous à Hougoumont.'),
 }
+# v75: os civis e os sobreviventes falam francês (Brabante valão), homem ou mulher conforme a figura; a caixa mostra a tradução
+ORIG.update({
+ 'CIV_1': ('fr', 'Que Dieu vous le rende, capitaine. Les cannibales sont entrés cette nuit, par l’église. Personne n’a sonné la cloche.'),
+ 'CIV_2': ('fr', 'Prenez ceci. Pour vos hommes.'),
+ 'SOB_1': ('fr', 'Je suis resté deux jours au grenier. La nuit, ils grattaient à la porte ; le jour, ils s’en allaient.'),
+ 'SOB_2': ('fr', 'Les miens sont allés à l’église quand la cloche a sonné. La cloche s’est tue la première.'),
+ 'SOB_3': ('fr', 'J’ai vu des soldats anglais passer en courant, sans armes. Je croyais que vous fuyiez, vous aussi.'),
+ 'SOB_4': ('fr', 'Il y a du pain à la cave, et un peu de vin. Prenez-les. Je viens avec vous.'),
+ 'SOB_5': ('fr', 'J’ai entendu des coups de feu du côté d’Hougoumont. Il y a encore du monde là-bas.')})
 # v73: o capitão é escocês e fala inglês nas duas versões do jogo, como os soldados (a caixa mostra a tradução)
 for _f in F:
     if _f[1] == CAP:
@@ -277,6 +347,23 @@ assert len(ids) == len(set(ids)), 'id repetido'
 assert set(ORIG) <= set(ids) and GEN <= set(ids)
 assert set(TAG) == set(ids), sorted(set(ids) ^ set(TAG))
 assert len({b[0] for b in BARK}) == len(BARK) and set(BARK_DE) <= {b[0] for b in BARK} and set(BARK_FR) <= {b[0] for b in BARK}
+# v75: gritos (sem balão nem legenda), na voz e na língua de cada soldado: golpe (gr_dor), cai ferido (gr_cai), morre (gr_mor),
+# agarrado ou devorado (gr_mord). No lugar do grito de cinema de sempre
+GRITO = [
+ ('GR_DOR_1', 'gr_dor', 'Ugh!', 'Ugh!', 'Ugh !', 'pained grunt'),
+ ('GR_DOR_2', 'gr_dor', 'Agh!', 'Agh!', 'Agh !', 'sharp cry of pain'),
+ ('GR_DOR_3', 'gr_dor', 'Ahh, it bit me!', 'Ahh, er hat mich gebissen!', 'Ahh, il m’a mordu !', 'hissing through teeth, in pain'),
+ ('GR_DOR_4', 'gr_dor', 'Nngh… bastard!', 'Nngh… Mistkerl!', 'Nngh… salaud !', 'growling in pain'),
+ ('GR_CAI_1', 'gr_cai', 'Aaaargh!', 'Aaaargh!', 'Aaaargh !', 'screams in agony'),
+ ('GR_CAI_2', 'gr_cai', 'Ahh! My leg!', 'Ahh! Mein Bein!', 'Ahh ! Ma jambe !', 'cries out, falling'),
+ ('GR_CAI_3', 'gr_cai', 'Help me! Help!', 'Helft mir! Hilfe!', 'Aidez-moi ! À l’aide !', 'howling in pain'),
+ ('GR_MOR_1', 'gr_mor', 'Hhkk… mother…', 'Hhkk… Mutter…', 'Hhkk… maman…', 'choking, gurgling'),
+ ('GR_MOR_2', 'gr_mor', 'Ohh… no…', 'Ohh… nein…', 'Ohh… non…', 'weak dying groan'),
+ ('GR_MOR_3', 'gr_mor', 'Hhhaaah…', 'Hhhaaah…', 'Hhhaaah…', 'last rattling breath'),
+ ('GR_MORD_1', 'gr_mord', 'No! No! Get it off!', 'Nein! Nein! Weg mit ihm!', 'Non ! Non ! Enlevez-le !', 'terrified scream'),
+ ('GR_MORD_2', 'gr_mord', 'Aaah! It’s eating me!', 'Aaah! Er frisst mich!', 'Aaah ! Il me dévore !', 'screaming in panic'),
+ ('GR_MORD_3', 'gr_mord', 'Aaaaaah!', 'Aaaaaah!', 'Aaaaaah !', 'shrieking in terror'),
+]
 J = []
 for f in F:
     j = {'id': f[0], 'pt': f[3], 'en': f[4], 'quem': QUEM[f[1]], 'nome': f[1], 'quando': f[2], 'dir': f[5]}
@@ -292,6 +379,8 @@ for b in BARK:
     if b[0] in BARK_DE: j['de'] = BARK_DE[b[0]]
     if b[0] in BARK_FR: j['fr'] = BARK_FR[b[0]]
     J.append(j)
+for g in GRITO:
+    J.append({'id': g[0], 'pt': g[2], 'en': g[2], 'de': g[3], 'fr': g[4], 'quem': 'sol', 'nome': 'Soldado', 'quando': 'Grito (' + g[1] + ')', 'cat': g[1], 'tag': g[5]})
 json.dump(J, open(os.path.join(D, 'falas.json'), 'w'), ensure_ascii=False, indent=0)
 with open(os.path.join(D, 'roteiro.csv'), 'w', newline='') as fh:
     w = csv.writer(fh)

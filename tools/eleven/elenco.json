@@ -1,5 +1,5 @@
 {
- "_leia": "elenco das vozes da ElevenLabs: papel -> voz (voice_id da biblioteca); \"voz\" vale para qualquer língua; sol: as vozes dos soldados de cada língua (escoceses en, prussianos de, franceses fr)",
+ "_leia": "elenco das vozes da ElevenLabs: papel -> voz (voice_id da biblioteca); \"voz\" vale para qualquer língua; sol: as vozes dos soldados de cada língua (escoceses en, prussianos de, franceses fr); v75: os civis (civ_m, civ_f) falam francês",
  "modelo": "eleven_v4",
  "cap": {
   "en": "NFG5qt843uXKj4pFvR7C"
@@ -14,12 +14,10 @@
   "voz": "re2r5d74PqDzicySNW0I"
  },
  "civ_m": {
-  "pt": "rnJZLKxtlBZt77uIED10",
-  "en": "a5n9pJUnAhX4fn7lx3uo"
+  "fr": "a5n9pJUnAhX4fn7lx3uo"
  },
  "civ_f": {
-  "pt": "QJd9SLe6MVCdF6DR0EAu",
-  "en": "hFgOzpmS0CMtL2to8sAl"
+  "fr": "hFgOzpmS0CMtL2to8sAl"
  },
  "sol": {
   "en": [
@@ -43,10 +41,6 @@
   "fer.voz": "Jean Petit - Audiobook Narrator",
   "sgt.voz": "HenryD",
   "pru.voz": "Leon Stern - Rich and Deep",
-  "civ_m.pt": "Sergio - Deep, Resonant and Clear",
-  "civ_f.pt": "Gabby - Calming, Smooth and Soft",
-  "civ_m.en": "Martin Dupont - Deep, Warm and Aged",
-  "civ_f.en": "Camille Martin - Calm, Deep and Aged",
   "sol.en": [
    "Adam - Classic Scottish Storyteller",
    "Hugh - Rhythmic and Engaging Storyteller",
@@ -61,6 +55,8 @@
    "Peter - Clear, Engaging and Professional",
    "Louis Boutin - Confident and Sympathetic",
    "Peter - Podcast Narrator"
-  ]
+  ],
+  "civ_m.fr": "Martin Dupont - Deep, Warm and Aged",
+  "civ_f.fr": "Camille Martin - Calm, Deep and Aged"
  }
 }

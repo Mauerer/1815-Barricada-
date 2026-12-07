@@ -820,9 +820,10 @@
 "nome": "Civil salvo (homem ou mulher)",
 "quando": "Os civis chegam à companhia",
 "dir": "Ofegante, em choque.",
+"orig": "fr",
+"fr": "Que Dieu vous le rende, capitaine. Les cannibales sont entrés cette nuit, par l’église. Personne n’a sonné la cloche.",
 "voz": {
-"pt": "Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.",
-"en": "God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell."
+"fr": "Que Dieu vous le rende, capitaine. Les cannibales sont entrés cette nuit, par l’église. Personne n’a sonné la cloche."
 },
 "g": 1,
 "tag": "out of breath, in shock"
@@ -835,9 +836,10 @@
 "nome": "Civil salvo (homem ou mulher)",
 "quando": "Continuação",
 "dir": "Oferecendo.",
+"orig": "fr",
+"fr": "Prenez ceci. Pour vos hommes.",
 "voz": {
-"pt": "Leve isto. Para os seus homens.",
-"en": "Take this. For your men."
+"fr": "Prenez ceci. Pour vos hommes."
 },
 "g": 1,
 "tag": "offering, grateful"
@@ -864,9 +866,10 @@
 "nome": "Sobrevivente achado numa casa (homem ou mulher)",
 "quando": "Sobrevivente sai de uma casa revistada",
 "dir": "Exausto, voz rouca.",
+"orig": "fr",
+"fr": "Je suis resté deux jours au grenier. La nuit, ils grattaient à la porte ; le jour, ils s’en allaient.",
 "voz": {
-"pt": "Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.",
-"en": "I spent two days in the attic. They scratched at the door all night, and by day they went away."
+"fr": "Je suis resté deux jours au grenier. La nuit, ils grattaient à la porte ; le jour, ils s’en allaient."
 },
 "g": 1,
 "tag": "exhausted, hoarse"
@@ -893,9 +896,10 @@
 "nome": "Sobrevivente achado numa casa (homem ou mulher)",
 "quando": "Sobrevivente sai de uma casa revistada",
 "dir": "Luto contido.",
+"orig": "fr",
+"fr": "Les miens sont allés à l’église quand la cloche a sonné. La cloche s’est tue la première.",
 "voz": {
-"pt": "Os meus foram para a igreja quando o sino tocou. O sino parou primeiro.",
-"en": "My family went to the church when the bell rang. The bell stopped first."
+"fr": "Les miens sont allés à l’église quand la cloche a sonné. La cloche s’est tue la première."
 },
 "g": 1,
 "tag": "restrained grief"
@@ -922,9 +926,10 @@
 "nome": "Sobrevivente achado numa casa (homem ou mulher)",
 "quando": "Sobrevivente sai de uma casa revistada",
 "dir": "Desconfiado.",
+"orig": "fr",
+"fr": "J’ai vu des soldats anglais passer en courant, sans armes. Je croyais que vous fuyiez, vous aussi.",
 "voz": {
-"pt": "Vi soldados ingleses passarem a correr, sem armas. Achei que vocês também corriam.",
-"en": "I saw English soldiers run past, without their muskets. I thought you were running too."
+"fr": "J’ai vu des soldats anglais passer en courant, sans armes. Je croyais que vous fuyiez, vous aussi."
 },
 "g": 1,
 "tag": "suspicious"
@@ -951,9 +956,10 @@
 "nome": "Sobrevivente achado numa casa (homem ou mulher)",
 "quando": "Sobrevivente sai de uma casa revistada",
 "dir": "Esperançoso.",
+"orig": "fr",
+"fr": "Il y a du pain à la cave, et un peu de vin. Prenez-les. Je viens avec vous.",
 "voz": {
-"pt": "A adega tem pão e um pouco de vinho. Levem. Eu vou com vocês.",
-"en": "There's bread in the cellar and a little wine. Take it. I'm coming with you."
+"fr": "Il y a du pain à la cave, et un peu de vin. Prenez-les. Je viens avec vous."
 },
 "g": 1,
 "tag": "hopeful"
@@ -980,9 +986,10 @@
 "nome": "Sobrevivente achado numa casa (homem ou mulher)",
 "quando": "Sobrevivente sai de uma casa revistada",
 "dir": "Esperança.",
+"orig": "fr",
+"fr": "J’ai entendu des coups de feu du côté d’Hougoumont. Il y a encore du monde là-bas.",
 "voz": {
-"pt": "Ouvi tiros para os lados de Ugumôn. Ainda há gente lá.",
-"en": "I heard shots over Hoogoomon way. There are still people there."
+"fr": "J’ai entendu des coups de feu du côté d’Hougoumont. Il y a encore du monde là-bas."
 },
 "g": 1,
 "tag": "hopeful"
@@ -1236,5 +1243,401 @@
 "tag": "urgent shout",
 "de": "Die Pferde! Passt auf die Pferde auf!",
 "fr": "Les chevaux ! Protégez les chevaux !"
+},
+{
+"id": "SOL_REC_1",
+"pt": "Recarregando! Me cubram!",
+"en": "Loading! Cover me!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (rec)",
+"cat": "rec",
+"tag": "urgent shout",
+"de": "Lade! Deckt mich!",
+"fr": "Je recharge ! Couvrez-moi !"
+},
+{
+"id": "SOL_REC_2",
+"pt": "Vamos, vamos… maldita vareta!",
+"en": "Come on, come on… blasted ramrod!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (rec)",
+"cat": "rec",
+"tag": "frantic, under breath",
+"de": "Komm schon, komm schon… verfluchter Ladestock!",
+"fr": "Allez, allez… maudite baguette !"
+},
+{
+"id": "SOL_FAL_1",
+"pt": "Falhou! A pólvora está molhada!",
+"en": "Misfire! The powder's wet!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (fal)",
+"cat": "fal",
+"tag": "angry shout",
+"de": "Versager! Das Pulver ist nass!",
+"fr": "Raté ! La poudre est mouillée !"
+},
+{
+"id": "SOL_FAL_2",
+"pt": "Só um clarão na caçoleta. Maldição!",
+"en": "Flash in the pan! Damn it!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (fal)",
+"cat": "fal",
+"tag": "frustrated",
+"de": "Nur ein Blitz auf der Pfanne! Verdammt!",
+"fr": "Un éclair dans le bassinet ! Bon sang !"
+},
+{
+"id": "SOL_MOR_1",
+"pt": "Não… ele se foi.",
+"en": "No… he's gone.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (mor)",
+"cat": "mor",
+"tag": "shocked, quiet",
+"de": "Nein… er ist tot.",
+"fr": "Non… il est mort."
+},
+{
+"id": "SOL_MOR_2",
+"pt": "Deus o tenha. Continuem atirando!",
+"en": "God rest him. Keep firing!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (mor)",
+"cat": "mor",
+"tag": "grim, shouting",
+"de": "Gott hab ihn selig. Weiter feuern!",
+"fr": "Dieu ait son âme. Continuez à tirer !"
+},
+{
+"id": "SOL_PER_1",
+"pt": "Muito perto! Baionetas!",
+"en": "Too close! Bayonets!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (per)",
+"cat": "per",
+"tag": "shouting",
+"de": "Zu nah! Bajonette!",
+"fr": "Trop près ! Baïonnettes !"
+},
+{
+"id": "SOL_PER_2",
+"pt": "Para trás, demônio!",
+"en": "Get back, you devil!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (per)",
+"cat": "per",
+"tag": "snarling",
+"de": "Zurück, du Teufel!",
+"fr": "Arrière, démon !"
+},
+{
+"id": "SOL_MUN_1",
+"pt": "Estou quase sem cartuchos!",
+"en": "I'm nearly out of cartridges!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (mun)",
+"cat": "mun",
+"tag": "worried",
+"de": "Ich hab kaum noch Patronen!",
+"fr": "Je n’ai presque plus de cartouches !"
+},
+{
+"id": "SOL_MUN_2",
+"pt": "Alguém tem pólvora sobrando?",
+"en": "Anyone got powder to spare?",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (mun)",
+"cat": "mun",
+"tag": "anxious",
+"de": "Hat jemand Pulver übrig?",
+"fr": "Quelqu’un a de la poudre en trop ?"
+},
+{
+"id": "SOL_CMU_1",
+"pt": "Cartuchos! Uma caixa inteira!",
+"en": "Cartridges! A whole box of them!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (cmu)",
+"cat": "cmu",
+"tag": "excited",
+"de": "Patronen! Eine ganze Kiste!",
+"fr": "Des cartouches ! Une caisse entière !"
+},
+{
+"id": "SOL_CRA_1",
+"pt": "Pão e queijo, rapazes! Pão de verdade!",
+"en": "Bread and cheese, lads! Real bread!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (cra)",
+"cat": "cra",
+"tag": "delighted",
+"de": "Brot und Käse, Jungs! Richtiges Brot!",
+"fr": "Du pain et du fromage, les gars ! Du vrai pain !"
+},
+{
+"id": "SOL_CNA_1",
+"pt": "Nada. Levaram tudo.",
+"en": "Nothing. They've taken everything.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (cna)",
+"cat": "cna",
+"tag": "disappointed",
+"de": "Nichts. Die haben alles mitgenommen.",
+"fr": "Rien. Ils ont tout pris."
+},
+{
+"id": "SOL_CIV_1",
+"pt": "Fiquem atrás de nós. Agora estão seguros.",
+"en": "Stay behind us. You're safe now.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (civ)",
+"cat": "civ",
+"tag": "kind, firm",
+"de": "Bleibt hinter uns. Jetzt seid ihr sicher.",
+"fr": "Restez derrière nous. Vous êtes en sécurité maintenant."
+},
+{
+"id": "SOL_MAT_1",
+"pt": "Peguei um!",
+"en": "Got one!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (mat)",
+"cat": "mat",
+"tag": "fierce",
+"de": "Einen erwischt!",
+"fr": "J’en ai eu un !"
+},
+{
+"id": "SOL_MAT_2",
+"pt": "Fica no chão!",
+"en": "Stay down!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (mat)",
+"cat": "mat",
+"tag": "snarling",
+"de": "Bleib liegen!",
+"fr": "Reste à terre !"
+},
+{
+"id": "SOL_ARR_1",
+"pt": "Aguenta firme, eu te tiro daqui!",
+"en": "Hold on, I've got you!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (arr)",
+"cat": "arr",
+"tag": "straining, urgent",
+"de": "Halt durch, ich hab dich!",
+"fr": "Tiens bon, je te tiens !"
+},
+{
+"id": "SOL_FER_1",
+"pt": "Não me deixem aqui… por favor…",
+"en": "Don't leave me here… please…",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (fer)",
+"cat": "fer",
+"tag": "weak, pleading",
+"de": "Lasst mich nicht hier liegen… bitte…",
+"fr": "Ne me laissez pas ici… je vous en prie…"
+},
+{
+"id": "SOL_COR_1",
+"pt": "Coitados. Nem enterrar dá.",
+"en": "Poor devils. Can't even bury them.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (cor)",
+"cat": "cor",
+"tag": "sombre",
+"de": "Arme Teufel. Nicht mal begraben kann man sie.",
+"fr": "Pauvres diables. On ne peut même pas les enterrer."
+},
+{
+"id": "SOL_COR_2",
+"pt": "Não olhe, rapaz. Continue andando.",
+"en": "Don't look, lad. Keep walking.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (cor)",
+"cat": "cor",
+"tag": "quiet, gruff",
+"de": "Schau nicht hin, Junge. Weitergehen.",
+"fr": "Ne regarde pas, petit. Continue d’avancer."
+},
+{
+"id": "GR_DOR_1",
+"pt": "Ugh!",
+"en": "Ugh!",
+"de": "Ugh!",
+"fr": "Ugh !",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_dor)",
+"cat": "gr_dor",
+"tag": "pained grunt"
+},
+{
+"id": "GR_DOR_2",
+"pt": "Agh!",
+"en": "Agh!",
+"de": "Agh!",
+"fr": "Agh !",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_dor)",
+"cat": "gr_dor",
+"tag": "sharp cry of pain"
+},
+{
+"id": "GR_DOR_3",
+"pt": "Ahh, it bit me!",
+"en": "Ahh, it bit me!",
+"de": "Ahh, er hat mich gebissen!",
+"fr": "Ahh, il m’a mordu !",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_dor)",
+"cat": "gr_dor",
+"tag": "hissing through teeth, in pain"
+},
+{
+"id": "GR_DOR_4",
+"pt": "Nngh… bastard!",
+"en": "Nngh… bastard!",
+"de": "Nngh… Mistkerl!",
+"fr": "Nngh… salaud !",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_dor)",
+"cat": "gr_dor",
+"tag": "growling in pain"
+},
+{
+"id": "GR_CAI_1",
+"pt": "Aaaargh!",
+"en": "Aaaargh!",
+"de": "Aaaargh!",
+"fr": "Aaaargh !",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_cai)",
+"cat": "gr_cai",
+"tag": "screams in agony"
+},
+{
+"id": "GR_CAI_2",
+"pt": "Ahh! My leg!",
+"en": "Ahh! My leg!",
+"de": "Ahh! Mein Bein!",
+"fr": "Ahh ! Ma jambe !",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_cai)",
+"cat": "gr_cai",
+"tag": "cries out, falling"
+},
+{
+"id": "GR_CAI_3",
+"pt": "Help me! Help!",
+"en": "Help me! Help!",
+"de": "Helft mir! Hilfe!",
+"fr": "Aidez-moi ! À l’aide !",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_cai)",
+"cat": "gr_cai",
+"tag": "howling in pain"
+},
+{
+"id": "GR_MOR_1",
+"pt": "Hhkk… mother…",
+"en": "Hhkk… mother…",
+"de": "Hhkk… Mutter…",
+"fr": "Hhkk… maman…",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_mor)",
+"cat": "gr_mor",
+"tag": "choking, gurgling"
+},
+{
+"id": "GR_MOR_2",
+"pt": "Ohh… no…",
+"en": "Ohh… no…",
+"de": "Ohh… nein…",
+"fr": "Ohh… non…",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_mor)",
+"cat": "gr_mor",
+"tag": "weak dying groan"
+},
+{
+"id": "GR_MOR_3",
+"pt": "Hhhaaah…",
+"en": "Hhhaaah…",
+"de": "Hhhaaah…",
+"fr": "Hhhaaah…",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_mor)",
+"cat": "gr_mor",
+"tag": "last rattling breath"
+},
+{
+"id": "GR_MORD_1",
+"pt": "No! No! Get it off!",
+"en": "No! No! Get it off!",
+"de": "Nein! Nein! Weg mit ihm!",
+"fr": "Non ! Non ! Enlevez-le !",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_mord)",
+"cat": "gr_mord",
+"tag": "terrified scream"
+},
+{
+"id": "GR_MORD_2",
+"pt": "Aaah! It’s eating me!",
+"en": "Aaah! It’s eating me!",
+"de": "Aaah! Er frisst mich!",
+"fr": "Aaah ! Il me dévore !",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_mord)",
+"cat": "gr_mord",
+"tag": "screaming in panic"
+},
+{
+"id": "GR_MORD_3",
+"pt": "Aaaaaah!",
+"en": "Aaaaaah!",
+"de": "Aaaaaah!",
+"fr": "Aaaaaah !",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_mord)",
+"cat": "gr_mord",
+"tag": "shrieking in terror"
 }
 ]

@@ -193,6 +193,13 @@ def pedidos(F, E, filtro):
         tag = f.get('tag')
         tx = lambda lg, t: ('[%s] ' % tag if tag else '') + falado(t, lg)
         q = f['quem']
+        if f.get('orig') and f.get('g'):
+            # v75: os civis falam francês: uma voz de homem e outra de mulher (o jogo escolhe pela figura)
+            lg = f['orig']
+            for sx in ('m', 'f'):
+                v = (E.get('civ_' + sx) or {}).get(lg)
+                if v: P.append((f['id'], '%s_%s' % (lg, sx), '%s/%s_%s.mp3' % (lg, f['id'], sx), lg, v, tx(lg, f[lg])))
+            continue
         if f.get('orig'):
             lg = f['orig']
             v = (E.get(q) or {}).get(lg) or (E.get(q) or {}).get('voz')
