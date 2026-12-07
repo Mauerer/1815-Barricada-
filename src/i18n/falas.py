@@ -9,7 +9,7 @@ PRU = 'Soldado prussiano (batalhão de Lützow)'
 CIV = 'Civil salvo (homem ou mulher)'
 SOB = 'Sobrevivente achado numa casa (homem ou mulher)'
 TEN = 'Tenente Edward Hale (95º Rifles)'
-ART = 'Capitão Robert Gray (Royal Artillery)'
+ART = 'Capitão Robert Gray (Royal Regiment of Artillery)'
 # (id, quem, quando toca, PT, EN, direção)
 F = [
  ('CAP_ABRE_1', CAP, 'Abertura: saindo do acampamento', 'Quatre-Bras foi um desastre. O front inteiro colapsou.',
@@ -169,6 +169,15 @@ F = [
   'This is the last of them. Hold, lads. Hold!', 'Rouco, resoluto.'),
  ('TEN_FIM', TEN, 'Hougoumont resistiu', 'O bosque está quieto.', 'The wood is quiet.', 'Baixo, exausto.'),
  ('CAP_H_FIM', CAP, 'Hougoumont resistiu', 'Hougoumont ainda é nossa.', 'Hougoumont is still ours.', 'Baixo, com orgulho contido.'),
+ # v80: Hougoumont sozinho (o APK da batalha): por que a guarnição ficou
+ ('TEN_HG1', TEN, 'Hougoumont sozinho: a história', 'O duque levou o exército para Bruxelas. Ficamos de retaguarda, para cobrir a estrada.',
+  'The Duke took the army back to Brussels. We stayed behind as the rearguard, to cover the road.', 'Sério, cansado; conta sem drama.'),
+ ('TEN_HG2', TEN, 'Hougoumont sozinho: a história', 'Quando veio a ordem de recuar, o celeiro estava cheio de feridos. Ninguém aqui quis deixá-los.',
+  'When the order to fall back came, the barn was full of wounded. No one here would leave them.', 'Baixo, firme; um pouco de orgulho.'),
+ ('ART_HG', ART, 'Hougoumont sozinho: a história', 'As duas peças ficam. Se o bosque vier, recebe metralha.',
+  'Both guns stay. If the wood comes at us, it gets canister.', 'Seco, decidido; veterano.'),
+ ('CAP_HG', CAP, 'Hougoumont sozinho: a história', 'Então ficamos também. Carroças na vereda. Fuzileiros no muro do jardim.',
+  'Then we stay too. Wagons in the lane. Riflemen on the garden wall.', 'Decidido, sem hesitar; ordem calma.'),
 ]
 # v73: as marcas de atuação para a ElevenLabs (Eleven v4), em inglês, que é o que o modelo entende; vão na frente da fala, entre
 # colchetes, e não são lidas em voz alta
@@ -195,6 +204,7 @@ TAG = {
  'CAP_CASA': 'urgent, pointing', 'CIV_CASA': 'panicked shouting from inside a house', 'TEN_1': 'relieved, surprised', 'TEN_2': 'tired, serious',
  'ART_1': 'dry, confident veteran', 'CAP_H_ORD': 'firm, methodical command', 'CAP_H_O1': 'shouting to the line', 'CAP_H_O2': 'urgent',
  'CAP_H_O3': 'urgent, pointing', 'CAP_H_O4': 'hoarse, resolute', 'TEN_FIM': 'low, exhausted', 'CAP_H_FIM': 'low, with restrained pride',
+ 'TEN_HG1': 'serious, tired, matter-of-fact', 'TEN_HG2': 'low, firm, quiet pride', 'ART_HG': 'dry, decided veteran', 'CAP_HG': 'decided, calm order',
 }
 # v73: os comentários dos soldados (curtos, cada um gravado por três vozes de soldado em cada língua; o jogo escolhe a voz pelo
 # soldado que fala, e ele fala de onde está): (id, quando, português, inglês, marca)

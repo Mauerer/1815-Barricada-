@@ -1071,7 +1071,7 @@
 "pt": "As duas peças estão com metralha. Que venham.",
 "en": "Both guns are loaded with canister. Let them come.",
 "quem": "art",
-"nome": "Capitão Robert Gray (Royal Artillery)",
+"nome": "Capitão Robert Gray (Royal Regiment of Artillery)",
 "quando": "Chegada a Hougoumont",
 "dir": "Seco, confiante; veterano.",
 "orig": "en",
@@ -1177,6 +1177,62 @@
 "en": "Hoogoomon is still ours."
 },
 "tag": "low, with restrained pride"
+},
+{
+"id": "TEN_HG1",
+"pt": "O duque levou o exército para Bruxelas. Ficamos de retaguarda, para cobrir a estrada.",
+"en": "The Duke took the army back to Brussels. We stayed behind as the rearguard, to cover the road.",
+"quem": "ten",
+"nome": "Tenente Edward Hale (95º Rifles)",
+"quando": "Hougoumont sozinho: a história",
+"dir": "Sério, cansado; conta sem drama.",
+"orig": "en",
+"voz": {
+"en": "The Duke took the army back to Brussels. We stayed behind as the rearguard, to cover the road."
+},
+"tag": "serious, tired, matter-of-fact"
+},
+{
+"id": "TEN_HG2",
+"pt": "Quando veio a ordem de recuar, o celeiro estava cheio de feridos. Ninguém aqui quis deixá-los.",
+"en": "When the order to fall back came, the barn was full of wounded. No one here would leave them.",
+"quem": "ten",
+"nome": "Tenente Edward Hale (95º Rifles)",
+"quando": "Hougoumont sozinho: a história",
+"dir": "Baixo, firme; um pouco de orgulho.",
+"orig": "en",
+"voz": {
+"en": "When the order to fall back came, the barn was full of wounded. No one here would leave them."
+},
+"tag": "low, firm, quiet pride"
+},
+{
+"id": "ART_HG",
+"pt": "As duas peças ficam. Se o bosque vier, recebe metralha.",
+"en": "Both guns stay. If the wood comes at us, it gets canister.",
+"quem": "art",
+"nome": "Capitão Robert Gray (Royal Regiment of Artillery)",
+"quando": "Hougoumont sozinho: a história",
+"dir": "Seco, decidido; veterano.",
+"orig": "en",
+"voz": {
+"en": "Both guns stay. If the wood comes at us, it gets canister."
+},
+"tag": "dry, decided veteran"
+},
+{
+"id": "CAP_HG",
+"pt": "Então ficamos também. Carroças na vereda. Fuzileiros no muro do jardim.",
+"en": "Then we stay too. Wagons in the lane. Riflemen on the garden wall.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Hougoumont sozinho: a história",
+"dir": "Decidido, sem hesitar; ordem calma.",
+"orig": "en",
+"voz": {
+"en": "Then we stay too. Wagons in the lane. Riflemen on the garden wall."
+},
+"tag": "decided, calm order"
 },
 {
 "id": "SOL_VE_1",
