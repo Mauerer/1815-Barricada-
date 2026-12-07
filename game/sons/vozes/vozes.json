@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-07T04:35:03Z",
+ "gerado": "2026-12-07T06:07:42Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -7076,6 +7076,62 @@
     "asr": "Hugunmumu is still ours.",
     "nota": 0.75
    }
+  },
+  "TEN_HG1": {
+   "en": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[serious, tired, matter-of-fact] The Duke took the army back to Brussels. We stayed behind as the rearguard, to cover the road.",
+    "arq": "en/TEN_HG1.mp3",
+    "lingua": "en",
+    "dur": 5.6,
+    "kb": 88.6,
+    "asr": "The Duke took the army back to Brussels. We stayed behind as the rearguard to cover the road.",
+    "nota": 1.0
+   }
+  },
+  "TEN_HG2": {
+   "en": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[low, firm, quiet pride] When the order to fall back came, the barn was full of wounded. No one here would leave them.",
+    "arq": "en/TEN_HG2.mp3",
+    "lingua": "en",
+    "dur": 5.92,
+    "kb": 93.5,
+    "asr": "When the order to fall back came, the barn was full of winded. No one here would leave them.",
+    "nota": 0.947
+   }
+  },
+  "ART_HG": {
+   "en": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[dry, decided veteran] Both guns stay. If the wood comes at us, it gets canister.",
+    "arq": "en/ART_HG.mp3",
+    "lingua": "en",
+    "dur": 5.68,
+    "kb": 89.8,
+    "asr": "Both guns stay. Both guns stay. If the wood comes at us, it gets canister.",
+    "nota": 0.889
+   }
+  },
+  "CAP_HG": {
+   "en": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "NFG5qt843uXKj4pFvR7C",
+    "texto": "[decided, calm order] Then we stay too. Wagons in the lane. Riflemen on the garden wall.",
+    "arq": "en/CAP_HG.mp3",
+    "lingua": "en",
+    "dur": 5.2,
+    "kb": 82.5,
+    "asr": "Then we stay too. Wagons in the lane. Rifleman on the garden wall.",
+    "nota": 0.923
+   }
   }
  },
  "testes": [
@@ -7574,5 +7630,5 @@
    "en": "gUbIduqGzBP438teh4ZA"
   }
  },
- "eleven_gastos": 332
+ "eleven_gastos": 165
 }
