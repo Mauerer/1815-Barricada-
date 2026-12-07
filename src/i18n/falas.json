@@ -477,15 +477,15 @@
 },
 {
 "id": "TUT_CASA",
-"pt": "As casas escondem cartuchos e rações, às vezes canibais. Toque numa para revistá-la.",
-"en": "Houses hide cartridges and rations, sometimes cannibals. Tap one to search it.",
+"pt": "As casas escondem cartuchos e suprimentos, às vezes canibais. Toque numa para revistá-la.",
+"en": "Houses hide cartridges and supplies, sometimes cannibals. Tap one to search it.",
 "quem": "cap",
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: revistar uma casa",
 "dir": "Didático; \"às vezes canibais\" mais baixo, sério.",
 "orig": "en",
 "voz": {
-"en": "Houses hide cartridges and rations, sometimes cannibals. Tap one to search it."
+"en": "Houses hide cartridges and supplies, sometimes cannibals. Tap one to search it."
 },
 "tag": "instructive, serious"
 },
@@ -678,6 +678,50 @@
 "en": "We weren't the only ones who ran. Rest, soldier."
 },
 "tag": "without anger, almost gentle"
+},
+{
+"id": "FER_P1",
+"pt": "Inglês… espere. Antes de fugir, escondemos caixotes de cartuchos numa casa aqui perto.",
+"en": "Englishman… wait. Before we ran, we hid crates of cartridges in a house near here.",
+"quem": "fer",
+"nome": "Soldado francês ferido (45º de Linha)",
+"quando": "Objetivo secundário: o ferido conta da munição guardada",
+"dir": "Fraco, urgente; quer ajudar.",
+"orig": "fr",
+"fr": "Anglais… attendez. Avant de fuir, nous avons caché des caisses de cartouches dans une maison près d’ici.",
+"voz": {
+"fr": "Anglais… attendez. Avant de fuir, nous avons caché des caisses de cartouches dans une maison près d’ici."
+},
+"tag": "weak, urgent"
+},
+{
+"id": "FER_P2",
+"pt": "Os canibais ficaram em volta dela. São poucos. Vocês dão conta.",
+"en": "The cannibals stayed around it. Only a few. You can handle them.",
+"quem": "fer",
+"nome": "Soldado francês ferido (45º de Linha)",
+"quando": "Continuação",
+"dir": "Cansado; um fio de esperança.",
+"orig": "fr",
+"fr": "Les cannibales sont restés autour. Ils sont peu nombreux. Vous en viendrez à bout.",
+"voz": {
+"fr": "Les cannibales sont restés autour. Ils sont peu nombreux. Vous en viendrez à bout."
+},
+"tag": "tired, a thread of hope"
+},
+{
+"id": "CAP_R_PAIOL",
+"pt": "Marquem a casa. Vamos buscar essa munição.",
+"en": "Mark the house. We're going for that ammunition.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Resposta ao ferido que contou da munição",
+"dir": "Prático, decidido.",
+"orig": "en",
+"voz": {
+"en": "Mark the house. We're going for that ammunition."
+},
+"tag": "practical, decided"
 },
 {
 "id": "SGT_GRITO",

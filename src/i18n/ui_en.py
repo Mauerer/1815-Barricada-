@@ -26,7 +26,7 @@ UI = [
  ('aldeia', 'village'), ('lugarejo', 'hamlet'), ('vila', 'town'), ('lugar', 'locality'), ('arrabalde', 'suburb'), ('bairro', 'neighbourhood'),
  ('igreja', 'church'), ('capela', 'chapel'),
  ('Chegar a Hougoumont com as carroças', 'Reach Hougoumont with the wagons'),
- ('Revistar as casas: cartuchos e rações', 'Search the houses: cartridges and rations'),
+ ('Revistar as casas: cartuchos e suprimentos', 'Search the houses: cartridges and supplies'),
  ('A companhia caiu', 'The company has fallen'), ('Hougoumont: esperando as carroças', 'Hougoumont: waiting for the wagons'),
  # dicas da tela de carregamento
  ('Toque no chão para mandar a companhia marchar; toque e segure para escolher para onde ela olha.',
@@ -35,10 +35,10 @@ UI = [
  ('Toque num homem para mandar só nele; num infectado, para atacá-lo.', 'Tap a man to command him alone; tap an infected to attack it.'),
  ('Os virais correm e saltam em cima de um homem: se ninguém matar a criatura em 10 segundos, ele morre.',
   'The virals run and leap on a man: if no one kills the creature within 10 seconds, he dies.'),
- ('Toque numa carroça para tirar dela cartuchos ou rações. A vitória pede que as carroças cheguem.',
-  'Tap a wagon to take cartridges or rations from it. Victory needs the wagons to arrive.'),
- ('Toque numa casa para revistá-la: rende cartuchos e rações, mas pode haver infectados lá dentro.',
-  'Tap a house to search it: it yields cartridges and rations, but there may be infected inside.'),
+ ('Toque numa carroça para tirar dela cartuchos ou suprimentos. A vitória pede que as carroças cheguem.',
+  'Tap a wagon to take cartridges or supplies from it. Victory needs the wagons to arrive.'),
+ ('Toque numa casa para revistá-la: rende cartuchos e suprimentos, mas pode haver infectados lá dentro.',
+  'Tap a house to search it: it yields cartridges and supplies, but there may be infected inside.'),
  ('O pioneiro ergue barricadas e parapeitos; o cirurgião trata os feridos que levarem até ele.',
   'The pioneer raises barricades and breastworks; the surgeon treats the wounded brought to him.'),
  ('A seta com o nome do próximo lugar aponta o rumo; a névoa esconde o que a companhia ainda não viu.',
@@ -99,7 +99,7 @@ UI = [
  ('Tempo e câmera', 'Time and camera'), ('Câmera lenta', 'Slow motion'), ('Girar', 'Rotate'), ('Ir ao capitão', 'Go to the captain'),
  ('Recomeçar', 'Restart'), ('Companhia inteira', 'Whole company'),
  # avisos curtos (os com números ficam nas regras)
- ('Civis na companhia: +2 rações', 'Civilians with the company: +2 rations'),
+ ('Civis na companhia: +2 suprimentos', 'Civilians with the company: +2 supplies'),
  ('Comboio: toque na estrada para mandar as carroças até lá; Reunir faz voltarem a seguir',
   'Convoy: tap the road to send the wagons there; Rally makes them follow again'),
  ('Ocupar: toque numa casa', 'Occupy: tap a house'), ('A guarnição sai da casa', 'The garrison leaves the house'),
@@ -195,6 +195,16 @@ UI = [
     ('Minimapa: toque para ver o percurso', 'Minimap: tap to see the route'), ('Aqui não dá para salvar', 'Cannot save here'), ('Marcha em andamento', 'March in progress'),
     # v79: Hougoumont
     ('Tenente', 'Lieutenant'), ('Corneteiro', 'Bugler'), ('Oficial', 'Officer'), ('95º Rifles', '95th Rifles'),
+    # v83: estacas e suprimentos
+    ('Estacas', 'Stakes'), ('Estacas: ferem quem as empurra; gastam 2 suprimentos', 'Stakes: they wound whoever pushes on them; cost 2 supplies'),
+    # v83: o sino e o objetivo secundário
+    ('Tocar o sino', 'Ring the bell'), ('Tocar o sino da igreja: atrai os infectados para lá', 'Ring the church bell: it draws the infected there'),
+    # v83: tábuas nas janelas
+    ('Tábuas', 'Boards'), ('Tábuas nas janelas de uma casa ocupada (toque nela depois)', 'Board up the windows of an occupied house (tap it next)'), ('Tábuas: toque numa casa', 'Boards: tap a house'),
+    ('Esta casa não tem janelas no térreo', 'This house has no ground-floor windows'), ('As janelas já estão com tábuas', 'The windows are already boarded'), ('Sem suprimentos para as tábuas', 'No supplies for the boards'),
+    ('Ponha homens dentro da casa primeiro (Ocupar)', 'Put men inside the house first (Occupy)'), ('Toque numa casa ocupada: tábuas nas janelas, 1 suprimento cada', 'Tap an occupied house: boards on the windows, 1 supply each'),
+    # v83: escolher por quadro
+    ('Escolher', 'Select'), ('Escolher homens com um quadro', 'Select men with a box'), ('Devolver os homens escolhidos aos pelotões', 'Send the selected men back to their platoons'),
     # v82: a preparação de Hougoumont
     ('Começar', 'Begin'), ('Começar a batalha agora', 'Begin the battle now'), ('Barricada: toque no chão onde erguer', 'Barricade: tap the ground where to build it'),
     ('Parapeito: toque no chão onde erguer', 'Breastwork: tap the ground where to build it'),
