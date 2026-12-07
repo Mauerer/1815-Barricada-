@@ -1,0 +1,85 @@
+name: Gerar APK de Hougoumont
+
+# v80: o mesmo jogo, aberto direto na batalha de Hougoumont (window.FSQ_HG = 1): só a defesa da fazenda, com os Royal Scots, o
+# pelotão francês, o prussiano, o 95º Rifles e a Royal Regiment of Artillery. É outro aplicativo (outro appId e outro nome), que
+# fica no celular ao lado do da campanha, com o próprio armazenamento
+on:
+  push:
+    branches: [main]
+    paths: ['game/**', 'vendor/**', 'tools/fontes.py', 'tools/android/**', 'capacitor.config.json', 'package.json', '.github/workflows/apk_hougoumont.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Montar a pasta www (o jogo no modo Hougoumont, three.js local)
+        run: |
+          mkdir -p www
+          cp game/index.html www/index.html
+          cp vendor/three.min.js www/three.min.js
+          if [ -d game/sons ]; then cp -r game/sons www/sons; fi
+          rm -rf www/sons/vozes/testes www/sons/vozes/vozes.json
+          if [ -d game/mapa ]; then cp -r game/mapa www/mapa; fi
+          sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' www/index.html
+          sed -i '1i <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>window.FSQ_HG=1</script></head><body>' www/index.html
+          head -c 400 www/index.html
+          grep -c 'FSQ_HG=1' www/index.html
+
+      - name: Fontes dentro do aplicativo (se falhar, o jogo usa as do aparelho)
+        run: python3 tools/fontes.py || echo "sem fontes embutidas"
+
+      - name: Outro aplicativo (id e nome próprios)
+        run: |
+          python3 -c "import json;c=json.load(open('capacitor.config.json'));c['appId']='com.mauerer.barricada1815.hougoumont';c['appName']='Hougoumont';json.dump(c,open('capacitor.config.json','w'),indent=2)"
+          cat capacitor.config.json
+
+      - name: Criar projeto Android
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Tela cheia de verdade (imersivo, recorte da câmera) e sem barra de status
+        run: |
+          STY=android/app/src/main/res/values/styles.xml
+          sed -i 's#</style>#    <item name="android:windowFullscreen">true</item>\n    </style>#' "$STY" || true
+          D=android/app/src/main/java/com/mauerer/barricada1815/hougoumont
+          ls "$D"
+          sed 's/^package com\.mauerer\.barricada1815;/package com.mauerer.barricada1815.hougoumont;/' tools/android/MainActivity.java > "$D/MainActivity.java"
+          head -1 "$D/MainActivity.java"
+          MAN=android/app/src/main/AndroidManifest.xml
+          sed -i 's#android:name=".MainActivity"#android:name=".MainActivity" android:screenOrientation="sensorLandscape"#' "$MAN"
+
+      - name: Compilar APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Guardar o APK como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: hougoumont-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publicar em Releases (link fácil de baixar no celular)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: hougoumont-build-${{ github.run_number }}
+          name: Form Square! Hougoumont - build ${{ github.run_number }}
+          files: android/app/build/outputs/apk/debug/app-debug.apk

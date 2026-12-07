@@ -10,7 +10,7 @@ const ZVARS=[{id:'frances',nome:'Soldado francês'},{id:'prussiano',nome:'Soldad
   {id:'carroceiro',nome:'Carroceiro'},
   {id:'camponesa',nome:'Camponesa',fem:1},{id:'dama',nome:'Dama',fem:1},{id:'criada',nome:'Criada',fem:1},{id:'freira',nome:'Freira',fem:1},{id:'vivandeira',nome:'Vivandeira',fem:1},
   {id:'lavadeira',nome:'Lavadeira',fem:1},
-  // v79: a guarnição de Hougoumont: o 95º de Fuzileiros (Rifles) e a Royal Artillery, das pranchas de Alexis Cabaret
+  // v79: a guarnição de Hougoumont: o 95º de Fuzileiros (Rifles) e a Royal Regiment of Artillery, das pranchas de Alexis Cabaret
   {id:'rifle95',nome:'Fuzileiro do 95º'},{id:'rifle95_sgt',nome:'Sargento do 95º'},{id:'rifle95_ten',nome:'Tenente do 95º'},{id:'artilharia',nome:'Artilheiro'},{id:'artilharia_sgt',nome:'Sargento de artilharia'},{id:'artilharia_cap',nome:'Capitão de artilharia'}];
 // ---------- paletas: as cores de roupa de cada civil. Tudo tinta natural da época, já desbotada pelo uso: linho cru ou
 // alvejado, lã pisoada, anil (azuis), garança (vermelhos e ruivos), lírio-dos-tintureiros e gualda (amarelos e verdes,

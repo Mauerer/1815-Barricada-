@@ -51,7 +51,7 @@ const K_PV=[['lavrador',0,{semBaioneta:1}],['carroceiro',1,{semBaioneta:1}],['fr
   ['frances',0],['frances',2],['frances',5],['frances',6],['frances_sgt',0],['lutzow',0],['lutzow',1],['lutzow',2],['lutzow_uffz',0],['prussiano',0],
   ['lavrador',1,{musket:false}],['camponesa',0,{musket:false}],['carroceiro',0,{musket:false}],['criada',1,{musket:false}],['ferreiro',2,{musket:false}],
   // v79: a guarnição de Hougoumont. 37-43 o 95º (fuzileiro de calça verde, de calça cinza, cabo, fuzileiro, sargento, corneteiro, tenente),
-  // de rifle Baker (sem baioneta, mais curto); 44-50 a Royal Artillery (artilheiro, de barretina coberta, cabo, cabo coberto, os dois
+  // de rifle Baker (sem baioneta, mais curto); 44-50 a Royal Regiment of Artillery (artilheiro, de barretina coberta, cabo, cabo coberto, os dois
   // sargentos, o capitão)
   ['rifle95',0,{semBaioneta:1,rifle:1}],['rifle95',1,{semBaioneta:1,rifle:1}],['rifle95',2,{semBaioneta:1,rifle:1}],['rifle95',4,{semBaioneta:1,rifle:1}],['rifle95_sgt',0,{semBaioneta:1,rifle:1}],['rifle95',5,{musket:false}],['rifle95_ten',0,{musket:false}],
   ['artilharia',0],['artilharia',1],['artilharia',2],['artilharia',3],['artilharia_sgt',0,{musket:false}],['artilharia_sgt',1,{musket:false}],['artilharia_cap',0,{musket:false}]];
@@ -427,7 +427,9 @@ function kWagInit(st){kWagClear();if(!kMap.real||!kWP)return;kWag=[];const C=kWP
 function kWagAt(w,p){if(p>=w.spL){const q=kWP.rotaEm(w.se+p-w.spL);return [q[0]-kOx,q[1]-kOz,q[2],q[3]]}
   if(p<0||!w.bz)return [w.P0[0]+w.d0[0]*p-kOx,w.P0[1]+w.d0[1]*p-kOz,w.d0[0],w.d0[1]];
   const T=w.bz;let k=1;while(k<T.length-1&&T[k][2]<p)k++;const a=T[k-1],b=T[k],t=(p-a[2])/((b[2]-a[2])||1),dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1;return [a[0]+dx*t-kOx,a[1]+dz*t-kOz,dx/L,dz/L]}
-function kWagS(w){return w.se+w.p-w.spL}   // onde está na rota (negativo enquanto ainda sai do acampamento)
+function kWagS(w){return w.se+w.p-w.spL}
+// v80: onde a meta (fora do portão norte de Hougoumont) cai na rota; guardado até a próxima marcha
+let kWagGS=null;function kWagMetaS(){if(kWagGS===null&&kS&&kS.goal)kWagGS=kWP.rotaPerto(kS.goal[0]+kOx,kS.goal[1]+kOz)[0];return kWagGS===null?kWP.total:kWagGS}   // onde está na rota (negativo enquanto ainda sai do acampamento)
 // v64: S.W guarda o mesmo objeto de cada cavalo de um quadro para o outro (antes era refeito a cada quadro e as mordidas da
 // simulação se perdiam: o cavalo nunca morria no jogo); só a posição é atualizada aqui, a vida fica com a simulação
 function kWagPlace(dt){if(!kWag)return;const S=kS;S.mov.length=0;
@@ -461,7 +463,7 @@ function kMarchaChave(S){return String(S.div)}
 function kMarchaGuarda(S){try{const a=JSON.parse(localStorage.getItem(K_MARCHA_KEY)||'{}');a[kMarchaChave(S)]=kMarcha.F;localStorage.setItem(K_MARCHA_KEY,JSON.stringify(a))}catch(e){}}
 function kMarchaLe(S){try{const a=JSON.parse(localStorage.getItem(K_MARCHA_KEY)||'{}');return a[kMarchaChave(S)]||null}catch(e){return null}}
 function kRotaS(x,z){const p=kWP.rotaPerto(x+kOx,z+kOz),R=kWP.rotaEm(p[0]);return [p[0],(x+kOx-R[0])*R[3]-(z+kOz-R[1])*R[2],p[1]]}
-function kSecNome(S,k){return k===S.mixSec?trL('misto','mixed'):k===S.rifSec?'95':(K_SECN[k]||String(k+1))}
+function kSecNome(S,k){return k===S.mixSec?trL('misto','mixed'):k===S.rifSec?'95':k===S.fraSec?'FR':k===S.pruSec?'PR':(K_SECN[k]||String(k+1))}
 function kMarchaSalva(S){if(!S||!kWP||!kMap.real){kToast('A formação de marcha só vale na estrada da campanha');return}
   const ST=CampSim.ST,A=kRotaS(S.ax,S.az),sec=[],L=[];
   for(let k=0;k<S.nSec;k++){let n=0;for(let i=0;i<S.nS;i++){if(S.sec[i]!==k||S.ss[i]>=ST.S_PIN||S.sdrv[i]||S.sbrd[i]||S.sown[i]||S.shs[i]>=0)continue;n++}
@@ -501,7 +503,7 @@ function kWagStep(dt,S){if(!kWag)return;const run=S.run,t=performance.now()*.001
     const acc=want>w.v?1.4:2.6;w.v+=Math.max(-acc*dt,Math.min(acc*dt,want-w.v));if(!w.alive)w.v*=Math.exp(-6*dt);w.p+=w.v*dt;
     const sp=Math.abs(w.v),mode=!w.alive?'dead':sp>2.2?'trot':sp>.12?'walk':'idle';if(mode==='walk'||mode==='trot')w.ph=(w.ph+sp*dt/(mode==='trot'?2.6:1.75))%1;
     if(w.hit>0)w.hit=Math.max(0,w.hit-dt);if(!w.alive)w.dead+=dt;w.wr+=w.v*dt;w.rT.forEach(function(r){r.rotation.x=w.wr/w.P.rb});w.rD.forEach(function(r){r.rotation.x=w.wr/w.P.rf});kHorsePose(w,mode,t);
-    if(w.alive){const dx=w.x-(S.goal?S.goal[0]:0),dz=w.z-(S.goal?S.goal[1]:0);w.ok=dx*dx+dz*dz<48*48||(kMap.real&&kWP&&kWagS(w)>=kWP.total-115);if(!w.ok)ok=false}}   // v79: a estrada não passa no portão norte: vale chegar ao fim dela
+    if(w.alive){const dx=w.x-(S.goal?S.goal[0]:0),dz=w.z-(S.goal?S.goal[1]:0);w.ok=dx*dx+dz*dz<48*48||(kMap.real&&kWP&&kWagS(w)>=kWagMetaS()-80);if(!w.ok)ok=false}}   // v79/v80: vale chegar à altura da meta na rota (o comboio vem atrás da companhia)
   S.wagOk=ok;kWagPlace(dt);
   kWagSnd-=dt;if(kWagSnd<=0){kWagSnd=1.6+Math.random()*1.4;const w=kWag[Math.floor(Math.random()*kWag.length)];if(w.alive&&Math.abs(w.v)>.2)SND.play('rangido',kVol(w.x,w.z)*.45,.7+Math.random()*.2,4);else if(w.alive&&Math.random()<.3)SND.play('passos',kVol(w.x,w.z)*.25,.6,3)}}
 // tocar numa carroça: a companhia tira dela 100 cartuchos (ou 10 rações, se os cartuchos acabaram)
@@ -526,7 +528,8 @@ function kGenPack(C,WP,d){const M=C.mapaCampanha({real:{wp:WP,cx:d.cx,cz:d.cz},h
   const out={id:d.id,real:M.real,relevo:M.relevo,cov:M.cov,covN:M.covN,text:M.text,half:M.half,D:D,N:d.N,fundo:M.fundo,obst:M.obst,hordes:M.hordes,feasts:M.feasts,lugares:M.lugares,sinos:M.sinos,wagons:M.wagons,start:M.start,goal:M.goal,erros:M.erros,
     chunks:M.chunks.map(function(c){tr.push(c.P.buffer);return {P:c.P,C:u8(c.C)}}),
     casas:M.casas.map(function(c){tr.push(c.roof.P.buffer);if(c.piso)tr.push(c.piso.P.buffer);return {key:c.key,wid:c.wid,x:c.x,z:c.z,ry:c.ry,L:c.L,D:c.D,E:c.E,h:c.h,h0:c.h0||0,nome:c.nome,ruina:c.ruina,ob:c.ob,zumbis:c.zumbis,loot:c.loot,portas:c.portas,roof:{P:c.roof.P,C:u8(c.roof.C)},janelas:c.janelas,andar:c.andar,esc:c.esc,piso:c.piso?{P:c.piso.P,C:u8(c.piso.C)}:null}})};return [out,tr]}
-function kGen(cx,cz,cb){const d={id:++kGenId,cx:cx,cz:cz,half:K_RH,N:K_RN},local=function(q,f){setTimeout(function(){f(kGenPack(Cenario,kWP,q)[0])},0)};
+// v80: em Hougoumont sozinho a janela é maior (260 m) e não anda: cabe a fazenda inteira, do bosque à vereda do norte
+function kGen(cx,cz,cb){const d={id:++kGenId,cx:cx,cz:cz,half:window.FSQ_HG?130:K_RH,N:K_RN},local=function(q,f){setTimeout(function(){f(kGenPack(Cenario,kWP,q)[0])},0)};
   if(kWk===null){try{const sc=document.scripts,A='// ================= CENÁRIO: terreno',E="})(typeof window!=='undefined'?window:this);";let src='';for(let i=0;i<sc.length&&!src;i++){const t=sc[i].textContent,a=t.indexOf(A);if(a>=0)src=t.slice(a,t.indexOf(E,a)+E.length)}
       if(!src||typeof Worker==='undefined')throw 0;kWk=new Worker(URL.createObjectURL(new Blob([src+'\n'+kGenPack.toString()+'\nlet WP=null;self.onmessage=function(e){const d=e.data;if(d.W){WP=Cenario.mundoPrep(d.W);return}const r=kGenPack(Cenario,WP,d);self.postMessage(r[0],r[1])};'],{type:'text/javascript'})));
       kWk.onmessage=function(e){const f=kWkCb[e.data.id];delete kWkCb[e.data.id];delete kWkPend[e.data.id];if(f)f(e.data)};
@@ -560,7 +563,7 @@ function kBuildStep(){const Q=kBuildQ,m=Q.m,t0=performance.now(),fat=function(){
 // pelo cavalo), civis armados a fugir de um bando, franceses mortos com um ferido que ainda fala, e a tocaia da milícia
 // (camponeses e desertores que culpam os ingleses por Quatre-Bras). Cada um nasce uns 70 m adiante da companhia.
 let kEvs=[],kEvG=0,kEvLog=[];
-function kEvPlan(){kEvs=[];kEvG=0;kEvLog=[];kSobN=0;kSobP.clear();kCivEmb=false;if(!kMap||!kMap.real||!kWP)return;const T=['civis','roda','franceses','milicia','prussianos','resgate','casa','casa'];let s=Math.max(kS0,kWP.camp.s)+420+Math.random()*260,last='',bag=[];
+function kEvPlan(){kEvs=[];kEvG=0;kEvLog=[];kSobN=0;kSobP.clear();kCivEmb=false;if(!kMap||!kMap.real||!kWP||window.FSQ_HG)return;const T=['civis','roda','franceses','milicia','prussianos','resgate','casa','casa'];let s=Math.max(kS0,kWP.camp.s)+420+Math.random()*260,last='',bag=[];
   // v72: os prussianos da casa e os franceses cercados acontecem uma vez só (são os homens do pelotão misto)
   const UMA={prussianos:1,resgate:1},usado={};
   while(s<kWP.total-450){if(!bag.length)bag=T.filter(function(t){return !usado[t]}).sort(function(){return Math.random()-.5});let t=bag.shift();if(t===last&&bag.length){bag.push(t);t=bag.shift()}if(UMA[t])usado[t]=1;kEvs.push({s:s,t:t,on:false});last=t;s+=650+Math.random()*500}}
@@ -628,11 +631,12 @@ function kEvPrusOnda(S,e){const ST=CampSim.ST,vivos=e.P.filter(function(p){retur
 function kEvResg(S,x,z,nx,nz,e){const c=kEvLugar(S,x+nx*24,z+nz*24,10);if(!c)return;const ST=CampSim.ST,P=[];
   // v78: um ACAMPAMENTO CERCADO: um anel de barricadas (aberto do lado da estrada), a fogueira, caixotes, uma barraca; quatro
   // franceses de pé, de costas para o fogo, e o ferido sentado, encostado numa pedra, no fundo do cercado
-  const ea=Math.atan2(-nx,-nz),R0=4.7,NB=9;for(let k=0;k<NB;k++){const a=ea+k/NB*6.283;if(Math.abs(Math.atan2(Math.sin(a-ea),Math.cos(a-ea)))<.45)continue;const bx=c[0]+Math.sin(a)*R0,bz=c[1]+Math.cos(a)*R0;S.addWork(bx,bz,a,0)}
-  const ba=ea+Math.PI,fx=c[0]+Math.sin(ba)*2.6,fz=c[1]+Math.cos(ba)*2.6;
+  const ea=Math.atan2(-nx,-nz),R0=5.7,NB=11;for(let k=0;k<NB;k++){const a=ea+k/NB*6.283;if(Math.abs(Math.atan2(Math.sin(a-ea),Math.cos(a-ea)))<.45)continue;const bx=c[0]+Math.sin(a)*R0,bz=c[1]+Math.cos(a)*R0;S.addWork(bx,bz,a,0)}
+  const ba=ea+Math.PI,fx=c[0]+Math.sin(ba)*2.7,fz=c[1]+Math.cos(ba)*2.7;
   kEvProp(c[0]+Math.sin(ea+.5)*.4,c[1]+Math.cos(ea+.5)*.4,0,function(g){Cenario.fogueira(g,7)});kEvProp(fx,fz,ba,function(g){Cenario.pedra(g,[0,.25,0],.55,3)});
   kEvProp(c[0]+Math.sin(ba+1.2)*2.9,c[1]+Math.cos(ba+1.2)*2.9,ba+.4,function(g){Cenario.caixotes(g,5)});kEvProp(c[0]+Math.sin(ba-1.4)*3.1,c[1]+Math.cos(ba-1.4)*3.1,ba-1.4+Math.PI,function(g){Cenario.barraca(g,4)});
-  for(let j=0;j<5;j++){const fer=j===4,a=ea+j/4*6.283+.4,px=fer?c[0]+Math.sin(ba)*1.9:c[0]+Math.sin(a)*1.9,pz=fer?c[1]+Math.cos(ba)*1.9:c[1]+Math.cos(a)*1.9,set=j===3?26:K_FRS[j],q=S.addPerson(px,pz,fer?ea:a,ST.P_ALI,set,{nac:1,rk:j===3?2:0});
+  // v80: oito ou nove franceses: o sargento, seis ou sete fuzileiros de pé em volta da fogueira e o ferido
+  const NF=8+(Math.random()<.5?1:0);for(let j=0;j<NF;j++){const fer=j===NF-1,a=ea+j/(NF-1)*6.283+.4,rr=j%2?2.9:2.2,px=fer?c[0]+Math.sin(ba)*1.9:c[0]+Math.sin(a)*rr,pz=fer?c[1]+Math.cos(ba)*1.9:c[1]+Math.cos(a)*rr,set=j===3?26:K_FRS[j%4],q=S.addPerson(px,pz,fer?ea:a,ST.P_ALI,set,{nac:1,rk:j===3?2:0});
     if(q>=0){S.pinfo[q]=1;S.pld[q]=1;P.push(q);if(j===3)e.uf=q;if(fer){S.ps[q]=ST.P_DOWN;S.pt[q]=0;S.pdk[q]=4;e.fer=q}}}
   if(!P.length)return;e.P=P;e.cx=c[0];e.cz=c[1];if(e.uf===undefined)e.uf=P[0];e.Z=[];
   // o bando: 15 a 20 no Veterano, longe (44 a 54 m) e surdo aos tiros até partir
@@ -640,43 +644,73 @@ function kEvResg(S,x,z,nx,nz,e){const c=kEvLugar(S,x+nx*24,z+nz*24,10);if(!c)ret
 // ================= v79: CAPÍTULO II — HOUGOUMONT (The Last Line) =================
 // Chegar ao portão norte com as carroças não acaba mais a campanha: salva o ponto (o checkpoint do capítulo II) e começa a defesa
 // da fazenda. Lá estão um pelotão do 95º de Fuzileiros (que entra na companhia, de rifle: mais longe e mais certeiro, sem
-// baioneta), o tenente e o corneteiro, e duas peças da Royal Artillery com as guarnições, o capitão, dois sargentos e alguns
+// baioneta), o tenente e o corneteiro, e duas peças da Royal Regiment of Artillery com as guarnições, o capitão, dois sargentos e alguns
 // homens de mosquete. Quatro ondas saem do bosque ao sul (as últimas também pelo pomar e pelo lado de oeste); passada a última,
 // com o campo limpo, Hougoumont resistiu: é a vitória da campanha
-let kCap2=null,kCap2Res=null;const K_ONDAS=[30,42,56,74],K_ONDA_T=[0,38,40,42];
-function kCap2V(S){return [S.goal[0]+6.9,S.goal[1]+33]}
-function kCap2Start(S,res){if(kCap2)return;const ST=CampSim.ST,V=kCap2V(S),onda0=res&&res.onda?Math.max(0,res.onda-1):0;
-  kCap2={fase:0,t:res?8:22,onda:onda0,lim:0,P:[],G:[],fim:false,V:V};if(kWag&&kWag.length)kWagHold=Math.max.apply(null,kWag.map(kWagS));   // as carroças ficam do lado de fora, ao norte
-  if(!res){kSalva(S,'Hougoumont');kToast(trL('Capítulo II · The Last Line — ponto salvo','Chapter II · The Last Line — checkpoint saved'))}
-  // o 95º: dezoito fuzileiros no muro do sul (dentro do pátio), virados para o bosque; o sargento, os cabos, o corneteiro e o tenente atrás
-  const temRif=(function(){for(let i=0;i<S.nS;i++)if(S.sec8[i]===10&&S.ss[i]<ST.S_DYING)return true;return false})();
-  if(!temRif){const R95=[37,38,37,38,39,40,37,38,37,38,39,40,37,38,37,38,37,38];R95.forEach(function(set,k){const x=V[0]-28+k*3.3+(k>=10?3.4:0),z=V[1]+21.4;S.recruit(x,z,0,set,0,set===39?1:0,{sec8:10,rif:1})});
-    S.recruit(V[0]-3,V[1]+14,0,41,0,2,{sec8:10,rif:1});S.recruit(V[0]+1.5,V[1]+12,0,42,0,8,{sec8:10,kind:CampSim.K.TAM});S.recruit(V[0]-.5,V[1]+11,0,43,0,7,{sec8:10,kind:CampSim.K.SGT})}
-  for(let i=0;i<S.nS;i++)if(S.sec8[i]===10&&S.kind[i]===CampSim.K.FUZ)S.srif[i]=1;S.setDiv(kDiv);
-  if(S.rifSec>=0){const o=S.sel;S.sel=S.rifSec;S.order(V[0]-6,V[1]+20.6,0);S.sel=o;S.setSecRanks(S.rifSec,1)}
-  // metade do 95º guarnece as janelas da casa do jardineiro (junto do muro do sul) e do castelo, como em 1815
-  if(S.rifSec>=0&&!res){const o=S.sel,om=S.man;S.sel=S.rifSec;S.man=-1;[[V[0]-18,V[1]+15.5],[V[0]+12,V[1]-3]].forEach(function(q){const hi=S.houseAt(q[0],q[1]);if(hi>=0)S.garrison(hi)});S.sel=o;S.man=om}
-  // as duas peças: uma dentro do portão do sul, atirando por ele; a outra no campo de oeste, atrás de um parapeito, para o sudoeste
-  const GP=[[V[0]+6.9,V[1]+15,0,.24],[V[0]-47,V[1]+12,-.55,.44]];
-  GP.forEach(function(q,gi){kEvProp(q[0],q[1],q[2],function(g){Cenario.canhao(g,{})});if(gi===1)S.addWork(q[0]+Math.sin(q[2])*2.2,q[1]+Math.cos(q[2])*2.2,q[2],1);
-    const crew=[];for(let k=0;k<4;k++){const sd=k%2?1:-1,bk=k<2?1.4:2.8,x=q[0]+Math.cos(q[2])*sd*1.3-Math.sin(q[2])*bk,z=q[1]-Math.sin(q[2])*sd*1.3-Math.cos(q[2])*bk;const p=S.addPerson(x,z,q[2],ST.P_ALI,[44,45,46,47][k],{nac:0,rk:k===2?1:0});if(p>=0){S.pinfo[p]=0;S.pld[p]=1;crew.push(p);kCap2.P.push(p)}}
-    const gi2=S.addGun(q[0],q[1],q[2],crew);S.guns[gi2].arc=q[3];kCap2.G.push(gi2)});
-  // o capitão de artilharia e os dois sargentos junto da peça do portão; quatro artilheiros de mosquete guardando a de oeste
-  [[50,V[0]+10.5,V[1]+13,2],[48,V[0]+3.5,V[1]+13.5,2],[49,V[0]-44,V[1]+8,2]].forEach(function(q){const p=S.addPerson(q[1],q[2],0,ST.P_ALI,q[0],{nac:0,rk:q[3]});if(p>=0){S.pinfo[p]=1;kCap2.P.push(p)}});
-  for(let k=0;k<4;k++){const p=S.addPerson(V[0]-52+k*2.6,V[1]+16+(k%2),-.4,ST.P_ALI,k%2?45:44,{nac:0});if(p>=0){S.pinfo[p]=0;S.pld[p]=1;kCap2.P.push(p)}}
-  if(!res){const ten={n:trL('Tenente Edward Hale, 95º Rifles','Lieutenant Edward Hale, 95th Rifles'),s:43},art={n:trL('Capitão Robert Gray, Royal Artillery','Captain Robert Gray, Royal Artillery'),s:50};
-    kConversa([[ten,'Royal Scots! Achei que não sobrava ninguém do lado de lá.'],[ten,'Seguramos esta fazenda desde ontem. À noite eles vêm do bosque, ao sul.'],[art,'As duas peças estão com metralha. Que venham.'],[null,'Carroças junto do muro norte. Fuzileiros no muro do sul. Ninguém atira antes da ordem.']],false,function(){return [V[0],V[1]+12]})}
-  kObjetivo(trL('Defender Hougoumont: ','Hold Hougoumont: ')+K_ONDAS.length+trL(' ondas',' waves'));kUi()}
-function kCap2Onda(S,k){const ST=CampSim.ST,V=kCap2.V,n=Math.round(K_ONDAS[k]*kDif().z),H=S.HALF-4;let feitos=0;
-  for(let q=0;q<n*3&&feitos<n;q++){let x,z;const lado=k>=2&&q%4===0?(q%8===0?'o':'l'):'s';
-    if(lado==='s'){x=V[0]-70+Math.random()*160;z=V[1]+48+Math.random()*26}else if(lado==='o'){x=V[0]-75-Math.random()*15;z=V[1]-10+Math.random()*50}else{x=V[0]+95+Math.random()*15;z=V[1]-5+Math.random()*45}
-    x=Math.max(-H,Math.min(H,x));z=Math.max(-H,Math.min(H,z));if(S.houseAt(x,z)>=0)continue;const zi=S.addZombie(x,z,Math.floor(Math.random()*K_ZT.length),ST.Z_CHASE,.25+k*.08,k>=2?.04:0);if(zi>=0){S.ztg[zi]=-1;S.zth[zi]=0;feitos++}}
-  const L=['Lá vêm eles, do bosque. Esperem que cheguem perto!','Mais do bosque! Segurem o portão do sul!','Pelo pomar e por oeste também! Fuzileiros, cubram o jardim!','Esta é a última. Aguentem, rapazes. Aguentem!'];kDiz([L[k]]);
-  kObjetivo(trL('Defender Hougoumont — onda ','Hold Hougoumont — wave ')+(k+1)+trL(' de ',' of ')+K_ONDAS.length);try{SND.seq([[0,'caixa1',.9],[.25,'caixa1',.7],[.5,'caixa2',1]])}catch(er){}}
-function kCap2Step(dt,S){if(!kCap2||kCap2.fim||S.over)return;const C=kCap2,ST=CampSim.ST;C.V=kCap2V(S);C.t-=dt;
-  if(C.onda<K_ONDAS.length){if(C.t<=0){kCap2Onda(S,C.onda);C.onda++;C.t=C.onda<K_ONDAS.length?K_ONDA_T[C.onda]:25}}
-  else if(C.t<=0){let n=0;C.tf=(C.tf||0)+2;for(let i=0;i<S.nZ;i++){const st=S.zs[i];if(st>=ST.Z_DYING||S.zin[i]||st===ST.Z_IDLE||st===ST.Z_EAT||st===ST.Z_EATW)continue;if(Math.hypot(S.zx[i]-C.V[0],S.zz[i]-C.V[1])<150)n++}
-    if(n<=3||(C.tf>75&&n<=12)){C.fim=true;const ten={n:trL('Tenente Edward Hale, 95º Rifles','Lieutenant Edward Hale, 95th Rifles'),s:43};kConversa([[ten,'O bosque está quieto.'],[null,'Hougoumont ainda é nossa.']],false);setTimeout(function(){if(kS===S&&!S.over){S.won=true;S.over=true}},6000)}else C.t=2}}
+let kCap2=null,kCap2Res=null;
+// v80: hordas grandes. Na campanha, quatro ondas; em Hougoumont sozinho (o APK da batalha), seis, maiores
+const K_ONDAS=[70,110,160,230],K_ONDAS_HG=[60,90,120,160,200,250],K_ONDA_T=[0,45,48,50,52,55],K_ONDA_T_HG=[0,55,60,60,65,70],HG_RY=28*Math.PI/180,HG_C=Math.cos(HG_RY),HG_S=Math.sin(HG_RY),HG_SUL=HG_RY,HG_LESTE=HG_RY+Math.PI/2;
+function kOndas(){return window.FSQ_HG?K_ONDAS_HG:K_ONDAS}
+// o centro da fazenda (a casa do jardineiro) a partir da meta (fora do portão norte), e um ponto (u, v) no eixo da fazenda
+function kCap2V(S){return [S.goal[0]-(4.6*HG_C-78*HG_S),S.goal[1]+4.6*HG_S+78*HG_C]}
+function kHg(V,u,v){return [V[0]+u*HG_C-v*HG_S,V[1]-u*HG_S-v*HG_C]}
+function kCap2Start(S,res){if(kCap2)return;const ST=CampSim.ST,V=kCap2V(S),onda0=res&&res.onda?Math.max(0,res.onda-1):0,P=function(u,v){return kHg(V,u,v)},HG=!!window.FSQ_HG;
+  kCap2={fase:0,t:res?8:(HG?60:24),onda:onda0,lim:0,P:[],G:[],fim:false,V:V};
+  if(kWag&&kWag.length){const q=P(-14,96),pr=kWP.rotaPerto(q[0]+kOx,q[1]+kOz)[0];kWagHold=Math.min(Math.max.apply(null,kWag.map(kWagS)),pr)}   // as carroças ficam ao norte, na vereda
+  if(!res&&!HG){kSalva(S,'Hougoumont');kToast(trL('Capítulo II · The Last Line — ponto salvo','Chapter II · The Last Line — checkpoint saved'))}
+  const tem=function(s8){for(let i=0;i<S.nS;i++)if(S.sec8[i]===s8&&S.ss[i]<ST.S_DYING)return true;return false};
+  // o 95º: os fuzileiros atrás do muro do sul do jardim (o das seteiras), virados para o bosque; o sargento, o corneteiro e o tenente
+  // no pátio de cima. Metade guarnece as janelas da casa do jardineiro e do castelo
+  if(!tem(10)){const R95=[37,38,37,38,39,40,37,38,37,38,39,40,37,38,37,38,37,38];R95.forEach(function(set,k){const q=P(34+k*3.6,1.6);S.recruit(q[0],q[1],HG_SUL,set,0,set===39?1:0,{sec8:10,rif:1})});
+    let q=P(14,11);S.recruit(q[0],q[1],HG_SUL,41,0,2,{sec8:10,rif:1});q=P(16,12);S.recruit(q[0],q[1],HG_SUL,42,0,8,{sec8:10,kind:CampSim.K.TAM});q=P(15,10);S.recruit(q[0],q[1],HG_SUL,43,0,7,{sec8:10,kind:CampSim.K.SGT})}
+  // em Hougoumont sozinho: um pelotão francês e um prussiano (os que se juntaram pelo caminho), cada um com o seu cartão
+  if(HG){if(!tem(8)){const F=[22,23,24,25,22,23,24,25,26];F.forEach(function(set,k){const q=P(4+(k%3)*2.2,40.5+Math.floor(k/3)*2.4);S.recruit(q[0],q[1],HG_SUL,set,1,set===26?2:0)})}
+    if(!tem(9)){const Pr=[27,28,29,27,28,29,27,31];Pr.forEach(function(set,k){const q=P(12+(k%4)*2.2,52+Math.floor(k/4)*2.4);S.recruit(q[0],q[1],HG_SUL,set,2,set===31?2:0)})}}
+  for(let i=0;i<S.nS;i++)if(S.sec8[i]===10&&S.kind[i]===CampSim.K.FUZ)S.srif[i]=1;S.sepNac=HG?1:0;S.setDiv(kDiv);S.farR=260;
+  if(S.rifSec>=0){const o=S.sel,q=P(66,1.8);S.sel=S.rifSec;S.order(q[0],q[1],HG_SUL);S.sel=o;S.setSecRanks(S.rifSec,1)}
+  if(S.rifSec>=0&&!res){const o=S.sel,om=S.man;S.sel=S.rifSec;S.man=-1;[P(13,3.15),P(3.6,22.6)].forEach(function(q){const hi=S.houseAt(q[0],q[1]);if(hi>=0)S.garrison(hi)});S.sel=o;S.man=om}
+  // a Royal Regiment of Artillery: uma peça no pátio de cima, atirando pelo portão sul; a outra no alto da vereda de oeste, atrás
+  // de um parapeito, varrendo a vereda que leva ao portão norte. Guarnições de quatro, o capitão, dois sargentos e artilheiros de mosquete
+  const GP=[[5.1,13,HG_SUL,.2],[-20,90,HG_SUL+.12,.3]];
+  GP.forEach(function(g0,gi){const q=P(g0[0],g0[1]);kEvProp(q[0],q[1],g0[2],function(g){Cenario.canhao(g,{})});if(gi===1)S.addWork(q[0]+Math.sin(g0[2])*2.3,q[1]+Math.cos(g0[2])*2.3,g0[2],1);
+    const crew=[];for(let k=0;k<4;k++){const sd=k%2?1:-1,bk=k<2?1.4:2.8,x=q[0]+Math.cos(g0[2])*sd*1.3-Math.sin(g0[2])*bk,z=q[1]-Math.sin(g0[2])*sd*1.3-Math.cos(g0[2])*bk;const p=S.addPerson(x,z,g0[2],ST.P_ALI,[44,45,46,47][k],{nac:0,rk:k===2?1:0});if(p>=0){S.pinfo[p]=0;S.pld[p]=1;crew.push(p);kCap2.P.push(p)}}
+    const gi2=S.addGun(q[0],q[1],g0[2],crew);S.guns[gi2].arc=g0[3];kCap2.G.push(gi2)});
+  [[50,9,12,2],[48,2,12.5,2],[49,-16,86,2]].forEach(function(r){const q=P(r[1],r[2]),p=S.addPerson(q[0],q[1],HG_SUL,ST.P_ALI,r[0],{nac:0,rk:r[3]});if(p>=0){S.pinfo[p]=1;kCap2.P.push(p)}});
+  for(let k=0;k<4;k++){const q=P(-24+k*2.4,86+(k%2)),p=S.addPerson(q[0],q[1],HG_SUL,ST.P_ALI,k%2?45:44,{nac:0});if(p>=0){S.pinfo[p]=0;S.pld[p]=1;kCap2.P.push(p)}}
+  // os feridos que ficaram em Hougoumont: deitados na palha, no pátio de baixo, junto do celeiro grande (a razão de ninguém ir embora)
+  for(let k=0;k<8;k++){const q=P(1.6+(k%4)*1.7,57+Math.floor(k/4)*2.2),p=S.addPerson(q[0],q[1],HG_LESTE,ST.P_ALI,[22,27,37,44,0,0,0,0][k]||[17,18,20][k%3],{nac:0});if(p>=0){S.ps[p]=ST.P_DOWN;S.pdk[p]=1+(k%3);S.pinfo[p]=1;kCap2.P.push(p)}}
+  if(!res){const ten={n:trL('Tenente Edward Hale, 95º Rifles','Lieutenant Edward Hale, 95th Rifles'),s:43},art={n:trL('Capitão Robert Gray, Royal Regiment of Artillery','Captain Robert Gray, Royal Regiment of Artillery'),s:50};
+    const C=HG?[[ten,'O duque levou o exército para Bruxelas. Ficamos de retaguarda, para cobrir a estrada.'],[ten,'Quando veio a ordem de recuar, o celeiro estava cheio de feridos. Ninguém aqui quis deixá-los.'],[art,'As duas peças ficam. Se o bosque vier, recebe metralha.'],[null,'Então ficamos também. Carroças na vereda. Fuzileiros no muro do jardim.']]
+      :[[ten,'Royal Scots! Achei que não sobrava ninguém do lado de lá.'],[ten,'Seguramos esta fazenda desde ontem. À noite eles vêm do bosque, ao sul.'],[art,'As duas peças estão com metralha. Que venham.'],[null,'Carroças junto do muro norte. Fuzileiros no muro do sul. Ninguém atira antes da ordem.']];
+    kConversa(C,false,function(){return P(10,12)})}
+  kObjetivo(trL('Defender Hougoumont: ','Hold Hougoumont: ')+kOndas().length+trL(' ondas',' waves'));kUi()}
+// uma onda: do bosque ao sul (sempre), pelo pomar grande a leste e pela vereda de oeste (a partir da terceira), e, nas últimas, pelo
+// norte também (o caminho fundo): os infectados que contornam a fazenda chegam ao portão norte, como os franceses em 1815
+function kCap2Onda(S,k){const ST=CampSim.ST,V=kCap2.V,O=kOndas(),n=Math.round(O[k]*kDif().z),H=S.HALF-4;let feitos=0;
+  for(let q=0;q<n*3&&feitos<n;q++){const r=Math.random();let u,v;const lado=k<2?'s':r<.55?'s':r<.75?'l':r<.92||k<O.length-2?'o':'n';
+    if(lado==='s'){u=-60+Math.random()*180;v=-34-Math.random()*60}else if(lado==='l'){u=118+Math.random()*40;v=-6+Math.random()*100}else if(lado==='o'){u=-48-Math.random()*40;v=-30+Math.random()*80}else{u=-30+Math.random()*120;v=86+Math.random()*24}
+    let w=kHg(V,u,v);w=[Math.max(-H,Math.min(H,w[0])),Math.max(-H,Math.min(H,w[1]))];if(S.houseAt(w[0],w[1])>=0)continue;const zi=S.addZombie(w[0],w[1],Math.floor(Math.random()*K_ZT.length),ST.Z_WALK,.25+k*.06,k>=2?.04:0);if(zi<0)continue;
+    // v80: a onda não fica parada no bosque: anda até a fazenda (cada um para um ponto do lado de onde veio: a frente do muro do
+    // jardim e dos prédios do sul, o muro de leste, a vereda de oeste, o portão norte); lá, quem vê um homem a menos de 24 m ataca
+    const cl=function(a,lo,hi){return Math.max(lo,Math.min(hi,a))},j=(Math.random()-.5)*30,A=lado==='s'?[cl(u+j,-16,108),-6-Math.random()*4]:lado==='l'?[114+Math.random()*4,cl(v+j,0,66)]:lado==='o'?[-24-Math.random()*4,cl(v+j,4,66)]:[1+Math.random()*8,74+Math.random()*5],at=kHg(V,A[0],A[1]);
+    S.zix[zi]=at[0];S.ziz[zi]=at[1];S.zit[zi]=80+Math.random()*40;S.ztg[zi]=-1;S.zth[zi]=1+Math.random()*2;S.zsur[zi]=1;S.zf[zi]=Math.atan2(at[0]-w[0],at[1]-w[1]);feitos++}
+  const L=['Lá vêm eles, do bosque. Esperem que cheguem perto!','Mais do bosque! Segurem o portão do sul!','Pelo pomar e por oeste também! Fuzileiros, cubram o jardim!','Esta é a última. Aguentem, rapazes. Aguentem!'];
+  kDiz([k===O.length-1?L[3]:L[Math.min(2,k)]]);kObjetivo(trL('Defender Hougoumont — onda ','Hold Hougoumont — wave ')+(k+1)+trL(' de ',' of ')+O.length);try{SND.seq([[0,'caixa1',.9],[.25,'caixa1',.7],[.5,'caixa2',1]])}catch(er){}}
+// v80: a horda converge na fazenda. De dois em dois segundos, quem está parado (ou terminou de andar) longe da fazenda volta a
+// marchar para ela, surdo aos tiros no caminho (senão cada tiro o desviava e a onda se espalhava pelo bosque); chegando à volta
+// dos muros, ouve de novo e ataca quem vê
+function kCap2Avanca(S){const ST=CampSim.ST,V=kCap2.V;for(let i=0;i<S.nZ;i++){const z=S.zs[i];if((z!==ST.Z_IDLE&&z!==ST.Z_WALK)||S.zin[i])continue;
+    const dx=S.zx[i]-V[0],dz=S.zz[i]-V[1],u=dx*HG_C-dz*HG_S,v=-dx*HG_S-dz*HG_C;
+    // já junto dos muros: parado, de vez em quando sente os homens lá dentro e vai para o lado deles (a até 90 m)
+    if(u>-30&&u<118&&v>-11&&v<82){if(z===ST.Z_IDLE){S.zsur[i]=0;if(Math.random()<.35){let b=-1,bd=8100;for(let j=0;j<S.nS;j++){if(S.ss[j]>=ST.S_DYING||S.sup[j]>=1)continue;const ex=S.sx[j]-S.zx[i],ez=S.sz[j]-S.zz[i],e2=ex*ex+ez*ez;if(e2<bd){bd=e2;b=j}}
+        if(b>=0){S.zs[i]=ST.Z_WALK;S.zix[i]=S.sx[b]+(Math.random()-.5)*6;S.ziz[i]=S.sz[b]+(Math.random()-.5)*6;S.zit[i]=12;S.zc[i]=-1}}}continue}
+    if(z===ST.Z_WALK&&S.zsur[i]&&S.zit[i]>2)continue;const q=kHg(V,Math.max(-26,Math.min(115,u))+(Math.random()-.5)*8,Math.max(-7,Math.min(77,v))+(Math.random()-.5)*4);
+    S.zs[i]=ST.Z_WALK;S.zix[i]=q[0];S.ziz[i]=q[1];S.zit[i]=90;S.zsur[i]=1;S.zc[i]=-1}}
+function kCap2Step(dt,S){if(!kCap2||kCap2.fim||S.over)return;const C=kCap2,ST=CampSim.ST,O=kOndas();C.V=kCap2V(S);C.t-=dt;C.ta=(C.ta||0)-dt;if(C.ta<=0){C.ta=2;kCap2Avanca(S)}
+  if(C.onda<O.length){if(C.t<=0){kCap2Onda(S,C.onda);C.onda++;C.t=C.onda<O.length?(window.FSQ_HG?K_ONDA_T_HG:K_ONDA_T)[C.onda]:25}}
+  else if(C.t<=0){let n=0;C.tf=(C.tf||0)+2;for(let i=0;i<S.nZ;i++){const st=S.zs[i];if(st>=ST.Z_DYING||S.zin[i]||st===ST.Z_IDLE||st===ST.Z_EAT||st===ST.Z_EATW)continue;if(Math.hypot(S.zx[i]-C.V[0],S.zz[i]-C.V[1])<170)n++}
+    // v80: passada a última onda, vence quem aguenta: o campo limpo, ou quase, ou dois minutos e meio de pé (a retaguarda cumpriu)
+    if(n<=3||(C.tf>90&&n<=14)||C.tf>150){C.fim=true;const ten={n:trL('Tenente Edward Hale, 95º Rifles','Lieutenant Edward Hale, 95th Rifles'),s:43};kConversa([[ten,'O bosque está quieto.'],[null,'Hougoumont ainda é nossa.']],false);setTimeout(function(){if(kS===S&&!S.over){S.won=true;S.over=true}},6000)}else C.t=2}}
 // v78: uma peça de cenário posta por um acontecimento (fica no grupo das obras: anda junto quando a janela do mundo anda)
 function kEvProp(x,z,f,fn){try{const g=Cenario.Geo();g.at(x,kHgt(x,z),z,f,function(){fn(g)});const o=g.out();cenMesh(kWorks,o.P,o.C,CEN_MAT,false)}catch(er){kPoseErr.push('peça: '+er.message)}}
 // v78: a CASA SITIADA. Uma casa perto do caminho com gente trancada dentro e infectados batendo na porta. Com a companhia a 60 m,
@@ -851,6 +885,7 @@ let kFalta=0;function kDistTxt(f){return f>=1000?(f/1000).toFixed(1).replace('.'
 function kGuide(dt,S){kDirT-=dt;if(!kDirEl){kDirEl=document.createElement('div');kDirEl.id='kdir';kDirEl.hidden=true;kDirEl.innerHTML='<i class="kseta"></i><span></span>';
     kDirEl.style.cssText='position:absolute;left:0;top:0;z-index:3;pointer-events:none;display:flex;align-items:center;gap:4px;white-space:nowrap;will-change:transform';stage.appendChild(kDirEl)}
   if(!kMap.real||S.over){kDirEl.hidden=true;return}
+  if(kCap2){kDirEl.hidden=true;kGoalG.visible=false;if(kDirT<=0){kDirT=.3;kEvStep(S);kEvVer(S);kEvRepVer(S)}return}
   if(kDirT<=0){kDirT=.3;const p=kWP.rotaPerto(S.ax+kOx,S.az+kOz);kProg=p[0];let k=1;while(k<kPtS.length-1&&kPtS[k]<kProg+25)k++;kNext=kWP.PT[k].n;kObjSet(k);const falta=kPtS[k]-kProg;kFalta=falta;const T=kWP.rotaEm(Math.min(kWP.total,kProg+55)),fim=kWP.total-kProg<60;
     {const gx=fim?S.goal[0]:T[0]-kOx,gz=fim?S.goal[1]:T[1]-kOz;kGoalG.position.set(gx,kHgt(gx,gz),gz)}kGoalG.visible=fim;kEvStep(S);kEvVer(S);kEvRepVer(S);kDirEl.lastChild.textContent=kNext+' · '+kDistTxt(falta)}
   kBV.set(kGoalG.position.x,kGoalG.position.y+1.5,kGoalG.position.z).project(camK);const nx=kBV.x,ny=kBV.y,r=stage.getBoundingClientRect();if(Math.abs(nx)<.84&&ny<.56&&ny>-.5){kDirEl.hidden=true;return}
@@ -861,9 +896,17 @@ window.kMarchar=function(s){kS0=s;if(location.hash!=='#campanha')location.hash='
 window.kDbg=function(){return {real:kReal,ox:kOx,oz:kOz,prog:kProg,next:kNext,wins:kWins,genMs:Math.round(kGenMs),swapMs:Math.round(kSwapMs),sliceMs:Math.round(kSliceMs),wk:kWk?1:kWk===0?0:-1,busy:kGenBusy,casas:kMap?kMap.casas.length:0,chunks:kMap?kMap.chunks.length:0,erros:kMap&&kMap.erros,nZ:kS?kS.zAlive:0}};
 // ---------- começar (ou recomeçar) a campanha. Com o mapa real: carrega os dados, gera a janela do ponto de partida (o
 // acampamento, ou um ponto da rota escolhido no mapa) e só então põe a companhia; sem os dados, fica o mapa antigo.
+// v80: Hougoumont sozinho. A janela do mundo fica parada em volta da fazenda (das carroças na vereda do norte ao bosque, do
+// caminho de oeste ao fim do jardim); a companhia começa no pátio de baixo, recém-entrada pelo portão norte, virada para o sul;
+// as carroças ficam na vereda, do lado de fora do portão (o ponto da rota kS0 é o da frente delas)
+function kHgAbs(u,v){const V=kWP.V;return [V.x+u*HG_C-v*HG_S,V.z-u*HG_S-v*HG_C]}
+function kHgInicio(){const q=kHgAbs(16,66);return kWP.rotaPerto(q[0],q[1])[0]}
+function kHgCentro(){return kHgAbs(39,8)}
+function kHgFixo(){return !!(kReal&&kWP&&(window.FSQ_HG||(kCap2&&!kCap2.fim)))}
 function kStart(o){o=o||{};kLoadShow();if(o.s!==undefined)kS0=o.s;if(o.carga){kCarga=o.carga;kS0=o.carga.s}if(kReal===null&&window.K_FIC)kReal=0;if(kReal===null){if(kLoading)return;kLoading=true;kWait(true);kLoadWorld(function(ok){kReal=ok?1:0;kLoading=false;kWait(false);kStart()});return}
   kTok++;if(kBuildQ&&kBuildQ.g)kDispose(kBuildQ.g);kBuildQ=null;kGenBusy=false;
-  if(kReal){const C=kWP.camp,q=kWP.rotaEm(kS0>0?kS0:C.s+30),cx=kSnap(q[0]),cz=kSnap(q[1]),tok=kTok;
+  if(kReal&&window.FSQ_HG&&!kCarga)kS0=kHgInicio();
+  if(kReal){const C=kWP.camp,HG=!!window.FSQ_HG,Hc=HG?kHgCentro():null,q=HG?kHgAbs(11,47).concat([HG_S,HG_C]):kWP.rotaEm(kS0>0?kS0:C.s+30),cx=HG?Hc[0]:kSnap(q[0]),cz=HG?Hc[1]:kSnap(q[1]),tok=kTok;
     if(!kMap||!kMap.real||kMap.real.cx!==cx||kMap.real.cz!==cz){kReady=false;kLoading=true;kWait(true);kGen(cx,cz,function(m){kLoading=false;kWait(false);if(tok!==kTok)return;kWorldBuild(m);kBegin(q)});return}
     kBegin(q);return}
   if(!kMap){kWorldBuild(Cenario.mapaCampanha())}kBegin(null)}
@@ -885,10 +928,10 @@ function kBegin(q){if(!kCrows){
   if(kWorks)kScene.remove(kWorks);kWorks=grp(kScene);
   const st=q?[q[0]-kOx,q[1]-kOz,q[2],q[3]]:[kMap.start[0],kMap.start[1],0,-1];kFxG.children.slice().forEach(function(o){kFxG.remove(o)});
   CampSim.ZDT=ZDEATH.map(function(d){return d.T+1.2});if(!CampSim.FIN){try{CampSim.FIN=kFinTable()}catch(e){CampSim.FIN={};kPoseErr.push('fin: '+e.message)}}
-  {const D=kDif();kS=CampSim({half:kMap.half,seed:1+Math.floor(Math.random()*9999),goal:kMap.goal.slice(),obst:kMap.obst.map(function(b){return Object.assign({},b)}),casas:kMap.casas,ammo:Math.round(450*D.mun),zspK:D.zsp,zK:D.z,vK:D.v,lootK:D.loot});kS.pfalha=D.falha;kDifN=CFG.dif}CampSim.indoors(kS,kMap.casas,K_ZT.length);kDoors.forEach(function(q){q.a=q.at=q.a0;q.m.rotation.y=q.a0;q.m.visible=true});CampSim.company(kS,st[0],st[1],Math.atan2(st[2],st[3]),K_NSEC);kS.setDiv(kDiv);kWagSel=false;kWagHold=null;kMarcha.on=false;kMarcha.sA=null;kMarcha.F=null;kCap2=null;if(kMap&&kMap.real)kS.cap2Hook=1;if(kMap.real)kS.setForm('coluna');kWagInit();if(kWag)kWag.forEach(function(w){const j=kS.addSoldier(w.sx,w.sz,-1,0);kS.sdrv[j]=w.i+1;w.drv=j});kS._n0=kS.nS;kEvPlan();if(kCarga){kCargaAplica(kS,kCarga);kCarga=null}kEvSalvo=false;kEvFranOn=false;
+  {const D=kDif();kS=CampSim({half:kMap.half,seed:1+Math.floor(Math.random()*9999),goal:kMap.goal.slice(),obst:kMap.obst.map(function(b){return Object.assign({},b)}),casas:kMap.casas,ammo:Math.round(450*D.mun),zspK:D.zsp,zK:D.z,vK:D.v,lootK:D.loot});kS.pfalha=D.falha;kDifN=CFG.dif}CampSim.indoors(kS,kMap.casas,K_ZT.length);kDoors.forEach(function(q){q.a=q.at=q.a0;q.m.rotation.y=q.a0;q.m.visible=true});CampSim.company(kS,st[0],st[1],Math.atan2(st[2],st[3]),K_NSEC);kS.setDiv(kDiv);kWagSel=false;kWagHold=null;kWagGS=null;kMarcha.on=false;kMarcha.sA=null;kMarcha.F=null;kCap2=null;if(kMap&&kMap.real)kS.cap2Hook=window.FSQ_HG?2:1;if(kMap.real)kS.setForm('coluna');kWagInit();if(kWag)kWag.forEach(function(w){const j=kS.addSoldier(w.sx,w.sz,-1,0);kS.sdrv[j]=w.i+1;w.drv=j});kS._n0=kS.nS;kEvPlan();if(kCarga){kCargaAplica(kS,kCarga);kCarga=null}kEvSalvo=false;kEvFranOn=false;
   kBloodN=0;kBlood.m.count=0;kSeen=new Set();kRung=new Set();kProg=kS0;kDirT=0;kWins=0;if(!kMap.real){kCrows.x=kMap.roadX(30)+6;kCrows.z=30}else{kCrows.x=1e5;kCrows.z=1e5}if(kMap.real)kMap.hordes.forEach(function(h){if(Math.hypot(h[0]-st[0],h[1]-st[1])<75)kSeen.add('h'+h[5])});kSpawn();kGoalG.position.set(kMap.goal[0],kHgt(kMap.goal[0],kMap.goal[1]),kMap.goal[1]);kGoalG.visible=!kMap.real;
   kBell=false;kDicaArr=false;kBarkReset();kDeadN=0;kDead.n=0;kDead.g.instanceCount=0;kDeadOn.fill(0);kApps.length=0;kDeadAz=99;kTx=st[0]+st[2]*6;kTz=st[1]+st[3]*6;kAz=kAzT=0;kHalf=kHalfT=15;kSlow=false;kPause=false;kVel=1;kArm=null;kAvReset();if(kCargaS){kCargaS.forEach(function(k){kSaid[k]=1});kCargaS=null;kTutOn=false}kCk={k:Math.max(0,kCapDe(kS0-170)),s:kS0,t:4};if(kPtS)for(let j=1;j<kPtS.length;j++)if(kPtS[j]<=kS0+5)kCk.k=j;kReady=true;kUi()}
-function kKsel(S){const g=document.getElementById('ksel'),key=S.nSec+'/'+S.mixSec+'/'+S.rifSec+'/'+(kWag?1:0);if(g.dataset.k===key)return;g.dataset.k=key;g.querySelectorAll('button:not([data-s="-1"])').forEach(function(b){b.remove()});
+function kKsel(S){const g=document.getElementById('ksel'),key=S.nSec+'/'+S.mixSec+'/'+S.rifSec+'/'+S.fraSec+'/'+S.pruSec+'/'+(kWag?1:0);if(g.dataset.k===key)return;g.dataset.k=key;g.querySelectorAll('button:not([data-s="-1"])').forEach(function(b){b.remove()});
   for(let k=0;k<S.nSec;k++){const b=document.createElement('button');b.dataset.s=k;b.textContent=kRom(k);b.setAttribute('aria-label',kPelNome(k));g.appendChild(b)}
   if(kWag){const b=document.createElement('button');b.dataset.s=-9;b.dataset.w=1;b.innerHTML='<span class="pc" style="--i:'+K_PC.wagon+'"></span><span class="lb">Comboio</span>';b.setAttribute('aria-label','Comboio');g.appendChild(b)}}
 function kUi(){if(!kS)return;const S=kS,man=S.man,cia=man<0&&S.sel<0&&!kWagSel;kCardT=0;kKsel(S);{const pel=S.sel>=0&&man<0&&!kWagSel,fm=pel?S.secForm(S.sel):(kMarcha.on?'marcha':S.form);press(document.getElementById('kform'),document.querySelector('#kform button[data-f="'+fm+'"]'));document.getElementById('kform').classList.toggle('pel',pel)}press(document.getElementById('kpel'),document.querySelector('#kpel button[data-p="'+S.div+'"]'));press(document.getElementById('kvel'),document.querySelector('#kvel button[data-v="'+kVel+'"]'));
@@ -906,7 +949,7 @@ const K_FUNC=['Fuzileiro de linha: atira em fileira e defende-se à baioneta','C
 function kNome(i){const n=kS.snac[i];return n===1?CampSim.NOMES_FR[kS.snm[i]]+' '+CampSim.SOBRENOMES_FR[kS.ssn[i]]:n===2?CampSim.NOMES_PR[kS.snm[i]]+' '+CampSim.SOBRENOMES_PR[kS.ssn[i]]:CampSim.NOMES[kS.snm[i]]+' '+CampSim.SOBRENOMES[kS.ssn[i]]}
 // a patente, a terra e o regimento de cada um
 function kPat(i){const n=kS.snac[i],r=kS.srk[i];return n===1?(r===2?'Sergent':r===1?'Caporal':trL('Fuzileiro','Fusilier')):n===2?(r===2?'Unteroffizier':trL('Mosqueteiro','Musketeer')):CampSim.PATENTES[r]}
-function kTerra(i){const n=kS.snac[i],st=kS.sset[i];if(st>=37&&st<=43)return (CampSim.TERRAS[kS.sor[i]]||'Inglaterra')+' · 95º Rifles';if(st>=44&&st<=50)return (CampSim.TERRAS[kS.sor[i]]||'Inglaterra')+' · Royal Artillery';return n===1?(CampSim.TERRAS_FR[kS.sor[i]]||'França')+' · 45º de Linha':n===2?(CampSim.TERRAS_PR[kS.sor[i]]||'Prússia')+' · 25º de Infantaria (Lützow)':CampSim.TERRAS[kS.sor[i]]||'não consta'}
+function kTerra(i){const n=kS.snac[i],st=kS.sset[i];if(st>=37&&st<=43)return (CampSim.TERRAS[kS.sor[i]]||'Inglaterra')+' · 95º Rifles';if(st>=44&&st<=50)return (CampSim.TERRAS[kS.sor[i]]||'Inglaterra')+' · Royal Regiment of Artillery';return n===1?(CampSim.TERRAS_FR[kS.sor[i]]||'França')+' · 45º de Linha':n===2?(CampSim.TERRAS_PR[kS.sor[i]]||'Prússia')+' · 25º de Infantaria (Lützow)':CampSim.TERRAS[kS.sor[i]]||'não consta'}
 let kPull={},kFaceRT=null,kRos=[],kRosN=-1,kRosW=-1,kRosM=-2,kWagSel=false,kWagHold=null,kDiv=2,kVel=1;   // v72: kVel, a velocidade do jogo (0,5, 1 ou 2)
 try{const v=+localStorage.getItem('barricada-div');if(v>=1&&v<=3)kDiv=v}catch(e){}
 // v64: quem recebe as ordens. Companhia (com o comboio atrás), um pelotão, um homem ou só o comboio (as carroças param ou
@@ -914,9 +957,9 @@ try{const v=+localStorage.getItem('barricada-div');if(v>=1&&v<=3)kDiv=v}catch(e)
 function kSelCia(){if(!kS||kS.over)return;kS.sel=-1;kS.man=-1;kWagSel=false;kArm=null;if(kMarchaJunta(kS))kToast(trL('A companhia volta à formação de marcha','The company returns to the march formation'));kUi();kTutEv('cia')}
 function kSelPel(k){if(!kS||kS.over)return;kS.sel=(kS.sel===k&&kS.man<0&&!kWagSel)?-1:k;kS.man=-1;kWagSel=false;kArm=null;kUi();if(kS.sel===k)kTutEv('pelotao')}
 function kSelWag(){if(!kS||kS.over||!kWag)return;kWagSel=!kWagSel;if(kWagSel){kS.sel=-1;kS.man=-1;kArm=null;kToast('Comboio: toque na estrada para mandar as carroças até lá; Reunir faz voltarem a seguir')}kUi()}
-function kPelNome(k){if(kS&&k===kS.mixSec)return 'Pelotão misto';if(kS&&k===kS.rifSec)return trL('95º Rifles','95th Rifles');return k<3?['1º','2º','3º'][k]+' pelotão':K_ROM[k]+' seção'}
+function kPelNome(k){if(kS&&k===kS.mixSec)return 'Pelotão misto';if(kS&&k===kS.rifSec)return trL('95º Rifles','95th Rifles');if(kS&&k===kS.fraSec)return trL('Pelotão francês','French platoon');if(kS&&k===kS.pruSec)return trL('Pelotão prussiano','Prussian platoon');return k<3?['1º','2º','3º'][k]+' pelotão':K_ROM[k]+' seção'}
 // v72: o rótulo curto de cada pelotão (o misto é M)
-function kRom(k){return kS&&k===kS.mixSec?'M':kS&&k===kS.rifSec?'95':K_ROM[k]}
+function kRom(k){return kS&&k===kS.mixSec?'M':kS&&k===kS.rifSec?'95':kS&&k===kS.fraSec?'FR':kS&&k===kS.pruSec?'PR':K_ROM[k]}
 function kFace(set,ap){kFaceTo(set,document.getElementById('kc-face'),112,undefined,undefined,undefined,undefined,ap)}
 // v63: o rosto de um tipo de homem, num canvas qualquer, em N x N pixels; hh = meia altura do quadro (m), cy = altura do centro
 function kFaceTo(set,cvs,N,hh,cy0,rot,el,ap){if(K_KEYED[set]&&!ap)ap=[.35,.22,.15,1];if(!K_KEYED[set])ap=null;if(kFaceRT&&kFaceRT.width!==N){kFaceRT.dispose();kFaceRT=null}if(!kFaceRT)kFaceRT=new THREE.WebGLRenderTarget(N,N,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});
@@ -928,16 +971,16 @@ function kFaceTo(set,cvs,N,hh,cy0,rot,el,ap){if(K_KEYED[set]&&!ap)ap=[.35,.22,.1
     im.data[d]=Math.min(255,r);im.data[d+1]=Math.min(255,g);im.data[d+2]=Math.min(255,bl);im.data[d+3]=255}cx.putImageData(im,0,0)}
 // a ordem de batalha no alto da tela (v64): a bandeira do Rei (a companhia inteira, com o comboio), uma flâmula por pelotão,
 // com a força que lhe resta (amarelo), feridos (vermelho) e se está em combate (a flâmula escurece), e a do comboio
-function kRosBuild(S){const box=document.getElementById('kros');box.textContent='';kRos=[];kRosN=S.nSec;kRosW=kWag?1:0;kRosM=S.mixSec+'/'+S.rifSec;
+function kRosBuild(S){const box=document.getElementById('kros');box.textContent='';kRos=[];kRosN=S.nSec;kRosW=kWag?1:0;kRosM=S.mixSec+'/'+S.rifSec+'/'+S.fraSec+'/'+S.pruSec;
   const mk=function(cls,html,lab,fn){const b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=html;b.setAttribute('aria-label',lab);
     ['pointerdown','pointerup','pointermove'].forEach(function(n){b.addEventListener(n,function(ev){ev.stopPropagation()})});b.addEventListener('click',fn);box.appendChild(b);return b};
   // v72: cada um é um cartão: o emblema (a bandeira do rei, a flâmula com o número, a carroça) e embaixo quantos estão de pé
   kRos.cia=mk('cia','<span class="lb">Cia</span><em class="ct"></em>','Companhia inteira, com o comboio',kSelCia);kRos.ciaCt=kRos.cia.querySelector('.ct');
-  for(let k=0;k<S.nSec;k++){const b=mk('pel'+(k===S.mixSec?' mix':k===S.rifSec?' rif':''),'<span>'+kRom(k)+'</span><i><b></b></i><em class="ct"></em>',kPelNome(k),function(){kSelPel(k)});b.dataset.s=k;kRos.push({b:b,bar:b.querySelector('b'),ct:b.querySelector('.ct'),n:-1,c:'?'})}
+  for(let k=0;k<S.nSec;k++){const b=mk('pel'+(k===S.mixSec?' mix':k===S.rifSec?' rif':k===S.fraSec?' fra':k===S.pruSec?' pru':''),'<span>'+kRom(k)+'</span><i><b></b></i><em class="ct"></em>',kPelNome(k),function(){kSelPel(k)});b.dataset.s=k;kRos.push({b:b,bar:b.querySelector('b'),ct:b.querySelector('.ct'),n:-1,c:'?'})}
   kRos.wag=kWag?mk('com','<span class="pc" style="--i:'+K_PC.wagon+'"></span><em class="ct"></em>','Comboio de carroças',kSelWag):null;kRos.wagCt=kRos.wag?kRos.wag.querySelector('.ct'):null}
-function kRoster(S){const ST=CampSim.ST,n=S.nSec;if(kRosN!==n||kRosW!==(kWag?1:0)||kRosM!==S.mixSec+'/'+S.rifSec){kRosBuild(S);kUi()}
+function kRoster(S){const ST=CampSim.ST,n=S.nSec;if(kRosN!==n||kRosW!==(kWag?1:0)||kRosM!==S.mixSec+'/'+S.rifSec+'/'+S.fraSec+'/'+S.pruSec){kRosBuild(S);kUi()}
   const N=new Int16Array(n),Fg=new Int16Array(n),D=new Int16Array(n),T=new Int16Array(n);for(let i=0;i<S.nS;i++){const k=S.sec[i],st=S.ss[i];if(k<0||k>=n)continue;T[k]++;if(st>=ST.S_DYING)continue;if(st===ST.S_DOWN||st===ST.S_PIN){D[k]++;continue}N[k]++;if(st===ST.S_MELEE||st===ST.S_GRAB||st===ST.S_GUARD||st===ST.S_AIM||st===ST.S_FIRE)Fg[k]++}
-  let tot=0;for(let k=0;k<n;k++){const q=kRos[k],c='pel'+(k===S.mixSec?' mix':k===S.rifSec?' rif':'')+' '+(N[k]===0?'fora':(Fg[k]>N[k]*.3?'luta':'')+(D[k]?' baixa':''));tot+=N[k];if(q.n!==N[k]){q.n=N[k];q.bar.style.width=Math.round(N[k]*100/Math.max(1,T[k]))+'%';q.ct.textContent=N[k]}if(q.c!==c){q.c=c;q.b.className=c}}
+  let tot=0;for(let k=0;k<n;k++){const q=kRos[k],c='pel'+(k===S.mixSec?' mix':k===S.rifSec?' rif':k===S.fraSec?' fra':k===S.pruSec?' pru':'')+' '+(N[k]===0?'fora':(Fg[k]>N[k]*.3?'luta':'')+(D[k]?' baixa':''));tot+=N[k];if(q.n!==N[k]){q.n=N[k];q.bar.style.width=Math.round(N[k]*100/Math.max(1,T[k]))+'%';q.ct.textContent=N[k]}if(q.c!==c){q.c=c;q.b.className=c}}
   tot=S.alive;if(kRos.ciaCt&&kRos.ciaN!==tot){kRos.ciaN=tot;kRos.ciaCt.textContent=tot}if(kRos.wagCt){const nw=kWag.filter(function(w){return w.alive}).length+'/'+kWag.length;if(kRos.wagN!==nw){kRos.wagN=nw;kRos.wagCt.textContent=nw}}}
 function kCard(){const S=kS,i=S?S.man:-1,el=document.getElementById('kcard');if(S)kRoster(S);if(i<0||!S){if(!el.hidden)el.hidden=true;return}el.hidden=false;const K=S.kind[i],sec=S.sec[i],st=S.ss[i],fs=S.sset[i]||(K===7?14:K);if(kFaceOf!==fs+':'+i){kFaceOf=fs+':'+i;kFace(fs,kAppOf(i))}
   kHudSet('kc-rank',kPat(i));kHudSet('kc-name',kNome(i));kHudSet('kc-role',(S.snac[i]===1?'Francês':S.snac[i]===2?'Prussiano':CampSim.NAMES[K])+(S.sdrv[i]?' · condutor':sec>=0?' · '+kPelNome(sec):' · estado-maior'));
@@ -1138,12 +1181,12 @@ function kSalvoLe(){try{const g=JSON.parse(localStorage.getItem(K_SAVE)||'null')
 function kSalvoApaga(){try{localStorage.removeItem(K_SAVE)}catch(e){}}
 window.kSalvoLe=kSalvoLe;
 function kCapDe(s){let c=0;if(kPtS)for(let k=0;k<kPtS.length;k++)if(kPtS[k]<=s+170)c=k;return c}
-function kSalva(S,lug){if(!kMap.real||!kWP||!S||S.over)return false;const ST=CampSim.ST,sold=[];
+function kSalva(S,lug){if(!kMap.real||!kWP||!S||S.over||window.FSQ_HG)return false;const ST=CampSim.ST,sold=[];
   for(let i=0;i<S.nS;i++)sold.push([S.kind[i],S.sec8[i],S.snm[i],S.ssn[i],S.sor[i],S.srk[i],S.sage[i],S.syr[i],S.sset[i],S.snac[i],S.shp[i],S.ss[i]<ST.S_DYING?1:0]);
   const c=kCapDe(kProg),G={v:1,t:Date.now(),dif:CFG.dif,s:Math.round(kProg),lug:lug||'',pt:kWP.PT[c]?kWP.PT[c].n:'',cap:c,n0:S._n0,div:kDiv,ammo:S.ammo,food:S.food,time:S.time||0,lost:S.lost||0,
     sold:sold,vivos:sold.filter(function(d){return d[11]}).length,wag:kWag?kWag.map(function(w){return [w.alive?1:0,w.hp,w.ammo,w.food,(w.pas||[]).map(function(q){return q.set})]}):[],evs:kEvs.map(function(e){return [e.s,e.t,e.on?1:0]}),said:Object.keys(kSaid),marcha:kMarcha.F?{F:kMarcha.F,on:kMarcha.on?1:0}:null,cap2:kCap2&&!kCap2.fim?{onda:kCap2.onda}:null};
   try{localStorage.setItem(K_SAVE,JSON.stringify(G));return true}catch(e){return false}}
-function kSalvoStep(dt,S){if(!kMap.real||!kWP||!kPtS||!S||S.over||!kIntroDone||kAvOff)return;kCk.t-=dt;if(kCk.t>0)return;kCk.t=1;
+function kSalvoStep(dt,S){if(!kMap.real||!kWP||!kPtS||!S||S.over||!kIntroDone||kAvOff||window.FSQ_HG)return;kCk.t-=dt;if(kCk.t>0)return;kCk.t=1;
   if(kFight||kDlgC||kDlgQ.length||kLoadOn||(typeof kTutOn!=='undefined'&&kTutOn)||S.alive<=0)return;
   if(S.ccx!==undefined&&S.nearestZ(S.ccx,S.ccz,30,0,9)>=0)return;
   let k=-1;for(let j=1;j<kPtS.length;j++)if(kPtS[j]<=kProg&&j>kCk.k)k=j;
@@ -1248,7 +1291,8 @@ function kAvReset(){kAvUiInit();kFimReset();kChuvaReset();kTutOn=false;kTutAlvo(
   kIntroAbre=!kAvOff&&(!kMap.real||!kWP||kS0<=kWP.camp.s+60);if(kIntroAbre){kS.step(1/60);kPause=true;kDlgPause=true}}
 // depois da tela de carregamento: o capítulo de onde a companhia parte e, saindo do acampamento, a abertura
 function kIntroGo(){if(kIntroDone||!kS)return;kIntroDone=true;
-  if(kMap.real&&kWP&&kPtS){const s0=kS0>0?kS0:kWP.camp.s+30;let c=0;for(let k=0;k<kPtS.length;k++)if(kPtS[k]<=s0+170)c=k;const P=kWP.PT[c],C=K_CAPIT[c]||['',''];
+  if(window.FSQ_HG&&kMap.real)kAviso(trL('A ÚLTIMA LINHA','THE LAST LINE'),'Hougoumont',trL('Junho de 1815 · a retaguarda','June 1815 · the rearguard'),'cap');
+  else if(kMap.real&&kWP&&kPtS){const s0=kS0>0?kS0:kWP.camp.s+30;let c=0;for(let k=0;k<kPtS.length;k++)if(kPtS[k]<=s0+170)c=k;const P=kWP.PT[c],C=K_CAPIT[c]||['',''];
     kLugL.forEach(function(L,k){if(L.cap!==undefined&&L.cap<=c)kLugSeen.add(k)});kAviso('CAPÍTULO '+C[0],P.n,C[1],'cap')}
   else kObjetivo('Chegar a Hougoumont com as carroças');
   if(kIntroAbre){kDlgW=1.5;kFala('abre',true);if(CFG.tut&&!kAvOff)kTutQueue()}else if(kDlgPause){kDlgPause=false;kPause=false;kUi()}}
@@ -1313,7 +1357,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden&&tab=
 // v77: a PAUSA. O botão Pausa (e o aplicativo ir para o segundo plano) para o jogo e abre o quadro: Continuar, Salvar e Menu
 // principal. Antes, ao voltar ao aplicativo, o jogo ficava parado sem nada que dissesse que estava em pausa
 function kPausaUi(){const el=kEl('kpausa');if(!el)return;const on=tab==='campanha'&&!!kS&&!kS.over&&kPause&&!kDlgPause&&!kRotaOn&&kReady&&!kLoadOn;if(el.hidden===!on)return;el.hidden=!on;
-  if(on){const S=kS;kEl('kp-t').textContent=kNext?trL('A caminho de ','On the way to ')+kNext:'Form Square!';kEl('kp-s').textContent=S.alive+' '+trL('homens','men')+' · '+S.ammo+' '+trL('cartuchos','cartridges')+(kWag?' · '+kWag.filter(function(w){return w.alive}).length+'/'+kWag.length+' '+trL('carroças','wagons'):'');kEl('kp-ok').hidden=true}}
+  if(on){const S=kS;kEl('kp-t').textContent=kCap2?'Hougoumont · '+(kCap2.onda?trL('onda ','wave ')+Math.min(kCap2.onda,kOndas().length)+trL(' de ',' of ')+kOndas().length:trL('antes da primeira onda','before the first wave')):kNext?trL('A caminho de ','On the way to ')+kNext:'Form Square!';{const bs=kEl('kpausa').querySelector('[data-o="salvar"]');if(bs)bs.hidden=!!window.FSQ_HG}kEl('kp-s').textContent=S.alive+' '+trL('homens','men')+' · '+S.ammo+' '+trL('cartuchos','cartridges')+(kWag?' · '+kWag.filter(function(w){return w.alive}).length+'/'+kWag.length+' '+trL('carroças','wagons'):'');kEl('kp-ok').hidden=true}}
 // os gráficos não voltaram do segundo plano: salva e recarrega a página, que retoma o ponto salvo sozinha
 function kCtxConfere(){if(!kCtxLost||document.hidden)return;try{if(kS&&!kS.over)kSalva(kS,kNext?trL('a caminho de ','toward ')+kNext:'');sessionStorage.setItem('fsq-retoma','1')}catch(e){}location.reload()}
 // v77: o PERCURSO. Tocar no minimapa abre a carta da marcha inteira (a de Ferraris, de 1777) com a rota, os cinco pontos, o que
@@ -1358,11 +1402,14 @@ function kFimStep(dt,S){if(kFimOn||!S||!S.over||kAvOff)return;if(kFimT<0)kFimT=S
 function kFimShow(S){const e=kEl('kfim');if(!e)return;if(S.won)kSalvoApaga();{const u=e.querySelector('[data-o="ponto"]');if(u)u.hidden=!!S.won||!kSalvoLe()}const L=trL,nw=kWag?kWag.filter(function(w){return w.alive}).length:0,tw=kWag?kWag.length:0,t=Math.round(S.time||0),
     tm=Math.floor(t/60)+':'+String(t%60).padStart(2,'0'),cm=S.cap<0||S.ss[S.cap]>=CampSim.ST.S_DYING;
   let falta='';if(kWP&&kPtS&&!S.won){const f=Math.max(0,kWP.total-kProg)/1000;if(f>=.05)falta=f.toFixed(1).replace('.',L(',','.'))+' km'}
-  kEl('kf-k').textContent=S.won?L('Vitória','Victory'):L('Derrota','Defeat');kEl('kf-t').textContent=S.won?'Hougoumont':L('A companhia caiu','The company has fallen');
+  const HG=!!window.FSQ_HG,On=kCap2?Math.min(kCap2.onda,kOndas().length):0;
+  kEl('kf-k').textContent=S.won?L('Vitória','Victory'):L('Derrota','Defeat');kEl('kf-t').textContent=S.won?'Hougoumont':HG?L('Hougoumont caiu','Hougoumont has fallen'):L('A companhia caiu','The company has fallen');
+  if(HG)kEl('kf-s').textContent=S.won?L('O bosque ficou quieto. Os feridos do celeiro vão chegar a Bruxelas.','The wood fell quiet. The wounded in the barn will reach Brussels.')
+    :(cm?L('O capitão William Buckley caiu em Hougoumont.','Captain William Buckley fell at Hougoumont.'):L('Não sobrou ninguém de pé.','No one is left standing.'))+(On?L(' Resistiram até a onda '+On+' de '+kOndas().length+'.',' They held until wave '+On+' of '+kOndas().length+'.'):'');else
   kEl('kf-s').textContent=S.won?(tw?L('A companhia chegou com '+nw+' de '+tw+' carroças. ','The company arrived with '+nw+' of '+tw+' wagons. '):'')+L('Ninguém vai poder chamá-los de desertores.','No one can call them deserters now.')
     :(cm?L('O capitão William Buckley caiu','Captain William Buckley fell')+(kNext?L(' a caminho de ',' on the way to ')+kNext:'')+'.':L('Não sobrou ninguém de pé.','No one is left standing.'))+(falta?L(' Faltavam '+falta+' para Hougoumont.',' '+falta+' short of Hougoumont.'):'');
   const R=[[L('Homens de pé','Men standing'),S.alive+'/'+S.nS],[L('Mortos','Dead'),S.lost],[L('Infectados abatidos','Infected killed'),S.kills]];
-  if(kRecrN)R.push([L('Aliados que se juntaram','Allies who joined'),kRecrN]);if(kCivN)R.push([L('Civis salvos','Civilians saved'),kCivN]);if(tw)R.push([L('Carroças','Wagons'),nw+'/'+tw]);R.push([L('Tempo de marcha','Time on the march'),tm]);R.push([L('Dificuldade','Difficulty'),L(K_DIF[kDifN===0||kDifN===2?kDifN:1].n,K_DIF[kDifN===0||kDifN===2?kDifN:1].en)]);
+  if(HG&&kCap2)R.push([L('Ondas','Waves'),On+'/'+kOndas().length]);if(kRecrN&&!HG)R.push([L('Aliados que se juntaram','Allies who joined'),kRecrN]);if(kCivN)R.push([L('Civis salvos','Civilians saved'),kCivN]);if(tw)R.push([L('Carroças','Wagons'),nw+'/'+tw]);R.push([HG?L('Tempo de batalha','Time in battle'):L('Tempo de marcha','Time on the march'),tm]);R.push([L('Dificuldade','Difficulty'),L(K_DIF[kDifN===0||kDifN===2?kDifN:1].n,K_DIF[kDifN===0||kDifN===2?kDifN:1].en)]);
   const dl=kEl('kf-l');dl.textContent='';R.forEach(function(r){const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=r[0];b.textContent=String(r[1]);dl.appendChild(a);dl.appendChild(b)});
   e.classList.toggle('perdeu',!S.won);e.hidden=false;void e.offsetWidth;e.classList.add('on');document.body.classList.add('kfimon')}
 function kAvStep(dt,S){if(!kIntroDone){if(!kLoadOn)kIntroGo();return}
@@ -1407,10 +1454,10 @@ function kLoadStep(dt){if(!kLoadOn)return;const el=kEl('kload');
   if(kWP&&kPtS&&!kEl('kl-cb').textContent){const s0=kS0>0?kS0:kWP.camp.s+30;let c=0;for(let k=0;k<kPtS.length;k++)if(kPtS[k]<=s0+170)c=k;const C=K_CAPIT[c]||['',''];kEl('kl-ca').textContent='Capítulo '+C[0];kEl('kl-cb').textContent=kWP.PT[c].n;kEl('kl-cc').textContent=C[1]}
   if(done&&kLoadP>.985){kLoadHold+=dt;if(window.K_TESTE&&kAvOff){kLoadOn=false;el.hidden=true;document.body.classList.remove('kload');return}if(kLoadHold>.35){el.classList.add('sai');kLoadEnd=1.25}}}
 // ---------- um quadro
-function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtxLost)return;if(kCap2Res&&kS&&!kCap2&&!kBakeQ){const r=kCap2Res;kCap2Res=null;kCap2Start(kS,r)}if(kBakeQ){kBakeStep();return}
+function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtxLost)return;if(kCap2Res&&kS&&!kCap2&&!kBakeQ){const r=kCap2Res;kCap2Res=null;kCap2Start(kS,r)}else if(window.FSQ_HG&&kS&&!kCap2&&!kBakeQ&&kMap&&kMap.real&&!kS.over&&kIntroDone)kCap2Start(kS);if(kBakeQ){kBakeStep();return}
   {const nw=performance.now();if(!kFpsT)kFpsT=nw;kFpsN++;if(nw-kFpsT>500){kFps=Math.round(kFpsN*1000/(nw-kFpsT));kFpsT=nw;kFpsN=0}}   // qps de verdade (o dt do laço vem limitado)
   const S=kS,ST=CampSim.ST,sim=(kPause||(kGira&&!window.K_SEMGIRA))?0:Math.min(dt,.05)*(kSlow?.15:1)*kVel;if(sim>0){const n=Math.max(1,Math.ceil(sim/.05-1e-6));for(let q=0;q<n;q++)S.step(sim/n)}
-  if(kMap.real&&!kGenBusy&&!S.over&&Math.max(Math.abs(S.ax),Math.abs(S.az))>40){kGenBusy=true;kGenT=performance.now();const tok=kTok;kGen(kSnap(S.ax+kOx),kSnap(S.az+kOz),function(m){if(tok!==kTok)return;kGenMs=Math.max(kGenMs,performance.now()-kGenT);kBuildQ={m:m,i:0,g:null}})}
+  if(kMap.real&&!kGenBusy&&!S.over){const Hc=kHgFixo()?kHgCentro():null;if(Hc?Math.abs(kMap.real.cx-Hc[0])+Math.abs(kMap.real.cz-Hc[1])>1:Math.max(Math.abs(S.ax),Math.abs(S.az))>40){kGenBusy=true;kGenT=performance.now();const tok=kTok;kGen(Hc?Hc[0]:kSnap(S.ax+kOx),Hc?Hc[1]:kSnap(S.az+kOz),function(m){if(tok!==kTok)return;kGenMs=Math.max(kGenMs,performance.now()-kGenT);kBuildQ={m:m,i:0,g:null}})}}
   if(kBuildQ)kBuildStep();kGuide(sim,S);kFogStep(dt,S);kMarchaStep(sim,S);if(kCap2)kCap2Step(sim,S);if(kWag)kWagStep(sim,S);kChuvaStep(sim,S);kMiniStep(dt,S);
   let nsh=0;S.events.forEach(function(e){const k=e[0];if(k>=24&&k<=29){kEvEvents(S,e);return}if(k===1||k===9){if(nsh++<3)SND.shot(k===9,Math.hypot(e[1]-kTx,e[2]-kTz));kShot(e[1],e[2],e[3],k===9)}
     else if(k===2){kFx.puff(new THREE.Vector3(e[1],1.1,e[2]),0x8a1414,5,1.2,.9,.05,9);kSplat(e[1],e[2],.4+Math.random()*.35);for(let q=0;q<3;q++)kSplat(e[1]+(Math.random()-.5)*1.6,e[2]+(Math.random()-.5)*1.6,.08+Math.random()*.16);if(e[3]===1&&Math.random()<.5)SND.play('ossos'+(1+Math.floor(Math.random()*2)),kVol(e[1],e[2])*.7,0,.12);if(e[3]===1)SND.play('corte',kVol(e[1],e[2])*.8,0,.07);if(Math.random()<.3)SND.play('queda',kVol(e[1],e[2])*.5,0,.25)}
@@ -1523,7 +1570,7 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtx
   // onde a companhia está (o lugar do mapa mais perto do capitão)
   let lug='';if(S.cap>=0){let bd=45*45;kMap.lugares.forEach(function(q){const dx=q[1]-S.sx[S.cap],dz=q[2]-S.sz[S.cap],d2=dx*dx+dz*dz;if(d2<bd){bd=d2;lug=q[0]+' · '}});if(!lug&&kMap.real&&kNext)lug='A caminho de '+kNext+' · '}
   const nw=kWag?kWag.filter(function(w){return w.alive}).length:0,cg=S.goal&&S.cap>=0?Math.hypot(S.sx[S.cap]-S.goal[0],S.sz[S.cap]-S.goal[1])<S.goal[2]:false;
-  kHudSet('kh-place',S.won?'Vitória: Hougoumont'+(kWag?' · '+nw+' de '+kWag.length+' carroças':''):S.over?'A companhia caiu':cg&&!S.wagOk?'Hougoumont: esperando as carroças':(lug&&lug.indexOf('A caminho')<0?lug.replace(' · ',''):kMap.real&&kNext?kNext+' · '+kDistTxt(kFalta):lug.replace(' · ','')));kHudSet('kh-men',S.alive+'/'+S.nS);kHudSet('kh-wound',S.down,'kh-c-wound');kHudSet('kh-ammo',S.ammo);kHudSet('kh-food',S.food,'kh-c-food');kHudSet('kh-z',kVisZ);kHudSet('kh-fps',kFps+' qps');kHudSet('kh-wag',kWag?nw+'/'+kWag.length:'','kh-c-wag');if(kWag)document.getElementById('kh-c-wag').classList.toggle('bad',nw<kWag.length);
+  kHudSet('kh-place',S.won?'Vitória: Hougoumont'+(kWag?' · '+nw+' de '+kWag.length+' carroças':''):S.over?'A companhia caiu':kCap2?'Hougoumont · '+(kCap2.fim?trL('o bosque está quieto','the wood is quiet'):kCap2.onda?trL('onda ','wave ')+Math.min(kCap2.onda,kOndas().length)+'/'+kOndas().length:trL('a primeira onda em ','first wave in ')+Math.max(0,Math.ceil(kCap2.t))+' s'):cg&&!S.wagOk?'Hougoumont: esperando as carroças':(lug&&lug.indexOf('A caminho')<0?lug.replace(' · ',''):kMap.real&&kNext?kNext+' · '+kDistTxt(kFalta):lug.replace(' · ','')));kHudSet('kh-men',S.alive+'/'+S.nS);kHudSet('kh-wound',S.down,'kh-c-wound');kHudSet('kh-ammo',S.ammo);kHudSet('kh-food',S.food,'kh-c-food');kHudSet('kh-z',kVisZ);kHudSet('kh-fps',kFps+' qps');kHudSet('kh-wag',kWag?nw+'/'+kWag.length:'','kh-c-wag');if(kWag)document.getElementById('kh-c-wag').classList.toggle('bad',nw<kWag.length);
   hud.textContent=(S.won?'Vitória: a companhia chegou a Hougoumont. ':S.over?'A companhia caiu. ':'')+lug+'Homens '+S.alive+'/'+S.nS+(S.down?' · Feridos '+S.down:'')+' · Cartuchos '+S.ammo+(S.food?' · Rações '+S.food:'')+' · Infectados '+S.zAlive+' · '+kFps+' qps'}
 // ---------- v72: o minimapa, no canto de cima à direita. O chão é o da própria pintura do mapa (a mesma textura do terreno,
 // reduzida), escurecido onde a companhia ainda não viu; por cima, as casas, o caminho até o próximo lugar (pontilhado dourado),

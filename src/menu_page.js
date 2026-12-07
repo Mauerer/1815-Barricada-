@@ -325,9 +325,14 @@ function stepMenu(dt){if(!mnReady)return;mnT+=dt;const t=mnT,wind=.55+.45*Math.s
   const sync=function(){cfg.querySelectorAll('.grp').forEach(function(gp){const k=gp.dataset.k;gp.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',Math.abs(+b.dataset.v-CFG[k])<1e-6?'true':'false')})})};
   window.menuMusic=function(){const want=tab==='menu'&&CFG.musica>0&&!window.kBootOn;SND.music(want);SND.amb(tab==='menu'?{amb_chuva:.5,amb_vento:.22,bandeira:.08,corvos:.1}:{});foot.textContent='';foot.hidden=true;mnSync()};
   // v77: "Continuar campanha" no menu principal, com a marcha em andamento ou o último ponto salvo
-  function mnSync(){const bc=main.querySelector('[data-a="continuar"]');if(!bc)return;const vivo=!!(kS&&!kS.over),G=!vivo&&window.kSalvoLe?kSalvoLe():null;bc.hidden=!vivo&&!G;
+  function mnSync(){const bc=main.querySelector('[data-a="continuar"]');if(!bc)return;const vivo=!!(kS&&!kS.over),G=!vivo&&window.kSalvoLe&&!window.FSQ_HG?kSalvoLe():null;bc.hidden=!vivo&&!G;
+    if(window.FSQ_HG){const b=bc.querySelector('b');if(b)b.textContent=trL('Voltar à batalha','Back to the battle')}
     const sm=document.getElementById('mn-salvo2');if(sm)sm.textContent=vivo?trL('Marcha em andamento','March in progress'):G?[G.lug||G.pt,G.vivos+' '+trL('homens','men'),[trL('Recruta','Recruit'),trL('Veterano','Veteran'),trL('Desesperado','Desperate')][G.dif===0||G.dif===2?G.dif:1]].filter(Boolean).join(' · '):''}
   window.mnSync=mnSync;
+  // v80: o APK de Hougoumont (window.FSQ_HG): o mesmo menu, com o nome da batalha e um botão só para ela
+  if(window.FSQ_HG)setTimeout(function(){document.title='Form Square! Hougoumont';const sb=el.querySelector('.mn-sub');if(sb)sb.textContent=trL('Hougoumont · A Última Linha · Junho de 1815','Hougoumont · The Last Line · June 1815');
+    const bc=main.querySelector('[data-a="campanha"]');if(bc)bc.textContent=trL('Defender Hougoumont','Defend Hougoumont');const nm=dif.querySelector('.mn-dt');if(nm)nm.textContent=trL('Nova batalha','New battle');
+    const bm=dif.querySelector('[data-a="continuar"] b');if(bm)bm.textContent=trL('Voltar à batalha','Back to the battle');const kb=document.querySelector('#kboot h1');if(kb)kb.innerHTML='Form Square!<br><span style="font-size:.55em">Hougoumont</span>'},0)
   function continuar(){if(kS&&!kS.over){irCampanha(false);return true}const G=window.kSalvoLe&&kSalvoLe();if(G){CFG.dif=G.dif;cfgSave();kCarga=G;irCampanha(true);return true}return false}
   // v77: depois de recarregar a página (os gráficos não voltaram do segundo plano), retoma o ponto salvo sozinho
   try{if(sessionStorage.getItem('fsq-retoma')){sessionStorage.removeItem('fsq-retoma');setTimeout(function(){window.kBootOn=false;const kb=document.getElementById('kboot');if(kb)kb.hidden=true;continuar()},400)}}catch(e){}

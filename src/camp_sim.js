@@ -108,7 +108,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   // os infectados que ficaram para trás saem de cena. Devolve os números das casas que aparecem pela primeira vez.
   S.janela=function(dx,dz,ob,casas){const sh=function(A,d){for(let i=0;i<A.length;i++)A[i]-=d};
     [[S.sx,S.sz],[S.slx,S.slz],[S.sbx,S.sbz],[S.zx,S.zz],[S.zix,S.ziz],[S.cx,S.cz],[S.secx,S.secz],[S.sax,S.saz],[S.px,S.pz],[S.ptx,S.ptz]].forEach(function(p){if(p[0]){sh(p[0],dx);sh(p[1],dz)}});S.sdt.fill(0);S.zdt.fill(0);S.pdt.fill(0);
-    S.gx-=dx;S.gz-=dz;S.ax-=dx;S.az-=dz;if(S.ccx!==undefined){S.ccx-=dx;S.ccz-=dz}if(S.goal){S.goal[0]-=dx;S.goal[1]-=dz}S.works.forEach(function(w){w[0]-=dx;w[1]-=dz});S.slow.forEach(function(b){b.x-=dx;b.z-=dz});
+    S.gx-=dx;S.gz-=dz;S.ax-=dx;S.az-=dz;if(S.ccx!==undefined){S.ccx-=dx;S.ccz-=dz}if(S.goal){S.goal[0]-=dx;S.goal[1]-=dz}S.works.forEach(function(w){w[0]-=dx;w[1]-=dz});S.slow.forEach(function(b){b.x-=dx;b.z-=dz});if(S.guns)S.guns.forEach(function(g){g.x-=dx;g.z-=dz});
     obst.length=0;for(let k=0;k<ob.length;k++)obst.push(ob[k]);for(let k=0;k<S.works.length;k++){const w=S.works[k];if(w[3]===0)obst.push({x:w[0],z:w[1],hx:1.55,hz:.5,ry:w[2]})}
     for(let i=0;i<ogrid.length;i++)ogrid[i]=null;for(let k=0;k<obst.length;k++)oAdd(k);
     const old=S.H,aqui=new Map(),map=new Int16Array(old.length+1),novas=[];old.forEach(function(h,i){if(!h.key)return;aqui.set(h.key,i);hmem.set(h.key,{open:h.open,looted:h.looted,lt:h.lt,d:h.d.map(function(d){return [d.open,d.busy,d.hp,d.que]})})});S.H=[];
@@ -266,8 +266,14 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   // dos da companhia; ele existe enquanto houver um deles vivo
   S.mixSec=-1;
   S.setDiv=function(n){n=Math.max(1,Math.min(3,n|0));const L=[],A=[],RF=[];for(let i=0;i<S.nS;i++){if(S.sec8[i]<0)continue;if(S.sec8[i]===10)RF.push(i);else if(S.sec8[i]>=8)A.push(i);else L.push(i)}L.sort(function(a,b){return S.sec8[a]-S.sec8[b]||a-b});
-    const N=L.length;for(let j=0;j<N;j++)S.sec[L[j]]=Math.min(n-1,Math.floor(j*n/N));const mix=A.some(function(i){return S.ss[i]<S_DYING});A.forEach(function(i){S.sec[i]=mix?n:n-1});const rif=RF.some(function(i){return S.ss[i]<S_DYING}),rs=n+(mix?1:0);RF.forEach(function(i){S.sec[i]=rif?rs:n-1});
-    S.nSec=rs+(rif?1:0);S.mixSec=mix?n:-1;S.rifSec=rif?rs:-1;S.div=n;for(let k=0;k<16;k++){S.secOwn[k]=0;S.secSolto[k]=0;S.sform[k]=0;S.sfil[k]=0}if(S.sel>=S.nSec)S.sel=-1;S.reslot()};
+    const N=L.length;for(let j=0;j<N;j++)S.sec[L[j]]=Math.min(n-1,Math.floor(j*n/N));const mix=A.some(function(i){return S.ss[i]<S_DYING});let rs=n;S.fraSec=-1;S.pruSec=-1;
+    if(S.sepNac){// v80: em Hougoumont sozinho, franceses e prussianos em pelotões separados (cada um com o seu cartão)
+      const FR=A.filter(function(i){return S.sec8[i]===8}),PR=A.filter(function(i){return S.sec8[i]!==8});
+      if(FR.some(function(i){return S.ss[i]<S_DYING})){FR.forEach(function(i){S.sec[i]=rs});S.fraSec=rs++}else FR.forEach(function(i){S.sec[i]=n-1});
+      if(PR.some(function(i){return S.ss[i]<S_DYING})){PR.forEach(function(i){S.sec[i]=rs});S.pruSec=rs++}else PR.forEach(function(i){S.sec[i]=n-1})}
+    else{A.forEach(function(i){S.sec[i]=mix?n:n-1});if(mix)rs++}
+    const rif=RF.some(function(i){return S.ss[i]<S_DYING});RF.forEach(function(i){S.sec[i]=rif?rs:n-1});
+    S.nSec=rs+(rif?1:0);S.mixSec=mix&&!S.sepNac?n:-1;S.rifSec=rif?rs:-1;S.div=n;for(let k=0;k<16;k++){S.secOwn[k]=0;S.secSolto[k]=0;S.sform[k]=0;S.sfil[k]=0}if(S.sel>=S.nSec)S.sel=-1;S.reslot()};
   // v72: um homem cai ferido (o francês que já vem ferido entra assim na companhia: alguém o leva ao cirurgião)
   S.wound=function(i){if(i>=0&&i<S.nS&&S.ss[i]<S_DOWN)fall(i)};
   S.halt=function(){if(S.sel<0){S.gx=S.ax;S.gz=S.az}else if(S.secOwn[S.sel]){S.secx[S.sel]=S.sax[S.sel];S.secz[S.sel]=S.saz[S.sel]}};
@@ -586,7 +592,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       if(st===Z_FIN){S.zt[i]+=dt;const j=S.ztg[i];if(j<0||S.ss[j]!==S_MELEE||S.stg[j]!==i||!S.sfin[j]||S.zt[i]>6){S.zs[i]=Z_CHASE;S.zth[i]=0;continue}S.zf[i]=Math.atan2(S.sx[j]-S.zx[i],S.sz[j]-S.zz[i]);continue}
       za++;const zh=S.zin[i]?S.H[S.zin[i]-1]:null;if(zh&&!zh.open)continue;
       if(st===Z_HIT){S.zt[i]+=dt;const F=fwd(S.zf[i]);S.zx[i]-=F[0]*dt*.5;S.zz[i]-=F[1]*dt*.5;if(S.zt[i]>.7){S.zs[i]=Z_CHASE;S.zth[i]=0}continue}
-      const dcx=S.zx[i]-ccx,dcz=S.zz[i]-ccz,far=dcx*dcx+dcz*dcz>70*70;
+      const dcx=S.zx[i]-ccx,dcz=S.zz[i]-ccz,far=dcx*dcx+dcz*dcz>(S.farR||70)*(S.farR||70);
       // parado ou comendo, longe da companhia: só pensa de oito em oito quadros
       if(far&&(st===Z_IDLE||st===Z_EAT)&&((i+frame)&7))continue;const k=far&&(st===Z_IDLE||st===Z_EAT)?8:1,h=dt*k;
       // pensar: um homem à vista (de pé, ou caído com lugar à mesa); senão, um corpo para comer. Prefere quem tem menos em cima
@@ -648,7 +654,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
             if(bd<0){S.zs[i]=Z_IDLE;S.zth[i]=1;continue}const dd=hb.d[bd],fx=dd.x+dd.nx*.8,fz=dd.z+dd.nz*.8,ex=fx-S.zx[i],ez=fz-S.zz[i];
             if(ex*ex+ez*ez<1.6){S.zs[i]=Z_ATK;S.ztg[i]=-1000;S.zdr[i]=(b-1)*8+bd+1;S.zt[i]=rnd()*.5;S.zf[i]=Math.atan2(dd.x-S.zx[i],dd.z-S.zz[i]);continue}tx=fx;tz=fz}else{tx=DT[0];tz=DT[1]}}
         else if(a>0){S.zdt[i]=0}else{tx+=-dz/d*off;tz+=dx/d*off;tgt=true}}
-      else if(s2===Z_WALK){tx=S.zix[i];tz=S.ziz[i];if(S.zin[i]){if(goOut(S.H[S.zin[i]-1],S.zx[i],S.zz[i],S.zin,i,DT)){tx=DT[0];tz=DT[1]}}S.zit[i]-=dt;const dx=tx-S.zx[i],dz=tz-S.zz[i];if(dx*dx+dz*dz<.5||S.zit[i]<=0){const c=S.zc[i];S.zit[i]=0;if(c>=0&&S.cmeat[c]>0&&dx*dx+dz*dz<4){S.zs[i]=Z_EAT;S.zt[i]=0;S.zf[i]=Math.atan2(S.cx[c]-S.zx[i],S.cz[c]-S.zz[i])}else{S.zs[i]=Z_IDLE;S.zc[i]=-1}continue}sp*=.7}
+      else if(s2===Z_WALK){tx=S.zix[i];tz=S.ziz[i];if(S.zin[i]){if(goOut(S.H[S.zin[i]-1],S.zx[i],S.zz[i],S.zin,i,DT)){tx=DT[0];tz=DT[1]}}S.zit[i]-=dt;const dx=tx-S.zx[i],dz=tz-S.zz[i];if(dx*dx+dz*dz<.5||S.zit[i]<=0){const c=S.zc[i];S.zit[i]=0;if(c>=0&&S.cmeat[c]>0&&dx*dx+dz*dz<4){S.zs[i]=Z_EAT;S.zt[i]=0;S.zf[i]=Math.atan2(S.cx[c]-S.zx[i],S.cz[c]-S.zz[i])}else{S.zs[i]=Z_IDLE;S.zc[i]=-1}continue}sp*=S.zsur[i]?.95:.7}
       else continue;
       // trincheiras: atravessa devagar
       for(let q=0;q<S.slow.length;q++){const b=S.slow[q],ex=S.zx[i]-b.x,ez=S.zz[i]-b.z;if(Math.abs(ex)>2.5||Math.abs(ez)>2.5)continue;if(Math.abs(ex*b.c-ez*b.s)<b.hx&&Math.abs(ex*b.s+ez*b.c)<b.hz){sp*=b.k||.22;break}}

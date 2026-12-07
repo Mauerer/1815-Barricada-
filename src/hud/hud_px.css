@@ -518,4 +518,7 @@ html #mn-main>button small{display:block;margin-top:calc(var(--px)*1);font:400 c
 html .mn-col>button[data-a="continuar"]{--i:34}
 /* v79: o cartão do 95º (flâmula verde) */
 html body.kfull #kros button.rif::before{filter:hue-rotate(-105deg) saturate(.75) brightness(.8)}
+/* v80: os cartões do pelotão francês (azul, como a casaca) e do prussiano (preto, como a litewka) em Hougoumont sozinho */
+html body.kfull #kros button.fra::before{filter:saturate(1.3) brightness(1.05)}
+html body.kfull #kros button.pru::before{filter:grayscale(1) brightness(.55) contrast(1.2)}
 /* ===== fim v62 HUD ===== */
