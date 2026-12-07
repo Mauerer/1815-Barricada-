@@ -1,0 +1,170 @@
+<title>Biblioteca de Modelos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Catálogo de pranchas: cabeçalho curto, barra fixa com busca e seções, grade de pranchas com legenda e código,
+   lupa em tela cheia ao toque e uma lista de marcadas para copiar. As pranchas trazem o seu próprio fundo de papel. */
+:root{
+  --bg:#e6e9ec; --surface:#f5f7f8; --ink:#19222a; --muted:#566370; --line:#c6ced5;
+  --accent:#2b6a41; --accent-ink:#ffffff; --mark:#a8281f; --mark-ink:#ffffff; --plate:#d8d1c2; --shade:rgba(20,28,36,.14);
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --f-body:"Barlow","Segoe UI",Roboto,Arial,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11161a; --surface:#1a2026; --ink:#e2e7eb; --muted:#93a0ab; --line:#2d363f;
+  --accent:#84c596; --accent-ink:#0d1a11; --mark:#ff8f80; --mark-ink:#2a0b07; --plate:#d8d1c2; --shade:rgba(0,0,0,.5); color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11161a; --surface:#1a2026; --ink:#e2e7eb; --muted:#93a0ab; --line:#2d363f;
+  --accent:#84c596; --accent-ink:#0d1a11; --mark:#ff8f80; --mark-ink:#2a0b07; --plate:#d8d1c2; --shade:rgba(0,0,0,.5); color-scheme:dark }
+
+html,body{height:auto}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1500px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.topo{padding-block:28px 14px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1;margin:6px 0 10px;text-wrap:balance;letter-spacing:.005em}
+.lead{max-width:66ch;margin:0;color:var(--muted)}
+.lead b{color:var(--ink);font-weight:600}
+
+.barra{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.barra .wrap{display:flex;flex-direction:column;gap:8px;padding-block:10px}
+.busca{display:flex;gap:8px;align-items:center}
+.busca input{flex:1;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:3px;background:var(--surface);color:var(--ink)}
+.busca output{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:3px;padding:5px 10px;font-family:var(--f-display);font-weight:600;font-size:16px;letter-spacing:.02em;white-space:nowrap}
+.chips button .q{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-left:6px}
+.chips .sep{flex:none;align-self:center;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 4px 0 8px}
+.chips .sep:first-child{padding-left:0}
+
+main{padding-block:8px 120px}
+.parte{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:30px 0 0}
+section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 112px)}
+section>h2{font-family:var(--f-display);font-weight:600;font-size:28px;line-height:1.1;margin:22px 0 12px;display:flex;align-items:baseline;gap:10px}
+section>h2 .q{font-family:var(--f-mono);font-weight:400;font-size:12px;color:var(--muted)}
+.grade{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.grade.p{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+
+.pr{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:3px;display:flex;flex-direction:column}
+.pr .foto{display:block;width:100%;padding:0;border:0;background:var(--plate);border-radius:2px 2px 0 0;overflow:hidden;position:relative}
+.pr .foto img{display:block;width:100%;height:auto;max-width:100%}
+.pr .foto .tag{position:absolute;left:0;top:0;background:var(--mark);color:var(--mark-ink);font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px}
+.pr:not(.on) .foto .tag{display:none}
+.leg{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px 12px;align-items:start}
+.leg h3{grid-column:1;margin:0;font-family:var(--f-display);font-weight:600;font-size:21px;line-height:1.15;text-wrap:balance}
+.leg .cod{grid-column:1;font-family:var(--f-mono);font-size:12.5px;color:var(--accent)}
+.leg .det{grid-column:1;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.leg .mk{grid-column:2;grid-row:1 / span 3;align-self:center;border:1px solid var(--line);background:transparent;border-radius:3px;padding:7px 10px;font-size:14px;font-weight:500;white-space:nowrap}
+.pr.on .mk,.lupa .mk[aria-pressed="true"]{background:var(--mark);border-color:var(--mark);color:var(--mark-ink)}
+.vazio{color:var(--muted);padding:30px 0}
+
+.lista{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px var(--shade)}
+.lista .wrap{padding-block:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
+.lista .linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lista .n{font-family:var(--f-display);font-weight:600;font-size:20px;margin-right:auto}
+.lista button{border:1px solid var(--line);background:transparent;border-radius:3px;padding:8px 12px;font-weight:500}
+.lista button.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.lista textarea{width:100%;min-height:120px;font-family:var(--f-mono);font-size:13px;padding:8px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);box-sizing:border-box}
+.lista .aviso{font-size:13.5px;color:var(--muted)}
+
+.lupa{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
+.lupa .cab{display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.lupa .cab .t{min-width:0;flex:1}
+.lupa .cab h3{margin:0;font-family:var(--f-display);font-weight:600;font-size:22px;line-height:1.1;overflow-wrap:anywhere}
+.lupa .cab .cod{font-family:var(--f-mono);font-size:12.5px;color:var(--accent)}
+.lupa button{border:1px solid var(--line);background:var(--surface);border-radius:3px;padding:8px 11px;font-weight:500;white-space:nowrap}
+.lupa .palco{flex:1;min-height:0;overflow:auto;background:var(--plate);display:flex}
+.lupa .palco img{display:block;margin:auto;max-width:none;height:auto}
+.lupa .pe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));border-top:1px solid var(--line)}
+.lupa .pe .det{flex:1;min-width:120px;font-size:13.5px;color:var(--muted)}
+.lupa .zoom{font-family:var(--f-mono);font-size:12px;color:var(--muted);min-width:44px;text-align:center}
+</style>
+
+<header class="topo"><div class="wrap">
+  <div class="eyebrow">Form Square! · modelos da v86</div>
+  <h1>Biblioteca de modelos</h1>
+  <p class="lead"><b id="tot-f">49 figuras</b> em três vistas (frente, lado e costas) e <b id="tot-p">112 peças de cenário</b> em duas, fotografadas direto dos modelos do jogo. Toque numa prancha para ampliar. Marque as que quer rever e copie a lista para mandar no chat.</p>
+</div></header>
+
+<div class="barra"><div class="wrap">
+  <div class="busca"><input id="busca" type="search" placeholder="Buscar por nome ou código (ex.: sargento, poço, set 37)" aria-label="Buscar prancha" autocomplete="off"><output id="conta" for="busca"></output></div>
+  <nav class="chips" id="chips" aria-label="Seções"></nav>
+</div></div>
+
+<main><div class="wrap" id="corpo"></div></main>
+
+<div class="lista" id="lista" hidden><div class="wrap">
+  <div class="linha"><span class="n" id="lista-n"></span><button id="lista-ver" type="button">Ver lista</button><button id="lista-copiar" class="pri" type="button">Copiar lista</button><button id="lista-limpar" type="button">Limpar</button></div>
+  <div class="aviso" id="lista-aviso" hidden></div>
+  <textarea id="lista-txt" readonly hidden aria-label="Lista das pranchas marcadas"></textarea>
+</div></div>
+
+<div class="lupa" id="lupa" hidden role="dialog" aria-modal="true" aria-labelledby="lupa-n">
+  <div class="cab"><div class="t"><h3 id="lupa-n"></h3><div class="cod" id="lupa-c"></div></div><button id="lupa-x" type="button" aria-label="Fechar a lupa">Fechar</button></div>
+  <div class="palco" id="palco"><img id="lupa-img" alt=""></div>
+  <div class="pe"><button id="lupa-a" type="button" aria-label="Prancha anterior">Anterior</button><button id="lupa-p" type="button" aria-label="Próxima prancha">Próxima</button>
+    <span class="det" id="lupa-d"></span>
+    <button id="lupa-menos" type="button" aria-label="Diminuir">−</button><span class="zoom" id="lupa-z"></span><button id="lupa-mais" type="button" aria-label="Aumentar">+</button>
+    <button class="mk" id="lupa-mk" type="button" aria-pressed="false">Marcar</button></div>
+</div>
+
+<script>
+const D=/*DADOS*/[];
+const $=id=>document.getElementById(id),norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const CHAVE='biblioteca-modelos-marcadas';let marc=new Set();
+try{const v=JSON.parse(localStorage.getItem(CHAVE)||'[]');if(Array.isArray(v))marc=new Set(v.filter(x=>D.some(d=>d.id===x)))}catch(e){}
+const guarda=()=>{try{localStorage.setItem(CHAVE,JSON.stringify([...marc]))}catch(e){}};
+const rotulo=d=>(d.t==='s'?d.gn+': ':'')+d.n;
+
+// ---------- a grade
+const corpo=$('corpo'),chips=$('chips'),SEC=[];let parte='';
+D.forEach((d,i)=>{d.i=i;d.k=norm(d.n+' '+d.id+' '+d.gn+' '+(d.d||''));let s=SEC.find(q=>q.g===d.g);
+  if(!s){if(d.t!==parte){parte=d.t;const p=document.createElement('p');p.className='parte';p.textContent=d.t==='s'?'Figuras':'Cenário';corpo.appendChild(p);const sp=document.createElement('span');sp.className='sep';sp.textContent=p.textContent;chips.appendChild(sp)}
+    const el=document.createElement('section');el.id='sec-'+d.g;const h=document.createElement('h2');h.textContent=d.gn;const q=document.createElement('span');q.className='q';h.appendChild(q);
+    const gr=document.createElement('div');gr.className='grade '+d.t;el.append(h,gr);corpo.appendChild(el);
+    const b=document.createElement('button');b.type='button';b.textContent=d.gn;const bq=document.createElement('span');bq.className='q';b.appendChild(bq);b.addEventListener('click',()=>el.scrollIntoView({block:'start'}));chips.appendChild(b);
+    s={g:d.g,el,gr,q,bq,b,n:0};SEC.push(s)}
+  const a=document.createElement('article');a.className='pr';
+  const f=document.createElement('button');f.type='button';f.className='foto';f.setAttribute('aria-label','Ampliar: '+d.n);
+  const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.src=d.f;im.width=d.w;im.height=d.h;im.alt=d.n+(d.t==='s'?' — frente, lado e costas':' — duas vistas');
+  const tg=document.createElement('span');tg.className='tag';tg.textContent='Marcada';f.append(im,tg);f.addEventListener('click',()=>abre(i));
+  const lg=document.createElement('div');lg.className='leg';const h3=document.createElement('h3');h3.textContent=d.n;const c=document.createElement('div');c.className='cod';c.textContent=d.id;
+  const dt=document.createElement('div');dt.className='det';dt.textContent=d.d||'';if(!d.d)dt.hidden=true;
+  const mk=document.createElement('button');mk.type='button';mk.className='mk';mk.addEventListener('click',()=>alterna(i));lg.append(h3,c,dt,mk);a.append(f,lg);s.gr.appendChild(a);d.el=a;d.mk=mk;d.s=s;s.n++});
+const vazio=document.createElement('p');vazio.className='vazio';vazio.hidden=true;vazio.textContent='Nenhuma prancha com esse nome ou código.';corpo.appendChild(vazio);
+
+function pinta(d){const on=marc.has(d.id);d.el.classList.toggle('on',on);d.mk.textContent=on?'Marcada':'Marcar';d.mk.setAttribute('aria-pressed',String(on))}
+function alterna(i){const d=D[i];if(marc.has(d.id))marc.delete(d.id);else marc.add(d.id);guarda();pinta(d);lista();if(!$('lupa').hidden&&atual===i)lupaMk()}
+
+// ---------- a busca
+function filtra(){const q=norm($('busca').value.trim());let n=0;SEC.forEach(s=>s.v=0);D.forEach(d=>{const ok=!q||q.split(/\s+/).every(w=>d.k.includes(w));d.el.hidden=!ok;d.vis=ok;if(ok){n++;d.s.v++}});
+  SEC.forEach(s=>{s.el.hidden=!s.v;s.b.hidden=!s.v;s.q.textContent=s.v+(s.v===s.n?'':' de '+s.n);s.bq.textContent=s.v});vazio.hidden=n>0;$('conta').textContent=n+' de '+D.length}
+$('busca').addEventListener('input',filtra);
+
+// ---------- a lista das marcadas
+function texto(){const L=D.filter(d=>marc.has(d.id));return 'Modelos para rever (biblioteca da v86):\n'+L.map(d=>'- '+d.id+': '+rotulo(d)).join('\n')}
+let limparT=0;
+function lista(){const n=marc.size,el=$('lista');el.hidden=!n;if(!n){$('lista-txt').hidden=true;$('lista-aviso').hidden=true;return}$('lista-n').textContent=n+(n===1?' prancha marcada':' pranchas marcadas');$('lista-txt').value=texto();$('lista-limpar').textContent='Limpar';limparT=0}
+$('lista-ver').addEventListener('click',()=>{const t=$('lista-txt');t.hidden=!t.hidden;$('lista-ver').textContent=t.hidden?'Ver lista':'Esconder lista'});
+$('lista-copiar').addEventListener('click',()=>{const t=$('lista-txt'),av=$('lista-aviso'),falha=()=>{t.hidden=false;$('lista-ver').textContent='Esconder lista';t.focus();t.select();av.textContent='Não deu para copiar sozinho aqui: o texto está selecionado, use Copiar do teclado.';av.hidden=false};
+  try{navigator.clipboard.writeText(texto()).then(()=>{av.textContent='Lista copiada. É só colar no chat.';av.hidden=false},falha)}catch(e){falha()}});
+$('lista-limpar').addEventListener('click',()=>{const b=$('lista-limpar'),n=Date.now();if(n-limparT>4000){limparT=n;b.textContent='Toque de novo para limpar';return}marc.clear();guarda();D.forEach(pinta);lista()});
+
+// ---------- a lupa
+let atual=-1,zoom=1,foco=null;const img=$('lupa-img'),palco=$('palco');
+function mede(){const d=D[atual];if(!d)return;const lw=palco.clientWidth,lh=palco.clientHeight,k=Math.min(lw/d.w,lh/d.h);img.style.width=Math.round(d.w*k*zoom)+'px';$('lupa-z').textContent=Math.round(zoom*100)+'%'}
+function lupaMk(){const on=marc.has(D[atual].id),b=$('lupa-mk');b.textContent=on?'Marcada':'Marcar';b.setAttribute('aria-pressed',String(on))}
+function abre(i){const d=D[i];if(atual<0)foco=document.activeElement;atual=i;zoom=1;$('lupa').hidden=false;document.documentElement.style.overflow='hidden';img.src=d.f;img.alt=d.n;$('lupa-n').textContent=rotulo(d);$('lupa-c').textContent=d.id;$('lupa-d').textContent=d.d||'';lupaMk();mede();palco.scrollTo(0,0);$('lupa-x').focus()}
+function fecha(){$('lupa').hidden=true;document.documentElement.style.overflow='';atual=-1;if(foco&&foco.focus)foco.focus()}
+function passo(s){const V=D.filter(d=>d.vis!==false);if(!V.length)return;let k=V.findIndex(d=>d.i===atual);k=(k+s+V.length)%V.length;abre(V[k].i)}
+function amplia(f){const cx=(palco.scrollLeft+palco.clientWidth/2)/Math.max(1,palco.scrollWidth),cy=(palco.scrollTop+palco.clientHeight/2)/Math.max(1,palco.scrollHeight);zoom=Math.max(1,Math.min(5,+(zoom*f).toFixed(2)));mede();palco.scrollLeft=cx*palco.scrollWidth-palco.clientWidth/2;palco.scrollTop=cy*palco.scrollHeight-palco.clientHeight/2}
+$('lupa-x').addEventListener('click',fecha);$('lupa-a').addEventListener('click',()=>passo(-1));$('lupa-p').addEventListener('click',()=>passo(1));$('lupa-mais').addEventListener('click',()=>amplia(1.5));$('lupa-menos').addEventListener('click',()=>amplia(1/1.5));
+$('lupa-mk').addEventListener('click',()=>alterna(atual));img.addEventListener('click',()=>amplia(zoom<2.2?1.5:1/zoom));
+document.addEventListener('keydown',e=>{if($('lupa').hidden)return;if(e.key==='Escape')fecha();else if(e.key==='ArrowLeft')passo(-1);else if(e.key==='ArrowRight')passo(1);else if(e.key==='+'||e.key==='=')amplia(1.5);else if(e.key==='-')amplia(1/1.5)});
+addEventListener('resize',()=>{if(atual>=0)mede()});
+
+D.forEach(pinta);filtra();lista();
+</script>

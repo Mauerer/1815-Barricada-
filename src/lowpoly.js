@@ -954,8 +954,8 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
     col:o.col});
   // de baixo: bacia (até a faixa iw do tronco) e pernas até a altura y1
   const lower=(name,o)=>garment(M,info,{name,sel:t=>!t.cap&&((t.part==='torso'&&t.i<=o.iw)||(t.part==='leg'&&ysL[t.i+1]>=o.y1)),off:p=>p[1]>.8?(o.offW||.011):p[1]>.5?.015:.012,col:o.col});
-  const hose=(name,y0,col,off)=>garment(M,info,{name,sel:t=>t.part==='leg'&&(t.cap||ysL[t.i]<=y0),off:()=>off||.012,col:()=>col,band:off>.015});
-  const shoes=col=>garment(M,info,{name:'sapato',sel:t=>t.part==='foot',off:()=>.008,col:()=>col,band:false});
+  const hose=(name,y0,col,off)=>garment(M,info,{name,sel:t=>t.part==='leg'&&(t.cap||ysL[t.i]<=y0||ysL[t.i+1]<y0),off:()=>off||.012,col:()=>col,band:off>.015});
+  const shoes=col=>garment(M,info,{name:'sapato',sel:t=>t.part==='foot',off:()=>.015,col:()=>col,band:false});
   const neck=(name,i1,col,off,sel)=>garment(M,info,{name,sel:(t,c)=>t.part==='neck'&&t.i<=i1&&!t.cap&&(!sel||sel(c)),off:()=>off||.015,col:()=>col});
   // ---------- pano pendurado: colunas por ângulo (graus a partir da frente; + = o lado esquerdo dele), linhas por altura
   const AX=-.01,rc=new Map();
@@ -1094,7 +1094,7 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
     if(RLc){const ry=PY+PH+.038,rz=pz-PD/2,rl=.148,R=[[-rl,0],[-rl+.006,.034],[-.1,.044],[0,.046],[.1,.044],[rl-.006,.034],[rl,0]];sloft(M,R.map(([x,r])=>({c:[x,ry,rz],u:Yv,v:Zv,a:r,b:r*.86})),10,wT,RLc,{capA:false,capB:false})}};
   // boné de quartel (Feldmütze): faixa justa, copa mole um pouco mais larga, e a cocarda na frente da faixa
   const mutze=(band,crown,ck)=>{M.tag={g:'chapeu'};const N=12;M.tube([HR(yb-.01,.008,N),HR(yb+.03,.009,N)],[wH,wH],band,null,null);
-    M.tube([HR(yb+.03,.011,N),HR(yb+.055,.024,N,-.004),HR(yb+.07,.02,N,-.008),HR(yb+.077,-.035,N,-.01)],[wH,wH,wH,wH],crown,null,[0,yb+.085,zc-.012]);
+    M.tube([HR(yb+.03,.012,N),HR(yb+.062,.03,N,-.004,.004),HR(yb+.1,.037,N,-.014,.012),HR(yb+.128,.004,N,-.024,.02),HR(yb+.14,-.04,N,-.03,.02)],[wH,wH,wH,wH,wH],crown,null,[.006,yb+.146,zc-.034]);
     if(ck){const y=yb+.012,z=zc+rz+.012;blob(M,[0,y,z],[.011,.011,.004],8,3,ck[0],wH);blob(M,[0,y,z+.003],[.006,.006,.003],6,3,ck[1],wH)}};
   let holes=null,stains=[[0,1.36,.1,.05]];
   // =====================================================================================================================
@@ -1155,7 +1155,7 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
     if(Q.hd==='mutze')mutze(D(0xc0262a),BKs,[D(0xe6e1d4,.9),BKs]);
     else if(Q.hd==='nua'||UF)shako({h:.19,flare:.012,col:BKs,cockP:1});
     else{shako({h:.2,flare:.02,col:CV});blob(M,[0,yb+.212,zc+rz*.72],[.019,.015,.019],6,4,CV,wH)}
-    hair(Q.hd==='mutze'?'repartido':'curto',HC(Q.hr||'loiro'),true);stains.push([.05,1.2,.12,.04])}
+    {const nH=M.P.length;hair('curto',HC(Q.hr||'loiro'),true);if(Q.hd==='mutze')for(let i=nH;i<M.P.length;i++){const q=M.P[i];if(q[1]>yb+.015){q[0]*=.84;q[2]=zc+(q[2]-zc)*.84;if(q[1]>yb+.07)q[1]=yb+.07+(q[1]-yb-.07)*.25}}}stains.push([.05,1.2,.12,.04])}
   // v81: o 95º DE FUZILEIROS (Rifles), 1815, refeito pela prancha de Alexis Cabaret: jaqueta verde curta, gola e canhões pretos
   // debruados de branco, três fileiras de botões de metal branco, platinas pretas com o rolo; a bandoleira preta da patrona, a alça
   // branca do bornal e a correia do cantil azul em cruz com ela, o cinturão preto de fecho de serpente com o sabre-baioneta (bainha

@@ -1,0 +1,27 @@
+import json
+M=json.load(open('cat/meta.json'))
+SOLD=[('linha','Companhia britânica de linha',[(0,'Fuzileiro','mosquete Brown Bess com baioneta'),(2,'Sargento','com a alabarda'),(1,'Capitão','sabre e pistola'),(6,'Porta-bandeira (regimental)','pano simulado; aqui em repouso'),(14,'Porta-bandeira (do Rei)','pano simulado; aqui em repouso'),(4,'Tambor',''),(3,'Pioneiro','machado e avental'),(5,'Cirurgião','bicorne')]),
+ ('rifles','95º Rifles',[(37,'Fuzileiro (calça verde)','rifle Baker'),(38,'Fuzileiro (calça cinza)','rifle Baker'),(39,'Cabo','rifle Baker'),(40,'Fuzileiro (variante)','rifle Baker'),(41,'Sargento','rifle Baker'),(42,'Corneteiro','sabre-baioneta'),(43,'Tenente','sabre de cavalaria ligeira')]),
+ ('artilharia','Artilharia Real',[(44,'Artilheiro',''),(45,'Artilheiro (barretina coberta)',''),(46,'Cabo',''),(47,'Cabo (barretina coberta)',''),(48,'Sargento',''),(49,'Sargento (variante)',''),(50,'Capitão','')]),
+ ('franceses','Franceses',[(22,'Linha (habit-veste, águia)',''),(23,'Linha (losango)',''),(24,'Linha de capote',''),(25,'Caporal de capote',''),(26,'Sargento',''),(19,'Desertor ou ferido','entra na milícia da estrada')]),
+ ('prussianos','Prussianos',[(27,'Lützow (de mochila)',''),(28,'Lützow (capote a tiracolo)',''),(29,'Lützow (de boné)',''),(30,'Lützow Unteroffizier',''),(31,'Prussiano de casaca azul','')]),
+ ('civis','Milícia e civis',[(17,'Lavrador (milícia)','mosquete de caça'),(18,'Carroceiro (milícia)','mosquete de caça'),(20,'Ferreiro (milícia)','mosquete de caça'),(21,'Cavalheiro (milícia)','mosquete de caça'),(32,'Lavrador','sem arma'),(33,'Camponesa','sem arma'),(34,'Carroceiro','sem arma'),(35,'Criada','sem arma'),(36,'Ferreiro','sem arma')]),
+ ('infectados','Infectados',[(7,'Soldado britânico',''),(8,'Francês',''),(9,'Prussiano',''),(10,'Lavrador',''),(11,'Camponesa',''),(12,'Dama',''),(13,'Ferreiro','')])]
+PROP=[('construcoes','Casas e construções','casa_casa:Casa de fazenda|casa_casebre:Casebre|casa_tijolo:Casa de tijolo|casa_sobrado:Sobrado|casa_sobradoT:Sobrado de tijolo|casa_estalagem:Estalagem|casa_ruina:Casa queimada|celeiroF:Celeiro grande|celeiro:Celeiro (modelo antigo)|capelaF:Capela|capela:Capela (modelo antigo)|igrejaF:Igreja de aldeia|igreja:Igreja (modelo antigo)|moinho:Moinho|arcoHG:Portão sul de Hougoumont|torreHG:Torre do castelo|pombalHG:Poço e pombal de Hougoumont|latrina:Latrina|galinheiro:Galinheiro|oratorio:Oratório'),
+ ('muros','Muros, cercas e portões','muro:Muro alto de pedra|portao:Portão|muroPedra:Murinho de pedra|muroTijolo:Muro de tijolo com seteiras|muroCaiado:Muro caiado|muroRuina:Muro em ruína|gradeFerro:Grade de ferro|balaustradaHG:Balaustrada do jardim|cerca:Cerca de madeira|cercaVime:Cerca de vime|cercaTabuas:Cerca de tábuas|cercaVaras:Cerca de varas|palicada:Paliçada|cancela:Cancela|sebe:Sebe'),
+ ('obras','Obras e acampamento','barricadaP:Barricada do pioneiro|estacas:Estacas|parapeito:Parapeito|trincheira:Trincheira|janelaTabuas:Tábuas da janela|barricada:Barricada grande (modo Barricada)|maca:Maca|postoSocorro:Mesa do cirurgião|palhaCama:Cama de palha|mochilas:Mochilas|fogueiraCozinha:Cozinha de campanha|fogueira:Fogueira|caldeirao:Caldeirão no tripé|banquinho:Banquinho|barraca:Barraca|tendaRedonda:Tenda redonda|tendaOficiais:Tenda de oficiais'),
+ ('carros','Carros, cavalo e artilharia','canhao:Canhão de 9 libras com armão|carroMunicao:Carro de munição|carrocao:Carroção de víveres|carrocaF:Carroça flamenga|carroca:Carroça (modelo antigo)|cavalo:Cavalo de tiro|pilhaMunicao:Depósito de munição|balas:Pilha de balas|caixaMosquete:Caixa de mosquetes|caixaCartuchos:Caixa de cartuchos|ensarilhadas:Armas ensarilhadas|destrocos:Destroços'),
+ ('quinta','Quinta e campo','poco:Poço|bebedouro:Bebedouro|meda:Meda de feno|lenha:Pilha de lenha|tina:Tina|carrinhoMao:Carrinho de mão|escada:Escada de mão|varal:Varal|colmeias:Colmeias|espantalho:Espantalho|ferramentas:Ferramentas|caixotes:Caixotes|barril:Barril|saco:Saco|cesto:Cesto|tronco:Tronco|pedra:Pedra|marco:Marco de estrada|poste:Poste de direções|cruz:Cruz de cova|lapide:Lápide'),
+ ('plantas','Árvores, plantas e chão','carvalho:Carvalho|olmo:Olmo|choupo:Choupo|salgueiro:Salgueiro podado|macieira:Macieira|arvoreMorta:Árvore partida|arbusto:Arbusto|vit_mata:Árvores de mata|vit_centeio:Centeio alto|vit_terreno:Chão, estrada e poças'),
+ ('moveis','Móveis dos interiores','mesa:Mesa com bancos|mesaPosta:Louça da mesa|cadeira:Cadeira|banco:Banco|cama:Cama|berco:Berço|armario:Armário|comoda:Cômoda|bau:Baú|prateleira:Prateleira|lareira:Lareira|panelas:Panelas|relogio:Relógio de pé|roca:Roca de fiar|tapete:Tapete|crucifixo:Crucifixo|baldeVassoura:Balde e vassoura')]
+D=[];usados=set()
+for g,gn,L in SOLD:
+    for s,n,nota in L:D.append({'g':g,'gn':gn,'t':'s','id':'set %d'%s,'n':n,'d':nota,'f':'img/s%d.jpg'%s,'w':1170 if s in (6,14) else 1008,'h':730 if s in (6,14) else 800})
+for g,gn,S in PROP:
+    for q in S.split('|'):
+        k,n=q.split(':');assert k in M,k;usados.add(k);m=M[k];d=m['dim'];fmt=lambda v:('%.1f'%v).replace('.',',')
+        D.append({'g':g,'gn':gn,'t':'p','id':k.replace('casa_','casa ').replace('vit_','vitrine '),'n':n,'d':'%s × %s × %s m · %s triângulos'%(fmt(d[0]),fmt(d[1]),fmt(d[2]),format(m['tri'],',').replace(',','.')),'f':'img/p_%s.jpg'%k,'w':1920,'h':720})
+falta=set(M)-usados;assert not falta,falta
+print(len(D),'pranchas')
+HTML=open('cat/molde.html',encoding='utf-8').read().replace('/*DADOS*/[]',json.dumps(D,ensure_ascii=False,separators=(',',':')))
+open('cat/site/index.html','w',encoding='utf-8').write(HTML);print(len(HTML),'bytes')
