@@ -1,0 +1,38 @@
+// v78: o acampamento cercado dos franceses (pedem ajuda antes do bando partir; o ferido sentado entra logo que alguém chega),
+// a casa sitiada (civis saem pela porta depois que a porta fica livre), o sobrevivente que sai pela porta e o cirurgião que
+// espera cobertura
+const {chromium}=require('playwright');
+(async()=>{const S0=+(process.argv[2]||3350),SO_CASA=process.argv.includes('casa');const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']});
+const ctx=await b.newContext({viewport:{width:915,height:412},hasTouch:true,isMobile:true,deviceScaleFactor:2});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push('ERR '+e.message+' '+(e.stack||'').split('\n').slice(1,3).join(' ')));
+const ev=x=>p.evaluate(x=>{try{return __ev(x)}catch(e){return 'EXC '+e.message}},x),ready=()=>p.waitForFunction(()=>__ev('kReady&&!kBakeQ&&!kLoading'),null,{timeout:300000});
+await p.goto('file://'+process.cwd()+'/real.html?intro#campanha');await p.waitForTimeout(1500);await p.evaluate(()=>{document.body.classList.add('kfull');window.dispatchEvent(new Event('resize'))});await ready();
+await ev('kStart({s:'+S0+'});1');await p.waitForTimeout(800);await ready();await p.waitForFunction(()=>__ev('kIntroDone'),null,{timeout:120000}).catch(()=>{});
+await ev('kDlgQ.length=0;if(kDlgC)kDlgNext(true);kEvs=[];kPause=false;1');await p.waitForTimeout(800);
+await ev('window.__n44=0;window.__dl=[];1');
+const bloco=T=>ev('(function(){const S=kS,dt=.05;for(let q=0;q<'+T+'/dt;q++){S.step(dt);kGuide(dt,S);if(kWag)kWagStep(dt,S);S.events.forEach(function(e){const k=e[0];if(k>=24&&k<=29)kEvEvents(S,e);if(k===44)window.__n44++;if(k===12)kEvEvents&&0});kDlgQ.forEach(function(d){if(window.__dl.length<40)window.__dl.push(d.t.slice(0,60))});S.events.length=0;kDlgQ.length=0}if(kDlgC)kDlgNext(true);return 1})()');
+// (1) o acampamento dos franceses, 70 m adiante
+const r=SO_CASA?{ok:false}:JSON.parse(await ev(`JSON.stringify((function(){const S=kS,w0=S.works.length,e={t:"resgate",on:true,s:kProg};const q=kWP.rotaEm(Math.min(kWP.total-5,kProg+70)),sd=1;kEvResg(S,q[0]-kOx,q[1]-kOz,-q[3]*sd,q[2]*sd,e);if(!e.P)return {ok:false};kEvs.push(e);window.__f=e;const ST=CampSim.ST;
+  return {ok:true,barricadas:S.works.length-w0,franceses:e.P.length,ferido:e.fer!==undefined&&S.ps[e.fer]===ST.P_DOWN,sentado:S.pdk[e.fer]===4,bando:e.Z.length,dist:Math.round(Math.hypot(e.cx-S.ax,e.cz-S.az))}})())`));
+console.log('(1) acampamento:',JSON.stringify(r));
+if(r.ok){await ev('(function(){const e=__f;kTx=e.cx;kTz=e.cz;kHalfT=9;kHalf=9;return 1})()');await p.waitForTimeout(6000);await p.screenshot({path:'fig/v78_acampamento.png'});
+  await ev('(function(){const S=kS,e=__f,dx=S.ax-e.cx,dz=S.az-e.cz,L=Math.hypot(dx,dz);S.fire=true;S.order(e.cx+dx/L*11,e.cz+dz/L*11);return 1})()');let f;
+  for(let k=0;k<30;k++){await bloco(5);f=JSON.parse(await ev(`JSON.stringify((function(){const S=kS,ST=CampSim.ST,e=__f,v=e.P.filter(function(p){return S.pk[p]===ST.P_ALI&&S.ps[p]<ST.P_DYING});return {t:Math.round(S.time),cd:Math.round(Math.hypot(S.ax-e.cx,S.az-e.cz)),pediu:!!e.pediu,ativo:!!e.ativo,vivos:v.length,feridoNaCia:e.ferI!==undefined?(S.ss[e.ferI]===ST.S_DOWN?"no chão":S.ss[e.ferI]===ST.S_DEAD||S.ss[e.ferI]===ST.S_DYING?"morreu":"estado "+S.ss[e.ferI]):"-",arrastado:e.ferI!==undefined&&S.sby[e.ferI]>=0?S.ss[S.sby[e.ferI]]:"-",bando:kEvBando(S,e,40),fim:!!e.fim}})())`));
+    console.log('  ',JSON.stringify(f));if(f.fim&&k>3)break;if(f.bando<=2&&f.ativo)await ev('(function(){const S=kS,e=__f;S.order(e.cx,e.cz);return 1})()');else if(f.cd>16&&k%2===1)await ev('(function(){const S=kS,e=__f,dx=S.ax-e.cx,dz=S.az-e.cz,L=Math.hypot(dx,dz);S.order(e.cx+dx/L*10,e.cz+dz/L*10);return 1})()')}
+  console.log('    cirurgião esperando cobertura (avisos):',await ev('__n44'));}
+// (2) a casa sitiada
+await ev('(function(){const S=kS;for(let i=0;i<S.nZ;i++)if(S.zs[i]<CampSim.ST.Z_DYING)S.zs[i]=CampSim.ST.Z_DEAD;kEvs=kEvs.filter(function(e){return e.t!=="resgate"});return 1})()');
+const c=JSON.parse(await ev(`JSON.stringify((function(){const S=kS,e={t:"casa",on:true,s:kProg};const ok=kEvCasa(S,e);if(!ok){let mn=1e9,nd=0,nl=0;for(let a=60;a<=170;a+=10){const q=kWP.rotaEm(Math.min(kWP.total-5,kProg+a));for(const h of S.H){if(!h.d.length)nd++;if(h.looted||h.open)nl++;mn=Math.min(mn,Math.hypot(h.x-(q[0]-kOx),h.z-(q[1]-kOz)))}}return {ok:false,casas:S.H.length,semPorta:nd,abertas:nl,maisPerto:Math.round(mn)}}kEvs.push(e);window.__c=e;const h=S.H[e.h],d=h.d[e.di];return {ok:true,casa:e.h,civis:e.n,infectados:e.Z.length,dist:Math.round(Math.hypot(d.x-S.ax,d.z-S.az)),porta:[+d.x.toFixed(1),+d.z.toFixed(1)]}})())`));
+console.log('(2) casa sitiada:',JSON.stringify(c));
+if(c.ok){await ev('(function(){const S=kS,e=__c,d=S.H[e.h].d[e.di];kTx=d.x+d.nx*3;kTz=d.z+d.nz*3;kHalfT=8;kHalf=8;return 1})()');await bloco(3);await p.waitForTimeout(6000);await p.screenshot({path:'fig/v78_casa1.png'});
+  await ev('(function(){const S=kS,e=__c,d=S.H[e.h].d[e.di];S.fire=true;S.order(d.x+d.nx*12,d.z+d.nz*12);return 1})()');let g,shot=0;
+  for(let k=0;k<40;k++){await bloco(g&&g.naPorta===0&&g.fase<3?.7:g&&g.fase===3&&!shot?.5:4);g=JSON.parse(await ev(`JSON.stringify((function(){const S=kS,ST=CampSim.ST,e=__c,d=S.H[e.h].d[e.di];let porta=0;for(let i=0;i<S.nZ;i++){if(S.zs[i]>=ST.Z_DYING||S.zin[i])continue;if(Math.hypot(S.zx[i]-d.x,S.zz[i]-d.z)<6.5)porta++}
+      const civ=(e.civ||[]).map(function(p){return {st:S.ps[p],fora:+((S.px[p]-d.x)*d.nx+(S.pz[p]-d.z)*d.nz).toFixed(1),salvo:!!S.pinfo[p]}});let aim=0,fogo=0;for(let i=0;i<S.nS;i++){if(S.ss[i]===ST.S_AIM)aim++;if(S.ss[i]===ST.S_FIRE)fogo++}let zmin=1e9;for(let i=0;i<S.nZ;i++){if(S.zs[i]>=ST.Z_DYING)continue;for(let j=0;j<S.nS;j+=5)zmin=Math.min(zmin,Math.hypot(S.zx[i]-S.sx[j],S.zz[i]-S.sz[j]))}
+      return {t:Math.round(S.time),cd:Math.round(Math.hypot(S.ax-d.x,S.az-d.z)),goal:Math.round(Math.hypot(S.gx-d.x,S.gz-d.z)),aim:aim,zmin:Math.round(zmin),tiros:S.shots,fase:e.fase,hp:d.hp,aberta:!!d.open,naPorta:porta,saiu:e.k||0,civis:civ,fim:!!e.fim}})())`));
+    console.log('  ',JSON.stringify(g));if(g.saiu>=1&&!shot){shot=1;await ev('(function(){const S=kS,e=__c,d=S.H[e.h].d[e.di];kTx=d.x+d.nx*3;kTz=d.z+d.nz*3;kHalfT=7;return 1})()');await p.waitForTimeout(5000);await p.screenshot({path:'fig/v78_casa2.png'})}
+    if(g.fim&&g.civis.every(function(q){return q.salvo||q.st>=8}))break;await ev('(function(){const S=kS,e=__c,d=S.H[e.h].d[e.di],c=Math.hypot(S.ax-d.x,S.az-d.z);S.run=e.fase===2&&c>20;return 1})()');if(g.naPorta===0&&k%3===0)await ev('(function(){const S=kS,e=__c,d=S.H[e.h].d[e.di];S.order(d.x+d.nx*9,d.z+d.nz*9);return 1})()')}}
+// (3) o sobrevivente achado ao revistar a casa sai pela porta
+console.log('(3) sobrevivente:',await ev(`JSON.stringify((function(){const S=kS;let hi=-1;for(let k=0;k<S.H.length;k++){const h=S.H[k];if(h.d.length&&!h.open&&Math.hypot(h.x-S.ax,h.z-S.az)<60){hi=k;break}}if(hi<0)return 'sem casa';const h=S.H[hi],d=h.d[0],r=Math.random;Math.random=function(){return .1};kSobN=0;const n0=S.nP;kSobrev(S,h.x,h.z);Math.random=r;
+  let p=-1;for(let q=0;q<S.nP;q++)if(S.pk[q]===CampSim.ST.P_CIV&&kSobP.has(q)&&Math.hypot(S.px[q]-d.x,S.pz[q]-d.z)<1.2)p=q;if(p<0)return 'não saiu';const d0=(S.px[p]-d.x)*d.nx+(S.pz[p]-d.z)*d.nz;for(let q=0;q<30;q++){S.step(.05);S.events.length=0}const d1=(S.px[p]-d.x)*d.nx+(S.pz[p]-d.z)*d.nz;
+  return {portaAberta:!!h.d.some(function(q){return q.open}),nasceu:+d0.toFixed(2),depoisDe15s:+d1.toFixed(2)}})())`));
+console.log('falas:',await ev('JSON.stringify(window.__dl.slice(0,12))'));
+console.log(errs.slice(0,6).join('\n')||'sem erros');await b.close()})();
