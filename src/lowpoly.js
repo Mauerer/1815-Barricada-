@@ -190,7 +190,7 @@ function ribbon(M,pts,nrs,wd,th,col,wf){const n=pts.length,L=[],R=[],LT=[],RT=[]
   for(const [i,j] of [[0,1],[n-1,n-2]]){M.tri(L[i],R[i],RT[i],W[i],W[i],W[i],col,pts[j]);M.tri(L[i],RT[i],LT[i],W[i],W[i],W[i],col,pts[j])}}
 function prng(seed){let s=seed;return ()=>{s=(s*16807)%2147483647;return s/2147483647}}
 
-function dress(M,kind,opt){LASTX={};const Z=kind==='infectado',CAP=kind==='capitao',EN=kind==='porta',SUR=kind==='cirurgiao',SG=kind==='sargento',TB=kind==='tambor',PIO=kind==='pioneiro',C=CAP||EN||SUR,info=vinfo(M),rnd=prng(7);   // C = oficial (capitão, porta-bandeira, cirurgião)
+function dress(M,kind,opt){LASTX={};const Z=kind==='infectado',CAP=kind==='capitao',EN=kind==='porta',SUR=kind==='cirurgiao',SG=kind==='sargento',TB=kind==='tambor',PIO=kind==='pioneiro',C=CAP||EN||SUR,LG=C||SG||TB||!!(opt&&opt.calcaLonga),info=vinfo(M),rnd=prng(7);   // C = oficial (capitão, porta-bandeira, cirurgião)
   const DLACE=HEX(0xe0b93a);   // galão amarelo-ouro dos tambores
   const coatCol=Z?PAL.zcoat:C?HEX(0xc4262a):PAL.coat,laceC=C?PAL.gold:TB?DLACE:null;   // oficial: escarlate mais vivo e galão dourado
   const ysL=M.ref.ysL,ts=M.ref.ts;
@@ -209,14 +209,19 @@ function dress(M,kind,opt){LASTX={};const Z=kind==='infectado',CAP=kind==='capit
   // ---- gola alta azul
   const golaTris=garment(M,info,{name:'gola',sel:t=>t.part==='neck'&&t.i===0&&!t.cap,off:()=>.015,col:()=>PAL.blue});
   // ---- calça (bacia + pernas até a canela)
-  const trouTris=garment(M,info,{name:'calca',sel:t=>!t.cap&&((t.part==='torso'&&t.i<=1)||(t.part==='leg'&&(C||ysL[t.i+1]>=.119))),
-    off:p=>p[1]>.8?.011:p[1]>.5?.015:.012,col:()=>Z?PAL.ztrou:PAL.trou});
+  const trouTris=garment(M,info,{name:'calca',sel:t=>!t.cap&&((t.part==='torso'&&t.i<=1)||(t.part==='leg'&&(LG||ysL[t.i+1]>=.119))),
+    off:p=>p[1]>.8?.011:p[1]>.5?.015:LG&&p[1]<.26?.013+(.26-p[1])*.1:.012,col:()=>Z?PAL.ztrou:PAL.trou});
   // ---- polainas e sapatos
-  if(!C)garment(M,info,{name:'polaina',sel:t=>t.part==='leg'&&(t.cap||ysL[t.i]<=.311),off:p=>p[1]>.28?.019:.022,col:()=>PAL.blk});
+  if(!LG)garment(M,info,{name:'polaina',sel:t=>t.part==='leg'&&(t.cap||ysL[t.i]<=.311),off:p=>p[1]>.28?.019:.022,col:()=>PAL.blk});
   else garment(M,info,{name:'polaina',sel:t=>t.part==='leg'&&t.cap,off:()=>.012,col:()=>PAL.blk,band:false});
   // porta-bandeira: a boca da calça cinza tem uma barra de couro marrom por cima do sapato
   if(EN)garment(M,info,{name:'barra',sel:t=>t.part==='leg'&&!t.cap&&ysL[t.i]<=.21,off:p=>.021,col:()=>HEX(0x7a5530)});
-  garment(M,info,{name:'sapato',sel:t=>t.part==='foot',off:p=>.008,col:()=>PAL.blk,band:false});
+  garment(M,info,{name:'sapato',sel:t=>t.part==='foot',off:p=>.015,col:()=>PAL.blk,band:false});
+  // v87: a boca da calça comprida cai por cima do calçado (o porta-bandeira fica com a barra de couro à vista)
+  if(LG&&!EN){const c2=PAL.trou.map(v=>v*.93);for(const sd of [1,-1]){let cx=0,cz=0,r=0;const T=[];for(let f=0;f<M.P.length/3;f++){const t=M.T[f];if(t.g||t.part!=='leg')continue;for(let k=0;k<3;k++){const q=M.P[3*f+k];if(q[0]*sd>0&&q[1]<.1&&q[1]>.08)T.push(q)}}
+      if(!T.length)continue;for(const q of T){cx+=q[0];cz+=q[2]}cx/=T.length;cz/=T.length;for(const q of T)r=Math.max(r,Math.hypot(q[0]-cx,q[2]-cz));
+      const w=wb(sd>0?B.kneeL:B.kneeR,1),R=(y,g,gz,dz)=>{const A=[];for(let k=0;k<8;k++){const th=Math.PI/8+2*Math.PI*k/8;A.push([cx+Math.cos(th)*(r+g),y,cz+dz+Math.sin(th)*(r+gz)])}return A};
+      M.tag={g:'calca'};M.tube([R(.14,.028,.028,0),R(.088,.034,.04,.008),R(.036,.038,.058,.022)],[w,w,w],c2,null,null)}}
   // ---- cabelo: pinta as faces de trás e de cima da cabeça
   const HV=[];for(let f=0;f<M.P.length/3;f++)if(M.T[f].part==='head')HV.push(M.P[3*f]);const hc=avg(HV);
   const hairC=opt.hair||(Z?PAL.zhair:PAL.skin);

@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw,ImageFont
 B='cat/raw/';O='cat/site/img/';BG=(216,209,194)
 try:F=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',22)
 except Exception:F=ImageFont.load_default()
-SETS=[0,1,2,3,4,5,6,14,7,8,9,10,11,12,13]+list(range(17,51));tot=0
+SETS=[0,1,2,3,4,5,6,14,7,8,9,10,11,12,13]+list(range(17,52));tot=0
 for s in SETS:
     r=[Image.open(B+'s%d_%s.png'%(s,k)).convert('RGB') for k in 'flc']
     if s in (6,14):r=[i.crop((60,40,840,1500)).resize((390,730),Image.LANCZOS) for i in r]

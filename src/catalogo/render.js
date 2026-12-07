@@ -31,7 +31,7 @@ await ev(`(function(){
     const rt=new THREE.WebGLRenderTarget(W,H),oc=renderer.getClearColor(new THREE.Color()),oa=renderer.getClearAlpha();renderer.setClearColor(0xd8d1c2,1);renderer.setRenderTarget(rt);renderer.clear();renderer.render(sc,cam);const url=foto(rt,W,H);renderer.setRenderTarget(null);renderer.setClearColor(oc,oa);rt.dispose();
     sc.traverse(function(o){if(o.geometry)o.geometry.dispose()});return JSON.stringify({url:url,ppm:H/(2*hh),tri:n,dim:[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]].map(function(q){return +q.toFixed(2)})})};return 1})()`);
 const grava=(f,url)=>fs.writeFileSync('cat/raw/'+f,Buffer.from(url.split(',')[1],'base64'));const meta={};
-if(SO==='tudo'||SO==='sold'){let SETS=[0,1,2,3,4,5,6,14,7,8,9,10,11,12,13];for(let s=17;s<=50;s++)SETS.push(s);if(process.argv[3])SETS=process.argv[3].split(',').map(Number);
+if(SO==='tudo'||SO==='sold'){let SETS=[0,1,2,3,4,5,6,14,7,8,9,10,11,12,13];for(let s=17;s<=51;s++)SETS.push(s);if(process.argv[3])SETS=process.argv[3].split(',').map(Number);
   for(const s of SETS){const ban=s===6||s===14,W=ban?900:720,H=ban?1500:1040,half=ban?2.15:1.3,cy=ban?1.95:1.14;for(const [k,a] of [['f',.5],['l',1.5708],['c',Math.PI+.5]]){const r=await p.evaluate(([s,a,W,H,half,cy])=>{try{return __sold(s,a,W,H,half,cy)}catch(e){return 'ERRO '+e.message}},[s,a,W,H,half,cy]);if(r.startsWith('data:'))grava('s'+s+'_'+k+'.png',r);else{console.log('set',s,k,r);break}}}
   console.log('figuras feitas')}
 if(SO==='tudo'||SO==='prop'){let L=PROPS.concat([['vitrine',['terreno'],'vit:terreno'],['vitrine',['centeio'],'vit:centeio'],['vitrine',['mata'],'vit:mata']]);
