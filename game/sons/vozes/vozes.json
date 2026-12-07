@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-07T14:49:54Z",
+ "gerado": "2026-12-07T16:45:18Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -7202,6 +7202,506 @@
     "asr": "Mark the house, we're going for that ammunition.",
     "nota": 1.0
    }
+  },
+  "SOL_R_MAR_1": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[dry, tired] Mine stopped hurting yesterday. That's worse.",
+    "arq": "en/SOL_R_MAR_1_1.mp3",
+    "lingua": "en",
+    "dur": 3.6,
+    "kb": 57.2,
+    "asr": "Mine stopped hurting yesterday. That's worse.",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[dry, tired] Mine stopped hurting yesterday. That's worse.",
+    "arq": "en/SOL_R_MAR_1_2.mp3",
+    "lingua": "en",
+    "dur": 3.6,
+    "kb": 57.2,
+    "asr": "Mine stopped hurting yesterday. That's worse.",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[dry, tired] Mine stopped hurting yesterday. That's worse.",
+    "arq": "en/SOL_R_MAR_1_3.mp3",
+    "lingua": "en",
+    "dur": 3.28,
+    "kb": 52.3,
+    "asr": "Mine stopped hurting yesterday. That's worse.",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[dry, tired] Mine stopped hurting yesterday. That's worse.",
+    "arq": "en/SOL_R_MAR_1_4.mp3",
+    "lingua": "en",
+    "dur": 3.6,
+    "kb": 57.2,
+    "asr": "Mine stopped hurting yesterday. That's worse.",
+    "nota": 1.0
+   }
+  },
+  "SOL_R_MAR_2": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[dry humour] I remember the fish. The smell I'd sooner forget.",
+    "arq": "en/SOL_R_MAR_2_1.mp3",
+    "lingua": "en",
+    "dur": 4.16,
+    "kb": 66.2,
+    "asr": "I remember the fish. The smell I'd sooner forget.",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[dry humour] I remember the fish. The smell I'd sooner forget.",
+    "arq": "en/SOL_R_MAR_2_2.mp3",
+    "lingua": "en",
+    "dur": 4.48,
+    "kb": 71.1,
+    "asr": "I remember the fish. The smell I'd sooner forget.",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[dry humour] I remember the fish. The smell I'd sooner forget.",
+    "arq": "en/SOL_R_MAR_2_3.mp3",
+    "lingua": "en",
+    "dur": 4.16,
+    "kb": 66.2,
+    "asr": "I remember the fish. The smell I'd sooner forget.",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[dry humour] I remember the fish. The smell I'd sooner forget.",
+    "arq": "en/SOL_R_MAR_2_4.mp3",
+    "lingua": "en",
+    "dur": 4.08,
+    "kb": 64.9,
+    "asr": "I remember the fish. The smell I'd sooner forget.",
+    "nota": 1.0
+   }
+  },
+  "SOL_R_MAR_3": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[sceptical] They say a lot of things. I'll believe it when I'm chewing.",
+    "arq": "en/SOL_R_MAR_3_1.mp3",
+    "lingua": "en",
+    "dur": 3.84,
+    "kb": 60.9,
+    "asr": "They say a lot of things. I'll believe it when I'm chewing.",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[sceptical] They say a lot of things. I'll believe it when I'm chewing.",
+    "arq": "en/SOL_R_MAR_3_2.mp3",
+    "lingua": "en",
+    "dur": 3.6,
+    "kb": 57.2,
+    "asr": "They say a lot of things. I'll believe it when I'm chewing.",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[sceptical] They say a lot of things. I'll believe it when I'm chewing.",
+    "arq": "en/SOL_R_MAR_3_3.mp3",
+    "lingua": "en",
+    "dur": 3.6,
+    "kb": 57.2,
+    "asr": "They say a lot of things. I'll believe it when I'm chewing.",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[sceptical] They say a lot of things. I'll believe it when I'm chewing.",
+    "arq": "en/SOL_R_MAR_3_4.mp3",
+    "lingua": "en",
+    "dur": 3.44,
+    "kb": 54.7,
+    "asr": "They say a lot of things. I'll believe it when I'm chewing.",
+    "nota": 1.0
+   }
+  },
+  "SOL_R_MAR_4": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[firm, low] We all saw it. Now walk.",
+    "arq": "en/SOL_R_MAR_4_1.mp3",
+    "lingua": "en",
+    "dur": 2.64,
+    "kb": 42.5,
+    "asr": "We all saw it. Now walk.",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[firm, low] We all saw it. Now walk.",
+    "arq": "en/SOL_R_MAR_4_2.mp3",
+    "lingua": "en",
+    "dur": 2.64,
+    "kb": 42.5,
+    "asr": "We all saw it. Now walk.",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[firm, low] We all saw it. Now walk.",
+    "arq": "en/SOL_R_MAR_4_3.mp3",
+    "lingua": "en",
+    "dur": 2.64,
+    "kb": 42.5,
+    "asr": "We all saw it. Now walk.",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[firm, low] We all saw it. Now walk.",
+    "arq": "en/SOL_R_MAR_4_4.mp3",
+    "lingua": "en",
+    "dur": 2.72,
+    "kb": 43.7,
+    "asr": "We all saw it. Now walk.",
+    "nota": 1.0
+   }
+  },
+  "SOL_R_MAR_5": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[quiet, grim] I'll take the quiet over what comes after it.",
+    "arq": "en/SOL_R_MAR_5_1.mp3",
+    "lingua": "en",
+    "dur": 2.88,
+    "kb": 46.2,
+    "asr": "I'll take the quiet over what comes after it.",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[quiet, grim] I'll take the quiet over what comes after it.",
+    "arq": "en/SOL_R_MAR_5_2.mp3",
+    "lingua": "en",
+    "dur": 3.2,
+    "kb": 51.1,
+    "asr": "I'll take the quiet over what comes after it.",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[quiet, grim] I'll take the quiet over what comes after it.",
+    "arq": "en/SOL_R_MAR_5_3.mp3",
+    "lingua": "en",
+    "dur": 2.96,
+    "kb": 47.4,
+    "asr": "I'll take the quiet over what comes after it.",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[quiet, grim] I'll take the quiet over what comes after it.",
+    "arq": "en/SOL_R_MAR_5_4.mp3",
+    "lingua": "en",
+    "dur": 2.88,
+    "kb": 46.2,
+    "asr": "I'll take the quiet over what comes after it.",
+    "nota": 1.0
+   }
+  },
+  "SOL_R_MAR_6": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[quiet, steady] Aye. And you'll do the same for me.",
+    "arq": "en/SOL_R_MAR_6_1.mp3",
+    "lingua": "en",
+    "dur": 2.8,
+    "kb": 44.9,
+    "asr": "Aye, and you'll do the same for me.",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[quiet, steady] Aye. And you'll do the same for me.",
+    "arq": "en/SOL_R_MAR_6_2.mp3",
+    "lingua": "en",
+    "dur": 2.88,
+    "kb": 46.2,
+    "asr": "Aye, and you'll do the same for me.",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[quiet, steady] Aye. And you'll do the same for me.",
+    "arq": "en/SOL_R_MAR_6_3.mp3",
+    "lingua": "en",
+    "dur": 2.72,
+    "kb": 43.7,
+    "asr": "Aye. And you'll do the same for me.",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[quiet, steady] Aye. And you'll do the same for me.",
+    "arq": "en/SOL_R_MAR_6_4.mp3",
+    "lingua": "en",
+    "dur": 2.64,
+    "kb": 42.5,
+    "asr": "Aye, and you'll do the same for me.",
+    "nota": 1.0
+   }
+  },
+  "SOL_R_FIM_2": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[weary laugh] If I had any, I'd have drunk it already.",
+    "arq": "en/SOL_R_FIM_2_1.mp3",
+    "lingua": "en",
+    "dur": 3.92,
+    "kb": 62.5,
+    "asr": "Heh, if I had any, I'd have drunk it already.",
+    "nota": 0.952
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[weary laugh] If I had any, I'd have drunk it already.",
+    "arq": "en/SOL_R_FIM_2_2.mp3",
+    "lingua": "en",
+    "dur": 3.6,
+    "kb": 57.2,
+    "asr": "If I had any, I'd have drunk it already.",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[weary laugh] If I had any, I'd have drunk it already.",
+    "arq": "en/SOL_R_FIM_2_3.mp3",
+    "lingua": "en",
+    "dur": 3.68,
+    "kb": 58.4,
+    "asr": "If I had any, I'd have drunk it already.",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[weary laugh] If I had any, I'd have drunk it already.",
+    "arq": "en/SOL_R_FIM_2_4.mp3",
+    "lingua": "en",
+    "dur": 3.52,
+    "kb": 56.0,
+    "asr": "If I had any, I'd have drunk it already.",
+    "nota": 1.0
+   }
+  },
+  "SOL_R_FIM_3": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[gentle, low] Mine too. It passes.",
+    "arq": "en/SOL_R_FIM_3_1.mp3",
+    "lingua": "en",
+    "dur": 2.4,
+    "kb": 38.4,
+    "asr": "Mine too. It passes.",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[gentle, low] Mine too. It passes.",
+    "arq": "en/SOL_R_FIM_3_2.mp3",
+    "lingua": "en",
+    "dur": 2.4,
+    "kb": 38.4,
+    "asr": "Mine too. It passes.",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[gentle, low] Mine too. It passes.",
+    "arq": "en/SOL_R_FIM_3_3.mp3",
+    "lingua": "en",
+    "dur": 2.32,
+    "kb": 37.2,
+    "asr": "Mine too. It passes.",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[gentle, low] Mine too. It passes.",
+    "arq": "en/SOL_R_FIM_3_4.mp3",
+    "lingua": "en",
+    "dur": 2.24,
+    "kb": 36.0,
+    "asr": "Mine too. It passes.",
+    "nota": 1.0
+   }
+  },
+  "SOL_R_REC_1": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[shouting] I've got you! Load!",
+    "arq": "en/SOL_R_REC_1_1.mp3",
+    "lingua": "en",
+    "dur": 2.0,
+    "kb": 32.3,
+    "asr": "I've got you! Load!",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[shouting] I've got you! Load!",
+    "arq": "en/SOL_R_REC_1_2.mp3",
+    "lingua": "en",
+    "dur": 2.0,
+    "kb": 32.3,
+    "asr": "I've got you! Load!",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[shouting] I've got you! Load!",
+    "arq": "en/SOL_R_REC_1_3.mp3",
+    "lingua": "en",
+    "dur": 2.08,
+    "kb": 33.5,
+    "asr": "I've got you! Load!",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[shouting] I've got you! Load!",
+    "arq": "en/SOL_R_REC_1_4.mp3",
+    "lingua": "en",
+    "dur": 2.0,
+    "kb": 32.3,
+    "asr": "I got you! Load!",
+    "nota": 0.889
+   }
+  },
+  "SOL_R_MUN_2": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[quick, kind] Here, share mine.",
+    "arq": "en/SOL_R_MUN_2_1.mp3",
+    "lingua": "en",
+    "dur": 1.44,
+    "kb": 23.7,
+    "asr": "Here, share mine.",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[quick, kind] Here, share mine.",
+    "arq": "en/SOL_R_MUN_2_2.mp3",
+    "lingua": "en",
+    "dur": 1.36,
+    "kb": 22.5,
+    "asr": "Here, share mine.",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[quick, kind] Here, share mine.",
+    "arq": "en/SOL_R_MUN_2_3.mp3",
+    "lingua": "en",
+    "dur": 1.36,
+    "kb": 22.5,
+    "asr": "Here, share mine!",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[quick, kind] Here, share mine.",
+    "arq": "en/SOL_R_MUN_2_4.mp3",
+    "lingua": "en",
+    "dur": 1.28,
+    "kb": 20.9,
+    "asr": "Here, share mine.",
+    "nota": 1.0
+   }
   }
  },
  "testes": [
@@ -7700,5 +8200,5 @@
    "en": "gUbIduqGzBP438teh4ZA"
   }
  },
- "eleven_gastos": 0
+ "eleven_gastos": 776
 }
