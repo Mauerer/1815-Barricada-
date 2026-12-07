@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-07T00:42:55Z",
+ "gerado": "2026-12-07T00:44:37Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -964,12 +964,12 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "NFG5qt843uXKj4pFvR7C",
-    "texto": "[firm, protective] Stay behind the wagons and don't stray.",
+    "texto": "[firm, protective] Up on the wagons, and hold on tight.",
     "arq": "en/CAP_R_CIVIS.mp3",
     "lingua": "en",
-    "dur": 2.8,
-    "kb": 44.9,
-    "asr": "Stay behind the wagons and don't stray.",
+    "dur": 2.56,
+    "kb": 40.9,
+    "asr": "Up on the wagons and hold on tight.",
     "nota": 1.0
    }
   },
@@ -7386,5 +7386,5 @@
    "civ_f.fr": "Camille Martin - Calm, Deep and Aged"
   }
  },
- "eleven_gastos": 5192
+ "eleven_gastos": 0
 }
