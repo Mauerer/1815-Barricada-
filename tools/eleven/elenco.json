@@ -1,5 +1,5 @@
 {
- "_leia": "elenco das vozes da ElevenLabs: papel -> voz (voice_id da biblioteca); \"voz\" vale para qualquer língua; sol: as vozes dos soldados de cada língua (escoceses en, prussianos de, franceses fr); v75: os civis (civ_m, civ_f) falam francês",
+ "_leia": "elenco das vozes da ElevenLabs: papel -> voz (voice_id da biblioteca); \"voz\" vale para qualquer língua; sol: as vozes dos soldados de cada língua (escoceses en, prussianos de, franceses fr); v75: os civis (civ_m, civ_f) falam francês; v79: ten (o tenente do 95º) e art (o capitão de artilharia) usam duas vozes inglesas do elenco dos soldados",
  "modelo": "eleven_v4",
  "cap": {
   "en": "NFG5qt843uXKj4pFvR7C"
@@ -57,6 +57,14 @@
    "Peter - Podcast Narrator"
   ],
   "civ_m.fr": "Martin Dupont - Deep, Warm and Aged",
-  "civ_f.fr": "Camille Martin - Calm, Deep and Aged"
+  "civ_f.fr": "Camille Martin - Calm, Deep and Aged",
+  "ten.en": "Hugh - Rhythmic and Engaging Storyteller",
+  "art.en": "Lewis - Friendly, Calm, and Full"
+ },
+ "ten": {
+  "en": "y6p0SvBlfEe2MH4XN7BP"
+ },
+ "art": {
+  "en": "gUbIduqGzBP438teh4ZA"
  }
 }

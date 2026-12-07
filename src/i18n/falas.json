@@ -1009,6 +1009,176 @@
 "tag": "decisive"
 },
 {
+"id": "CAP_CASA",
+"pt": "Tem gente presa naquela casa. Tirem os infectados da porta antes que ela ceda!",
+"en": "There are people trapped in that house. Clear that door before it gives way!",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Uma casa sitiada perto do caminho",
+"dir": "Urgente, apontando.",
+"orig": "en",
+"voz": {
+"en": "There are people trapped in that house. Clear that door before it gives way!"
+},
+"tag": "urgent, pointing"
+},
+{
+"id": "CIV_CASA",
+"pt": "Au secours! Ils sont à la porte! (Socorro! Estão na porta!)",
+"en": "Au secours! Ils sont à la porte! (Help! They are at the door!)",
+"quem": "civ",
+"nome": "Civil salvo (homem ou mulher)",
+"quando": "Gente trancada numa casa grita por socorro (em francês)",
+"dir": "Gritado de dentro da casa, em pânico.",
+"orig": "fr",
+"fr": "Au secours ! Ils sont à la porte !",
+"voz": {
+"fr": "Au secours ! Ils sont à la porte !"
+},
+"g": 1,
+"tag": "panicked shouting from inside a house"
+},
+{
+"id": "TEN_1",
+"pt": "Royal Scots! Achei que não sobrava ninguém do lado de lá.",
+"en": "Royal Scots! I thought there was no one left out there.",
+"quem": "ten",
+"nome": "Tenente Edward Hale (95º Rifles)",
+"quando": "Chegada a Hougoumont",
+"dir": "Aliviado, surpreso; oficial jovem.",
+"orig": "en",
+"voz": {
+"en": "Royal Scots! I thought there was no one left out there."
+},
+"tag": "relieved, surprised"
+},
+{
+"id": "TEN_2",
+"pt": "Seguramos esta fazenda desde ontem. À noite eles vêm do bosque, ao sul.",
+"en": "We've held this farm since yesterday. At night they come out of the wood, to the south.",
+"quem": "ten",
+"nome": "Tenente Edward Hale (95º Rifles)",
+"quando": "Chegada a Hougoumont",
+"dir": "Cansado, sério.",
+"orig": "en",
+"voz": {
+"en": "We've held this farm since yesterday. At night they come out of the wood, to the south."
+},
+"tag": "tired, serious"
+},
+{
+"id": "ART_1",
+"pt": "As duas peças estão com metralha. Que venham.",
+"en": "Both guns are loaded with canister. Let them come.",
+"quem": "art",
+"nome": "Capitão Robert Gray (Royal Artillery)",
+"quando": "Chegada a Hougoumont",
+"dir": "Seco, confiante; veterano.",
+"orig": "en",
+"voz": {
+"en": "Both guns are loaded with canister. Let them come."
+},
+"tag": "dry, confident veteran"
+},
+{
+"id": "CAP_H_ORD",
+"pt": "Carroças junto do muro norte. Fuzileiros no muro do sul. Ninguém atira antes da ordem.",
+"en": "Wagons by the north wall. Riflemen on the south wall. Nobody fires before the order.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Chegada a Hougoumont: as ordens",
+"dir": "Comando firme, metódico.",
+"orig": "en",
+"voz": {
+"en": "Wagons by the north wall. Riflemen on the south wall. Nobody fires before the order."
+},
+"tag": "firm, methodical command"
+},
+{
+"id": "CAP_H_O1",
+"pt": "Lá vêm eles, do bosque. Esperem que cheguem perto!",
+"en": "Here they come, out of the wood. Let them come close!",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Hougoumont: primeira onda",
+"dir": "Gritado para a linha.",
+"orig": "en",
+"voz": {
+"en": "Here they come, out of the wood. Let them come close!"
+},
+"tag": "shouting to the line"
+},
+{
+"id": "CAP_H_O2",
+"pt": "Mais do bosque! Segurem o portão do sul!",
+"en": "More from the wood! Hold the south gate!",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Hougoumont: segunda onda",
+"dir": "Urgente.",
+"orig": "en",
+"voz": {
+"en": "More from the wood! Hold the south gate!"
+},
+"tag": "urgent"
+},
+{
+"id": "CAP_H_O3",
+"pt": "Pelo pomar e por oeste também! Fuzileiros, cubram o jardim!",
+"en": "Through the orchard and from the west as well! Riflemen, cover the garden!",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Hougoumont: terceira onda",
+"dir": "Urgente, apontando.",
+"orig": "en",
+"voz": {
+"en": "Through the orchard and from the west as well! Riflemen, cover the garden!"
+},
+"tag": "urgent, pointing"
+},
+{
+"id": "CAP_H_O4",
+"pt": "Esta é a última. Aguentem, rapazes. Aguentem!",
+"en": "This is the last of them. Hold, lads. Hold!",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Hougoumont: última onda",
+"dir": "Rouco, resoluto.",
+"orig": "en",
+"voz": {
+"en": "This is the last of them. Hold, lads. Hold!"
+},
+"tag": "hoarse, resolute"
+},
+{
+"id": "TEN_FIM",
+"pt": "O bosque está quieto.",
+"en": "The wood is quiet.",
+"quem": "ten",
+"nome": "Tenente Edward Hale (95º Rifles)",
+"quando": "Hougoumont resistiu",
+"dir": "Baixo, exausto.",
+"orig": "en",
+"voz": {
+"en": "The wood is quiet."
+},
+"tag": "low, exhausted"
+},
+{
+"id": "CAP_H_FIM",
+"pt": "Hougoumont ainda é nossa.",
+"en": "Hougoumont is still ours.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Hougoumont resistiu",
+"dir": "Baixo, com orgulho contido.",
+"orig": "en",
+"voz": {
+"en": "Hoogoomon is still ours."
+},
+"tag": "low, with restrained pride"
+},
+{
 "id": "SOL_VE_1",
 "pt": "Lá vêm eles!",
 "en": "Here they come!",

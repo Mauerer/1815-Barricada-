@@ -8,6 +8,8 @@ SGT = 'Sargento francês (45º de Linha)'
 PRU = 'Soldado prussiano (batalhão de Lützow)'
 CIV = 'Civil salvo (homem ou mulher)'
 SOB = 'Sobrevivente achado numa casa (homem ou mulher)'
+TEN = 'Tenente Edward Hale (95º Rifles)'
+ART = 'Capitão Robert Gray (Royal Artillery)'
 # (id, quem, quando toca, PT, EN, direção)
 F = [
  ('CAP_ABRE_1', CAP, 'Abertura: saindo do acampamento', 'Quatre-Bras foi um desastre. O front inteiro colapsou.',
@@ -144,6 +146,29 @@ F = [
  ('SOB_5', SOB, 'Sobrevivente sai de uma casa revistada', 'Ouvi tiros para os lados de Hougoumont. Ainda há gente lá.',
   "I heard shots over Hougoumont way. There are still people there.", 'Esperança.'),
  ('CAP_R_SOB_5', CAP, 'Resposta', 'É para lá que vamos.', "That's where we're going.", 'Decidido.'),
+  # v78/v79: a casa sitiada; Hougoumont (o tenente do 95º, o capitão de artilharia e as ordens da defesa)
+ ('CAP_CASA', CAP, 'Uma casa sitiada perto do caminho', 'Tem gente presa naquela casa. Tirem os infectados da porta antes que ela ceda!',
+  'There are people trapped in that house. Clear that door before it gives way!', 'Urgente, apontando.'),
+ ('CIV_CASA', CIV, 'Gente trancada numa casa grita por socorro (em francês)', 'Au secours! Ils sont à la porte! (Socorro! Estão na porta!)',
+  'Au secours! Ils sont à la porte! (Help! They are at the door!)', 'Gritado de dentro da casa, em pânico.'),
+ ('TEN_1', TEN, 'Chegada a Hougoumont', 'Royal Scots! Achei que não sobrava ninguém do lado de lá.',
+  "Royal Scots! I thought there was no one left out there.", 'Aliviado, surpreso; oficial jovem.'),
+ ('TEN_2', TEN, 'Chegada a Hougoumont', 'Seguramos esta fazenda desde ontem. À noite eles vêm do bosque, ao sul.',
+  "We've held this farm since yesterday. At night they come out of the wood, to the south.", 'Cansado, sério.'),
+ ('ART_1', ART, 'Chegada a Hougoumont', 'As duas peças estão com metralha. Que venham.',
+  'Both guns are loaded with canister. Let them come.', 'Seco, confiante; veterano.'),
+ ('CAP_H_ORD', CAP, 'Chegada a Hougoumont: as ordens', 'Carroças junto do muro norte. Fuzileiros no muro do sul. Ninguém atira antes da ordem.',
+  'Wagons by the north wall. Riflemen on the south wall. Nobody fires before the order.', 'Comando firme, metódico.'),
+ ('CAP_H_O1', CAP, 'Hougoumont: primeira onda', 'Lá vêm eles, do bosque. Esperem que cheguem perto!',
+  'Here they come, out of the wood. Let them come close!', 'Gritado para a linha.'),
+ ('CAP_H_O2', CAP, 'Hougoumont: segunda onda', 'Mais do bosque! Segurem o portão do sul!',
+  'More from the wood! Hold the south gate!', 'Urgente.'),
+ ('CAP_H_O3', CAP, 'Hougoumont: terceira onda', 'Pelo pomar e por oeste também! Fuzileiros, cubram o jardim!',
+  'Through the orchard and from the west as well! Riflemen, cover the garden!', 'Urgente, apontando.'),
+ ('CAP_H_O4', CAP, 'Hougoumont: última onda', 'Esta é a última. Aguentem, rapazes. Aguentem!',
+  'This is the last of them. Hold, lads. Hold!', 'Rouco, resoluto.'),
+ ('TEN_FIM', TEN, 'Hougoumont resistiu', 'O bosque está quieto.', 'The wood is quiet.', 'Baixo, exausto.'),
+ ('CAP_H_FIM', CAP, 'Hougoumont resistiu', 'Hougoumont ainda é nossa.', 'Hougoumont is still ours.', 'Baixo, com orgulho contido.'),
 ]
 # v73: as marcas de atuação para a ElevenLabs (Eleven v4), em inglês, que é o que o modelo entende; vão na frente da fala, entre
 # colchetes, e não são lidas em voz alta
@@ -167,6 +192,9 @@ TAG = {
  'CAP_R_CIVIS': 'firm, protective', 'SOB_1': 'exhausted, hoarse', 'CAP_R_SOB_1': 'curt', 'SOB_2': 'restrained grief',
  'CAP_R_SOB_2': 'firm', 'SOB_3': 'suspicious', 'CAP_R_SOB_3': 'offended, dry', 'SOB_4': 'hopeful', 'CAP_R_SOB_4': 'practical',
  'SOB_5': 'hopeful', 'CAP_R_SOB_5': 'decisive',
+ 'CAP_CASA': 'urgent, pointing', 'CIV_CASA': 'panicked shouting from inside a house', 'TEN_1': 'relieved, surprised', 'TEN_2': 'tired, serious',
+ 'ART_1': 'dry, confident veteran', 'CAP_H_ORD': 'firm, methodical command', 'CAP_H_O1': 'shouting to the line', 'CAP_H_O2': 'urgent',
+ 'CAP_H_O3': 'urgent, pointing', 'CAP_H_O4': 'hoarse, resolute', 'TEN_FIM': 'low, exhausted', 'CAP_H_FIM': 'low, with restrained pride',
 }
 # v73: os comentários dos soldados (curtos, cada um gravado por três vozes de soldado em cada língua; o jogo escolhe a voz pelo
 # soldado que fala, e ele fala de onde está): (id, quando, português, inglês, marca)
@@ -319,13 +347,14 @@ ORIG.update({
  'SOB_2': ('fr', 'Les miens sont allés à l’église quand la cloche a sonné. La cloche s’est tue la première.'),
  'SOB_3': ('fr', 'J’ai vu des soldats anglais passer en courant, sans armes. Je croyais que vous fuyiez, vous aussi.'),
  'SOB_4': ('fr', 'Il y a du pain à la cave, et un peu de vin. Prenez-les. Je viens avec vous.'),
- 'SOB_5': ('fr', 'J’ai entendu des coups de feu du côté d’Hougoumont. Il y a encore du monde là-bas.')})
+ 'SOB_5': ('fr', 'J’ai entendu des coups de feu du côté d’Hougoumont. Il y a encore du monde là-bas.'),
+ 'CIV_CASA': ('fr', 'Au secours ! Ils sont à la porte !')})
 # v73: o capitão é escocês e fala inglês nas duas versões do jogo, como os soldados (a caixa mostra a tradução)
 for _f in F:
-    if _f[1] == CAP:
+    if _f[1] in (CAP, TEN, ART):
         ORIG[_f[0]] = ('en', _f[4])
 # quem pode ser homem ou mulher: uma voz de cada (arquivos ID_m e ID_f); o jogo escolhe pela figura de quem fala
-GEN = {'CIV_1', 'CIV_2', 'SOB_1', 'SOB_2', 'SOB_3', 'SOB_4', 'SOB_5'}
+GEN = {'CIV_1', 'CIV_2', 'SOB_1', 'SOB_2', 'SOB_3', 'SOB_4', 'SOB_5', 'CIV_CASA'}
 # o texto que vai para a voz sintética: os nomes de lugar franceses e o que a máquina leria errado, escritos como se falam
 PRON = {
  'pt': [('Quatre-Bras', 'Cátre-Brá'), ('Hougoumont', 'Ugumôn'), ('Braine-l’Alleud', 'Brén-lalê'), ("Braine-l'Alleud", 'Brén-lalê'),
@@ -341,7 +370,7 @@ def falado(t, lg):
     for a, b in PRON[lg]:
         t = t.replace(a, b)
     return t[:1].upper() + t[1:]
-QUEM = {CAP: 'cap', FER: 'fer', SGT: 'sgt', PRU: 'pru', CIV: 'civ', SOB: 'civ'}
+QUEM = {CAP: 'cap', FER: 'fer', SGT: 'sgt', PRU: 'pru', CIV: 'civ', SOB: 'civ', TEN: 'ten', ART: 'art'}
 ids = [f[0] for f in F]
 assert len(ids) == len(set(ids)), 'id repetido'
 assert set(ORIG) <= set(ids) and GEN <= set(ids)
