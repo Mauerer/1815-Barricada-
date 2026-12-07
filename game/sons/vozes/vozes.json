@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-07T13:01:21Z",
+ "gerado": "2026-12-07T14:49:54Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -604,12 +604,12 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "NFG5qt843uXKj4pFvR7C",
-    "texto": "[instructive, serious] Houses hide cartridges and rations, sometimes cannibals. Tap one to search it.",
+    "texto": "[instructive, serious] Houses hide cartridges and supplies, sometimes cannibals. Tap one to search it.",
     "arq": "en/TUT_CASA.mp3",
     "lingua": "en",
     "dur": 5.6,
     "kb": 88.6,
-    "asr": "Houses hide cartridges and rations, sometimes cannibals. Tap one to search it.",
+    "asr": "Houses hide cartridges and supplies, sometimes cannibals. Tap one to search it.",
     "nota": 1.0
    }
   },
@@ -7159,6 +7159,48 @@
     "kb": 51.1,
     "asr": "The barricades down! Bayonets there! Now!",
     "nota": 0.769
+   }
+  },
+  "FER_P1": {
+   "fr": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "4p5WXd3ZuWR9pPtRQuxC",
+    "texto": "[weak, urgent] Anglais… attendez. Avant de fuir, nous avons caché des caisses de cartouches dans une maison près d’ici.",
+    "arq": "fr/FER_P1.mp3",
+    "lingua": "fr",
+    "dur": 5.68,
+    "kb": 89.8,
+    "asr": "Attendez, avant de fuir, nous avons caché des caisses de cartouche dans une maison prédicie.",
+    "nota": 0.812
+   }
+  },
+  "FER_P2": {
+   "fr": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "4p5WXd3ZuWR9pPtRQuxC",
+    "texto": "[tired, a thread of hope] Les cannibales sont restés autour. Ils sont peu nombreux. Vous en viendrez à bout.",
+    "arq": "fr/FER_P2.mp3",
+    "lingua": "fr",
+    "dur": 5.2,
+    "kb": 82.5,
+    "asr": "Les cannibales sont restées autour. Ils sont peu nombreux. Vous en viendrez à bout.",
+    "nota": 0.929
+   }
+  },
+  "CAP_R_PAIOL": {
+   "en": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "NFG5qt843uXKj4pFvR7C",
+    "texto": "[practical, decided] Mark the house. We're going for that ammunition.",
+    "arq": "en/CAP_R_PAIOL.mp3",
+    "lingua": "en",
+    "dur": 2.88,
+    "kb": 46.2,
+    "asr": "Mark the house, we're going for that ammunition.",
+    "nota": 1.0
    }
   }
  },
