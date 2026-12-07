@@ -846,15 +846,15 @@
 },
 {
 "id": "CAP_R_CIVIS",
-"pt": "Fiquem atrás das carroças e não se afastem.",
-"en": "Stay behind the wagons and don't stray.",
+"pt": "Subam nas carroças e segurem-se.",
+"en": "Up on the wagons, and hold on tight.",
 "quem": "cap",
 "nome": "Capitão William Buckley",
 "quando": "Resposta aos civis",
 "dir": "Firme, protetor.",
 "orig": "en",
 "voz": {
-"en": "Stay behind the wagons and don't stray."
+"en": "Up on the wagons, and hold on tight."
 },
 "tag": "firm, protective"
 },

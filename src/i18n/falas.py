@@ -127,7 +127,7 @@ F = [
  ('CIV_1', CIV, 'Os civis chegam à companhia', 'Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.',
   'God bless you, captain. The cannibals came in at night, through the church. Nobody rang the bell.', 'Ofegante, em choque.'),
  ('CIV_2', CIV, 'Continuação', 'Leve isto. Para os seus homens.', 'Take this. For your men.', 'Oferecendo.'),
- ('CAP_R_CIVIS', CAP, 'Resposta aos civis', 'Fiquem atrás das carroças e não se afastem.', "Stay behind the wagons and don't stray.", 'Firme, protetor.'),
+ ('CAP_R_CIVIS', CAP, 'Resposta aos civis', 'Subam nas carroças e segurem-se.', 'Up on the wagons, and hold on tight.', 'Firme, protetor.'),
  # sobreviventes achados quando os soldados revistam uma casa (cada vez, um destes pares)
  ('SOB_1', SOB, 'Sobrevivente sai de uma casa revistada', 'Fiquei dois dias no sótão. Eles arranhavam a porta de noite e de dia iam embora.',
   'I spent two days in the attic. They scratched at the door all night, and by day they went away.', 'Exausto, voz rouca.'),
