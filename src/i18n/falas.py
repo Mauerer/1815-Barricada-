@@ -239,6 +239,17 @@ BARK = [
  ('SOL_CHU_2', 'chu', 'Pelo menos a chuva lava o cheiro.', 'At least the rain washes the smell off.', 'dry humour'),
  ('SOL_CAR_1', 'car', 'Estão nas carroças!', "They're at the wagons!", 'shouting'),
  ('SOL_CAR_2', 'car', 'Os cavalos! Protejam os cavalos!', 'The horses! Mind the horses!', 'urgent shout'),
+ # v84: respostas (outro soldado ali perto responde à fala de um colega)
+ ('SOL_R_MAR_1', 'rsp', 'Os meus pararam de doer ontem. Isso é pior.', "Mine stopped hurting yesterday. That's worse.", 'dry, tired'),
+ ('SOL_R_MAR_2', 'rsp', 'Lembro do peixe. O cheiro eu prefiro esquecer.', "I remember the fish. The smell I'd sooner forget.", 'dry humour'),
+ ('SOL_R_MAR_3', 'rsp', 'Dizem muita coisa. Eu acredito quando estiver mastigando.', "They say a lot of things. I'll believe it when I'm chewing.", 'sceptical'),
+ ('SOL_R_MAR_4', 'rsp', 'Todos nós vimos. Agora anda.', 'We all saw it. Now walk.', 'firm, low'),
+ ('SOL_R_MAR_5', 'rsp', 'Prefiro o silêncio ao que vem depois dele.', "I'll take the quiet over what comes after it.", 'quiet, grim'),
+ ('SOL_R_MAR_6', 'rsp', 'Combinado. E você faz o mesmo por mim.', "Aye. And you'll do the same for me.", 'quiet, steady'),
+ ('SOL_R_FIM_2', 'rsp', 'Se eu tivesse, já tinha bebido.', "If I had any, I'd have drunk it already.", 'weary laugh'),
+ ('SOL_R_FIM_3', 'rsp', 'As minhas também. Passa.', 'Mine too. It passes.', 'gentle, low'),
+ ('SOL_R_REC_1', 'rsp', 'Estou com você! Carrega!', "I've got you! Load!", 'shouting'),
+ ('SOL_R_MUN_2', 'rsp', 'Toma, divide comigo.', 'Here, share mine.', 'quick, kind'),
  # v75: comentários contextuais: quem fala é quem está na situação (o que recarrega, o que falhou o tiro, o que arrasta o ferido…)
  ('SOL_REC_1', 'rec', 'Recarregando! Me cubram!', 'Loading! Cover me!', 'urgent shout'),
  ('SOL_REC_2', 'rec', 'Vamos, vamos… maldita vareta!', 'Come on, come on… blasted ramrod!', 'frantic, under breath'),

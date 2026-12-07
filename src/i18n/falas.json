@@ -1529,6 +1529,106 @@
 "fr": "Les chevaux ! Protégez les chevaux !"
 },
 {
+"id": "SOL_R_MAR_1",
+"pt": "Os meus pararam de doer ontem. Isso é pior.",
+"en": "Mine stopped hurting yesterday. That's worse.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (rsp)",
+"cat": "rsp",
+"tag": "dry, tired"
+},
+{
+"id": "SOL_R_MAR_2",
+"pt": "Lembro do peixe. O cheiro eu prefiro esquecer.",
+"en": "I remember the fish. The smell I'd sooner forget.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (rsp)",
+"cat": "rsp",
+"tag": "dry humour"
+},
+{
+"id": "SOL_R_MAR_3",
+"pt": "Dizem muita coisa. Eu acredito quando estiver mastigando.",
+"en": "They say a lot of things. I'll believe it when I'm chewing.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (rsp)",
+"cat": "rsp",
+"tag": "sceptical"
+},
+{
+"id": "SOL_R_MAR_4",
+"pt": "Todos nós vimos. Agora anda.",
+"en": "We all saw it. Now walk.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (rsp)",
+"cat": "rsp",
+"tag": "firm, low"
+},
+{
+"id": "SOL_R_MAR_5",
+"pt": "Prefiro o silêncio ao que vem depois dele.",
+"en": "I'll take the quiet over what comes after it.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (rsp)",
+"cat": "rsp",
+"tag": "quiet, grim"
+},
+{
+"id": "SOL_R_MAR_6",
+"pt": "Combinado. E você faz o mesmo por mim.",
+"en": "Aye. And you'll do the same for me.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (rsp)",
+"cat": "rsp",
+"tag": "quiet, steady"
+},
+{
+"id": "SOL_R_FIM_2",
+"pt": "Se eu tivesse, já tinha bebido.",
+"en": "If I had any, I'd have drunk it already.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (rsp)",
+"cat": "rsp",
+"tag": "weary laugh"
+},
+{
+"id": "SOL_R_FIM_3",
+"pt": "As minhas também. Passa.",
+"en": "Mine too. It passes.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (rsp)",
+"cat": "rsp",
+"tag": "gentle, low"
+},
+{
+"id": "SOL_R_REC_1",
+"pt": "Estou com você! Carrega!",
+"en": "I've got you! Load!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (rsp)",
+"cat": "rsp",
+"tag": "shouting"
+},
+{
+"id": "SOL_R_MUN_2",
+"pt": "Toma, divide comigo.",
+"en": "Here, share mine.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (rsp)",
+"cat": "rsp",
+"tag": "quick, kind"
+},
+{
 "id": "SOL_REC_1",
 "pt": "Recarregando! Me cubram!",
 "en": "Loading! Cover me!",

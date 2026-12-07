@@ -203,6 +203,8 @@ UI = [
     ('Tábuas', 'Boards'), ('Tábuas nas janelas de uma casa ocupada (toque nela depois)', 'Board up the windows of an occupied house (tap it next)'), ('Tábuas: toque numa casa', 'Boards: tap a house'),
     ('Esta casa não tem janelas no térreo', 'This house has no ground-floor windows'), ('As janelas já estão com tábuas', 'The windows are already boarded'), ('Sem suprimentos para as tábuas', 'No supplies for the boards'),
     ('Ponha homens dentro da casa primeiro (Ocupar)', 'Put men inside the house first (Occupy)'), ('Toque numa casa ocupada: tábuas nas janelas, 1 suprimento cada', 'Tap an occupied house: boards on the windows, 1 supply each'),
+    # v84: tábuas pelo pioneiro
+    ('Tábuas: o pioneiro prega tábuas nas janelas da casa tocada', 'Boards: the pioneer boards up the windows of the house you tap'),
     # v83: escolher por quadro
     ('Escolher', 'Select'), ('Escolher homens com um quadro', 'Select men with a box'), ('Devolver os homens escolhidos aos pelotões', 'Send the selected men back to their platoons'),
     # v82: a preparação de Hougoumont
