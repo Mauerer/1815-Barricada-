@@ -20,17 +20,17 @@ const ZPAL={
   // v66: o francês: pompom da companhia (1ª verde-escuro, 2ª celeste, 3ª aurora, 4ª violeta), placa (águia de 1812 ou losango
   // de 1810) ou a capa de pano cinzento na barretina (cv); cab = as duas divisas do caporal. v67: o capote bege saiu (o jogador
   // quer os franceses só de casaca azul); a barretina coberta virou a variante: 5 e 6, cabo de verde e soldado de aurora
-  frances:[{pom:0x5b8fd0,pl:'aguia',hr:'castanho'},{pom:0x5b8fd0,cv:1,hr:'preto'},{pom:0x2e5a2e,pl:'losango',hr:'loiroEscuro'},{pom:0xe8862e,pl:'aguia',hr:'preto'},{pom:0x8e5a9e,cv:1,hr:'castanho'},
+  frances:[{pom:0x5b8fd0,pl:'aguia',hr:'castanho'},{pom:0x5b8fd0,cv:1,hr:'preto'},{pom:0x2e5a2e,pl:'losango',lg:1,hr:'loiroEscuro'},{pom:0xe8862e,pl:'aguia',hr:'preto'},{pom:0x8e5a9e,cv:1,hr:'castanho'},
     {pom:0x2e5a2e,cv:1,cab:1,hr:'loiroEscuro'},{pom:0xe8862e,cv:1,hr:'castanho'}],
   frances_sgt:[{pom:0x5b8fd0,pl:'aguia',hr:'preto'}],
   // o prussiano de Lützow: mochila (pk) ou capote enrolado a tiracolo (rl); barretina na capa (capa), boné (mutze) ou descoberta (nua)
-  lutzow:[{pk:1,hd:'capa',hr:'loiro'},{rl:1,hd:'capa',hr:'castanho'},{pk:1,hd:'mutze',hr:'loiroEscuro'}],
+  lutzow:[{pk:1,hd:'capa',hr:'loiro'},{rl:1,lg:1,hd:'capa',hr:'castanho'},{pk:1,hd:'mutze',hr:'loiroEscuro'}],
   lutzow_uffz:[{rl:1,hd:'nua',hr:'loiro'}],
   // v79: o 95º: calça verde (0, 3) ou cinza (1, 4), cabo (2, 3), corneteiro (5, de calça cinza); o tenente de calça cinza.
   // A artilharia: barretina descoberta (0, 2) ou na capa de oleado preto (1, 3); cabo (2, 3)
-  rifle95:[{hr:'castanho'},{cinza:1,hr:'preto'},{cab:1,hr:'loiroEscuro'},{cab:1,hr:'ruivo'},{cinza:1,hr:'castanho'},{bug:1,cinza:1,hr:'loiro'}],
+  rifle95:[{hr:'castanho'},{cinza:1,hr:'preto'},{cab:1,hr:'loiroEscuro'},{cab:1,hr:'ruivo'},{cinza:1,lg:1,hr:'castanho'},{bug:1,cinza:1,hr:'loiro'}],
   rifle95_sgt:[{hr:'preto'}],rifle95_ten:[{cinza:1,hr:'castanho'}],
-  artilharia:[{hr:'castanho'},{cv:1,hr:'loiroEscuro'},{cab:1,hr:'preto'},{cab:1,cv:1,hr:'ruivo'}],
+  artilharia:[{hr:'castanho'},{cv:1,bt:1,hr:'loiroEscuro'},{cab:1,bt:1,hr:'preto'},{cab:1,cv:1,hr:'ruivo'}],
   artilharia_sgt:[{hr:'castanho'},{cv:1,hr:'preto'}],artilharia_cap:[{hr:'castanho'}],
   lavrador:[{sh:0xd9d2bf,wc:0x6c4b2e,br:0x5d5338,st:0x8b94a1,nk:0xa23b2e,ht:0x4c3b2a,hr:'castanho'},
     {sh:0xe0dccd,wc:0x7a3a26,br:0x3e3a34,st:0xd4cdbb,nk:0x34466e,ht:0x2a2724,hr:'loiro'},
@@ -81,9 +81,15 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
     off:p=>{if(isArm(p)){const t=armT(p);return (o.offA||.013)+(o.puff?o.puff(t):0)+(t>.445&&o.cuff?.008:0)}let f=o.off||.014;if(p[1]<.99)f+=.007*sm(.99,.93,p[1]);return f+bust(p)},
     col:o.col});
   // de baixo: bacia (até a faixa iw do tronco) e pernas até a altura y1
-  const lower=(name,o)=>garment(M,info,{name,sel:t=>!t.cap&&((t.part==='torso'&&t.i<=o.iw)||(t.part==='leg'&&ysL[t.i+1]>=o.y1)),off:p=>p[1]>.8?(o.offW||.011):p[1]>.5?.015:.012,col:o.col});
+  const lower=(name,o)=>garment(M,info,{name,sel:t=>!t.cap&&((t.part==='torso'&&t.i<=o.iw)||(t.part==='leg'&&ysL[t.i+1]>=o.y1)),off:p=>p[1]>.8?(o.offW||.011):p[1]>.5?.015:o.boca&&p[1]<.26?.013+(.26-p[1])*.1:.012,col:o.col});
   const hose=(name,y0,col,off)=>garment(M,info,{name,sel:t=>t.part==='leg'&&(t.cap||ysL[t.i]<=y0||ysL[t.i+1]<y0),off:()=>off||.012,col:()=>col,band:off>.015});
   const shoes=col=>garment(M,info,{name:'sapato',sel:t=>t.part==='foot',off:()=>.015,col:()=>col,band:false});
+  // a boca da calça: um canudo curto em volta do tornozelo, mais largo embaixo, que cobre o calcanhar e o peito do pé
+  const calcaLonga=(iw,col,o)=>{const t=lower('calca',Object.assign({iw:iw,y1:0,col:()=>col,boca:1},o||{})),c2=col.map(v=>v*.93);
+    for(const sd of [1,-1]){let cx=0,cz=0,n=0,r=0;const T=[];for(let f=0;f<nB;f++){if(M.T[f].part!=='leg')continue;for(let k=0;k<3;k++){const q=M.P[3*f+k];if(q[0]*sd>0&&q[1]<.1&&q[1]>.08)T.push(q)}}
+      if(!T.length)continue;for(const q of T){cx+=q[0];cz+=q[2]}cx/=T.length;cz/=T.length;for(const q of T)r=Math.max(r,Math.hypot(q[0]-cx,q[2]-cz));
+      const w=wb(sd>0?B.kneeL:B.kneeR,1),R=(y,g,gz,dz)=>{const A=[];for(let k=0;k<8;k++){const th=Math.PI/8+2*Math.PI*k/8;A.push([cx+Math.cos(th)*(r+g),y,cz+dz+Math.sin(th)*(r+gz)])}return A};
+      M.tag={g:'calca'};M.tube([R(.14,.028,.028,0),R(.088,.034,.04,.008),R(.036,.038,.058,.022)],[w,w,w],c2,null,null)}return t};
   const neck=(name,i1,col,off,sel)=>garment(M,info,{name,sel:(t,c)=>t.part==='neck'&&t.i<=i1&&!t.cap&&(!sel||sel(c)),off:()=>off||.015,col:()=>col});
   // ---------- pano pendurado: colunas por ângulo (graus a partir da frente; + = o lado esquerdo dele), linhas por altura
   const AX=-.01,rc=new Map();
@@ -244,7 +250,7 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
       hang({name:'aba',closed:true,y0:1.03,y1:.34,nr:9,nc:14,a0:-180,a1:180,flare:t=>.02+.075*t,w:wSkirt(.93,.85),col:(r,c)=>c===0||c===13?BEG2:BEG,colIn:()=>BEG2,cut:(r,c)=>!VIVO&&r===8&&(c===4||c===9)});
       trou=lower('calca',{iw:3,y1:.12,col:()=>TRC});hose('polaina',.12,GA,.019);shoes(BK)}
     else{coat=upper('coat',{i0:3,sl:10,torn:VIVO?undefined:[-1,6],holes,cuff:1,col:t=>t.part==='arm'&&t.i>=10?RD:stripe(t)?GT:BL});
-      neck('gola',0,RD,.017);trou=lower('calca',{iw:3,y1:SGT?.1:.4,col:()=>WH});hose('polaina',SGT?.1:.4,SGT?BK:GA,SGT?.012:.02);shoes(BK);
+      neck('gola',0,RD,.017);{const LG=SGT||!!Q.lg;trou=LG?calcaLonga(3,WH):lower('calca',{iw:3,y1:.4,col:()=>WH});if(!LG)hose('polaina',.4,GA,.02);shoes(BK)}
       tails(1.03,.77,6,BL,WH,!VIVO);
       const lw=y=>y>1.36?.112-(y-1.36)*.95:.058+(y-1.05)*.174;
       patch(coat,{name:'plastrao',y0:1.045,y1:1.405,ny:8,nx:6,x:y=>[-lw(y),lw(y)],col:()=>WH});
@@ -273,7 +279,7 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
     for(let i=0;i<6;i++){const y=1.0+i*.066;for(const sd of [1,-1])btn(coat,sd*(.046+.024*sm(1.0,1.36,y)),y,BR,.0056)}
     for(const sd of [1,-1])strap(coat,[.088,.12,.152,.184].map(x=>[sd*x,-.012,'t']),.04,.006,LI);
     hang({name:'aba',closed:true,y0:1.03,y1:.5,nr:7,nc:14,a0:-180,a1:180,flare:t=>.018+.05*t,w:wSkirt(.93,.85),col:(r,c)=>c===0||c===13?LI2:LI,colIn:()=>D(0x1c1c1e),cut:(r,c)=>!VIVO&&r===6&&(c===3||c===10)});
-    const trou=lower('calca',{iw:2,y1:.13,col:()=>TR});hose('polaina',.13,GS,.018);shoes(BKs);const all=coat.concat(trou);
+    const LG=UF||!!Q.lg,trou=LG?calcaLonga(2,TR):lower('calca',{iw:2,y1:.13,col:()=>TR,boca:1});if(!LG)hose('polaina',.13,GS,.018);shoes(BKs);const all=coat.concat(trou);
     strap(all,loop(1),.032,.0045,BRw);strap(all,loop(-1),.032,.0045,BRw);strap(coat,lin([-.115,1.3],[.115,1.3],6,'f'),.016,.004,BRw);
     if(Q.rl||UF)strap(all,loop(1,.122,1.03),.07,.034,ROLL,true);
     if(UF){strap(all,lin([-.17,1.0],[.17,1.0],10,'f'),.026,.005,BRw);M.tag={g:'botao'};const q=proj(coat,0,1.0,'f');if(q)box(M,add(q.p,mul(q.n,.008)),[.016,0,0],[0,.012,0],mul(q.n,.004),BR,wUp(1.0));
@@ -297,7 +303,7 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
       PACK=D(0x5c5e60,.95),ROLL=D(0x8a8c8e),TUFT=D(0x2f6a34),CORD=D(0x3a7a3e),FAC=BUG?RD:BKf;
     holes=H([[.12,1.22,-.1,.045],[-.14,1.06,.06,.04]]);
     const coat=upper('jaqueta',{i0:3,sl:10,torn:VIVO?undefined:[1,6],holes,cuff:1,col:t=>t.part==='arm'&&t.i>=10?FAC:GR});
-    const gola=neck('gola',0,FAC,.017),trou=lower('calca',{iw:3,y1:TEN?.12:.31,col:()=>TRc});hose('polaina',TEN?.12:.31,BKf,TEN?.012:.016);shoes(BK);
+    const gola=neck('gola',0,FAC,.017),LG=TEN||!!Q.lg,trou=LG?calcaLonga(3,TRc):lower('calca',{iw:3,y1:.31,col:()=>TRc});if(!LG)hose('polaina',.31,BKf,.018);shoes(BK);
     // fitas no braço: [t ao longo do braço, ângulo em volta dele (0 = para fora, + = para a frente)]
     const armAx=sd=>{const k=sd>0?'L':'R',sh=J['sh'+k],d=J['dir'+k],out=nrm(sub([sd,0,0],mul(d,dot([sd,0,0],d))));let fw=nrm(crs(out,d));if(fw[2]<0)fw=mul(fw,-1);return {sh,d,out,fw,T:coat.filter(t=>t[3]&&t[3].part==='arm'&&t[3].side===sd)}},
       armLine=(A,pts,wd,th,col)=>{const P=[],N=[],W=new Map();for(const [t,a] of pts){const dv=add(mul(A.out,Math.cos(a)),mul(A.fw,Math.sin(a))),h=ray(A.T,add(add(A.sh,mul(A.d,t)),mul(dv,.3)),mul(dv,-1));if(h){P.push(h.p);N.push(h.n);W.set(h.p,h.w||wb(B.torso,1))}}
@@ -350,7 +356,7 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
     holes=H([[-.12,1.25,-.09,.05],[.15,1.05,.05,.04]]);
     const stripe=t=>t.part==='arm'&&((SGT&&(t.i>=6&&t.i<=8))||(Q.cab&&(t.i===7||t.i===8)));
     const coat=upper('casaca',{i0:3,sl:10,torn:VIVO?undefined:[1,6],holes,cuff:1,col:t=>t.part==='arm'&&t.i>=10?RD:stripe(t)?YL:BL});
-    neck('gola',0,RD,.017);const trou=lower('calca',{iw:3,y1:CAP?.1:.15,col:()=>GREY});hose('polaina',CAP?.36:.15,BK,CAP?.017:.015);shoes(BK);
+    neck('gola',0,RD,.017);const BT=!!Q.bt&&!CAP,trou=BT?lower('calca',{iw:3,y1:.4,col:()=>GREY}):calcaLonga(3,GREY);if(BT)hose('polaina',.4,BK,.02);shoes(BK);
     tails(1.03,.82,5,BL,RD,!VIVO);
     for(let i=0;i<8;i++){const y=1.06+i*.042;for(const sd of [1,-1]){strap(coat,lin([sd*.022,y],[sd*.068,y],3,'f'),.0068,.004,YL);btn(coat,sd*.07,y,YL,.005)}}
     for(const sd of [1,-1])strap(coat,[.088,.12,.152,.184].map(x=>[sd*x,-.012,'t']),.036,.005,CAP&&sd>0?YL:BL);
@@ -369,7 +375,7 @@ function dressZ(M,vn,opt){LASTX={};const V=ZVARS.find(v=>v.id===vn)||ZVARS[0],FE
     // esquerdo), o capote cinza enrolado a tiracolo sobre o ombro esquerdo e a barretina dentro da capa de oleado preto
     const BL=D(0x162142),RD=D(0xb2332c),GR=D(0x7b7d83),ROLL=D(0x77786f),CV=D(0x15161a,.95);holes=H([[.13,1.2,-.1,.045],[-.175,1.1,.0,.04]]);
     const coat=upper('coat',{i0:2,sl:10,torn:[1,7],holes,cuff:1,col:t=>t.part==='arm'&&t.i>=10?RD:BL});
-    neck('gola',0,RD,.017);const trou=lower('calca',{iw:2,y1:0,col:()=>GR});hose('polaina',0,BK);shoes(BK);
+    neck('gola',0,RD,.017);const trou=lower('calca',{iw:2,y1:.45,col:()=>GR});hose('polaina',.45,BK,.02);shoes(BK);
     tails(.99,.8,5,BL,RD,true);const all=coat.concat(trou);
     for(let i=0;i<8;i++){const y=1.055+i*.044;for(const sd of [1,-1])btn(coat,sd*(.04+.05*sm(1.055,1.36,y)),y,BR,.0064)}
     for(const sd of [1,-1])strap(coat,[.088,.12,.152,.184].map(x=>[sd*x,-.012,'t']),.036,.0055,WH);
