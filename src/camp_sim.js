@@ -48,7 +48,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     nP:0,px:F32(MAXP),pz:F32(MAXP),pf:F32(MAXP),ps:U8(MAXP,P_DEAD),pt:F32(MAXP),pk:U8(MAXP),pset:U8(MAXP),php:new Int8Array(MAXP),ptg:I32(MAXP,-1),pld:U8(MAXP),pph:F32(MAXP),pmv:U8(MAXP),pvl:F32(MAXP),
     ptx:F32(MAXP),ptz:F32(MAXP),pth:F32(MAXP),pnat:U8(MAXP),pdk:U8(MAXP),pinfo:U8(MAXP),pcob:U8(MAXP),pgrp:I32(MAXP,-1),pnac:U8(MAXP),prk:U8(MAXP),pdin:U8(MAXP),pwin:F32(MAXP),pdx:F32(MAXP),pdz:F32(MAXP),pdt:F32(MAXP),pfir:U8(MAXP),grpN:{},
     // a companhia
-    nSec:0,form:'linha',fire:true,run:false,sel:-1,man:-1,gx:0,gz:0,gf:PI,secx:F32(16),secz:F32(16),secf:F32(16),secOwn:U8(16),
+    nSec:0,form:'linha',fire:true,run:false,sel:-1,man:-1,gx:0,gz:0,gf:PI,secx:F32(16),secz:F32(16),secf:F32(16),secOwn:U8(16),secSolto:U8(16),
     kills:0,lost:0,shots:0,chuva:0,pfalha:.2,falhas:0,zspK:o.zspK||1,zK:o.zK||1,vK:o.vK||1,lootK:o.lootK||1,ammo:o.ammo===undefined?450:o.ammo,food:0,H:[],events:[],cap:-1,alive:0,down:0,zAlive:0,won:false,over:false,goal:o.goal||null,works:[],slow:[],cover:[]};
   const fwd=function(f){return [Math.sin(f),Math.cos(f)]},wrap=function(a){a%=TAU;return a>PI?a-TAU:a<-PI?a+TAU:a};
   // ---------- obstáculos: retângulos girados {x,z,hx,hz,ry} e círculos {x,z,r}, numa grade de 10 m para não testar todos
@@ -231,17 +231,22 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     const k=n?Math.max(.2,Math.min(1,(ok/n-.3)/.42)):1,stp=(S.run?2.7:S.form==='coluna'?1.55:1.25)*.94*k*dt*(1-.18*S.chuva);S.coh=n?ok/n:1;
     S._og=(S._og||0)-dt;S._ah=(S._ah||0)-dt;if(S._ah<=0){S._ah=.5;if(S.fire&&!S.run&&S._og<=0&&S.ammo>0&&S.ccx!==undefined&&Math.hypot(S.gx-S.ax,S.gz-S.az)>.5&&nearestZ(S.ccx,S.ccz,17,0,PI)>=0){S.gx=S.ax;S.gz=S.az;S.events.push([15,S.ax,S.az,0])}}
     let dx=S.gx-S.ax,dz=S.gz-S.az,d=Math.sqrt(dx*dx+dz*dz);S.amv=d>.02?1:0;if(d>1e-3){const q=Math.min(1,stp/d);S.ax+=dx*q;S.az+=dz*q}
-    for(let s=0;s<S.nSec;s++){S.samv[s]=0;if(!S.secOwn[s])continue;dx=S.secx[s]-S.sax[s];dz=S.secz[s]-S.saz[s];d=Math.sqrt(dx*dx+dz*dz);S.samv[s]=d>.02?1:0;if(d>1e-3){const q=Math.min(1,(S.run?2.7:1.4)*dt*(1-.18*S.chuva)/d);S.sax[s]+=dx*q;S.saz[s]+=dz*q}}
+    for(let s=0;s<S.nSec;s++){S.samv[s]=0;if(!S.secOwn[s])continue;dx=S.secx[s]-S.sax[s];dz=S.secz[s]-S.saz[s];d=Math.sqrt(dx*dx+dz*dz);S.samv[s]=d>.02?1:0;if(d>1e-3){const q=Math.min(1,(S.secOwn[s]===2?(S.run?2.95:1.8):(S.run?2.7:1.4))*dt*(1-.18*S.chuva)/d);S.sax[s]+=dx*q;S.saz[s]+=dz*q}}
     place()}
   // ordem de marcha: a companhia, a seção ou o homem escolhido vai para (x, z); a frente fica virada para onde vai (ou para f)
   S.order=function(x,z,f){x=Math.max(-HALF,Math.min(HALF,x));z=Math.max(-HALF,Math.min(HALF,z));
     if(S.man>=0&&up(S.man)){const i=S.man;S.satk[i]=-1;if(f===undefined){const dx=x-S.sx[i],dz=z-S.sz[i];f=dx*dx+dz*dz>.5?Math.atan2(dx,dz):S.sf[i]}S.sown[i]=1;S.slx[i]=x;S.slz[i]=z;S.slf[i]=f;S.sbk[i]=-1;if(S.shs[i]>=0){S.shs[i]=-1;S.sst[i]=0}if(S.ss[i]===S_BUILD)S.ss[i]=S_FORM}
     else if(S.sel<0){if(f===undefined){const dx=x-S.ax,dz=z-S.az;f=dx*dx+dz*dz>9?Math.atan2(dx,dz):S.gf}S.gx=x;S.gz=z;S.gf=f;S._og=7}
-    else{const s=S.sel;ownSec(s);if(f===undefined){const dx=x-S.sax[s],dz=z-S.saz[s];f=dx*dx+dz*dz>4?Math.atan2(dx,dz):S.secf[s]}S.secx[s]=x;S.secz[s]=z;S.secf[s]=f}S.reslot();S.events.push([4,x,z,f])};
+    else{const s=S.sel;ownSec(s);S.secOwn[s]=1;S.secSolto[s]=1;if(f===undefined){const dx=x-S.sax[s],dz=z-S.saz[s];f=dx*dx+dz*dz>4?Math.atan2(dx,dz):S.secf[s]}S.secx[s]=x;S.secz[s]=z;S.secf[s]=f}S.reslot();S.events.push([4,x,z,f])};
   S.turn=function(d){if(S.man>=0){S.slf[S.man]=wrap(S.slf[S.man]+d);return}if(S.sel<0)S.gf=wrap(S.gf+d);else{ownSec(S.sel);S.secf[S.sel]=wrap(S.secf[S.sel]+d)}S.reslot()};
   S.face=function(f){if(S.man>=0){S.slf[S.man]=f;return}if(S.sel<0)S.gf=f;else{ownSec(S.sel);S.secf[S.sel]=f}S.reslot()};
-  S.rejoin=function(){for(let s=0;s<16;s++)S.secOwn[s]=0;for(let i=0;i<S.nS;i++){if(S.shs[i]>=0){if(S.sgar[i]){if(S.sin[i]){S.sst[i]=3;abrePorta(S.H[S.shs[i]],i)}else leaveParty(i)}else if(S.sin[i])S.sst[i]=3;continue}S.sown[i]=0;S.sbk[i]=-1}S.man=-1;S.reslot()};
+  S.rejoin=function(){for(let s=0;s<16;s++){S.secOwn[s]=0;S.secSolto[s]=0}for(let i=0;i<S.nS;i++){if(S.shs[i]>=0){if(S.sgar[i]){if(S.sin[i]){S.sst[i]=3;abrePorta(S.H[S.shs[i]],i)}else leaveParty(i)}else if(S.sin[i])S.sst[i]=3;continue}S.sown[i]=0;S.sbk[i]=-1}S.man=-1;S.reslot()};
   S.setForm=function(n){S.form=n;S.reslot()};
+  // v76: a formação de marcha (a página diz onde cada pelotão deve estar): prende a seção a um destino próprio, como uma ordem
+  // de pelotão, sem a marcar como solta; devolve true se ela acabou de ser presa (então a página refaz as vagas)
+  S.secPrende=function(k,x,z,f){const nov=!S.secOwn[k];ownSec(k);S.secOwn[k]=2;S.secx[k]=x;S.secz[k]=z;S.secf[k]=f;return nov};
+  S.secAnc=function(k){return S.secOwn[k]?[S.secx[k],S.secz[k]]:[SCX[k],SCZ[k]]};
+  S.secSolta=function(){for(let k=0;k<16;k++){S.secOwn[k]=0;S.secSolto[k]=0}S.reslot()};
   S.setRanks=function(n){S.ranks=Math.max(1,Math.min(3,n|0));S.reslot()};
   // v64: a companhia em 1, 2 ou 3 pelotões. Os homens das oito seções de origem são repartidos por igual, na ordem das seções
   // (o 1º pelotão fica com as primeiras); cada pelotão passa a ser uma "seção" grande, com flâmula, ordens e formação própria
@@ -250,7 +255,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   S.mixSec=-1;
   S.setDiv=function(n){n=Math.max(1,Math.min(3,n|0));const L=[],A=[];for(let i=0;i<S.nS;i++){if(S.sec8[i]<0)continue;if(S.sec8[i]>=8)A.push(i);else L.push(i)}L.sort(function(a,b){return S.sec8[a]-S.sec8[b]||a-b});
     const N=L.length;for(let j=0;j<N;j++)S.sec[L[j]]=Math.min(n-1,Math.floor(j*n/N));const mix=A.some(function(i){return S.ss[i]<S_DYING});A.forEach(function(i){S.sec[i]=mix?n:n-1});
-    S.nSec=mix?n+1:n;S.mixSec=mix?n:-1;S.div=n;for(let k=0;k<16;k++)S.secOwn[k]=0;if(S.sel>=S.nSec)S.sel=-1;S.reslot()};
+    S.nSec=mix?n+1:n;S.mixSec=mix?n:-1;S.div=n;for(let k=0;k<16;k++){S.secOwn[k]=0;S.secSolto[k]=0}if(S.sel>=S.nSec)S.sel=-1;S.reslot()};
   // v72: um homem cai ferido (o francês que já vem ferido entra assim na companhia: alguém o leva ao cirurgião)
   S.wound=function(i){if(i>=0&&i<S.nS&&S.ss[i]<S_DOWN)fall(i)};
   S.halt=function(){if(S.sel<0){S.gx=S.ax;S.gz=S.az}else if(S.secOwn[S.sel]){S.secx[S.sel]=S.sax[S.sel];S.secz[S.sel]=S.saz[S.sel]}};
