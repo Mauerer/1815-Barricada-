@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-07T06:07:42Z",
+ "gerado": "2026-12-07T13:01:21Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -6970,13 +6970,13 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "gUbIduqGzBP438teh4ZA",
-    "texto": "[dry, confident veteran] Both guns are loaded with canister. Let them come.",
+    "texto": "[calm, courteous, measured, matter-of-fact] We have two guns, and canister for only a few rounds. One covers the north gate; the other, the gap in the garden hedge.",
     "arq": "en/ART_1.mp3",
     "lingua": "en",
-    "dur": 3.44,
-    "kb": 54.7,
-    "asr": "Both guns are loaded with canister. Let them come.",
-    "nota": 1.0
+    "dur": 7.2,
+    "kb": 113.5,
+    "asr": "We have two guns and canister for only a few rounds. One covers the Northgate, the other the gap in the garden hedge.",
+    "nota": 0.936
    }
   },
   "CAP_H_ORD": {
@@ -6984,13 +6984,13 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "NFG5qt843uXKj4pFvR7C",
-    "texto": "[firm, methodical command] Wagons by the north wall. Riflemen on the south wall. Nobody fires before the order.",
+    "texto": "[firm, methodical command] Wagons into the château yard. Pioneers: barricade the gate and the gap, while there's time.",
     "arq": "en/CAP_H_ORD.mp3",
     "lingua": "en",
-    "dur": 5.92,
-    "kb": 93.5,
-    "asr": "Wagons by the North Wall, Rifleman on the South Wall, nobody fires before the order.",
-    "nota": 0.933
+    "dur": 6.08,
+    "kb": 96.0,
+    "asr": "Wagons into the Chateau Yard. Pioneers barricade the gate and the gap while there's time.",
+    "nota": 1.0
    }
   },
   "CAP_H_O1": {
@@ -7012,12 +7012,12 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "NFG5qt843uXKj4pFvR7C",
-    "texto": "[urgent] More from the wood! Hold the south gate!",
+    "texto": "[urgent] More from the wood! They're working round us. Watch the north gate and the gap!",
     "arq": "en/CAP_H_O2.mp3",
     "lingua": "en",
-    "dur": 2.72,
-    "kb": 43.7,
-    "asr": "More from the wood. Hold the south gate.",
+    "dur": 4.48,
+    "kb": 71.1,
+    "asr": "More from the wood. They're working round us. Watch the North Gate and the gap.",
     "nota": 1.0
    }
   },
@@ -7124,13 +7124,41 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "NFG5qt843uXKj4pFvR7C",
-    "texto": "[decided, calm order] Then we stay too. Wagons in the lane. Riflemen on the garden wall.",
+    "texto": "[decided, calm order] Then we stay too. Pioneers: barricade the gate and the gap, while there's time.",
     "arq": "en/CAP_HG.mp3",
     "lingua": "en",
-    "dur": 5.2,
-    "kb": 82.5,
-    "asr": "Then we stay too. Wagons in the lane. Rifleman on the garden wall.",
-    "nota": 0.923
+    "dur": 7.76,
+    "kb": 122.5,
+    "asr": "Then we stay too. Then we stay too. Pioneers, barricade the gate and the gap while there's time.",
+    "nota": 0.882
+   }
+  },
+  "TEN_3": {
+   "en": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[serious, practical] The walls hold. They go round the farm and come in at those two places.",
+    "arq": "en/TEN_3.mp3",
+    "lingua": "en",
+    "dur": 4.48,
+    "kb": 71.1,
+    "asr": "The walls hold. They go round the farm and come in those two places.",
+    "nota": 0.966
+   }
+  },
+  "CAP_H_BAR": {
+   "en": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "NFG5qt843uXKj4pFvR7C",
+    "texto": "[shouting, urgent] The barricade's down! Bayonets there, now!",
+    "arq": "en/CAP_H_BAR.mp3",
+    "lingua": "en",
+    "dur": 3.2,
+    "kb": 51.1,
+    "asr": "The barricades down! Bayonets there! Now!",
+    "nota": 0.769
    }
   }
  },
@@ -7630,5 +7658,5 @@
    "en": "gUbIduqGzBP438teh4ZA"
   }
  },
- "eleven_gastos": 165
+ "eleven_gastos": 0
 }
