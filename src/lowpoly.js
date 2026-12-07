@@ -613,19 +613,24 @@ function bicorneMesh(M,head){const hv=head,ys=hv.map(p=>p[1]),top=Math.max(...ys
   blob(M,add(LP[2],[0,-.008,.002]),[.0075,.0075,.005],6,4,GD,w)}
 function buildBicorneLocal(){const M0=bodyMesh({});relax(M0,4,1.5);const S=Mesh();bicorneMesh(S,headVerts(M0));compress(S);const g=pack(S),h=BONES[B.head].at;for(let i=0;i<g.pos.length;i+=3)for(let k=0;k<3;k++)g.pos[i+k]-=h[k];return g}
 // ---- mosquete Brown Bess (malha estática no espaço do mosquete: y ao longo, z para o lado do cano, fecho em -x)
-function buildMusket(part){let M=Mesh();const w=wb(0,1),WD=HEX(0x7a4a2a),BR=PAL.gold,ST=HEX(0xb8bcc4),ST2=HEX(0x8c9096),SL=HEX(0xe2dccb),X=[1,0,0],Yv=[0,1,0],Zv=[0,0,1];
+function buildMusket(part){let M=Mesh();const w=wb(0,1),WD=HEX(0x7a4a2a),BR=PAL.gold,ST=HEX(0xb8bcc4),ST2=HEX(0x8c9096),SL=HEX(0xe2dccb),X=[1,0,0],Yv=[0,1,0],Zv=[0,0,1],BK=part==='baker',Y=y=>BK&&y>.6?.6+(y-.6)*.66:y,CN=BK?HEX(0x4a3b32):ST;
   if(part==='vareta'){sloft(M,[[-.475,.0006,0],[-.474,.0052],[-.452,.0052],[-.448,.0035],[.47,.0035],[.475,.002]].map(([y,r])=>({c:[0,y,0],u:X,v:Zv,a:r,b:r})),6,w,ST);return pack(M)}
   // coronha: coice alto, punho fino, caixa do fecho, fuste até perto da boca (vareta aparece entre o fuste e o cano)
   const K=[[0,-.114,-.006,.0205,3],[.06,-.105,-.002,.0215,3],[.14,-.089,.003,.022,3],[.22,-.07,.008,.021,3],[.29,-.05,.012,.018,2.6],[.33,-.036,.015,.0155,2.4],[.36,-.028,.018,.0145,2.4],[.385,-.028,.024,.018,3.4],[.53,-.024,.024,.018,3.4],[.565,-.017,.016,.015,2.8],[.7,-.015,.0125,.0135,2.6],[1.1,-.012,.012,.0122,2.6],[1.39,-.0095,.0115,.0108,2.6]];
+  if(BK)K.forEach(k=>{k[0]=Y(k[0])});
   const at=y=>{for(let i=0;i<K.length-1;i++)if(y<=K[i+1][0]){const t=(y-K[i][0])/(K[i+1][0]-K[i][0]);return K[i].map((v,j)=>v+(K[i+1][j]-v)*t)}return K[K.length-1]};
   const ysS=[0,.008,.06,.14,.22,.29,.33,.36,.385,.45,.53,.565,.7,.84,.842,.862,.864,1.1,1.35,1.352,1.39],band=y=>(y===.842||y===.862)?1.09:1;
-  sloft(M,ysS.map(y=>{const [,zb,zt,hw,n]=at(y),k=band(y);return {c:[0,y,(zb+zt)/2],u:X,v:Zv,a:hw*k,b:(zt-zb)/2*k,n}}),10,w,i=>(i===0||i===14||i===19)?BR:WD);
+  sloft(M,ysS.map(y0=>{const y=Y(y0),[,zb,zt,hw,n]=at(y),k=band(y0);return {c:[0,y,(zb+zt)/2],u:X,v:Zv,a:hw*k,b:(zt-zb)/2*k,n}}),10,w,i=>(i===0||i===14||i===19)?BR:WD);
   pathLoft(M,[0,.025,.05,.075].map(y=>[0,y,at(y)[2]+.0012]),()=>[.0068,.0014,4],4,w,BR,[0,0,1]);
   // cano (com espiga sobre o punho) e alça de mira
-  sloft(M,[[.372,.0124],[.4,.0124],[.42,.012],[1.0,.011],[1.465,.0103],[1.47,.0103]].map(([y,r])=>({c:[0,y,.029],u:X,v:Zv,a:r,b:r})),8,w,ST);
+  sloft(M,[[.372,.0124],[.4,.0124],[.42,.012],[1.0,.011],[1.465,.0103],[1.47,.0103]].map(([y,r])=>({c:[0,Y(y),BK?.031:.029],u:X,v:Zv,a:BK?r*1.22:r,b:BK?r*1.22:r})),8,w,CN);
   pathLoft(M,[[0,.335,.019],[0,.355,.022],[0,.375,.03]],()=>[.005,.002,4],4,w,ST,[1,0,0]);
-  sloft(M,[{c:[0,1.448,.041],u:X,v:Yv,a:.0022,b:.004,n:3},{c:[0,1.448,.0445],u:X,v:Yv,a:.0018,b:.003,n:3}],4,w,ST);
-  for(const y of [.75,1.05,1.3])sloft(M,[{c:[0,y-.01,.0135],u:X,v:Zv,a:.0062,b:.0062},{c:[0,y+.01,.0135],u:X,v:Zv,a:.0062,b:.0062}],6,w,BR);
+  sloft(M,[{c:[0,Y(1.448),BK?.045:.041],u:X,v:Yv,a:.0022,b:.004,n:3},{c:[0,Y(1.448),BK?.0485:.0445],u:X,v:Yv,a:.0018,b:.003,n:3}],4,w,ST);
+  for(const y0 of [.75,1.05,1.3]){const y=Y(y0);sloft(M,[{c:[0,y-.01,.0135],u:X,v:Zv,a:.0062,b:.0062},{c:[0,y+.01,.0135],u:X,v:Zv,a:.0062,b:.0062}],6,w,BR)}
+  if(BK){// a caixa de latão (do lado direito da coronha), a voluta do guarda-mato e a barra do sabre-baioneta junto da boca
+    extrudePoly(M,[[-.05,-.017],[.03,-.017],[.047,0],[.03,.017],[-.05,.017]],[.0208,.105,-.052],[0,1,0],[0,0,1],[1,0,0],.0022,BR,w);
+    pathLoft(M,[[0,.3,at(.3)[1]-.001],[0,.282,at(.3)[1]-.018],[0,.296,at(.3)[1]-.034],[0,.322,at(.3)[1]-.03],[0,.33,at(.3)[1]-.016]],()=>[.0045,.0022,4],4,w,BR,[1,0,0]);
+    sloft(M,[{c:[.0175,Y(1.4),.031],u:Yv,v:Zv,a:.022,b:.0035,n:4},{c:[.0215,Y(1.4),.031],u:Yv,v:Zv,a:.02,b:.003,n:4}],4,w,ST2)}
   // fecho de pederneira no lado direito (+X: com a mira para cima e a boca para a frente, +X fica à direita de quem atira):
   // chapa, cão em pescoço de ganso com a pedra, caçoleta e fuzil. As peças são desenhadas do lado −X e espelhadas.
   const M0=M;M=Mesh();
@@ -645,10 +650,10 @@ function buildMusket(part){let M=Mesh();const w=wb(0,1),WD=HEX(0x7a4a2a),BR=PAL.
   pathLoft(M,gd.map(([y,dz])=>[0,y,at(y)[1]-.0012-dz]),i=>(i>=3&&i<=8)?[.0052,.0028,3]:[.0062,.0015,4],5,w,BR,[1,0,0]);
   pathLoft(M,[[0,.432,at(.432)[1]],[0,.437,at(.432)[1]-.01],[0,.44,at(.432)[1]-.017]],()=>[.0028,.0022],4,w,ST2,[1,0,0]);
   // bandoleira branca
-  pathLoft(M,[[0,.555,-.03],[0,.63,-.058],[0,.75,-.074],[0,.87,-.07],[0,.98,-.046],[0,1.055,-.018]],()=>[.0095,.0016,4],4,w,SL,[1,0,0]);
+  pathLoft(M,[[0,.555,-.03],[0,.63,-.058],[0,.75,-.074],[0,.87,-.07],[0,.98,-.046],[0,1.055,-.018]].map(q=>[0,Y(q[1]),q[2]]),()=>[.0095,.0016,4],4,w,BK?HEX(0x2e2620):SL,[1,0,0]);
   // baioneta de alvado: tubo na boca, pescoço e lâmina triangular ao lado direito do cano (também espelhada para +X).
   // v67: part 'sem' = o mosquete de caça ou de casa do miliciano, sem baioneta
-  if(part!=='sem'){const M1=M;M=Mesh();
+  if(part!=='sem'&&!BK){const M1=M;M=Mesh();
   sloft(M,[[1.412,.0136],[1.418,.0142],[1.425,.0136],[1.485,.0136],[1.49,.0128]].map(([y,r])=>({c:[0,y,.029],u:X,v:Zv,a:r,b:r})),8,w,ST);
   pathLoft(M,[[-.011,1.478,.03],[-.019,1.488,.033],[-.021,1.505,.033]],()=>[.0042,.0042],5,w,ST,[0,0,1]);
   sloft(M,[[1.503,.0098,.0072],[1.56,.0094,.0068],[1.7,.0075,.0054],[1.82,.0042,.003],[1.88,.0012,.001],[1.889,.0002,.0002]].map(([y,a,b])=>({c:[-.021,y,.033],u:X,v:Zv,a,b,n:2})),3,w,ST,{off:Math.PI/2});
