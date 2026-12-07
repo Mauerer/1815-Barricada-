@@ -1,0 +1,23 @@
+// v85: a obra de uma vez só — toque rápido não marca; segurar e arrastar marca uma, desarma e o pioneiro vai
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']});
+const ctx=await b.newContext({viewport:{width:915,height:412},hasTouch:true,isMobile:true,deviceScaleFactor:2});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>{if(!/setPointerCapture/.test(e.message))errs.push('ERR '+e.message+' | '+(e.stack||'').split('\n').slice(1,3).join(' '))});
+await p.addInitScript(()=>{window.FSQ_HG=1});
+const ev=x=>p.evaluate(x=>{try{return __ev(x)}catch(e){return 'EXC '+e.message}},x);
+await p.goto('file://'+process.cwd()+'/real.html#campanha');await p.waitForTimeout(1500);await p.evaluate(()=>{document.getElementById('k-full').click()});
+await p.waitForFunction(()=>__ev('kReady&&!kBakeQ&&!kLoading&&!!kCap2&&kCap2.fase>=2'),null,{timeout:300000});await p.waitForTimeout(1500);
+const bloco=T=>ev('(function(){const S=kS,dt=.05;for(let q=0;q<'+T+'/dt;q++){S.step(dt);kGuide(dt,S);if(kCap2)kCap2Step(dt,S);S.events.forEach(function(e){if(e[0]===7){kWork(e[1],e[2],e[3],e[4]);kObraFeita(e[1],e[2])}});S.events.length=0;kObraStep(dt,S);kTabStep(dt,S);kDlgQ.length=0}return 1})()');
+await ev('(function(){const q=kHg(kCap2.V,12,56);kPan=null;kTx=q[0];kTz=q[1];kHalfT=kHalf=14;return 1})()');await p.waitForTimeout(1200);
+await p.click('#kros button.pio');await p.waitForTimeout(400);await p.click('#k-barr');await p.waitForTimeout(300);
+console.log('armada:',await ev('JSON.stringify({fort:kFort,man:kS.man,ficha:!kEl("kprep-b").hidden})'));
+const P=[430,190];
+await p.evaluate(([x,y])=>{const el=document.getElementById('stage'),c=el.querySelector('canvas')||el;window.__f=(t,X,Y)=>c.dispatchEvent(new PointerEvent(t,{bubbles:true,pointerId:9,pointerType:'touch',clientX:X,clientY:Y,isPrimary:true}));window.__f('pointerdown',x,y);window.__f('pointerup',x,y)},P);await p.waitForTimeout(300);
+console.log('toque rápido:',await ev('JSON.stringify({obras:kObras.length,fort:kFort,aviso:phaseEl.textContent.slice(0,50)})'));
+await p.evaluate(([x,y])=>{window.__f('pointerdown',x,y)},P);await p.waitForTimeout(420);await p.evaluate(([x,y])=>{for(let k=1;k<=5;k++)window.__f('pointermove',x+k*12,y-k*6)},P);await p.waitForTimeout(250);await p.screenshot({path:'fig/v85_e1_segurar.png'});
+await p.evaluate(([x,y])=>window.__f('pointerup',x+60,y-30),P);await p.waitForTimeout(300);
+console.log('segurar e arrastar:',await ev('JSON.stringify({obras:kObras.length,fort:kFort,ficha:!kEl("kprep-b").hidden,man:kS.man,aviso:phaseEl.textContent.slice(0,50)})'));
+await p.evaluate(([x,y])=>{window.__f('pointerdown',x+80,y+40);window.__f('pointerup',x+80,y+40)},P);await p.waitForTimeout(300);
+console.log('toque depois (ordem normal):',await ev('JSON.stringify({obras:kObras.length})'));
+await bloco(45);console.log('feita:',await ev('JSON.stringify({obras:kS.works.map(function(w){return w[3]}),fila:kObras.length})'));
+await ev('kToastT=0;phaseEl.hidden=true;1');await p.waitForTimeout(1500);await p.screenshot({path:'fig/v85_e2_hud_final.png'});
+console.log(errs.slice(0,6).join('\n')||'sem erros');await b.close()})();

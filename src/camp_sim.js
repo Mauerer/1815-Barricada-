@@ -14,7 +14,7 @@
 //   - quem morre vira corpo e fica no chão para sempre.
 (function(root){
 'use strict';
-const PI=Math.PI,TAU=2*PI,MAXS=128,MAXZ=6000,MAXC=9000,CELL=3,OC=10;
+const PI=Math.PI,TAU=2*PI,MAXS=144,MAXZ=6000,MAXC=9000,CELL=3,OC=10;
 // estados do soldado: até S_BUILD está de pé; S_DOWN é o ferido no chão
 const S_FORM=0,S_AIM=1,S_FIRE=2,S_LOAD=3,S_MELEE=4,S_GRAB=5,S_GUARD=6,S_DRAG=7,S_HEAL=8,S_RISE=9,S_BUILD=10,S_OPEN=11,S_PIN=12,S_DOWN=13,S_DYING=14,S_DEAD=15;
 const Z_IDLE=0,Z_WALK=1,Z_CHASE=2,Z_ATK=3,Z_HIT=4,Z_EAT=5,Z_EATW=6,Z_LEAP=7,Z_MOUNT=8,Z_FIN=9,Z_DYING=10,Z_DEAD=11,PIN_T=10;

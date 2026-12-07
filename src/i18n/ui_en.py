@@ -205,6 +205,8 @@ UI = [
     ('Ponha homens dentro da casa primeiro (Ocupar)', 'Put men inside the house first (Occupy)'), ('Toque numa casa ocupada: tábuas nas janelas, 1 suprimento cada', 'Tap an occupied house: boards on the windows, 1 supply each'),
     # v84: tábuas pelo pioneiro
     ('Tábuas: o pioneiro prega tábuas nas janelas da casa tocada', 'Boards: the pioneer boards up the windows of the house you tap'),
+    # v85: HUD enxuto
+    ('Fileiras', 'Ranks'), ('Fileiras: uma, duas ou três (toque para alternar)', 'Ranks: one, two or three (tap to cycle)'), ('Velocidade do jogo: 1×, 2× ou 0,5× (toque para alternar)', 'Game speed: 1×, 2× or 0.5× (tap to cycle)'),
     # v83: escolher por quadro
     ('Escolher', 'Select'), ('Escolher homens com um quadro', 'Select men with a box'), ('Devolver os homens escolhidos aos pelotões', 'Send the selected men back to their platoons'),
     # v82: a preparação de Hougoumont
