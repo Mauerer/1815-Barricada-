@@ -158,6 +158,8 @@ F = [
   'There are people trapped in that house. Clear that door before it gives way!', 'Urgente, apontando.'),
  ('CIV_CASA', CIV, 'Gente trancada numa casa grita por socorro (em francês)', 'Au secours! Ils sont à la porte! (Socorro! Estão na porta!)',
   'Au secours! Ils sont à la porte! (Help! They are at the door!)', 'Gritado de dentro da casa, em pânico.'),
+ ('CAP_HG0', CAP, 'Chegada a Hougoumont', 'Tenente! Onde estão todos os outros?',
+  "Lieutenant! Where is everyone else?", 'Seco, cansado da marcha; quer saber já.'),
  ('TEN_1', TEN, 'Chegada a Hougoumont', 'Royal Scots! Achei que não sobrava ninguém do lado de lá.',
   "Royal Scots! I thought there was no one left out there.", 'Aliviado, surpreso; oficial jovem.'),
  ('TEN_2', TEN, 'Chegada a Hougoumont', 'Seguramos esta fazenda desde ontem. À noite eles vêm do bosque, ao sul.',

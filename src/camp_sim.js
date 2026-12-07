@@ -27,7 +27,7 @@ const CLS=[{hp:3,kill:.2,reach:1.9,sw:1.1,blk:.32,gun:1},{hp:6,kill:.42,reach:1.
   {hp:6,kill:1,reach:1.9,sw:1.3,blk:.4,gun:0},{hp:3,kill:.24,reach:1.8,sw:1.0,blk:.32,gun:0},{hp:3,kill:.2,reach:1.8,sw:1.0,blk:.28,gun:0},{hp:3,kill:.18,reach:1.8,sw:1.1,blk:.28,gun:0},{hp:3,kill:.18,reach:1.8,sw:1.1,blk:.28,gun:0}];
 const FILE=.75,RANK=1.0,SECW=5*FILE+.45,RELOAD=8,BUILD_T=9,HEAL_T=7,BLEED=80,EST_HP=90,JAN_HP=14,TAB_HP=40;
 function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=seed<<13;seed>>>=0;seed^=seed>>17;seed^=seed<<5;seed>>>=0;return seed/4294967296};
-  const HALF=o.half||150,GN=Math.ceil(2*(HALF+12)/CELL),G0=-(HALF+12),head=new Int32Array(GN*GN),next=new Int32Array(MAXZ),obst=(o.obst||[]).slice();
+  let HALF=o.half||150;const HM=Math.max(HALF,o.halfMax||0),GN=Math.ceil(2*(HM+12)/CELL),G0=-(HM+12),head=new Int32Array(GN*GN),next=new Int32Array(MAXZ),obst=(o.obst||[]).slice();
   let navSujo=1;   // v86: a grade de navegação tem de ser refeita (mudou um obstáculo)
   const F32=function(n){return new Float32Array(n)},I32=function(n,v){const a=new Int32Array(n);if(v)a.fill(v);return a},U8=function(n,v){const a=new Uint8Array(n);if(v)a.fill(v);return a};
   const S={time:0,HALF,rnd,obst,
@@ -53,7 +53,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     kills:0,lost:0,shots:0,chuva:0,pfalha:.2,falhas:0,zspK:o.zspK||1,zK:o.zK||1,vK:o.vK||1,lootK:o.lootK||1,ammo:o.ammo===undefined?450:o.ammo,food:0,H:[],events:[],cap:-1,alive:0,down:0,zAlive:0,won:false,over:false,goal:o.goal||null,works:[],slow:[],cover:[],barHp:0};
   const fwd=function(f){return [Math.sin(f),Math.cos(f)]},wrap=function(a){a%=TAU;return a>PI?a-TAU:a<-PI?a+TAU:a};
   // ---------- obstáculos: retângulos girados {x,z,hx,hz,ry} e círculos {x,z,r}, numa grade de 10 m para não testar todos
-  const ON=Math.ceil(2*(HALF+60)/OC),O0=-(HALF+60),ogrid=[];for(let i=0;i<ON*ON;i++)ogrid.push(null);
+  const ON=Math.ceil(2*(HM+60)/OC),O0=-(HM+60),ogrid=[];for(let i=0;i<ON*ON;i++)ogrid.push(null);
   function oAdd(k){navSujo=1;const b=obst[k];if(b.r===undefined){b.c=Math.cos(b.ry||0);b.s=Math.sin(b.ry||0);b.R=Math.hypot(b.hx,b.hz)+1.2}else b.R=b.r+1.2;
     const a0=Math.max(0,Math.floor((b.x-b.R-O0)/OC)),a1=Math.min(ON-1,Math.floor((b.x+b.R-O0)/OC)),b0=Math.max(0,Math.floor((b.z-b.R-O0)/OC)),b1=Math.min(ON-1,Math.floor((b.z+b.R-O0)/OC));
     for(let j=b0;j<=b1;j++)for(let i=a0;i<=a1;i++){const c=j*ON+i;(ogrid[c]||(ogrid[c]=[])).push(k)}}
@@ -97,7 +97,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   // O soldado sem linha livre até o destino pede um caminho (A*, esticado em poucos pontos); a âncora da companhia e a de cada
   // pelotão destacado também. Os infectados seguem um campo de distâncias até o soldado mais perto pelos caminhos (refeito aos
   // poucos, a cada segundo e pouco): é assim que acham os portões e as brechas
-  const NE=o.navExt===undefined?.2:o.navExt,NT=o.navT||.9,NC=o.navCel||.5,NN=Math.ceil(2*(HALF+12)/NC),N0=-(HALF+12),NQ=NN*NN,nav=new Uint8Array(NQ),nG=new Float32Array(NQ),nPa=new Int32Array(NQ),nSt=new Uint32Array(NQ),nCl=new Uint32Array(NQ);let nStamp=0,navOrc=0,navCusto=0,navIt=0;
+  const NE=o.navExt===undefined?.2:o.navExt,NT=o.navT||.9,NC=o.navCel||.5,NN=Math.ceil(2*(HM+12)/NC),N0=-(HM+12),NQ=NN*NN,nav=new Uint8Array(NQ),nG=new Float32Array(NQ),nPa=new Int32Array(NQ),nSt=new Uint32Array(NQ),nCl=new Uint32Array(NQ);let nStamp=0,navOrc=0,navCusto=0,navIt=0;
   const NS=[0,2,-1,-1,3,5],NRK=[0,1,5,4,2,3],HPM=262144,HPi=new Int32Array(HPM),HPf=new Float32Array(HPM);let HPn=0;
   const hPush=function(q,f){let i=HPn++;if(i>=HPM){HPn--;return}while(i>0){const pp=(i-1)>>1;if(HPf[pp]<=f)break;HPi[i]=HPi[pp];HPf[i]=HPf[pp];i=pp}HPi[i]=q;HPf[i]=f},
     hPop=function(){const q=HPi[0],n=--HPn;if(n>0){const li=HPi[n],lf=HPf[n];let i=0;for(;;){let c=2*i+1;if(c>=n)break;if(c+1<n&&HPf[c+1]<HPf[c])c++;if(HPf[c]>=lf)break;HPi[i]=HPi[c];HPf[i]=HPf[c];i=c}HPi[i]=li;HPf[i]=lf}return q},
@@ -176,7 +176,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   // v58: a janela do mundo andou (dx, dz): tudo o que tem posição recua isso, entram os obstáculos e as casas da janela nova
   // (já nas coordenadas novas). As casas já vistas guardam o estado (portas abertas, revistada); as obras da companhia ficam;
   // os infectados que ficaram para trás saem de cena. Devolve os números das casas que aparecem pela primeira vez.
-  S.janela=function(dx,dz,ob,casas){const sh=function(A,d){for(let i=0;i<A.length;i++)A[i]-=d};
+  S.janela=function(dx,dz,ob,casas,half){if(half&&half<=HM){HALF=half;S.HALF=half}const sh=function(A,d){for(let i=0;i<A.length;i++)A[i]-=d};
     [[S.sx,S.sz],[S.slx,S.slz],[S.sbx,S.sbz],[S.zx,S.zz],[S.zix,S.ziz],[S.cx,S.cz],[S.secx,S.secz],[S.sax,S.saz],[S.px,S.pz],[S.ptx,S.ptz]].forEach(function(p){if(p[0]){sh(p[0],dx);sh(p[1],dz)}});S.sdt.fill(0);S.zdt.fill(0);S.pdt.fill(0);
     S.gx-=dx;S.gz-=dz;S.ax-=dx;S.az-=dz;if(S.ccx!==undefined){S.ccx-=dx;S.ccz-=dz}if(S.goal){S.goal[0]-=dx;S.goal[1]-=dz}S.works.forEach(function(w){w[0]-=dx;w[1]-=dz});S.slow.forEach(function(b){b.x-=dx;b.z-=dz});if(S.guns)S.guns.forEach(function(g){g.x-=dx;g.z-=dz});
     obst.length=0;for(let k=0;k<ob.length;k++)obst.push(ob[k]);for(let k=0;k<S.works.length;k++){const w=S.works[k];if(w[3]===0)obst.push({x:w[0],z:w[1],hx:1.55,hz:.5,ry:w[2]});else if(w[3]===3)obst.push({x:w[0],z:w[1],hx:1.55,hz:.45,ry:w[2]})}
