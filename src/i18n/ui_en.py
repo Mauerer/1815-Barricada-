@@ -194,7 +194,7 @@ UI = [
     ('Pausa', 'Pause'), ('Menu principal', 'Main menu'), ('Percurso', 'Route'), ('Voltar à marcha', 'Back to the march'), ('Continuar campanha', 'Continue campaign'),
     ('Minimapa: toque para ver o percurso', 'Minimap: tap to see the route'), ('Aqui não dá para salvar', 'Cannot save here'), ('Marcha em andamento', 'March in progress'),
     # v79: Hougoumont
-    ('Tenente', 'Lieutenant'), ('Corneteiro', 'Bugler'), ('95º Rifles', '95th Rifles'),
+    ('Tenente', 'Lieutenant'), ('Corneteiro', 'Bugler'), ('Oficial', 'Officer'), ('95º Rifles', '95th Rifles'),
 ]
 
 # as notas compridas de baixo das abas

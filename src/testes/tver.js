@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']});
+const p=await (await b.newContext({viewport:{width:1200,height:700}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('file://'+process.cwd()+'/modelos/ver.html#'+process.argv[2]);await p.waitForFunction(()=>document.title==='pronto',null,{timeout:60000});await p.waitForTimeout(500);await p.screenshot({path:process.argv[3]});console.log(errs.join('\n')||'sem erros');await b.close()})();

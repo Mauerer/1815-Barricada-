@@ -41,6 +41,11 @@ const K_TF=kTab([['walk',16],['stand',1],['aim',6],['fire',8],['load',64],['mele
 ZDEATH.forEach(function(d,k){K_CP['zc'+k]=1});const K_DZ=Object.assign({},K_DEATH);ZDEATH.forEach(function(d,k){K_DZ['d'+k]=1;K_DZ['zc'+k]=1});
 ZDEATH.forEach(function(d,k){K_DEATH['d'+k]=1;K_DEATH['zc'+k]=1;K_CP['zc'+k]=1;K_MOV['d'+k]=1;K_MOV['zc'+k]=1});['f1','f2','f3','a1','a2','a3','c1','c2','c3','ae1','ae2','ae3','care','pc','g1','g2','g3','g4'].forEach(function(n){K_MOV[n]=1});
 function kBan(set){return set===6||(set>=14&&set<=16)}
+// o papel de cada homem na ficha: o da classe, menos o corneteiro e o tenente do 95º (que na simulação são tambor e sargento)
+function kPapel(i){const st=kS.sset[i];return st===42?'Corneteiro':st===43?'Oficial':CampSim.NAMES[kS.kind[i]]}
+// v81: figuras de uniforme das variantes que lutam como oficial (sabre na bainha, golpes de sabre): 1 = o corneteiro do 95º (o
+// sabre-baioneta, sem pistola), 2 = o tenente do 95º (sabre de cavalaria ligeira e pistola). Usam a tabela de quadros das figuras
+const K_OFI={42:1,43:2};
 // v65: a gente viva da estrada (sets 17 a 21): a roupa das variantes dos infectados num corpo vivo, com as poses e o mosquete
 // do fuzileiro: [roupa, cor]. 17 e 18 camponeses, 19 o soldado francês (desertor ou ferido), 20 o ferreiro, 21 o cavalheiro
 // v67: 17-21 a milícia (mosquete de caça, sem baioneta; o desertor francês, 19, tem a dele); 32-36 os civis, sem arma nenhuma
@@ -53,7 +58,7 @@ const K_PV=[['lavrador',0,{semBaioneta:1}],['carroceiro',1,{semBaioneta:1}],['fr
   // v79: a guarnição de Hougoumont. 37-43 o 95º (fuzileiro de calça verde, de calça cinza, cabo, fuzileiro, sargento, corneteiro, tenente),
   // de rifle Baker (sem baioneta, mais curto); 44-50 a Royal Regiment of Artillery (artilheiro, de barretina coberta, cabo, cabo coberto, os dois
   // sargentos, o capitão)
-  ['rifle95',0,{semBaioneta:1,rifle:1}],['rifle95',1,{semBaioneta:1,rifle:1}],['rifle95',2,{semBaioneta:1,rifle:1}],['rifle95',4,{semBaioneta:1,rifle:1}],['rifle95_sgt',0,{semBaioneta:1,rifle:1}],['rifle95',5,{musket:false}],['rifle95_ten',0,{musket:false}],
+  ['rifle95',0,{semBaioneta:1,rifle:1}],['rifle95',1,{semBaioneta:1,rifle:1}],['rifle95',2,{semBaioneta:1,rifle:1}],['rifle95',4,{semBaioneta:1,rifle:1}],['rifle95_sgt',0,{semBaioneta:1,rifle:1}],['rifle95',5,{officer:true,arma:{sabre:'buildCoutelas',bainha:'buildScabCoutelas',len:.665,pistola:false}}],['rifle95_ten',0,{officer:true,arma:{sabre:'buildSabre:prata',bainha:'buildScabSabre:aco'}}],
   ['artilharia',0],['artilharia',1],['artilharia',2],['artilharia',3],['artilharia_sgt',0,{musket:false}],['artilharia_sgt',1,{musket:false}],['artilharia_cap',0,{musket:false}]];
 const K_CIVS=[32,33,34,35,36];
 // v71: os nomes dos civis, de homem e de mulher (a figura decide)
@@ -64,7 +69,7 @@ function kPrep(set){if(set<K_NPRE||kPrepd[set]||!kRT||!kDef)return;kPrepd[set]=1
   try{kUnit(set,false);for(let d8=0;d8<8;d8++){const st=(T.stand||T.idle)[0];let sl=kFree();if(sl<0)break;kBakeCell(kKey(set,st,d8*3),sl,true);kDef[set*8+d8]=sl;sl=kFree();if(sl<0)break;kBakeCell(kKey(set,T.walk[0],d8*3),sl,true);kDeadDef(set,d8)}}catch(e){kPoseErr.push('prep '+set+': '+e.message)}
   renderer.setRenderTarget(null);renderer.setClearColor(oc,oa)}
 function kTop(set){return set===6?15:16}   // a célula de cima (a bandeira) do tipo 6 é o tipo 15; a do 14 é o 16
-function kTabOf(set){return set===0||set>=17?K_TF:kBan(set)?K_TB:set<7?K_TE:K_TZ}
+function kTabOf(set){return K_OFI[set]?K_TE:set===0||set>=17?K_TF:kBan(set)?K_TB:set<7?K_TE:K_TZ}
 function kStrike(u,name,t){const W=cqWeapon(u),SC=cqScene(name,W.wk||W.cls);if(!SC)throw new Error('sem cena '+name);const cls=cqKey(SC,W),tt=Math.min(SC.T,t);runCQ(u,SC.sold[cls],tt,0,{SC:SC,cls:cls,t:tt})}
 // quem arrasta um companheiro: de joelhos dobrados, tronco para a frente, as duas mãos embaixo, à frente (o ferido está diante dele)
 // sentado no banco da carroça, as rédeas nas duas mãos, o corpo um pouco para a frente (k: a mão que dá o toque nas rédeas)
@@ -91,7 +96,8 @@ function kDieAg(u,which,x){const fk=u.fk,cap=!!u.officer;
   if(x>T+.8){u._lr=null;pose(x);return}   // na agonia os braços já têm força: a pose direta é a mesma (e não refaz a física)
   limpRun(u,'da'+which,x,pose,function(y){const w=limpSoldW(which,y,T);return [w,w,w*.9]})}
 // o ferido de costas sendo tratado (a pose de cuidado do socorro)
-function kCarePose(u,t){const kind=u.fk||'soldado';patRun(u,patL(kind,'care'),t,t)}
+// (o oficial não tem a cena de ser tratado, que é a do fuzileiro com o mosquete: fica deitado como na agonia)
+function kCarePose(u,t){if(u.officer){kDieAg(u,'morte1',HURT_C.morte1[1]+.03);return}const kind=u.fk||'soldado';patRun(u,patL(kind,'care'),t,t)}
 // ---------- v63: FINALIZAÇÕES. Quando não há aperto em volta, o golpe que mata é a cena inteira da arma (golpes.js): o
 // infectado é posto na distância do golpe e cai com a morte que a cena pede (estocada, perna furada e finalizado na nuca,
 // degola, braço ou perna decepados, machado no peito…). Por tiro, uma das nove mortes de tiro.
@@ -160,22 +166,23 @@ function kPoses(set){const T2=2*Math.PI,T=kTabOf(set),FN=[],add=function(nm,fn,f
       add('f'+w,function(u,k){kDieAg(u,m,TT(u)*(k+1)/11)});add('c'+w,function(u){kDieAg(u,m,TT(u)+.03)});
       add('a'+w,function(u,k){kDieAg(u,m,TT(u)+(u.officer?.03:AG_T*(k+.5)/20))});add('ae'+w,function(u){kDieAg(u,m,TT(u)+(u.officer?.03:AG_T))})});
     add('care',function(u,k){kCarePose(u,SU_T*(k+.5)/12)});add('pc',function(u){kPinPose(u,0)})};
-  if(set===0||set>=17){const st=function(u){poseStand(u,0)},by=function(u){poseBayonet(u,.95)};add('walk',function(u,k,n){poseMarch(u,k/n*MARCH_T,false)});add('run',function(u,k,n){poseMarch(u,k/n*RUN_T,true)});add('stand',st);
+  if((set===0||set>=17)&&!K_OFI[set]){const st=function(u){poseStand(u,0)},by=function(u){poseBayonet(u,.95)};add('walk',function(u,k,n){poseMarch(u,k/n*MARCH_T,false)});add('run',function(u,k,n){poseMarch(u,k/n*RUN_T,true)});add('stand',st);
     add('aim',function(u,k,n){if(k<n-1)poseRaise(u,(k+1)/n*.95);else poseAim(u,0,9)},function(u){poseAim(u,0,9)});add('fire',function(u,k,n){poseAim(u,0,.01+.23*Math.pow(k/(n-1),1.3))});add('load',function(u,k,n){poseReload(u,RT*(k+.5)/n)},st);
     add('melee',function(u,k,n){poseBayonet(u,.3+k*1.53/(n-1))});add('guard',function(u){kStrike(u,'bloqueio',.5)},function(u){poseBayonet(u,.5)});add('grab',function(u,k){runTL(u,HURT_S.dano1[0],HURT_S.dano1[1]*(.12+k*.15))});
     add('kick',function(u,k){kStrike(u,'chute1',GP_H*(.35+k*.13))},by);add('drag',function(u,k,n){kDragPose(u,k/n)},st);[1,2].forEach(function(n){add('g'+n,function(u,k){kFinPose(u,n,k)},st)});add('sit',function(u,k){kSitPose(u,k)},st);add('pin',function(u,k){kPinPose(u,k)},st);add('pinup',function(u,k){kPinUp(u,k)},st);if(set>=32){add('walk',function(u,k,n){kCivPose(u,k/n*MARCH_T,'march')});add('run',function(u,k,n){kCivPose(u,k/n*RUN_T,'run')});add('stand',function(u){kCivPose(u,0,'idle')})}
     mortes();return {mk:function(p){if(set>=17){const v=K_PV[set-17];return unit(false,p,GH,Object.assign({kind:'infectado',vivo:true,zvar:v[0],zcor:v[1]},v[2]||{}))}return unit(false,p,GH,{})},fn:FN}}
-  if(set<7||set===14){const K=K_KIND[set],cap=set===1,ban=kBan(set),st=cap?function(u){poseOfficer(u,0)}:ban?function(u){poseEnsign(u,0)}:function(u){poseFig(u,0,'idle')};
+  if(set<7||set===14||K_OFI[set]){const OF=K_OFI[set]|0,K=K_KIND[set],cap=set===1||OF>0,ban=kBan(set),st=cap?function(u){poseOfficer(u,0)}:ban?function(u){poseEnsign(u,0)}:function(u){poseFig(u,0,'idle')};
     add('walk',function(u,k,n){const t=k/n*MARCH_T;if(cap)poseMarchOff(u,t,false);else if(ban)poseMarchEn(u,t,false);else poseFig(u,t,'march')});add('stand',st);
     if(!ban)add('run',function(u,k,n){const t=k/n*RUN_T;if(cap)poseMarchOff(u,t,true);else poseFig(u,t,'run')});
     [1,2,3,4].forEach(function(n){add('g'+n,function(u,k){kFinPose(u,n,k)},st)});
     if(set===3){add('dig1',function(u,k){runAct(u,PIO_PICK1,PIO_PICK1.T*(k+.5)/8,0,{out:'cav'})},st);add('dig2',function(u,k){runAct(u,PIO_SHOVEL,PIO_SHOVEL.T*(k+.5)/8,0,{out:'cavP'})},st);add('build',function(u,k){runAct(u,PIO_HAMMER,PIO_HAMMER.T*(k+.5)/8,0,{out:'con'})},st)}
     if(set===4){add('drum',function(u,k){drumPlayRun(u,null,DR_T*(k+.5)/16,0)},st);add('drumw',function(u,k){kDrumWalk(u,k/16)},st)}
     if(set===2){add('aim',function(u,k){sgPistRun(u,SG_PISTOL,.75+k*.27,0,{out:'pist'})},st);add('fire',function(u,k,n){sgPistRun(u,SG_PISTOL,PIST_FIRE+k*.24/(n-1),0,{out:'pist'})},st);add('load',function(u,k,n){sgPistRun(u,SG_PISTOL,2.3+(PIST_T-2.6)*(k+.5)/n,0,{out:'pist'})},st)}
-    if(set===1){add('aim',function(u,k){runOff(u,OF_PISTOL,.75+k*.27,0)},st);add('fire',function(u,k,n){runOff(u,OF_PISTOL,PIST_FIRE+k*.24/(n-1),0)},st);add('load',function(u,k,n){runOff(u,OF_PISTOL,2.3+(PIST_T-2.6)*(k+.5)/n,0)},st)}
+    if(OF===1){add('drum',st);add('drumw',function(u,k){poseMarchOff(u,k/16*MARCH_T,false)},st)}   // o corneteiro é da classe do tambor: os quadros de tocar são os de estar e de marchar
+    if(set===1||OF===2){add('aim',function(u,k){runOff(u,OF_PISTOL,.75+k*.27,0)},st);add('fire',function(u,k,n){runOff(u,OF_PISTOL,PIST_FIRE+k*.24/(n-1),0)},st);add('load',function(u,k,n){runOff(u,OF_PISTOL,2.3+(PIST_T-2.6)*(k+.5)/n,0)},st)}
     if(set===5){add('kn',function(u,k){runAct(u,SU_KNEEL,SU_KNEEL.T*(k+1)/6,0,{out:null})},st);add('heal',function(u,k){runAct(u,SU_CARE,SU_T*(k+.5)/12,0,{out:'joelho'})},st)}
     add('melee',function(u,k,n){kStrike(u,'golpe1',GP_H*(.25+k*.98/(n-1)))},st);add('guard',function(u){kStrike(u,'bloqueio',.5)},st);add('grab',function(u,k){kStrike(u,'agarrao1',.5+k*.35)},st);if(!ban){add('pin',function(u,k){kPinPose(u,k)},st);add('pinup',function(u,k){kPinUp(u,k)},st);mortes()}
-    return {mk:function(p){return unit(false,p,GH,cap?{kind:'capitao',officer:true,hair:'repartido',hairColor:'castanho'}:ban?{kind:'porta',flag:set===14?'rei':'regimental'}:{kind:K})},fn:FN}}
+    return {mk:function(p){if(OF){const v=K_PV[set-17];return unit(false,p,GH,Object.assign({kind:'infectado',vivo:true,zvar:v[0],zcor:v[1]},v[2]||{}))}return unit(false,p,GH,cap?{kind:'capitao',officer:true,hair:'repartido',hairColor:'castanho'}:ban?{kind:'porta',flag:set===14?'rei':'regimental'}:{kind:K})},fn:FN}}
   const zi=set-7,kd=K_ZD[zi],k2=K_ZD[(zi+3)%7],KN={ry:.5,rz:0,tx:1.05,hx:-.55,hz:0,lsx:-1.3,lsz:0,lex:-.5,rsx:-1.3,rsz:0,rex:-.5,lhx:-.25,lkx:1.75,rhx:-.4,rkx:1.8,rrz:0},R=function(u){zArmReset(u)},
     EA=[{tx:1.05,hx:-.55,lex:-.5,rex:-.5},{tx:1.2,hx:-.3,lex:-.9,rex:-.2},{tx:1.05,hx:-.55,lex:-.5,rex:-.5},{tx:.95,hx:-.75,lex:-.2,rex:-.9}];
   ZDEATH.forEach(function(D,dk){add('d'+dk,function(u,k,n){R(u);kZDeath(u,dk,(D.T+1.2)*(k+1)/n)});add('zc'+dk,function(u){R(u);kZDeath(u,dk,D.T+1.5)})});
@@ -662,7 +669,7 @@ function kCap2Start(S,res){if(kCap2)return;const ST=CampSim.ST,V=kCap2V(S),onda0
   // o 95º: os fuzileiros atrás do muro do sul do jardim (o das seteiras), virados para o bosque; o sargento, o corneteiro e o tenente
   // no pátio de cima. Metade guarnece as janelas da casa do jardineiro e do castelo
   if(!tem(10)){const R95=[37,38,37,38,39,40,37,38,37,38,39,40,37,38,37,38,37,38];R95.forEach(function(set,k){const q=P(34+k*3.6,1.6);S.recruit(q[0],q[1],HG_SUL,set,0,set===39?1:0,{sec8:10,rif:1})});
-    let q=P(14,11);S.recruit(q[0],q[1],HG_SUL,41,0,2,{sec8:10,rif:1});q=P(16,12);S.recruit(q[0],q[1],HG_SUL,42,0,8,{sec8:10,kind:CampSim.K.TAM});q=P(15,10);S.recruit(q[0],q[1],HG_SUL,43,0,7,{sec8:10,kind:CampSim.K.SGT})}
+    let q=P(14,11);S.recruit(q[0],q[1],HG_SUL,41,0,2,{sec8:10,rif:1});q=P(16,12);S.recruit(q[0],q[1],HG_SUL,42,0,8,{sec8:10,kind:CampSim.K.TAM,fc:1});q=P(15,10);S.recruit(q[0],q[1],HG_SUL,43,0,7,{sec8:10,kind:CampSim.K.SGT,fc:1})}
   // em Hougoumont sozinho: um pelotão francês e um prussiano (os que se juntaram pelo caminho), cada um com o seu cartão
   if(HG){if(!tem(8)){const F=[22,23,24,25,22,23,24,25,26];F.forEach(function(set,k){const q=P(4+(k%3)*2.2,40.5+Math.floor(k/3)*2.4);S.recruit(q[0],q[1],HG_SUL,set,1,set===26?2:0)})}
     if(!tem(9)){const Pr=[27,28,29,27,28,29,27,31];Pr.forEach(function(set,k){const q=P(12+(k%4)*2.2,52+Math.floor(k/4)*2.4);S.recruit(q[0],q[1],HG_SUL,set,2,set===31?2:0)})}}
@@ -938,7 +945,7 @@ function kUi(){if(!kS)return;const S=kS,man=S.man,cia=man<0&&S.sel<0&&!kWagSel;k
   document.querySelectorAll('#ksel button').forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.w?(kWagSel||cia):(man<0&&!kWagSel&&+b.dataset.s===S.sel))?'true':'false')});kBad.forEach(function(q){q.b.setAttribute('aria-pressed',(man<0&&!kWagSel&&+q.b.dataset.s===S.sel)?'true':'false')});
   kRos.forEach(function(q){q.b.setAttribute('aria-pressed',(man<0&&!kWagSel&&+q.b.dataset.s===S.sel)?'true':'false')});if(kRos.cia)kRos.cia.setAttribute('aria-pressed',cia?'true':'false');if(kRos.wag){kRos.wag.setAttribute('aria-pressed',(kWagSel||cia)?'true':'false');kRos.wag.classList.toggle('so',kWagSel);kRos.wag.classList.toggle('para',kWagHold!==null)}{const rk=(S.sel>=0&&man<0&&!kWagSel&&S.sfil[S.sel])||S.ranks;document.querySelectorAll('#kfil button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.n===rk?'true':'false')})}
   document.getElementById('k-fogo').setAttribute('aria-pressed',S.fire);document.getElementById('k-correr').setAttribute('aria-pressed',S.run);document.getElementById('k-lento').setAttribute('aria-pressed',kSlow);const p=document.getElementById('k-pausa');p.setAttribute('aria-pressed',kPause);kLabel(p,kPause?'Continuar':'Pausar');{const pz=document.getElementById('k-pz');if(pz)pz.setAttribute('aria-pressed',kPause&&!kDlgPause)}kPausaUi();
-  const km=document.getElementById('kman');km.hidden=man<0;if(man>=0){const K=S.kind[man],pio=K===CampSim.K.PIO;document.getElementById('kman-t').textContent=CampSim.NAMES[K]+' · vida '+Math.max(0,S.shp[man])+'/'+CampSim.CLS[K].hp;document.getElementById('k-barr').hidden=!pio;document.getElementById('k-trin').hidden=!pio;
+  const km=document.getElementById('kman');km.hidden=man<0;if(man>=0){const K=S.kind[man],pio=K===CampSim.K.PIO;document.getElementById('kman-t').textContent=kPapel(man)+' · vida '+Math.max(0,S.shp[man])+'/'+CampSim.CLS[K].hp;document.getElementById('k-barr').hidden=!pio;document.getElementById('k-trin').hidden=!pio;
     document.getElementById('k-barr').setAttribute('aria-pressed',kArm==='barricada');{const b=document.getElementById('k-ocup');if(b)b.setAttribute('aria-pressed',kArm==='ocupar')}document.getElementById('k-trin').setAttribute('aria-pressed',kArm==='trincheira')}
   document.querySelectorAll('#kesp button').forEach(function(b){b.setAttribute('aria-pressed',(man>=0&&S.kind[man]===+b.dataset.k)?'true':'false')})}
 // ---------- a ficha do homem escolhido: retrato, patente, nome, o que faz; "ver mais" abre idade, terra, serviço e estado
@@ -983,7 +990,7 @@ function kRoster(S){const ST=CampSim.ST,n=S.nSec;if(kRosN!==n||kRosW!==(kWag?1:0
   let tot=0;for(let k=0;k<n;k++){const q=kRos[k],c='pel'+(k===S.mixSec?' mix':k===S.rifSec?' rif':k===S.fraSec?' fra':k===S.pruSec?' pru':'')+' '+(N[k]===0?'fora':(Fg[k]>N[k]*.3?'luta':'')+(D[k]?' baixa':''));tot+=N[k];if(q.n!==N[k]){q.n=N[k];q.bar.style.width=Math.round(N[k]*100/Math.max(1,T[k]))+'%';q.ct.textContent=N[k]}if(q.c!==c){q.c=c;q.b.className=c}}
   tot=S.alive;if(kRos.ciaCt&&kRos.ciaN!==tot){kRos.ciaN=tot;kRos.ciaCt.textContent=tot}if(kRos.wagCt){const nw=kWag.filter(function(w){return w.alive}).length+'/'+kWag.length;if(kRos.wagN!==nw){kRos.wagN=nw;kRos.wagCt.textContent=nw}}}
 function kCard(){const S=kS,i=S?S.man:-1,el=document.getElementById('kcard');if(S)kRoster(S);if(i<0||!S){if(!el.hidden)el.hidden=true;return}el.hidden=false;const K=S.kind[i],sec=S.sec[i],st=S.ss[i],fs=S.sset[i]||(K===7?14:K);if(kFaceOf!==fs+':'+i){kFaceOf=fs+':'+i;kFace(fs,kAppOf(i))}
-  kHudSet('kc-rank',kPat(i));kHudSet('kc-name',kNome(i));kHudSet('kc-role',(S.snac[i]===1?'Francês':S.snac[i]===2?'Prussiano':CampSim.NAMES[K])+(S.sdrv[i]?' · condutor':sec>=0?' · '+kPelNome(sec):' · estado-maior'));
+  kHudSet('kc-rank',kPat(i));kHudSet('kc-name',kNome(i));kHudSet('kc-role',(S.snac[i]===1?'Francês':S.snac[i]===2?'Prussiano':kPapel(i))+(S.sdrv[i]?' · condutor':sec>=0?' · '+kPelNome(sec):' · estado-maior'));
   const hp=Math.max(0,S.shp[i]),mx=CampSim.CLS[K].hp;let pips='';for(let q=0;q<mx;q++)pips+=q<hp?'◆':'◇';kHudSet('kc-hp',pips);kHudSet('kc-kills',S.skl[i]===1?'1 abate':S.skl[i]+' abates');kHudSet('kc-state',S.sgar[i]&&S.shs[i]>=0&&st<CampSim.ST.S_PIN&&(st===0||st===6)?(S.sst[i]===2?(S.sup[i]>=1?'janela de cima':'na janela'):S.sst[i]===3?'saindo da casa':'indo para a casa'):st===0&&S.smv[i]?'marchando':st===4&&K===3?'a machado':K_EST[st]||'');
   document.getElementById('kc-det').hidden=!kMore;kLabel(document.getElementById('kc-more'),kMore?'Ver menos':'Ver mais');
   if(kMore){kHudSet('kc-d-nome',kNome(i));kHudSet('kc-d-idade',S.sage[i]+' anos');kHudSet('kc-d-pat',kPat(i)+' · '+(S.syr[i]?S.syr[i]+(S.syr[i]===1?' ano':' anos')+' de serviço':'recém-alistado'));kHudSet('kc-d-func',S.snac[i]?'Achado no caminho, entrou na companhia. Atira e marcha como os outros':S.srk[i]===1?'Cabo da seção: segura a fileira e substitui o sargento':K_FUNC[K]);kHudSet('kc-d-terra',kTerra(i))}
@@ -1195,7 +1202,7 @@ function kSalvoStep(dt,S){if(!kMap.real||!kWP||!kPtS||!S||S.over||!kIntroDone||k
 // a companhia salva volta: os mesmos homens (os mortos fora, os feridos com o que restou de vida), os aliados de volta ao pelotão
 // misto, as carroças como estavam, os acontecimentos que faltavam e as falas já ditas (para não se repetirem)
 function kCargaAplica(S,G){const ST=CampSim.ST,n0=S._n0;
-  G.sold.forEach(function(d,i){let j=i;if(i>=G.n0){if(!d[11])return;j=S.recruit(S.ax,S.az,S.gf,d[8],d[9],d[5]);if(j<0)return}else if(i>=n0)return;
+  G.sold.forEach(function(d,i){let j=i;if(i>=G.n0){if(!d[11]||d[1]===10)return;j=S.recruit(S.ax,S.az,S.gf,d[8],d[9],d[5]);if(j<0)return}else if(i>=n0)return;
     S.snm[j]=d[2];S.ssn[j]=d[3];S.sor[j]=d[4];S.srk[j]=d[5];S.sage[j]=d[6];S.syr[j]=d[7];if(!d[11]){S.ss[j]=ST.S_DEAD;S.sdrv[j]=0}else S.shp[j]=Math.max(1,d[10])});
   if(G.ammo!==undefined)S.ammo=G.ammo;if(G.food!==undefined)S.food=G.food;S.time=G.time||0;S.lost=G.lost||0;
   if(kWag)(G.wag||[]).forEach(function(q,i){const w=kWag[i];if(!w)return;w.hp=q[1];w.ammo=q[2];w.food=q[3];if(q[0]&&q[4])q[4].forEach(function(st){kSenta(w,st)});const W=S.W[i];if(W&&W.w===w)W.hp=q[1];
@@ -1501,11 +1508,11 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtx
     else if(st===ST.S_DOWN){HA[nh*16]=HA[nh*16+10]=1;const hb=S.sby[i],ht=hb>=0&&S.ss[hb]===ST.S_HEAL?S.st[hb]:-1;
       if(ht>1.2){nm='care';k=(ht-1.2)/(CampSim.HEAL_T-1.2)*12}else if(t<FT){nm='f'+w;k=t/FT*10}else if(t<FT+AG_T){nm='a'+w;k=(t-FT)/AG_T*20}else nm='ae'+w;kOnGnd(HA,nh*16,S.sx[i],S.sz[i],.05);nh++}
     else if(st===ST.S_RISE){if(S.spr[i]){nm='pinup';k=t/1.2*6}else if(t<1.3){nm='rise';k=t/1.3*8}}else if(st===ST.S_GRAB){nm='grab';const ph=Math.floor(t*9)%10;k=ph<6?ph:10-ph}
-    else if(st===ST.S_MELEE){const sf=S.sfin[i];if(sf&&CampSim.FIN&&CampSim.FIN[K]){const F=CampSim.FIN[K][sf-1];nm='g'+F[0];k=t/F[1]*20}else{nm='melee';k=t/CampSim.CLS[K].sw*(K?14:16)}}else if(st===ST.S_BUILD){if(K===3){if(S.sbk[i]===1){if(t<CampSim.BUILD_T*.5){nm='dig1';k=Math.floor(t/1.2*8)%8}else{nm='dig2';k=Math.floor(t/1.75*8)%8}}else{nm='build';k=Math.floor(t/1.1*8)%8}}else{nm='melee';k=Math.floor(t*14)%(K?14:16)}}
+    else if(st===ST.S_MELEE){const sf=S.sfin[i];if(sf&&CampSim.FIN&&CampSim.FIN[S.sfc[i]]){const F=CampSim.FIN[S.sfc[i]][sf-1];nm='g'+F[0];k=t/F[1]*20}else{nm='melee';k=t/CampSim.CLS[K].sw*(K?14:16)}}else if(st===ST.S_BUILD){if(K===3){if(S.sbk[i]===1){if(t<CampSim.BUILD_T*.5){nm='dig1';k=Math.floor(t/1.2*8)%8}else{nm='dig2';k=Math.floor(t/1.75*8)%8}}else{nm='build';k=Math.floor(t/1.1*8)%8}}else{nm='melee';k=Math.floor(t*14)%(K?14:16)}}
     else if(st===ST.S_OPEN){if(K===0){nm='kick';k=t/.9*6}else{nm='melee';k=K===3?Math.floor(t*12)%14:t/.6*14}}else if(st===ST.S_HEAL){if(K===5){if(t<1.2){nm='kn';k=t/1.2*6}else{nm='heal';k=(t-1.2)/(CampSim.HEAL_T-1.2)*12}}else{nm='rise';k=2}}
     else if(st===ST.S_DRAG&&S.sth[i]>50){nm='drag';k=Math.floor(S.sph[i]/.7*8)%8;face+=Math.PI}
     else if(S.smv[i]){if(S.svl[i]>2.05&&K<6){nm='run';k=Math.floor(S.sph[i]/2.05*12)%12}else{const nw=K>=6&&K<=7?12:16;nm='walk';k=Math.floor(S.sph[i]/1.392*nw)%nw}}else if(st===ST.S_GUARD)nm='guard';else if(st===ST.S_AIM){nm='aim';k=t/.075}else if(st===ST.S_FIRE){nm='fire';k=t/.03125}else if(st===ST.S_LOAD){nm='load';k=K?t/8*32:t/8*64}
-    if(K===4&&st<ST.S_PIN&&(nm==='walk'||nm==='run'||nm==='stand')){if(S.smv[i]){nm='drumw';k=Math.floor(S.sph[i]/1.392*16)%16;kDrumSnd(i,S.sph[i]/1.392,true)}else if(kFight){nm='drum';const pt=S.time%DR_T;k=Math.floor(pt/DR_T*16);kDrumSnd(i,pt,false)}}
+    if(K===4&&st<ST.S_PIN&&(nm==='walk'||nm==='run'||nm==='stand')){const bug=S.sset[i]===42;if(S.smv[i]){nm='drumw';k=Math.floor(S.sph[i]/1.392*16)%16;if(!bug)kDrumSnd(i,S.sph[i]/1.392,true)}else if(kFight){nm='drum';const pt=S.time%DR_T;k=Math.floor(pt/DR_T*16);if(!bug)kDrumSnd(i,pt,false)}}
     const drv=S.sdrv[i]&&st<ST.S_GRAB;if(drv){nm='sit';k=S.time%3<.4?1:0;face=S.sf[i]}
     // v64: o condutor arrancado do banco: cai do alto da carroça até o chão, ao lado do infectado, em pouco mais de meio segundo
     let px=S.sx[i],pz=S.sz[i],py=drv?1.05:0;const pu=kPull[i];if(pu){pu.t+=dt;const u=Math.min(1,pu.t/.6);if(u>=1)delete kPull[i];else{px=pu.x0+(S.sx[i]-pu.x0)*u;pz=pu.z0+(S.sz[i]-pu.z0)*u;py=1.05*(1-u*u)+.25*Math.sin(u*Math.PI);nm='f1';k=u*7}}

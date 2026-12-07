@@ -13,7 +13,7 @@ const FG_Q=new THREE.Quaternion(),FG_V=new THREE.Vector3(),FG_Y=new THREE.Vector
 // bainha rígida (peça à parte, posta como a arma embainhada P): pendurada no quadril; se a ponta entra no chão (caído,
 // ajoelhado), gira em volta do bocal até a ponta só encostar no chão, levando junto a arma se ela estiver dentro
 const SB_M=new THREE.Vector3(),SB_T=new THREE.Vector3(),SB_D=new THREE.Vector3(),SB_N=new THREE.Vector3(),SB_Q=new THREE.Quaternion(),SB_R=new THREE.Quaternion(),SB_MT=new THREE.Vector3();
-function scabSet(u,P,len,weapon){const o=u.scab;if(!o)return;setHeld(o,hpRes(P));
+function scabSet(u,P,len,weapon){const o=u.scab;if(!o)return;if(u.scabLen)len=u.scabLen;setHeld(o,hpRes(P));
   SB_M.set(0,.06,0).applyMatrix4(o.matrix).applyMatrix4(FTA);SB_T.set(0,len,0).applyMatrix4(o.matrix).applyMatrix4(FTA);
   const r=.013;if(SB_T.y>=r||SB_M.y<r)return;
   SB_D.subVectors(SB_T,SB_M);const L=SB_D.length();SB_D.multiplyScalar(1/L);let hx=SB_D.x,hz=SB_D.z,hl=Math.hypot(hx,hz);if(hl<1e-4){hx=0;hz=-1;hl=1}

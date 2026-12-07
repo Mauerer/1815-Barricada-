@@ -32,7 +32,7 @@ function cqWeapon(u){const I=u.items||{};
   if(u.fk==='pioneiro')return {o:I.machado,two:1,ga:[0,.1,0],gs:.5,fist:1,up:[0,.5,1],cls:'bar',wk:'machado'};
   if(u.fk==='tambor')return {o:I.espada,cls:'sw',scab:LowPoly.SCAB.espada};
   if(u.fk==='cirurgiao')return {o:I.sabre,cls:'sw',scab:LowPoly.SCAB.sabre};
-  if(u.officer)return {o:u.sabre,cls:'sw',scab:LowPoly.SCAB.sabre};
+  if(u.officer)return {o:u.sabre,cls:'sw',scab:u.scabLen||LowPoly.SCAB.sabre};
   if(u.ensign)return {o:u.sword,cls:'sw',staff:1};
   return {o:u.musket,two:1,mus:1,ga:[.02,.3,-.01],gs:.3,up:[0,1,0],cls:'bar',wk:'mus'}}
 // a cena de um nome para esta figura (os golpes têm uma por arma) e a chave da linha do tempo do soldado nela
