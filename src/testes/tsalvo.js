@@ -16,9 +16,9 @@ const antes=JSON.parse(await ev('JSON.stringify((function(){const S=kS,ST=CampSi
 console.log('salvo:',JSON.stringify(antes));
 // o jogo acaba (perdido) e o menu oferece continuar
 await ev('kS.over=true;1');await p.evaluate(()=>{location.hash='#menu'});await p.waitForTimeout(1500);
-await p.click('#mn-main button[data-a="campanha"]');await p.waitForTimeout(400);
-const bt=await p.evaluate(()=>{const b=document.querySelector('#mn-dif [data-a="continuar"]');return b&&!b.hidden?b.innerText.replace(/\s+/g,' '):null});console.log('menu: botão',JSON.stringify(bt));
-await p.click('#mn-dif [data-a="continuar"]');await p.waitForTimeout(1500);await ready();await p.waitForTimeout(1500);
+await p.waitForTimeout(400);
+const bt=await p.evaluate(()=>{const b=document.querySelector('#mn-main [data-a="continuar"]');return b&&!b.hidden?b.innerText.replace(/\s+/g,' '):null});console.log('menu: botão',JSON.stringify(bt));
+await p.click('#mn-main [data-a="continuar"]');await p.waitForTimeout(1500);await ready();await p.waitForTimeout(1500);
 const depois=JSON.parse(await ev('JSON.stringify((function(){const S=kS,ST=CampSim.ST;let fr=0;const fn=[];for(let i=0;i<S.nS;i++)if(S.sec8[i]===8&&S.ss[i]<ST.S_DYING){fr++;fn.push(S.snm[i],S.ssn[i])}'+
   'return {prog:Math.round(kProg),vivos:S.alive,mortos:[3,11,25,40,60].filter(function(i){return S.ss[i]===ST.S_DEAD}).length,ferido:S.shp[7],ammo:S.ammo,food:S.food,nomes:[0,1,2,90].map(function(i){return S.snm[i]+"/"+S.ssn[i]}),franceses:fr,fn:fn,misto:S.mixSec,div:S.div,wag:kWag.map(function(w){return w.alive?1:0}).join(""),said:!!kSaid.teste,tut:kTutOn}})())'));
 const kv=antes.vivosSalvos;console.log('carregado:',JSON.stringify(depois));

@@ -12,7 +12,7 @@ await p.waitForFunction(()=>__ev('kIntroDone'),null,{timeout:120000}).catch(()=>
 // o minimapa: visível, e um toque perto da borda de cima leva a câmera para a frente
 const mm=await p.evaluate(()=>{const r=document.getElementById('kmini').getBoundingClientRect();return [r.left,r.top,r.width,r.height,!document.getElementById('kmini').hidden]});console.log('minimapa:',mm.map(v=>typeof v==='number'?Math.round(v):v).join(' '));
 const c0=JSON.parse(await ev('JSON.stringify([kTx,kTz,kAz])'));await p.mouse.click(mm[0]+mm[2]*.5,mm[1]+mm[3]*.15);await p.waitForTimeout(400);const c1=JSON.parse(await ev('JSON.stringify([kTx,kTz])'));
-const fwd=[-Math.sin(c0[2]),-Math.cos(c0[2])],dd=(c1[0]-c0[0])*fwd[0]+(c1[1]-c0[1])*fwd[1];console.log('toque no alto do minimapa: a câmera andou',dd.toFixed(1),'m para a frente (esperado ~ +52) e',Math.hypot(c1[0]-c0[0],c1[1]-c0[1]).toFixed(1),'m ao todo · ordens dadas:',await ev('kS.events.filter(e=>e[0]===99).length'));
+console.log('toque no minimapa (v77: abre o percurso):',await ev('!document.getElementById("krota").hidden'),'· pausado',await ev('kPause'),'· ordens dadas:',await ev('kS.events.filter(e=>e[0]===99).length'));await p.click('#kr-x');await p.waitForTimeout(300);console.log('    fechou:',await ev('document.getElementById("krota").hidden'),'· pausado',await ev('kPause'));
 await ev('kTx=kS.ax;kTz=kS.az;1');
 // a velocidade: tempo do jogo em 3 s de relógio, em 1× e em 2×
 const mede=async()=>{const t0=+await ev('kS.time'),r0=Date.now();await p.waitForTimeout(3000);return (+await ev('kS.time')-t0)/((Date.now()-r0)/1000)};

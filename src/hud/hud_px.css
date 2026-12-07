@@ -70,8 +70,8 @@ html .kfs button svg{display:none}
 html .kfs button:active{transform:translateY(var(--px))}
 /* ---- a placa das formações: madeira escura com filete de latão e quatro rebites ---- */
 html body.kfull #bar-campanha:not(.more)>#kform,html body.kfull #bar-campanha:not(.more)>#kfil,html body.kfull #bar-campanha:not(.more)>#kpel{background:none;box-shadow:none;border-radius:0;border-style:solid;border-width:calc(var(--px)*6);border-image:var(--k-mad) 6 fill/calc(var(--px)*6) round;padding:0;gap:calc(var(--px)*1)}
-html body.kfull #bar-campanha:not(.more)>#kform{bottom:calc(var(--px)*30 + env(safe-area-inset-bottom));left:calc(var(--px)*4 + env(safe-area-inset-left))}
-html body.kfull #bar-campanha:not(.more)>#kfil{bottom:calc(var(--px)*4 + env(safe-area-inset-bottom));left:calc(var(--px)*4 + env(safe-area-inset-left));border-top-width:calc(var(--px)*6)}
+html body.kfull #bar-campanha:not(.more)>#kform{bottom:calc(var(--px)*30 + var(--sa-bottom,env(safe-area-inset-bottom,0px)));left:calc(var(--px)*4 + var(--sa-left,env(safe-area-inset-left,0px)))}
+html body.kfull #bar-campanha:not(.more)>#kfil{bottom:calc(var(--px)*4 + var(--sa-bottom,env(safe-area-inset-bottom,0px)));left:calc(var(--px)*4 + var(--sa-left,env(safe-area-inset-left,0px)));border-top-width:calc(var(--px)*6)}
 html body.kfull #bar-campanha:not(.more)>#kform button,html body.kfull #bar-campanha:not(.more)>#kfil button,html body.kfull #bar-campanha:not(.more)>#kpel button{width:calc(var(--px)*21);min-width:0;height:calc(var(--px)*17);min-height:0;padding:0;border-radius:0;box-shadow:none;background:none;
   border-style:solid;border-width:calc(var(--px)*4);border-image:var(--k-bt) 4 fill/calc(var(--px)*4) round;color:#efe2c4;display:flex;align-items:center;justify-content:center}
 html body.kfull #bar-campanha:not(.more)>#kfil button{height:calc(var(--px)*15)}
@@ -79,7 +79,7 @@ html body.kfull #bar-campanha:not(.more)>#kform button[aria-pressed="true"],html
 html #bar-campanha button[aria-pressed="true"] .pi{background-image:var(--k-md)}
 html body.kfull #bar-campanha:not(.more)>#kform button:active,html body.kfull #bar-campanha:not(.more)>#kfil button:active,html body.kfull #bar-campanha:not(.more)>#kpel button:active{transform:translateY(var(--px))}
 /* ---- os selos das ordens: botão de farda com a borda serrilhada (madeira) ou de lacre (ordem ligada) ---- */
-html body.kfull #bar-campanha:not(.more)>#kord{grid-template-columns:repeat(2,calc(var(--px)*30));gap:calc(var(--px)*3);right:calc(var(--px)*4 + env(safe-area-inset-right));bottom:calc(var(--px)*4 + env(safe-area-inset-bottom))}
+html body.kfull #bar-campanha:not(.more)>#kord{grid-template-columns:repeat(2,calc(var(--px)*30));gap:calc(var(--px)*3);right:calc(var(--px)*4 + var(--sa-right,env(safe-area-inset-right,0px)));bottom:calc(var(--px)*4 + var(--sa-bottom,env(safe-area-inset-bottom,0px)))}
 html body.kfull #bar-campanha:not(.more)>#kord button{width:calc(var(--px)*30);min-width:0;height:calc(var(--px)*30);min-height:0;padding:calc(var(--px)*4) 0 0;border:0;border-radius:50%;box-shadow:none;gap:0;
   background:var(--k-selo) 0 0/100% 100% no-repeat;image-rendering:pixelated;color:#efe2c4;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;filter:drop-shadow(0 var(--px) 0 #000a)}
 html body.kfull #bar-campanha:not(.more)>#kord button[aria-pressed="true"]{background:var(--k-seloon) 0 0/100% 100% no-repeat;border:0;box-shadow:none}
@@ -128,21 +128,21 @@ html body.camp .phase{top:calc(var(--px)*48)}
   html body.kfull #khud{padding-right:calc(var(--px)*36)}
   html #khud .kh-place{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*11)}
   html #kros{top:calc(var(--px)*45)}html body.camp .phase{top:calc(var(--px)*68);font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*11)}
-  html body.kfull #kcard{bottom:calc(var(--px)*70 + env(safe-area-inset-bottom));width:calc(100% - var(--px)*8);left:calc(var(--px)*4)}
+  html body.kfull #kcard{bottom:calc(var(--px)*70 + var(--sa-bottom,env(safe-area-inset-bottom,0px)));width:calc(100% - var(--px)*8);left:calc(var(--px)*4)}
   html #khud .kh-chips{flex-wrap:nowrap;gap:calc(var(--px)*4)}html #khud .chip{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*10);gap:var(--px)}
   html #khud .chip .pc{width:calc(var(--ps)*12);height:calc(var(--ps)*12);background-size:calc(var(--ps)*12*7) calc(var(--ps)*12);background-position:calc(var(--ps)*-12*var(--i)) 0}}
 html body.kfull #kcard{left:calc(var(--px)*4)}
-@media (orientation:landscape){html body.kfull #kcard{bottom:calc(var(--px)*60 + env(safe-area-inset-bottom))}}
+@media (orientation:landscape){html body.kfull #kcard{bottom:calc(var(--px)*60 + var(--sa-bottom,env(safe-area-inset-bottom,0px)))}}
 html #kros button,html #kbad button:not(.cia){display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
 /* os selos: o ícone no meio do selo e o nome gravado embaixo, fora dele */
 html body.kfull #bar-campanha:not(.more)>#kord{row-gap:calc(var(--px)*9)}
 html body.kfull #bar-campanha:not(.more)>#kord button{padding-top:calc(var(--px)*8);position:relative;overflow:visible}
 html body.kfull #bar-campanha:not(.more)>#kord button .lb{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:0;font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*10);color:#efe2c4;text-shadow:var(--ps) var(--ps) 0 #000,calc(var(--ps)*-1) 0 0 #000,0 calc(var(--ps)*-1) 0 #000}
 html #kcard{box-sizing:border-box}
-html body.kfull #bar-campanha:not(.more)>#kord{bottom:calc(var(--px)*10 + env(safe-area-inset-bottom))}
-@media (orientation:portrait){html body.kfull #kcard{bottom:calc(var(--px)*90 + env(safe-area-inset-bottom))}}
+html body.kfull #bar-campanha:not(.more)>#kord{bottom:calc(var(--px)*10 + var(--sa-bottom,env(safe-area-inset-bottom,0px)))}
+@media (orientation:portrait){html body.kfull #kcard{bottom:calc(var(--px)*90 + var(--sa-bottom,env(safe-area-inset-bottom,0px)))}}
 /* v64: deitado, a ficha fica ao lado dos painéis da esquerda (que agora são três); enquanto o capitão fala ali, ela some */
-@media (orientation:landscape){html body.kfull #kcard{bottom:calc(var(--px)*4 + env(safe-area-inset-bottom));left:calc(var(--px)*84 + env(safe-area-inset-left));width:min(calc(var(--px)*170),calc(100% - var(--px)*158))}html body.kfull.kfala #kcard{display:none}}
+@media (orientation:landscape){html body.kfull #kcard{bottom:calc(var(--px)*4 + var(--sa-bottom,env(safe-area-inset-bottom,0px)));left:calc(var(--px)*84 + var(--sa-left,env(safe-area-inset-left,0px)));width:min(calc(var(--px)*170),calc(100% - var(--px)*158))}html body.kfull.kfala #kcard{display:none}}
 html #bar-campanha:not(.more) button{min-width:0}
 html body.kfull #bar-campanha.more button,html #bar-campanha button{padding-right:calc(var(--px)*3)}
 /* fora da tela cheia o palco é pequeno: a ficha fica mais estreita, com o nome em letra menor */
@@ -154,7 +154,7 @@ html #khud .kh-place{max-width:100%;min-width:0;overflow:hidden}
 #kdir .kseta{display:block;width:calc(var(--px)*13);height:calc(var(--px)*13);background:var(--k-seta) calc(var(--px)*-13*var(--d,0)) 0/calc(var(--px)*104) calc(var(--px)*13) no-repeat;image-rendering:pixelated;filter:drop-shadow(var(--px) var(--px) 0 #000b)}
 #kdir span{font-size:calc(var(--px)*10)!important;line-height:1;color:#efe2c4;text-shadow:var(--px) var(--px) 0 #000,calc(var(--px)*-1) 0 0 #000a!important}
 /* ---- v64: o painel dos pelotões (tela cheia) e a ordem de batalha com a companhia e o comboio ---- */
-html body.kfull #bar-campanha:not(.more)>#kpel{bottom:calc(var(--px)*57 + env(safe-area-inset-bottom));left:calc(var(--px)*4 + env(safe-area-inset-left))}
+html body.kfull #bar-campanha:not(.more)>#kpel{bottom:calc(var(--px)*57 + var(--sa-bottom,env(safe-area-inset-bottom,0px)));left:calc(var(--px)*4 + var(--sa-left,env(safe-area-inset-left,0px)))}
 html body.kfull #bar-campanha:not(.more)>#kpel button .lb{display:none}
 html body.kfull #bar-campanha:not(.more)>#kpel button{height:calc(var(--px)*15)}
 html #kros{align-items:flex-start}
@@ -212,7 +212,7 @@ html body.kload #busy{display:none!important}
 /* em pé, o nome do lugar e o objetivo descem para baixo da caixa do capitão (que fica no alto) */
 @media (orientation:portrait){#kav{bottom:46%}#kobj{top:calc(54% + var(--px)*6)}}
 html body.kload #bar-campanha{visibility:hidden}
-@media (orientation:landscape){html body.kfull #kdlg{top:auto;bottom:calc(var(--px)*6 + env(safe-area-inset-bottom));left:calc(var(--px)*84);right:calc(var(--px)*70)}
+@media (orientation:landscape){html body.kfull #kdlg{top:auto;bottom:calc(var(--px)*6 + var(--sa-bottom,env(safe-area-inset-bottom,0px)));left:calc(var(--px)*84);right:calc(var(--px)*70)}
   html body.kfull #kobj{top:calc(var(--px)*48)}}
 /* enquanto o capitão fala no alto, os recados descem para baixo da caixa */
 html body.camp.kfala .phase{top:calc(var(--px)*112)}
@@ -368,7 +368,7 @@ html #menu.cfg{background:linear-gradient(180deg,#0b0907c8 0%,#0b0907a8 40%,#0b0
    · embaixo à direita: formação, fileiras e velocidade (0,5×, 1×, 2×) numa fileira, e as ordens na de baixo
    Em pé, os cartões sobem para cima do painel de comando, que ocupa a largura toda */
 html body.kfull{--mm:min(calc(var(--px)*62),36vh);--gd:#e9c463;--gl:#ffe9a6;--gk:#100b06;--gb:#c9a45c}
-html body.kfull #khud{position:fixed;left:calc(var(--px)*2 + env(safe-area-inset-left,0px));right:auto;top:calc(var(--px)*2 + env(safe-area-inset-top,0px));width:calc(50vw - var(--px)*2);max-width:calc(100vw - var(--mm) - var(--px)*10);
+html body.kfull #khud{position:fixed;left:calc(var(--px)*2 + var(--sa-left,env(safe-area-inset-left,0px)));right:auto;top:calc(var(--px)*2 + var(--sa-top,env(safe-area-inset-top,0px)));width:calc(50vw - var(--px)*2);max-width:calc(100vw - var(--mm) - var(--px)*10);
   padding:calc(var(--px)*2) calc(var(--px)*8) calc(var(--px)*2) calc(var(--px)*3);gap:calc(var(--px)*1) calc(var(--px)*6);flex-wrap:wrap;align-items:center;
   background:linear-gradient(90deg,#0c0906d8,#0c0906b8 72%,#0c090600);box-shadow:inset 0 calc(var(--px)*-1) 0 #c9a45ca8}
 html body.kfull #khud .kh-place{border:0;border-image:none;background:none;padding:0;color:var(--gd);font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*11);
@@ -379,16 +379,16 @@ html body.kfull #khud .chip{color:#f3e6c4;font-size:calc(var(--ps)*10);line-heig
 html body.kfull #khud .kh-fps{display:none}
 /* o minimapa */
 #kmini{position:absolute;z-index:9;display:block}#kmini[hidden]{display:none}
-html body.kfull #kmini{position:fixed;top:calc(var(--px)*2 + env(safe-area-inset-top,0px));right:calc(var(--px)*2 + env(safe-area-inset-right,0px));width:var(--mm);height:var(--mm);
+html body.kfull #kmini{position:fixed;top:calc(var(--px)*2 + var(--sa-top,env(safe-area-inset-top,0px)));right:calc(var(--px)*2 + var(--sa-right,env(safe-area-inset-right,0px)));width:var(--mm);height:var(--mm);
   border:var(--px) solid var(--gb);box-shadow:0 0 0 var(--px) var(--gk),0 calc(var(--px)*2) 0 #0009;background:#14110c;cursor:crosshair;touch-action:none}
 #kmini canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
 #kmini-n{position:absolute;transform:translate(-50%,-50%);font:400 calc(var(--ps)*10)/1 "Barricada Px",monospace;color:var(--gd);text-shadow:var(--ps) 0 0 var(--gk),calc(var(--ps)*-1) 0 0 var(--gk),0 var(--ps) 0 var(--gk),0 calc(var(--ps)*-1) 0 var(--gk);pointer-events:none}
 /* Mais e Sair, embaixo do minimapa */
-html body.kfull .kfs{top:calc(var(--mm) + var(--px)*5 + env(safe-area-inset-top,0px));right:calc(var(--px)*2 + env(safe-area-inset-right,0px));gap:calc(var(--px)*2)}
+html body.kfull .kfs{top:calc(var(--mm) + var(--px)*5 + var(--sa-top,env(safe-area-inset-top,0px)));right:calc(var(--px)*2 + var(--sa-right,env(safe-area-inset-right,0px)));gap:calc(var(--px)*2)}
 html body.kfull .kfs button{border:0;border-image:none;background:#0c0906b0;box-shadow:inset 0 0 0 var(--px) #c9a45c88;padding:calc(var(--px)*1);color:var(--gd)}
 html body.kfull .kfs button .pi{filter:sepia(1) saturate(2.4) hue-rotate(-8deg)}
 /* os cartões dos pelotões */
-html body.kfull #kros{position:fixed;top:auto;left:calc(var(--px)*2 + env(safe-area-inset-left,0px));bottom:calc(var(--px)*2 + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:nowrap;align-items:flex-end;gap:calc(var(--px)*2);max-width:48vw}
+html body.kfull #kros{position:fixed;top:auto;left:calc(var(--px)*2 + var(--sa-left,env(safe-area-inset-left,0px)));bottom:calc(var(--px)*2 + var(--sa-bottom,env(safe-area-inset-bottom,0px)));display:flex;flex-wrap:nowrap;align-items:flex-end;gap:calc(var(--px)*2);max-width:48vw}
 html body.kfull #kros button,html body.kfull #kros button.cia,html body.kfull #kros button.com{position:relative;width:calc(var(--px)*22);height:calc(var(--px)*31);margin:0;padding:0;display:block;
   background:#100c08c8;border:var(--px) solid #7a6234;box-shadow:0 var(--px) 0 #000b;filter:none;clip-path:none;color:#f3dfa2;font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*9)}
 html body.kfull #kros button::before{content:"";position:absolute;left:50%;top:calc(var(--px)*2);width:calc(var(--px)*12);height:calc(var(--px)*17);margin-left:calc(var(--px)*-6);background:var(--k-fl) 0 0/100% 100% no-repeat;image-rendering:pixelated}
@@ -407,10 +407,10 @@ html body.kfull #kros button i{left:calc(var(--px)*2);right:calc(var(--px)*2);bo
 html body.kfull #kros button[aria-pressed="true"]{border-color:var(--gl);background:#3a2a10d8;box-shadow:0 0 0 var(--px) var(--gk),0 0 calc(var(--px)*3) #e9c46388}
 html body.kfull #kros button.fora{opacity:.45}html body.kfull #kros button.baixa{border-color:#b8503e}
 /* em quantos pelotões, logo acima dos cartões */
-html body.kfull #bar-campanha:not(.more)>#kpel{position:fixed;left:calc(var(--px)*2 + env(safe-area-inset-left,0px));bottom:calc(var(--px)*36 + env(safe-area-inset-bottom,0px));top:auto;right:auto;
+html body.kfull #bar-campanha:not(.more)>#kpel{position:fixed;left:calc(var(--px)*2 + var(--sa-left,env(safe-area-inset-left,0px)));bottom:calc(var(--px)*36 + var(--sa-bottom,env(safe-area-inset-bottom,0px)));top:auto;right:auto;
   border:0;border-image:none;background:#0c0906b0;box-shadow:inset 0 0 0 var(--px) #c9a45c66;padding:var(--px);gap:var(--px)}
 /* o painel de comando: formação, fileiras e velocidade em cima; as ordens embaixo */
-html body.kfull #bar-campanha:not(.more){left:auto;right:calc(var(--px)*2 + env(safe-area-inset-right,0px));bottom:calc(var(--px)*2 + env(safe-area-inset-bottom,0px));top:auto;width:auto;height:auto;
+html body.kfull #bar-campanha:not(.more){left:auto;right:calc(var(--px)*2 + var(--sa-right,env(safe-area-inset-right,0px)));bottom:calc(var(--px)*2 + var(--sa-bottom,env(safe-area-inset-bottom,0px)));top:auto;width:auto;height:auto;
   display:grid;grid-template-columns:auto auto auto;grid-template-areas:"form fil vel" "ord ord ord";gap:calc(var(--px)*2) calc(var(--px)*4);align-items:end;justify-items:end;
   padding:calc(var(--px)*2) calc(var(--px)*3);background:linear-gradient(0deg,#0c0906d8,#0c0906b0);border:0;border-image:none;box-shadow:inset 0 var(--px) 0 #c9a45ca8;overflow:visible;pointer-events:auto}
 html body.kfull #bar-campanha:not(.more)>#kform,html body.kfull #bar-campanha:not(.more)>#kfil,html body.kfull #bar-campanha:not(.more)>#kvel,html body.kfull #bar-campanha:not(.more)>#kord{position:static;left:auto;right:auto;bottom:auto;top:auto;
@@ -435,20 +435,20 @@ html body.kfull #bar-campanha:not(.more)>#kord button[aria-pressed="true"] .lb{c
 html body.kfull #bar-campanha:not(.more)>#kord #k-ocup{order:0;grid-column:auto;justify-self:auto}
 html body.kfull #bar-campanha:not(.more)>#kord{pointer-events:auto}
 /* o cartão do homem escolhido e a caixa de fala, fora do caminho do HUD novo */
-@media (orientation:landscape){html body.kfull #kcard{left:calc(var(--px)*2 + env(safe-area-inset-left,0px));bottom:calc(var(--px)*58 + env(safe-area-inset-bottom,0px));width:min(calc(var(--px)*160),46vw)}
-  html body.kfull #kdlg{top:calc(var(--px)*26 + env(safe-area-inset-top,0px));bottom:auto;left:calc(var(--px)*3 + env(safe-area-inset-left,0px));right:calc(var(--mm) + var(--px)*8);margin:0;max-width:calc(var(--px)*250)}}
+@media (orientation:landscape){html body.kfull #kcard{left:calc(var(--px)*2 + var(--sa-left,env(safe-area-inset-left,0px)));bottom:calc(var(--px)*58 + var(--sa-bottom,env(safe-area-inset-bottom,0px)));width:min(calc(var(--px)*160),46vw)}
+  html body.kfull #kdlg{top:calc(var(--px)*26 + var(--sa-top,env(safe-area-inset-top,0px)));bottom:auto;left:calc(var(--px)*3 + var(--sa-left,env(safe-area-inset-left,0px)));right:calc(var(--mm) + var(--px)*8);margin:0;max-width:calc(var(--px)*250)}}
 /* em pé: o painel de comando na largura toda, embaixo; os cartões e os pelotões sobem para cima dele */
 @media (orientation:portrait){html body.kfull{--mm:min(calc(var(--px)*54),30vw)}
   html body.kfull #khud{width:auto;right:calc(var(--mm) + var(--px)*6);max-width:none}
-  html body.kfull #bar-campanha:not(.more){left:calc(var(--px)*2 + env(safe-area-inset-left,0px));justify-content:center;grid-template-columns:auto auto auto;justify-items:center}
+  html body.kfull #bar-campanha:not(.more){left:calc(var(--px)*2 + var(--sa-left,env(safe-area-inset-left,0px)));justify-content:center;grid-template-columns:auto auto auto;justify-items:center}
   html body.kfull #bar-campanha:not(.more)>#kord{justify-content:center}
-  html body.kfull #kros{bottom:calc(var(--px)*50 + env(safe-area-inset-bottom,0px));max-width:calc(100vw - var(--px)*4)}
-  html body.kfull #bar-campanha:not(.more)>#kpel{bottom:calc(var(--px)*84 + env(safe-area-inset-bottom,0px))}
-  html body.kfull #kcard{bottom:calc(var(--px)*124 + env(safe-area-inset-bottom,0px))}
-  html body.kfull #kdlg{top:calc(var(--mm) + var(--px)*24 + env(safe-area-inset-top,0px))}}
+  html body.kfull #kros{bottom:calc(var(--px)*50 + var(--sa-bottom,env(safe-area-inset-bottom,0px)));max-width:calc(100vw - var(--px)*4)}
+  html body.kfull #bar-campanha:not(.more)>#kpel{bottom:calc(var(--px)*84 + var(--sa-bottom,env(safe-area-inset-bottom,0px)))}
+  html body.kfull #kcard{bottom:calc(var(--px)*124 + var(--sa-bottom,env(safe-area-inset-bottom,0px)))}
+  html body.kfull #kdlg{top:calc(var(--mm) + var(--px)*24 + var(--sa-top,env(safe-area-inset-top,0px)))}}
 /* v72: deitado, com a caixa de fala aberta no alto, o anúncio do lugar desce para o meio de baixo, e o quadro de fase fica
    abaixo da caixa */
-@media (orientation:landscape){html body.kfull.kfala #kav{bottom:calc(var(--px)*58 + env(safe-area-inset-bottom,0px))}
+@media (orientation:landscape){html body.kfull.kfala #kav{bottom:calc(var(--px)*58 + var(--sa-bottom,env(safe-area-inset-bottom,0px)))}
   html body.camp.kfull.kfala .phase{top:calc(var(--px)*72)}}
 /* v72: o tutorial mostra o minimapa e a velocidade */
 body[data-tut="mapa"] #kmini,body[data-tut="mapa"] #kvel button{animation:ktut 1s steps(1,end) infinite}
@@ -484,4 +484,36 @@ html #kload .kl-bar i{display:block;height:100%;background:#e9c463;box-shadow:no
 #kboot.pronto .kb-bar{visibility:hidden}#kboot.pronto .kb-toque{visibility:visible;animation:kbpisca 1.6s ease-in-out infinite}
 @keyframes kbpisca{0%,100%{opacity:.35}50%{opacity:1}}
 @media (orientation:landscape){html #menu>div:last-child{align-items:flex-start}html #mn-main{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--px)*2);width:max-content}html #mn-main>button{text-align:left;min-width:0}}
+
+/* v77: a formação com nome embaixo de cada ícone; com um pelotão escolhido, só linha, coluna e quadrado (Marcha e Salvar são da companhia) */
+html body.kfull #bar-campanha:not(.more)>#kform button{flex-direction:column;width:calc(var(--px)*25);height:calc(var(--px)*22);padding:calc(var(--px)*1) 0 0;gap:0;justify-content:flex-start}
+html body.kfull #bar-campanha:not(.more)>#kform button .lb{display:block;position:static;font-size:calc(var(--ps)*7);line-height:calc(var(--ps)*8);margin-top:calc(var(--px)*1);white-space:nowrap;letter-spacing:0;transform:none}
+html body.kfull #bar-campanha:not(.more)>#kform.pel button[data-f="marcha"],html body.kfull #bar-campanha:not(.more)>#kform.pel button[data-f="salvar"]{display:none}
+html body.kfull #bar-campanha:not(.more)>#kfil button{height:calc(var(--px)*22)}
+html body.kfull #bar-campanha:not(.more)>#kvel button{height:calc(var(--px)*22)}
+/* v77: a pausa (o mesmo quadro do fim da marcha, sem a demora para aparecer) */
+#kpausa{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#0b0d0d88 0,#0b0d0de6 75%);color:#e8d9b8;text-align:center}
+#kpausa[hidden],body:not(.camp) #kpausa{display:none!important}
+#kpausa,#kpausa *{font-family:"Barricada Px",monospace!important;font-weight:400!important;font-style:normal!important;letter-spacing:0!important}
+#kpausa .kf-in{display:flex;flex-direction:column;align-items:center;gap:calc(var(--px)*4);padding:calc(var(--px)*8);max-width:calc(var(--px)*240);box-sizing:border-box}
+#kpausa small{font-size:calc(var(--px)*10);line-height:calc(var(--px)*12);color:#e3bd5e}
+#kpausa b{font-family:"Barricada Titulo",serif!important;font-size:calc(var(--ps)*22);line-height:calc(var(--ps)*24);color:#f2e4c3;text-shadow:calc(var(--ps)*2) calc(var(--ps)*2) 0 #000}
+#kpausa span,#kpausa p{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*13);color:#c9b991;margin:0}
+#kpausa p{color:#e3bd5e}
+#kpausa .kf-bt{display:flex;gap:calc(var(--px)*4);margin-top:calc(var(--px)*5);flex-wrap:wrap;justify-content:center}
+#kpausa button{min-width:calc(var(--px)*66);height:calc(var(--px)*22);border:0;border-style:solid;border-width:calc(var(--px)*4);border-image:var(--k-bt) 4 fill/calc(var(--px)*4) round;background:none;padding:0 calc(var(--px)*3);font-size:calc(var(--ps)*11);color:#f2e4c3;text-shadow:var(--ps) var(--ps) 0 #120b06;cursor:pointer}
+#kpausa button:active{border-image-source:var(--k-bton);color:#2a1c10;text-shadow:none}
+#kpausa button[data-o="seguir"]{border-image-source:var(--k-bton);color:#2a1c10;text-shadow:none}
+/* v77: o percurso (a carta da marcha inteira, aberta ao tocar no minimapa) */
+#krota{position:fixed;inset:0;z-index:72;background:#1a120a;display:block}
+#krota[hidden],body:not(.camp) #krota{display:none!important}
+#krota canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:auto}
+#krota .kr-top{position:absolute;left:0;right:0;top:calc(var(--px)*3 + var(--sa-top,env(safe-area-inset-top,0px)));display:flex;flex-direction:column;align-items:center;gap:var(--px);pointer-events:none;text-align:center}
+#krota .kr-top b{font:400 calc(var(--ps)*20)/calc(var(--ps)*22) "Barricada Titulo",serif;color:#2a1c10;text-shadow:0 0 calc(var(--ps)*3) #efe3c8,0 0 calc(var(--ps)*3) #efe3c8}
+#krota .kr-top span{font:400 calc(var(--ps)*10)/calc(var(--ps)*12) "Barricada Px",monospace;color:#3a2412;background:#efe3c8cc;padding:0 calc(var(--px)*3)}
+#krota #kr-x{position:absolute;right:calc(var(--px)*4 + var(--sa-right,env(safe-area-inset-right,0px)));bottom:calc(var(--px)*4 + var(--sa-bottom,env(safe-area-inset-bottom,0px)));min-width:calc(var(--px)*70);height:calc(var(--px)*22);border:0;border-style:solid;border-width:calc(var(--px)*4);border-image:var(--k-bt) 4 fill/calc(var(--px)*4) round;background:none;font:400 calc(var(--ps)*11) "Barricada Px",monospace;color:#f2e4c3;text-shadow:var(--ps) var(--ps) 0 #120b06}
+/* v77: "Continuar campanha" no menu principal, com o ponto salvo embaixo */
+html #mn-main>button b{display:block;font:inherit;font-weight:400}
+html #mn-main>button small{display:block;margin-top:calc(var(--px)*1);font:400 calc(var(--ps)*9)/calc(var(--ps)*11) "Barricada Px",monospace;color:#cbb88f;text-shadow:var(--ps) var(--ps) 0 #120b06;white-space:normal}
+html .mn-col>button[data-a="continuar"]{--i:34}
 /* ===== fim v62 HUD ===== */

@@ -13,7 +13,7 @@ const SND=(function(){let musEl=null,musF=null,ac=null,mus=null,sfx=null,ambG=nu
   function ctx(){if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;try{ac=new AC()}catch(e){return null}mus=ac.createGain();sfx=ac.createGain();ambG=ac.createGain();const cp=ac.createDynamicsCompressor();mus.connect(cp);sfx.connect(cp);ambG.connect(cp);cp.connect(ac.destination);
       nbuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;vol()}
     if(ac.state==='suspended')ac.resume();return ac}
-  function vol(){if(mus){mus.gain.value=CFG.musica*.55;sfx.gain.value=CFG.efeitos*.9;ambG.gain.value=CFG.efeitos*.8}if(musEl&&on&&!musF)musEl.volume=Math.min(1,CFG.musica*.55)}
+  function vol(){if(mus){mus.gain.value=CFG.musica*.55;sfx.gain.value=CFG.efeitos*.9;ambG.gain.value=CFG.efeitos*.5}if(musEl&&on&&!musF)musEl.volume=Math.min(1,CFG.musica*.55)}
   // carrega os arquivos um a um (os do menu primeiro); cada um que chega já pode tocar
   function load(){if(loading||!ac)return;loading=true;let k=0;const next=function(){if(k>=FILES.length)return;const n=FILES[k++],x=new XMLHttpRequest();x.open('GET','sons/'+n+'.mp3');x.responseType='arraybuffer';
       x.onload=function(){if(x.response&&x.response.byteLength>500){try{ac.decodeAudioData(x.response,function(b){BUF[n]=b;amb();next()},function(){next()})}catch(e){next()}}else next()};x.onerror=next;try{x.send()}catch(e){next()}};next();next()}
@@ -36,7 +36,7 @@ const SND=(function(){let musEl=null,musF=null,ac=null,mus=null,sfx=null,ambG=nu
     q=VZ[p]={b:null,done:false,cb:cb?[cb]:[]};const fim=function(b){q.b=b||null;q.done=true;const L=q.cb;q.cb=[];L.forEach(function(f){try{f(q.b)}catch(e){}})};
     if(!ac){fim(null);return}const x=new XMLHttpRequest();x.open('GET',p);x.responseType='arraybuffer';
     x.onload=function(){if(x.response&&x.response.byteLength>500){try{ac.decodeAudioData(x.response,fim,function(){fim(null)})}catch(e){fim(null)}}else fim(null)};x.onerror=function(){fim(null)};try{x.send()}catch(e){fim(null)}}
-  function duck(d){duckN=Math.max(0,duckN+d);if(!mus||!ac)return;const t=ac.currentTime,k=duckN>0;mus.gain.setTargetAtTime(CFG.musica*.55*(k?.4:1),t,.15);ambG.gain.setTargetAtTime(CFG.efeitos*.8*(k?.5:1),t,.25)}
+  function duck(d){duckN=Math.max(0,duckN+d);if(!mus||!ac)return;const t=ac.currentTime,k=duckN>0;mus.gain.setTargetAtTime(CFG.musica*.55*(k?.4:1),t,.15);ambG.gain.setTargetAtTime(CFG.efeitos*.5*(k?.5:1),t,.25)}
   function voz(p,g){const h={ended:false,src:null,stop:function(){if(h.src){try{h.src.stop()}catch(e){}}else h.ended=true}};
     if(!ac||ac.state!=='running'||CFG.efeitos<=0){h.ended=true;return h}
     vozCarrega(p,function(b){if(h.ended)return;if(!b||!ac||ac.state==='closed'){h.ended=true;return}const s=ac.createBufferSource(),a=ac.createGain();s.buffer=b;a.gain.value=g||1;s.connect(a);a.connect(sfx);
@@ -323,10 +323,17 @@ function stepMenu(dt){if(!mnReady)return;mnT+=dt;const t=mnT,wind=.55+.45*Math.s
   function irCampanha(nova){location.hash='#campanha';setTimeout(function(){if(!document.body.classList.contains('kfull'))document.getElementById('k-full').click()},60);if(nova&&kS)setTimeout(function(){kStart()},120)}
   dif.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;dif.hidden=true;main.hidden=false;el.classList.remove('cfg');if(b.dataset.a==='voltar')return;if(b.dataset.a==='continuar'){if(kS&&!kS.over){irCampanha(false);return}const G=window.kSalvoLe&&kSalvoLe();if(G){CFG.dif=G.dif;cfgSave();kCarga=G;irCampanha(true)}return}CFG.dif=+b.dataset.d;cfgSave();kCarga=null;kS0=0;irCampanha(true)});
   const sync=function(){cfg.querySelectorAll('.grp').forEach(function(gp){const k=gp.dataset.k;gp.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',Math.abs(+b.dataset.v-CFG[k])<1e-6?'true':'false')})})};
-  window.menuMusic=function(){const want=tab==='menu'&&CFG.musica>0&&!window.kBootOn;SND.music(want);SND.amb(tab==='menu'?{amb_chuva:.6,amb_vento:.3,bandeira:.1,corvos:.1}:{});foot.textContent='';foot.hidden=true};
-  document.addEventListener('pointerdown',function(){SND.unlock();window.menuMusic()},true);
-  main.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='campanha'){main.hidden=true;dif.hidden=false;el.classList.add('cfg');{const bc=dif.querySelector('[data-a="continuar"]'),G=!(kS&&!kS.over)&&window.kSalvoLe?kSalvoLe():null;bc.hidden=!(kS&&!kS.over)&&!G;document.getElementById('mn-salvo').textContent=G?[G.lug||G.pt,G.vivos+' homens',['Recruta','Veterano','Desesperado'][G.dif===0||G.dif===2?G.dif:1]].filter(Boolean).join(' · '):''}const v=CFG.dif===0||CFG.dif===2?CFG.dif:1;dif.querySelectorAll('button[data-d]').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.d===v?'true':'false')})}
-    else if(a==='oficina')location.hash='#modelos';else if(a==='mapa')location.hash='#mapa';else if(a==='config'){main.hidden=true;cfg.hidden=false;el.classList.add('cfg');sync()}});
+  window.menuMusic=function(){const want=tab==='menu'&&CFG.musica>0&&!window.kBootOn;SND.music(want);SND.amb(tab==='menu'?{amb_chuva:.5,amb_vento:.22,bandeira:.08,corvos:.1}:{});foot.textContent='';foot.hidden=true;mnSync()};
+  // v77: "Continuar campanha" no menu principal, com a marcha em andamento ou o último ponto salvo
+  function mnSync(){const bc=main.querySelector('[data-a="continuar"]');if(!bc)return;const vivo=!!(kS&&!kS.over),G=!vivo&&window.kSalvoLe?kSalvoLe():null;bc.hidden=!vivo&&!G;
+    const sm=document.getElementById('mn-salvo2');if(sm)sm.textContent=vivo?trL('Marcha em andamento','March in progress'):G?[G.lug||G.pt,G.vivos+' '+trL('homens','men'),[trL('Recruta','Recruit'),trL('Veterano','Veteran'),trL('Desesperado','Desperate')][G.dif===0||G.dif===2?G.dif:1]].filter(Boolean).join(' · '):''}
+  window.mnSync=mnSync;
+  function continuar(){if(kS&&!kS.over){irCampanha(false);return true}const G=window.kSalvoLe&&kSalvoLe();if(G){CFG.dif=G.dif;cfgSave();kCarga=G;irCampanha(true);return true}return false}
+  // v77: depois de recarregar a página (os gráficos não voltaram do segundo plano), retoma o ponto salvo sozinho
+  try{if(sessionStorage.getItem('fsq-retoma')){sessionStorage.removeItem('fsq-retoma');setTimeout(function(){window.kBootOn=false;const kb=document.getElementById('kboot');if(kb)kb.hidden=true;continuar()},400)}}catch(e){}
+  ['pointerdown','pointerup','touchend','click','keydown'].forEach(function(n){document.addEventListener(n,function(){SND.unlock();window.menuMusic()},true)});
+  main.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a==='campanha'){main.hidden=true;dif.hidden=false;el.classList.add('cfg');{const bc=dif.querySelector('[data-a="continuar"]'),G=!(kS&&!kS.over)&&window.kSalvoLe?kSalvoLe():null;bc.hidden=true;document.getElementById('mn-salvo').textContent=G?[G.lug||G.pt,G.vivos+' homens',['Recruta','Veterano','Desesperado'][G.dif===0||G.dif===2?G.dif:1]].filter(Boolean).join(' · '):''}const v=CFG.dif===0||CFG.dif===2?CFG.dif:1;dif.querySelectorAll('button[data-d]').forEach(function(x){x.setAttribute('aria-pressed',+x.dataset.d===v?'true':'false')})}
+    else if(a==='continuar'){continuar()}else if(a==='oficina')location.hash='#modelos';else if(a==='mapa')location.hash='#mapa';else if(a==='config'){main.hidden=true;cfg.hidden=false;el.classList.add('cfg');sync()}});
   try{if(sessionStorage.getItem('barricada-cfg-aberta')){sessionStorage.removeItem('barricada-cfg-aberta');main.hidden=true;cfg.hidden=false;el.classList.add('cfg');sync()}}catch(e){}
   cfg.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='voltar'){cfg.hidden=true;main.hidden=false;el.classList.remove('cfg');return}const k=b.closest('.grp').dataset.k,v=+b.dataset.v;if(k==='lang'&&v===CFG.lang)return;CFG[k]=v;cfgSave();sync();SND.vol();
     // v69: o idioma vale para a página inteira: recarrega e volta às configurações
@@ -341,4 +348,4 @@ function mnConstroi(){if(mnReady){kBootPronto();return}if(mnFaz)return;mnFaz=tru
 function kBootPronto(){const el=document.getElementById('kboot');if(!el||!window.kBootOn)return;requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('pronto');if(window.K_TESTE)kBootSai()})})}
 function kBootSai(){const el=document.getElementById('kboot');if(!el||!window.kBootOn)return;window.kBootOn=false;el.classList.add('sai');setTimeout(function(){el.hidden=true},950);if(window.menuMusic)window.menuMusic()}
 (function(){const el=document.getElementById('kboot');if(!el)return;const h=location.hash;if(h&&h!=='#menu'&&h!=='#'){el.hidden=true;return}window.kBootOn=true;
-  el.addEventListener('pointerdown',function(){if(!el.classList.contains('pronto'))return;SND.unlock();kBootSai()})})();
+  ['pointerdown','pointerup','click'].forEach(function(n){el.addEventListener(n,function(){if(!el.classList.contains('pronto'))return;SND.unlock();kBootSai();if(window.menuMusic)window.menuMusic()})})})();

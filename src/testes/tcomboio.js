@@ -18,7 +18,7 @@ await ev(`(function(){const S=kS,A=kRotaS(S.ax,S.az),w=kWag.map(function(w){retu
   kWagHold=Math.max.apply(null,w);S.sel=0;let q=P(A[0]+25,0);S.order(q[0],q[1]);S.sel=1;q=P(tr-14,0);S.order(q[0],q[1]);S.sel=-1;return 1})()`);
 await bloco(40);console.log('montada:',await mede());
 await p.click('#kform button[data-f="salvar"]');await p.waitForTimeout(400);
-console.log('salvar:',await ev('JSON.stringify({F:kMarcha.F,on:kMarcha.on,aviso:(document.getElementById("ktoast")||{}).textContent||null,botao:document.querySelector(\'#kform button[data-f="comboio"]\').getAttribute("aria-pressed")})'));
+console.log('salvar:',await ev('JSON.stringify({F:kMarcha.F,on:kMarcha.on,aviso:(document.getElementById("ktoast")||{}).textContent||null,botao:document.querySelector(\'#kform button[data-f="marcha"]\').getAttribute("aria-pressed")})'));
 // a companhia anda 140 m pela estrada
 await ev('(function(){const S=kS,A=kRotaS(S.ax,S.az),R=kWP.rotaEm(A[0]+140);S.sel=-1;S.order(R[0]-kOx,R[1]-kOz);return 1})()');
 for(let k=0;k<4;k++){await bloco(30);console.log('  marchando:',await mede())}

@@ -444,35 +444,38 @@ function kHorsePose(w,mode,t){const T2=Math.PI*2,L=w.legs;
   // v64: mordido, o cavalo sacode a cabeça para o alto, o corpo treme e dá coice com as patas de trás (sem poder fugir: está atrelado)
   if(w.hit>0){const k=Math.min(1,w.hit/.55),u=1-k,kick=Math.sin(Math.min(1,u*1.6)*Math.PI);w.nk.rotation.x-=.55*Math.sin(u*Math.PI)*1.1;w.nk.rotation.y+=.25*Math.sin(t*23)*k;w.hd.rotation.x+=.3*k;
     w.hb.rotation.z=.05*Math.sin(t*37)*k;w.hb.rotation.x-=.08*kick;w.hb.position.y+=.05*kick;w.tl.rotation.x+=.5*k;L.forEach(function(l){if(!l.fr){l.up.rotation.x=-.95*kick;l.kn.rotation.x=.35*kick}})}}
-// v76: a formação de marcha (comboio). "Salvar" guarda onde cada pelotão e cada carroça está em relação à companhia, medido ao
-// longo da estrada (quantos metros à frente ou atrás e de que lado); "Comboio" põe essa formação em marcha: ao mover a
-// companhia, os pelotões andam pela estrada a essas distâncias, acompanhando as curvas, e as carroças também. Com a companhia
-// longe da estrada (mais de 25 m), a formação vira um desenho fixo virado para onde ela anda. Um pelotão que recebe ordem própria
-// sai da formação até "Reunir" (ou até tocar em Comboio de novo); "Quadrado" desfaz o comboio (todos para dentro do quadrado).
-// A formação fica guardada no aparelho (para cada número de pelotões) e no salvamento da marcha
+// v76/v77: a FORMAÇÃO DE MARCHA. "Salvar" guarda onde cada pelotão (e a forma dele) e cada carroça está em relação à companhia,
+// medido ao longo da estrada; daí em diante a companhia marcha assim (botão "Marcha"). Um pelotão mandado sozinho sai da
+// formação só ele; tocar na companhia (ou dar uma ordem à companhia) faz todos voltarem às suas vagas. Linha, coluna ou
+// quadrado para a companhia inteira desfazem a formação de marcha; "Marcha" a refaz. Fica guardada por número de pelotões.
 let kMarcha={on:false,F:null,t:0,sA:null,longe:false};
 const K_MARCHA_KEY='fsq-marcha',K_SECN=['I','II','III','IV'];
 function kMarchaChave(S){return String(S.div)}
 function kMarchaGuarda(S){try{const a=JSON.parse(localStorage.getItem(K_MARCHA_KEY)||'{}');a[kMarchaChave(S)]=kMarcha.F;localStorage.setItem(K_MARCHA_KEY,JSON.stringify(a))}catch(e){}}
 function kMarchaLe(S){try{const a=JSON.parse(localStorage.getItem(K_MARCHA_KEY)||'{}');return a[kMarchaChave(S)]||null}catch(e){return null}}
-// [onde na estrada (m), de que lado (m, positivo à direita de quem marcha), longe da estrada (m)]
 function kRotaS(x,z){const p=kWP.rotaPerto(x+kOx,z+kOz),R=kWP.rotaEm(p[0]);return [p[0],(x+kOx-R[0])*R[3]-(z+kOz-R[1])*R[2],p[1]]}
 function kSecNome(S,k){return k===S.mixSec?trL('misto','mixed'):(K_SECN[k]||String(k+1))}
 function kMarchaSalva(S){if(!S||!kWP||!kMap.real){kToast('A formação de marcha só vale na estrada da campanha');return}
   const ST=CampSim.ST,A=kRotaS(S.ax,S.az),sec=[],L=[];
   for(let k=0;k<S.nSec;k++){let n=0;for(let i=0;i<S.nS;i++){if(S.sec[i]!==k||S.ss[i]>=ST.S_PIN||S.sdrv[i]||S.sbrd[i]||S.sown[i]||S.shs[i]>=0)continue;n++}
-    if(!n){sec.push(null);continue}const c=S.secAnc(k),q=kRotaS(c[0],c[1]),du=Math.round((q[0]-A[0])*10)/10;sec.push([du,Math.max(-14,Math.min(14,Math.round(q[1]*10)/10))]);L.push([du,kSecNome(S,k)])}
+    if(!n){sec.push(null);continue}const c=S.secAnc(k),q=kRotaS(c[0],c[1]),du=Math.round((q[0]-A[0])*10)/10;sec.push([du,Math.max(-14,Math.min(14,Math.round(q[1]*10)/10)),S.secOwn[k]?S.sform[k]:0,S.secOwn[k]?S.sfil[k]:0]);L.push([du,kSecNome(S,k)])}
   const wag=(kWag||[]).map(function(w,i){const v=kWagHold!==null?Math.min(kWagHold,kProg+12)-i*10:kWagS(w);return Math.round((v-A[0])*10)/10});if(wag.length)L.push([wag.reduce(function(a,b){return a+b},0)/wag.length,trL('carroças','wagons')]);
-  kMarcha.F={sec:sec,wag:wag,div:S.div};kMarchaGuarda(S);L.sort(function(a,b){return b[0]-a[0]});kMarchaLiga(S,true,true);
-  kToast(trL('Formação de marcha salva','March formation saved')+': '+L.map(function(q){return q[1]}).join(' · ')+' '+trL('(da frente para trás)','(front to back)'))}
-function kMarchaLiga(S,on,quieto){if(!S)return;if(on){if(!kMarcha.F||kMarcha.F.div!==S.div)kMarcha.F=kMarchaLe(S);if(!kMarcha.F){kToast('Monte a formação (pelotões e carroças onde quiser) e toque em Salvar');kMarcha.on=false;kUi();return}}
-  kMarcha.on=!!on;kMarcha.t=0;if(on){S.sel=-1;S.secSolta();kWagHold=null;if(!quieto)kToast(trL('Comboio: a companhia marcha na formação salva','Convoy: the company marches in the saved formation'))}else S.secSolta();kUi()}
+  kMarcha.F={sec:sec,wag:wag,div:S.div};kMarchaGuarda(S);L.sort(function(a,b){return b[0]-a[0]});
+  for(let k=0;k<16;k++)S.secSolto[k]=0;kMarcha.on=true;kMarcha.t=0;kWagHold=null;S.sel=-1;S.man=-1;kWagSel=false;kUi();
+  kToast(trL('Formação de marcha salva','March formation saved')+': '+L.map(function(q){return q[1]}).join(' · ')+'. '+trL('Toque na companhia para reorganizar.','Tap the company to regroup.'))}
+function kMarchaLiga(S,on,quieto){if(!S)return;if(on){if(!kMarcha.F||kMarcha.F.div!==S.div)kMarcha.F=kMarchaLe(S);if(!kMarcha.F){kToast('Para criar a formação de marcha: posicione os pelotões e as carroças e toque em Salvar');kMarcha.on=false;kUi();return}}
+  const era=kMarcha.on;kMarcha.on=!!on;kMarcha.t=0;
+  if(on){S.sel=-1;S.man=-1;kWagSel=false;for(let k=0;k<16;k++)S.secSolto[k]=0;kWagHold=null;if(!quieto)kToast(trL('Formação de marcha','March formation'))}
+  else if(era)S.secSolta();kUi()}
+// tocar na companhia (ou mandá-la andar) com a formação de marcha ligada: quem saiu volta à sua vaga, e as carroças também
+function kMarchaJunta(S){if(!kMarcha.on||!S)return;let n=0;for(let k=0;k<S.nSec;k++)if(S.secSolto[k]){S.secSolto[k]=0;n++}if(kWagHold!==null){kWagHold=null;n++}kMarcha.t=0;return n}
+function kOrdem(S,x,z,f){if(S.sel<0&&S.man<0&&!kWagSel)kMarchaJunta(S);S.order(x,z,f)}
 function kMarchaStep(dt,S){if(!kMarcha.on||!kMarcha.F||!kWP||!kMap.real)return;kMarcha.t-=dt;if(kMarcha.t>0)return;kMarcha.t=.25;
   const F=kMarcha.F,A=kRotaS(S.ax,S.az),longe=A[2]>25,G=[Math.sin(S.gf),Math.cos(S.gf)];let nov=false;kMarcha.sA=A[0];kMarcha.longe=longe;
   for(let k=0;k<S.nSec&&k<F.sec.length;k++){const q=F.sec[k];if(!q||S.secSolto[k])continue;let x,z,f;
     if(!longe){const R=kWP.rotaEm(Math.max(0,Math.min(kWP.total,A[0]+q[0])));x=R[0]-kOx+R[3]*q[1];z=R[1]-kOz-R[2]*q[1];f=Math.atan2(R[2],R[3])}
     else{x=S.ax+G[0]*q[0]+G[1]*q[1];z=S.az+G[1]*q[0]-G[0]*q[1];f=S.gf}
-    if(S.secPrende(k,x,z,f))nov=true}
+    const era=S.secOwn[k]===2;S.secPrende(k,x,z,f);if(!era){S.sform[k]=q[2]||0;S.sfil[k]=q[3]||0;nov=true}}
   if(nov)S.reslot()}
 // a vaga de cada carroça no comboio (ou null: a de sempre, atrás da companhia)
 function kMarchaWag(i){const F=kMarcha.F;return kMarcha.on&&F&&F.wag&&F.wag[i]!==undefined&&kMarcha.sA!==null&&!kMarcha.longe?kMarcha.sA+F.wag[i]:null}
@@ -800,10 +803,10 @@ function kBegin(q){if(!kCrows){
 function kKsel(S){const g=document.getElementById('ksel'),key=S.nSec+'/'+S.mixSec+'/'+(kWag?1:0);if(g.dataset.k===key)return;g.dataset.k=key;g.querySelectorAll('button:not([data-s="-1"])').forEach(function(b){b.remove()});
   for(let k=0;k<S.nSec;k++){const b=document.createElement('button');b.dataset.s=k;b.textContent=kRom(k);b.setAttribute('aria-label',kPelNome(k));g.appendChild(b)}
   if(kWag){const b=document.createElement('button');b.dataset.s=-9;b.dataset.w=1;b.innerHTML='<span class="pc" style="--i:'+K_PC.wagon+'"></span><span class="lb">Comboio</span>';b.setAttribute('aria-label','Comboio');g.appendChild(b)}}
-function kUi(){if(!kS)return;const S=kS,man=S.man,cia=man<0&&S.sel<0&&!kWagSel;kCardT=0;kKsel(S);press(document.getElementById('kform'),document.querySelector('#kform button[data-f="'+S.form+'"]'));{const bc=document.querySelector('#kform button[data-f="comboio"]');if(bc)bc.setAttribute('aria-pressed',kMarcha.on?'true':'false')}press(document.getElementById('kpel'),document.querySelector('#kpel button[data-p="'+S.div+'"]'));press(document.getElementById('kvel'),document.querySelector('#kvel button[data-v="'+kVel+'"]'));
+function kUi(){if(!kS)return;const S=kS,man=S.man,cia=man<0&&S.sel<0&&!kWagSel;kCardT=0;kKsel(S);{const pel=S.sel>=0&&man<0&&!kWagSel,fm=pel?S.secForm(S.sel):(kMarcha.on?'marcha':S.form);press(document.getElementById('kform'),document.querySelector('#kform button[data-f="'+fm+'"]'));document.getElementById('kform').classList.toggle('pel',pel)}press(document.getElementById('kpel'),document.querySelector('#kpel button[data-p="'+S.div+'"]'));press(document.getElementById('kvel'),document.querySelector('#kvel button[data-v="'+kVel+'"]'));
   document.querySelectorAll('#ksel button').forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.w?(kWagSel||cia):(man<0&&!kWagSel&&+b.dataset.s===S.sel))?'true':'false')});kBad.forEach(function(q){q.b.setAttribute('aria-pressed',(man<0&&!kWagSel&&+q.b.dataset.s===S.sel)?'true':'false')});
-  kRos.forEach(function(q){q.b.setAttribute('aria-pressed',(man<0&&!kWagSel&&+q.b.dataset.s===S.sel)?'true':'false')});if(kRos.cia)kRos.cia.setAttribute('aria-pressed',cia?'true':'false');if(kRos.wag){kRos.wag.setAttribute('aria-pressed',(kWagSel||cia)?'true':'false');kRos.wag.classList.toggle('so',kWagSel);kRos.wag.classList.toggle('para',kWagHold!==null)}document.querySelectorAll('#kfil button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.n===S.ranks?'true':'false')});
-  document.getElementById('k-fogo').setAttribute('aria-pressed',S.fire);document.getElementById('k-correr').setAttribute('aria-pressed',S.run);document.getElementById('k-lento').setAttribute('aria-pressed',kSlow);const p=document.getElementById('k-pausa');p.setAttribute('aria-pressed',kPause);kLabel(p,kPause?'Continuar':'Pausar');
+  kRos.forEach(function(q){q.b.setAttribute('aria-pressed',(man<0&&!kWagSel&&+q.b.dataset.s===S.sel)?'true':'false')});if(kRos.cia)kRos.cia.setAttribute('aria-pressed',cia?'true':'false');if(kRos.wag){kRos.wag.setAttribute('aria-pressed',(kWagSel||cia)?'true':'false');kRos.wag.classList.toggle('so',kWagSel);kRos.wag.classList.toggle('para',kWagHold!==null)}{const rk=(S.sel>=0&&man<0&&!kWagSel&&S.sfil[S.sel])||S.ranks;document.querySelectorAll('#kfil button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.n===rk?'true':'false')})}
+  document.getElementById('k-fogo').setAttribute('aria-pressed',S.fire);document.getElementById('k-correr').setAttribute('aria-pressed',S.run);document.getElementById('k-lento').setAttribute('aria-pressed',kSlow);const p=document.getElementById('k-pausa');p.setAttribute('aria-pressed',kPause);kLabel(p,kPause?'Continuar':'Pausar');{const pz=document.getElementById('k-pz');if(pz)pz.setAttribute('aria-pressed',kPause&&!kDlgPause)}kPausaUi();
   const km=document.getElementById('kman');km.hidden=man<0;if(man>=0){const K=S.kind[man],pio=K===CampSim.K.PIO;document.getElementById('kman-t').textContent=CampSim.NAMES[K]+' · vida '+Math.max(0,S.shp[man])+'/'+CampSim.CLS[K].hp;document.getElementById('k-barr').hidden=!pio;document.getElementById('k-trin').hidden=!pio;
     document.getElementById('k-barr').setAttribute('aria-pressed',kArm==='barricada');{const b=document.getElementById('k-ocup');if(b)b.setAttribute('aria-pressed',kArm==='ocupar')}document.getElementById('k-trin').setAttribute('aria-pressed',kArm==='trincheira')}
   document.querySelectorAll('#kesp button').forEach(function(b){b.setAttribute('aria-pressed',(man>=0&&S.kind[man]===+b.dataset.k)?'true':'false')})}
@@ -820,7 +823,7 @@ let kPull={},kFaceRT=null,kRos=[],kRosN=-1,kRosW=-1,kRosM=-2,kWagSel=false,kWagH
 try{const v=+localStorage.getItem('barricada-div');if(v>=1&&v<=3)kDiv=v}catch(e){}
 // v64: quem recebe as ordens. Companhia (com o comboio atrás), um pelotão, um homem ou só o comboio (as carroças param ou
 // andam pela estrada até o ponto tocado e esperam; "Reunir" ou a flâmula da companhia fazem voltar a seguir)
-function kSelCia(){if(!kS||kS.over)return;kS.sel=-1;kS.man=-1;kWagSel=false;kArm=null;kUi();kTutEv('cia')}
+function kSelCia(){if(!kS||kS.over)return;kS.sel=-1;kS.man=-1;kWagSel=false;kArm=null;if(kMarchaJunta(kS))kToast(trL('A companhia volta à formação de marcha','The company returns to the march formation'));kUi();kTutEv('cia')}
 function kSelPel(k){if(!kS||kS.over)return;kS.sel=(kS.sel===k&&kS.man<0&&!kWagSel)?-1:k;kS.man=-1;kWagSel=false;kArm=null;kUi();if(kS.sel===k)kTutEv('pelotao')}
 function kSelWag(){if(!kS||kS.over||!kWag)return;kWagSel=!kWagSel;if(kWagSel){kS.sel=-1;kS.man=-1;kArm=null;kToast('Comboio: toque na estrada para mandar as carroças até lá; Reunir faz voltarem a seguir')}kUi()}
 function kPelNome(k){if(kS&&k===kS.mixSec)return 'Pelotão misto';return k<3?['1º','2º','3º'][k]+' pelotão':K_ROM[k]+' seção'}
@@ -872,7 +875,7 @@ function kPointer(kind,e){if(!kS)return;
   if(kind==='move'){if(kDrag.hold){const p=kRay(e.clientX,e.clientY),ex=p[0]-kDrag.p[0],ez=p[1]-kDrag.p[1];if(ex*ex+ez*ez>1.2){kDrag.f=Math.atan2(ex,ez);kAim.rotation.y=kDrag.f}return}
     if(!kDrag.pan&&Math.hypot(dx,dy)>9)kDrag.pan=true;if(kDrag.pan){const mpp=2*kHalf/Math.max(1,stage.clientHeight),sa=Math.sin(kAz),ca=Math.cos(kAz),se=Math.sin(K_EL);
       kTx=kDrag.tx-ca*dx*mpp-sa*dy*mpp/se;kTz=kDrag.tz+sa*dx*mpp-ca*dy*mpp/se;const H=kS.HALF+(kMap.real?0:20);kTx=Math.max(-H,Math.min(H,kTx));kTz=Math.max(-H,Math.min(H,kTz))}return}
-  if(kind==='up'&&kDrag.hold){const S=kS,p=kDrag.p,f=kDrag.f;kAim.visible=false;if(!S.over){if(kArm&&S.man>=0){S.build(S.man,p[0],p[1],f===undefined?S.gf:f,kArm==='barricada'?0:1);kArm=null;kUi()}else{S.order(p[0],p[1],f);kTutEv(f===undefined?'marcha':'frente')}kMarkAt(p[0],p[1])}kDrag=null;return}
+  if(kind==='up'&&kDrag.hold){const S=kS,p=kDrag.p,f=kDrag.f;kAim.visible=false;if(!S.over){if(kArm&&S.man>=0){S.build(S.man,p[0],p[1],f===undefined?S.gf:f,kArm==='barricada'?0:1);kArm=null;kUi()}else{kOrdem(S,p[0],p[1],f);kTutEv(f===undefined?'marcha':'frente')}kMarkAt(p[0],p[1])}kDrag=null;return}
   // soltar sem arrastar: em cima de um homem, escolhe-o; no chão, ordem de marcha (ou a obra do pioneiro, se foi pedida)
   if(kind==='up'&&!kDrag.pan&&performance.now()-kDrag.t<600&&!kS.over){const S=kS,p=kRay(e.clientX,e.clientY);
     if(!kArm){const im=kPickMan(e.clientX,e.clientY);if(im>=0){S.man=im;kWagSel=false;kMore=false;kUi();kDrag=null;kTutEv('homem');return}}
@@ -885,7 +888,7 @@ function kPointer(kind,e){if(!kS)return;
       else if(kWagTap(p,S.man)){}
       else if(S.man>=0&&S.pickDown(p[0],p[1],1.1)>=0){const w=S.pickDown(p[0],p[1],1.1);if(S.rescue(S.man,w))kToast('Socorrer '+kNome(w));kMarkAt(S.sx[w],S.sz[w])}
       else if(S.man>=0&&S.pickZ(p[0],p[1],Math.max(.9,kHalf*.07))>=0){const zi=S.pickZ(p[0],p[1],Math.max(.9,kHalf*.07));if(S.attack(S.man,zi))kToast(kNome(S.man)+': atacar');kMarkAt(S.zx[zi],S.zz[zi])}
-      else if(hi>=0&&!S.H[hi].looted){const n=S.search(hi);if(n)kTutEv('casa');kToast(n?'Revistar a casa: '+n+(n>1?' homens':' homem'):'Ninguém livre para revistar a casa');kMarkAt(S.H[hi].x,S.H[hi].z)}else if(hi>=0){kToast('Casa já revistada')}else{S.order(p[0],p[1]);kMarkAt(p[0],p[1]);kTutEv('marcha')}}}kDrag=null}
+      else if(hi>=0&&!S.H[hi].looted){const n=S.search(hi);if(n)kTutEv('casa');kToast(n?'Revistar a casa: '+n+(n>1?' homens':' homem'):'Ninguém livre para revistar a casa');kMarkAt(S.H[hi].x,S.H[hi].z)}else if(hi>=0){kToast('Casa já revistada')}else{kOrdem(S,p[0],p[1]);kMarkAt(p[0],p[1]);kTutEv('marcha')}}}kDrag=null}
 // os marcadores por cima das seções (e o da companhia, junto à bandeira): tocar num deles escolhe quem recebe as ordens
 const kBV=new THREE.Vector3();
 // v64: escolher um homem pelo desenho dele na tela. O toque vale no corpo inteiro (dos pés à cabeça), não só no ponto do chão;
@@ -917,7 +920,7 @@ function kBadges(S){const box=document.getElementById('kbad'),NS=S.nSec;if(kBad.
 function kPixScale(h){if(!CFG.pix)return 1;const rows=2*kHalf*K_CW/(2*K_HALF)*.7;return Math.max(.1,Math.min(1,Math.floor(rows/24)*24/Math.max(1,h)))}
 // ---------- fumaça, clarões e brasas (v55): pontos que nascem pequenos, crescem, sobem, derivam com o vento e se desfazem
 // em pontilhado (no mesmo grão de pixel do resto da cena); os clarões e as brasas são pontos quentes de vida curta
-const K_SMAX=800;let kSm=null;
+const K_SMAX=2600;let kSm=null;
 function kSmokeInit(){const g=new THREE.BufferGeometry(),P=new Float32Array(K_SMAX*3),D=new Float32Array(K_SMAX*4),aP=new THREE.BufferAttribute(P,3),aD=new THREE.BufferAttribute(D,4);aP.setUsage(THREE.DynamicDrawUsage);aD.setUsage(THREE.DynamicDrawUsage);g.setAttribute('position',aP);g.setAttribute('aD',aD);
   const U={uPx:{value:600}},m=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
     vertexShader:'attribute vec4 aD;uniform float uPx;varying float vA;varying float vS;varying float vH;void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);gl_Position=projectionMatrix*mv;gl_PointSize=max(1.0,aD.x*uPx);vA=aD.y;vS=aD.z;vH=aD.w;}',
@@ -926,15 +929,17 @@ function kSmokeInit(){const g=new THREE.BufferGeometry(),P=new Float32Array(K_SM
     fragmentShader:'varying float vA;varying float vS;varying float vH;void main(){vec2 q=gl_PointCoord-0.5;float d=length(q);if(d>0.5)discard;float a=vA*smoothstep(0.5,0.12,d);'+
       'if(vH>0.5){if(a<0.3)discard;a=1.0;}else{a=floor(a*7.0+0.35)/7.0*0.8;if(a<0.01)discard;}'+
       'vec3 sm=vec3(vS)*(0.8+0.34*(0.5-q.y))*vec3(1.0,0.985,0.96);vec3 ht=vec3(1.0,0.62,0.2)+vec3(0.0,0.36,0.6)*clamp(1.0-d*2.6,0.0,1.0);gl_FragColor=vec4(mix(sm,ht,step(0.5,vH)),a);}'}));
-  m.frustumCulled=false;m.renderOrder=5;kScene.add(m);kSm={m:m,P:P,D:D,aP:aP,aD:aD,U:U,i:0,V:new Float32Array(K_SMAX*3),Q:new Float32Array(K_SMAX*6)}}
+  m.frustumCulled=false;m.renderOrder=5;kScene.add(m);kSm={m:m,P:P,D:D,aP:aP,aD:aD,U:U,i:0,V:new Float32Array(K_SMAX*3),Q:new Float32Array(K_SMAX*7)}}
 // nasce um ponto: lugar, velocidade, vida, tamanho inicial e final, opacidade, tom de cinza (0 a 1), quente (1 = clarão ou brasa)
-function kPuff(x,y,z,vx,vy,vz,life,s0,s1,a0,shade,heat){const k=kSm.i++%K_SMAX,P=kSm.P,V=kSm.V,Q=kSm.Q;P[k*3]=x;P[k*3+1]=y;P[k*3+2]=z;V[k*3]=vx;V[k*3+1]=vy;V[k*3+2]=vz;Q[k*6]=0;Q[k*6+1]=life;Q[k*6+2]=s0;Q[k*6+3]=s1;Q[k*6+4]=a0;Q[k*6+5]=heat?1:0;kSm.D[k*4+2]=shade;kSm.D[k*4+3]=heat?1:0}
-function kSmokeStep(dt,pxh){const P=kSm.P,V=kSm.V,Q=kSm.Q,D=kSm.D,dr=Math.exp(-2.6*dt);for(let k=0;k<K_SMAX;k++){const o=k*6,L=Q[o+1];if(L<=0)continue;const t=Q[o]+=dt;if(t>=L){Q[o+1]=0;D[k*4]=0;D[k*4+1]=0;continue}
-    const u=t/L,h=Q[o+5];V[k*3]*=dr;V[k*3+2]*=dr;if(!h)V[k*3+1]+=(.35-V[k*3+1])*Math.min(1,dt*1.2);P[k*3]+=(V[k*3]+(h?0:.45*u))*dt;P[k*3+1]+=V[k*3+1]*dt;P[k*3+2]+=(V[k*3+2]+(h?0:.16*u))*dt;D[k*4]=Q[o+2]+(Q[o+3]-Q[o+2])*Math.sqrt(u);D[k*4+1]=Q[o+4]*(h?1-u*u:Math.pow(1-u,1.3))}
+function kPuff(x,y,z,vx,vy,vz,life,s0,s1,a0,shade,heat,rise){const k=kSm.i++%K_SMAX,P=kSm.P,V=kSm.V,Q=kSm.Q;P[k*3]=x;P[k*3+1]=y;P[k*3+2]=z;V[k*3]=vx;V[k*3+1]=vy;V[k*3+2]=vz;Q[k*7]=0;Q[k*7+1]=life;Q[k*7+2]=s0;Q[k*7+3]=s1;Q[k*7+4]=a0;Q[k*7+5]=heat?1:0;Q[k*7+6]=rise===undefined?.35:rise;kSm.D[k*4+2]=shade;kSm.D[k*4+3]=heat?1:0}
+function kSmokeStep(dt,pxh){const P=kSm.P,V=kSm.V,Q=kSm.Q,D=kSm.D,dr=Math.exp(-2.6*dt);for(let k=0;k<K_SMAX;k++){const o=k*7,L=Q[o+1];if(L<=0)continue;const t=Q[o]+=dt;if(t>=L){Q[o+1]=0;D[k*4]=0;D[k*4+1]=0;continue}
+    const u=t/L,h=Q[o+5];V[k*3]*=dr;V[k*3+2]*=dr;if(!h)V[k*3+1]+=(Q[o+6]-V[k*3+1])*Math.min(1,dt*1.2);P[k*3]+=(V[k*3]+(h?0:.45*u))*dt;P[k*3+1]+=V[k*3+1]*dt;P[k*3+2]+=(V[k*3+2]+(h?0:.16*u))*dt;D[k*4]=Q[o+2]+(Q[o+3]-Q[o+2])*Math.sqrt(u);D[k*4+1]=Q[o+4]*(h?1-u*u:Math.pow(1-u,1.3))}
   kSm.aP.needsUpdate=true;kSm.aD.needsUpdate=true;kSm.U.uPx.value=pxh}
 // o tiro: o clarão na boca do cano, o sopro de fumaça para a frente e a fumacinha da caçoleta
 function kShot(x,z,f,pistol){const fx=Math.sin(f),fz=Math.cos(f),mx=x+fx*1.05,mz=z+fz*1.05,gy=kHgt(x,z),my=(pistol?1.35:1.42)+gy;kPuff(mx,my,mz,fx*2,0,fz*2,.07,.5,.85,1,1,1);kPuff(mx+fx*.3,my,mz+fz*.3,fx*5,0,fz*5,.05,.3,.5,1,1,1);
-  const n=pistol?3:6;for(let q=0;q<n;q++){const sp=1.2+Math.random()*3.6,j=.5;kPuff(mx,my,mz,fx*sp+(Math.random()-.5)*j,.15+Math.random()*.5,fz*sp+(Math.random()-.5)*j,2.8+Math.random()*3,.2+Math.random()*.12,.95+Math.random()*.9,.78,.84+Math.random()*.12,0)}
+  // v77: a nuvem da pólvora negra: um jato grosso para a frente que abre e fica pairando à altura da cabeça por uns dez segundos
+  const n=pistol?4:11,R=Math.random;for(let q=0;q<n;q++){const sp=1+R()*4.2,j=.7;kPuff(mx,my,mz,fx*sp+(R()-.5)*j,.08+R()*.35,fz*sp+(R()-.5)*j,5+R()*6,.25+R()*.15,1.5+R()*1.6,.86,.86+R()*.1,0,.1+R()*.12)}
+  if(!pistol)for(let q=0;q<3;q++){const a=.6+q*1.1+R()*.5;kPuff(x+fx*a+(R()-.5)*.6,my-.1+R()*.3,z+fz*a+(R()-.5)*.6,fx*.5+(R()-.5)*.3,.04,fz*.5+(R()-.5)*.3,10+R()*7,.8,3+R()*1.6,.5,.9,0,.05)}
   kPuff(x+fx*.25,1.5+gy,z+fz*.25,(Math.random()-.5)*.4,.9,(Math.random()-.5)*.4,1.6,.12,.5,.6,.9,0)}
 const K_HV={};function kHudSet(id,v,box){if(K_HV[id]===v)return;K_HV[id]=v;document.getElementById(id).textContent=v;if(box)document.getElementById(box).hidden=!v}
 // volume de um som conforme a distância ao centro da tela e o zoom
@@ -955,7 +960,7 @@ function kSounds(dt,S){if(kLoadOn&&!kEl('kload').classList.contains('sai')){SND.
   kCrT-=dt;if(kCrT<=0){kCrT=5+Math.random()*16;SND.play('corvo'+(1+Math.floor(Math.random()*3)),.12+Math.random()*.22,.85+Math.random()*.3)}
   // moscas onde há corpos perto do centro da tela; o coração bate quando há infectados a menos de 14 m de quem está de pé
   let fl=0;for(let i=0;i<S.nC;i+=2){const d=Math.hypot(S.cx[i]-kTx,S.cz[i]-kTz);if(d<14)fl+=1-d/14}let near=0;if(S.ccx!==undefined)near=S.nearestZ(S.ccx,S.ccz,14,0,9)>=0?1:0;kFear+=(near-kFear)*Math.min(1,dt*.6);
-  kStepV+=((mv>12?Math.min(1,mv/50):0)-kStepV)*Math.min(1,dt*3);SND.amb({amb_vendaval:.55,amb_assobio:.3,amb_dia:.1*(1-kChuva),amb_vento:.25,amb_chuva:kChuva*.7,passos:kStepV*.7*vz*(1-kChuva*.6),lama:kStepV*.5*vz*kChuva,moscas:Math.min(.5,fl*.07)*Math.max(.3,Math.min(1.3,14/kHalf)),amb_coracao:kFear*.5})}
+  kStepV+=((mv>12?Math.min(1,mv/50):0)-kStepV)*Math.min(1,dt*3);SND.amb({amb_vendaval:.32,amb_assobio:.16,amb_dia:.08*(1-kChuva),amb_vento:.16,amb_chuva:kChuva*.7,passos:kStepV*.7*vz*(1-kChuva*.6),lama:kStepV*.5*vz*kChuva,moscas:Math.min(.5,fl*.07)*Math.max(.3,Math.min(1.3,14/kHalf)),amb_coracao:kFear*.5})}
 let kDrumN=0;
 function kToast(t){phaseEl.textContent=t;phaseEl.hidden=false;kToastT=3.2}
 // uma obra pronta: a peça entra no cenário
@@ -1210,7 +1215,51 @@ function kTutPula(){for(let i=kDlgQ.length-1;i>=0;i--)if(kDlgQ[i].tut)kDlgQ.spli
 // marcha (ou quanto faltava); e os botões para recomeçar ou voltar ao menu. Os textos já saem no idioma escolhido
 let kFimT=-1,kFimOn=false,kRecrN=0,kCivN=0,kNovoT=0;   // kNovoT: Recomeçar no meio da marcha pede um segundo toque (não há como salvar)
 // v69: o aplicativo foi para segundo plano (outra tela, telefone tocando) com a marcha correndo: o jogo fica em pausa
-document.addEventListener('visibilitychange',function(){if(document.hidden&&tab==='campanha'&&kS&&!kS.over&&!kPause){kPause=true;kUi()}});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&tab==='campanha'&&kS&&!kS.over){if(!kPause){kPause=true;kUi()}if(kReady&&!kIntroAbre)kSalva(kS,kNext?trL('a caminho de ','toward ')+kNext:'')}
+  if(!document.hidden&&kCtxLost)setTimeout(kCtxConfere,5000)});
+// v77: a PAUSA. O botão Pausa (e o aplicativo ir para o segundo plano) para o jogo e abre o quadro: Continuar, Salvar e Menu
+// principal. Antes, ao voltar ao aplicativo, o jogo ficava parado sem nada que dissesse que estava em pausa
+function kPausaUi(){const el=kEl('kpausa');if(!el)return;const on=tab==='campanha'&&!!kS&&!kS.over&&kPause&&!kDlgPause&&!kRotaOn&&kReady&&!kLoadOn;if(el.hidden===!on)return;el.hidden=!on;
+  if(on){const S=kS;kEl('kp-t').textContent=kNext?trL('A caminho de ','On the way to ')+kNext:'Form Square!';kEl('kp-s').textContent=S.alive+' '+trL('homens','men')+' · '+S.ammo+' '+trL('cartuchos','cartridges')+(kWag?' · '+kWag.filter(function(w){return w.alive}).length+'/'+kWag.length+' '+trL('carroças','wagons'):'');kEl('kp-ok').hidden=true}}
+// os gráficos não voltaram do segundo plano: salva e recarrega a página, que retoma o ponto salvo sozinha
+function kCtxConfere(){if(!kCtxLost||document.hidden)return;try{if(kS&&!kS.over)kSalva(kS,kNext?trL('a caminho de ','toward ')+kNext:'');sessionStorage.setItem('fsq-retoma','1')}catch(e){}location.reload()}
+// v77: o PERCURSO. Tocar no minimapa abre a carta da marcha inteira (a de Ferraris, de 1777) com a rota, os cinco pontos, o que
+// já se andou e onde está a companhia; o jogo para enquanto ela está aberta
+let kRotaOn=false,kRotaP0=false,kRotaImg=null,kRotaImgOk=false;
+function kRotaAbre(){if(!kS||!kW||!kWP||kS.over||!kMap||!kMap.real)return;kRotaOn=true;kRotaP0=kPause;kPause=true;kEl('krota').hidden=false;
+  if(!kRotaImg){kRotaImg=new Image();kRotaImg.onload=function(){kRotaImgOk=true;if(kRotaOn)kRotaDesenha()};kRotaImg.src='mapa/ferraris.jpg'}requestAnimationFrame(kRotaDesenha);kUi()}
+function kRotaFecha(){if(!kRotaOn)return;kRotaOn=false;kPause=kRotaP0;kEl('krota').hidden=true;kUi()}
+function kRotaKm(m){return (Math.max(0,m)/1000).toFixed(1).replace('.',CFG.lang===1?'.':',')+' km'}
+function kRotaDesenha(){if(!kRotaOn)return;const cv=kEl('kr-c'),d=Math.min(2,window.devicePixelRatio||1),r=cv.getBoundingClientRect(),w=Math.max(2,Math.round(r.width*d)),h=Math.max(2,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  const g=cv.getContext('2d'),W=kW,B=W.bbox;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;W.pernas.forEach(function(L){for(let i=0;i<L.p.length;i+=2){x0=Math.min(x0,L.p[i]);x1=Math.max(x1,L.p[i]);y0=Math.min(y0,L.p[i+1]);y1=Math.max(y1,L.p[i+1])}});
+  const mg=650,top=h*.15,bot=h*.13,vx=(x0+x1)/2,vy=(y0+y1)/2,sc=Math.min(w/(x1-x0+2*mg),(h-top-bot)/(y1-y0+2*mg)),cy=top+(h-top-bot)/2,u=Math.max(1,Math.min(w,h*1.8)/420),
+    SX=function(x){return (x-vx)*sc+w/2},SY=function(y){return cy-(y-vy)*sc},
+    lab=function(t,x,y,f,c){g.font=f;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=3*u;g.strokeStyle='#efe3c8e0';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)},
+    line=function(p){g.beginPath();for(let i=0;i<p.length;i+=2){const x=SX(p[i]),y=SY(p[i+1]);if(i)g.lineTo(x,y);else g.moveTo(x,y)}};
+  g.setTransform(1,0,0,1,0,0);g.fillStyle='#d9caa6';g.fillRect(0,0,w,h);
+  if(kRotaImgOk){g.drawImage(kRotaImg,SX(B[0]),SY(B[3]),(B[2]-B[0])*sc,(B[3]-B[1])*sc)}
+  {const gr=g.createRadialGradient(w/2,h/2,Math.min(w,h)*.3,w/2,h/2,Math.max(w,h)*.75);gr.addColorStop(0,'rgba(120,88,48,.08)');gr.addColorStop(1,'rgba(40,24,10,.55)');g.fillStyle=gr;g.fillRect(0,0,w,h)}
+  g.lineCap='round';g.lineJoin='round';
+  W.pernas.forEach(function(L){if(!L.p.length)return;line(L.p);g.strokeStyle='#efe3c8';g.lineWidth=5.5*u;g.stroke();line(L.p);g.strokeStyle='#8e1f1a';g.lineWidth=2.4*u;g.setLineDash([6*u,5*u]);g.stroke();g.setLineDash([])});
+  {g.beginPath();let f=true;for(let s=0;;s+=12){const sv=Math.min(s,kProg),R=kWP.rotaEm(sv),x=SX(R[0]),y=SY(-R[1]);if(f){g.moveTo(x,y);f=false}else g.lineTo(x,y);if(sv>=kProg)break}g.strokeStyle='#3a1410';g.lineWidth=3.4*u;g.stroke()}
+  const caixas=[];W.pontos.forEach(function(p,k){const x=SX(p.p[0]),y=SY(p.p[1]),rr=8*u,feito=kPtS[k]<=kProg+25,prox=!feito&&kWP.PT[k]&&kWP.PT[k].n===kNext;
+    g.beginPath();g.arc(x,y,rr*(prox?1.2:1),0,7);g.fillStyle=feito?'#6a5a3c':prox?'#c23a31':'#8e1f1a';g.fill();g.strokeStyle=prox?'#ffe9a6':'#efe3c8';g.lineWidth=2*u;g.stroke();
+    g.fillStyle='#fff';g.font=Math.round(8*u)+'px "Barricada Px",monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(p.k,x,y+.5*u);
+    g.font=Math.round(11*u)+'px "Barricada Titulo",Georgia,serif';const tw=g.measureText(p.n).width,hh=12*u;let ly=y-rr-7*u,lx=x;const bate=function(xx,yy){return caixas.some(function(c){return Math.abs(c[0]-xx)<(c[2]+tw)/2+4*u&&Math.abs(c[1]-yy)<hh})};
+    {const C=[[x,y-rr-7*u],[x,y+rr+8*u],[x+rr+tw/2+5*u,y],[x-rr-tw/2-5*u,y]];let k2=0;while(k2<C.length-1&&bate(C[k2][0],C[k2][1]))k2++;lx=C[k2][0];ly=C[k2][1]}caixas.push([lx,ly,tw]);
+    lab(p.n,lx,ly,Math.round(11*u)+'px "Barricada Titulo",Georgia,serif','#2a1c10');if(prox||k===W.pontos.length-1){const cy2=ly<y?y+rr+8*u:ly+11*u;g.font=Math.round(7*u)+'px "Barricada Px",monospace';caixas.push([lx,cy2,g.measureText(tr(p.cap)).width]);lab(tr(p.cap),lx,cy2,Math.round(7*u)+'px "Barricada Px",monospace','#5a4630')}});
+  {const x=SX(kS.ax+kOx),y=SY(-(kS.az+kOz)),t=performance.now()/1000;g.beginPath();g.arc(x,y,(6+2*Math.sin(t*4))*u,0,7);g.strokeStyle='#1c3a6e';g.lineWidth=2*u;g.stroke();
+    g.fillStyle='#1c3a6e';g.fillRect(x-.8*u,y-14*u,1.6*u,14*u);g.fillStyle='#b9362e';g.beginPath();g.moveTo(x+.8*u,y-14*u);g.lineTo(x+9*u,y-11*u);g.lineTo(x+.8*u,y-8*u);g.closePath();g.fill()}
+  {const L=1000,xx=14*u,yy=h-12*u;g.fillStyle='#2a1c10';g.fillRect(xx,yy,L*sc,2.5*u);g.fillRect(xx,yy-3*u,1.5*u,8*u);g.fillRect(xx+L*sc-1.5*u,yy-3*u,1.5*u,8*u);lab('1 km',xx+L*sc/2,yy-6*u,Math.round(8*u)+'px "Barricada Px",monospace','#2a1c10');
+    const nx=w-18*u,ny=h-16*u;g.beginPath();g.moveTo(nx,ny-12*u);g.lineTo(nx-5*u,ny);g.lineTo(nx,ny-3*u);g.lineTo(nx+5*u,ny);g.closePath();g.fillStyle='#2a1c10';g.fill();lab('N',nx,ny+8*u,Math.round(8*u)+'px "Barricada Px",monospace','#2a1c10')}
+  kEl('kr-s').textContent=(kNext?trL('Próximo: ','Next: ')+kNext+' ('+kRotaKm(kFalta)+') · ':'')+trL('até Hougoumont: ','to Hougoumont: ')+kRotaKm(kWP.total-kProg);
+  requestAnimationFrame(kRotaDesenha)}
+(function(){const kp=kEl('kpausa');if(kp){document.body.appendChild(kp);const kr0=kEl('krota');if(kr0)document.body.appendChild(kr0)}if(kp)kp.addEventListener('click',function(ev){const b=ev.target.closest('button');if(!b||!kS)return;const o=b.dataset.o;
+    if(o==='seguir'){kPause=false;kUi()}else if(o==='salvar'){const ok=kSalva(kS,kNext?trL('a caminho de ','toward ')+kNext:'');const q=kEl('kp-ok');q.hidden=false;q.textContent=ok?trL('Progresso salvo','Progress saved'):trL('Aqui não dá para salvar','Cannot save here')}
+    else if(o==='menu')location.hash='#menu'});
+  if(kp)['pointerdown','pointerup','pointermove','touchstart'].forEach(function(n){kp.addEventListener(n,function(ev){ev.stopPropagation()})});
+  const kr=kEl('krota');if(kr){kr.addEventListener('click',function(ev){ev.stopPropagation();kRotaFecha()});['pointerdown','pointerup','touchstart'].forEach(function(n){kr.addEventListener(n,function(ev){ev.stopPropagation()})})}
+  const pz=kEl('k-pz');if(pz)pz.addEventListener('click',function(){if(!kS||kS.over)return;kPause=!kPause;kUi()})})();
 function kFimReset(){kFimT=-1;kFimOn=false;kRecrN=0;kCivN=0;document.body.classList.remove('kfimon');const e=kEl('kfim');if(e){e.hidden=true;e.classList.remove('on','perdeu')}}
 function kFimStep(dt,S){if(kFimOn||!S||!S.over||kAvOff)return;if(kFimT<0)kFimT=S.won?2.2:3.2;if(kDlgC||kDlgQ.length)return;kFimT-=dt;if(kFimT<=0){kFimOn=true;kFimShow(S)}}
 function kFimShow(S){const e=kEl('kfim');if(!e)return;if(S.won)kSalvoApaga();{const u=e.querySelector('[data-o="ponto"]');if(u)u.hidden=!!S.won||!kSalvoLe()}const L=trL,nw=kWag?kWag.filter(function(w){return w.alive}).length:0,tw=kWag?kWag.length:0,t=Math.round(S.time||0),
@@ -1265,7 +1314,7 @@ function kLoadStep(dt){if(!kLoadOn)return;const el=kEl('kload');
   if(kWP&&kPtS&&!kEl('kl-cb').textContent){const s0=kS0>0?kS0:kWP.camp.s+30;let c=0;for(let k=0;k<kPtS.length;k++)if(kPtS[k]<=s0+170)c=k;const C=K_CAPIT[c]||['',''];kEl('kl-ca').textContent='Capítulo '+C[0];kEl('kl-cb').textContent=kWP.PT[c].n;kEl('kl-cc').textContent=C[1]}
   if(done&&kLoadP>.985){kLoadHold+=dt;if(window.K_TESTE&&kAvOff){kLoadOn=false;el.hidden=true;document.body.classList.remove('kload');return}if(kLoadHold>.35){el.classList.add('sai');kLoadEnd=1.25}}}
 // ---------- um quadro
-function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);if(!kReady||kCtxLost)return;if(kBakeQ){kBakeStep();return}
+function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtxLost)return;if(kBakeQ){kBakeStep();return}
   {const nw=performance.now();if(!kFpsT)kFpsT=nw;kFpsN++;if(nw-kFpsT>500){kFps=Math.round(kFpsN*1000/(nw-kFpsT));kFpsT=nw;kFpsN=0}}   // qps de verdade (o dt do laço vem limitado)
   const S=kS,ST=CampSim.ST,sim=(kPause||(kGira&&!window.K_SEMGIRA))?0:Math.min(dt,.05)*(kSlow?.15:1)*kVel;if(sim>0){const n=Math.max(1,Math.ceil(sim/.05-1e-6));for(let q=0;q<n;q++)S.step(sim/n)}
   if(kMap.real&&!kGenBusy&&!S.over&&Math.max(Math.abs(S.ax),Math.abs(S.az))>40){kGenBusy=true;kGenT=performance.now();const tok=kTok;kGen(kSnap(S.ax+kOx),kSnap(S.az+kOz),function(m){if(tok!==kTok)return;kGenMs=Math.max(kGenMs,performance.now()-kGenT);kBuildQ={m:m,i:0,g:null}})}
@@ -1440,11 +1489,11 @@ const K_IC={linha:K_DOT([[4,9],[8,9],[12,9],[16,9],[20,9],[4,15],[8,15],[12,15],
 const K_ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 function kLabel(b,t){const l=b.querySelector('.lb');if(l)l.textContent=t;else b.textContent=t}
 // v62: os ícones são desenhos de pixel (uma folha só; --i é o lugar do desenho nela)
-const K_PI={"linha":0,"coluna":1,"quadrado":2,"f1":3,"f2":4,"f3":5,"fogo":6,"correr":7,"parar":8,"reunir":9,"vd":10,"ve":11,"cia":12,"lento":13,"pausa":14,"ce":15,"cd":16,"cap":17,"k1":18,"novo":19,"menu":20,"ordens":21,"ver":22,"fila":23,"barricada":24,"trincheira":25,"k3":26,"k5":27,"k4":28,"k2":29,"k6":30,"cheia":31,"sair":32,"mais":33,"placa":34,"p1":35,"p2":36,"p3":37,"ocupar":38,"comboio":39,"salvar":40},K_PC={"men":0,"wound":1,"ammo":2,"food":3,"z":4,"wagon":5,"sign":6};
+const K_PI={"linha":0,"coluna":1,"quadrado":2,"f1":3,"f2":4,"f3":5,"fogo":6,"correr":7,"parar":8,"reunir":9,"vd":10,"ve":11,"cia":12,"lento":13,"pausa":14,"ce":15,"cd":16,"cap":17,"k1":18,"novo":19,"menu":20,"ordens":21,"ver":22,"fila":23,"barricada":24,"trincheira":25,"k3":26,"k5":27,"k4":28,"k2":29,"k6":30,"cheia":31,"sair":32,"mais":33,"placa":34,"p1":35,"p2":36,"p3":37,"ocupar":38,"comboio":39,"marcha":39,"salvar":40},K_PC={"men":0,"wound":1,"ammo":2,"food":3,"z":4,"wagon":5,"sign":6};
 function kDeco(b,key){const t=b.textContent;b.setAttribute('aria-label',b.getAttribute('aria-label')||t);b.innerHTML=(K_PI[key]!==undefined?'<i class="pi" style="--i:'+K_PI[key]+'"></i>':'')+'<span class="lb">'+t+'</span>'}
 // ---------- botões
 (function(){document.querySelectorAll('#kform button').forEach(function(b){kDeco(b,b.dataset.f)});document.querySelectorAll('#kord button,#ktempo button,#kman button').forEach(function(b){kDeco(b,b.dataset.o)});document.querySelectorAll('#kfil button').forEach(function(b){kDeco(b,'f'+b.dataset.n)});document.querySelectorAll('#kpel button').forEach(function(b){kDeco(b,'p'+b.dataset.p)});document.querySelectorAll('#kesp button').forEach(function(b){kDeco(b,'k'+b.dataset.k)});
-  kDeco(document.querySelector('#ksel button[data-s="-1"]'),'cia');kDeco(document.getElementById('k-full'),'cheia');kDeco(document.getElementById('k-menu'),'ordens');
+  kDeco(document.querySelector('#ksel button[data-s="-1"]'),'cia');kDeco(document.getElementById('k-full'),'cheia');kDeco(document.getElementById('k-pz'),'pausa');kDeco(document.getElementById('k-menu'),'ordens');
   ['men','wound','ammo','food','z','wag'].forEach(function(k){document.getElementById('kh-c-'+k).insertAdjacentHTML('afterbegin','<i class="pc" style="--i:'+K_PC[k==='wag'?'wagon':k]+'"></i>')})})();
 (function(){const fs=document.getElementById('kfs'),bf=document.getElementById('k-full'),bm=document.getElementById('k-menu'),bar=document.getElementById('bar-campanha');
   ['pointerdown','pointerup','pointermove'].forEach(function(n){fs.addEventListener(n,function(e){e.stopPropagation()})});
@@ -1456,12 +1505,15 @@ function kDeco(b,key){const t=b.textContent;b.setAttribute('aria-label',b.getAtt
   sel.addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS)return;if(b.dataset.w)kSelWag();else if(+b.dataset.s<0)kSelCia();else kSelPel(+b.dataset.s)});
   // v72: a velocidade do jogo; o minimapa (toque: a câmera vai lá)
   document.getElementById('kvel').addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS)return;kVel=+b.dataset.v;kUi()});
-  {const km=document.getElementById('kmini');['pointerdown','pointerup','pointermove','touchstart'].forEach(function(n){km.addEventListener(n,function(ev){ev.stopPropagation()})});km.addEventListener('click',kMiniTap)}
+  {const km=document.getElementById('kmini');['pointerdown','pointerup','pointermove','touchstart'].forEach(function(n){km.addEventListener(n,function(ev){ev.stopPropagation()})});km.addEventListener('click',function(ev){ev.stopPropagation();ev.preventDefault();kRotaAbre()})}
   document.getElementById('kpel').addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS)return;kDiv=+b.dataset.p;try{localStorage.setItem('barricada-div',kDiv)}catch(er){}kS.setDiv(kDiv);kWagSel=false;kUi()});
-  document.getElementById('kform').addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS)return;const f=b.dataset.f;
-    // v76: Comboio liga e desliga a formação de marcha salva; Salvar guarda a de agora; Quadrado desfaz o comboio
-    if(f==='comboio'){kMarchaLiga(kS,!kMarcha.on||kS.secSolto.some(function(v){return v}));return}if(f==='salvar'){kMarchaSalva(kS);return}if(f==='quadrado'&&kMarcha.on)kMarchaLiga(kS,false);kS.setForm(f);kUi()});
-  document.getElementById('kfil').addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS)return;kS.setRanks(+b.dataset.n);kUi()});
+  document.getElementById('kform').addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS)return;const f=b.dataset.f,S=kS;
+    // v77: com um pelotão escolhido, só ele muda de formação; com a companhia, Marcha refaz a formação salva, Salvar guarda a de
+    // agora e linha, coluna ou quadrado valem para todos (e desfazem a de marcha)
+    if(S.sel>=0&&S.man<0&&!kWagSel){if(f==='linha'||f==='coluna'||f==='quadrado'){S.setSecForm(S.sel,f);kToast(kPelNome(S.sel)+': '+tr(b.getAttribute('aria-label')||f))}kUi();return}
+    if(f==='marcha'){kMarchaLiga(S,true);return}if(f==='salvar'){kMarchaSalva(S);return}
+    if(kMarcha.on)kMarchaLiga(S,false,true);S.setForm(f);kUi()});
+  document.getElementById('kfil').addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS)return;const S=kS;if(S.sel>=0&&S.man<0&&!kWagSel)S.setSecRanks(S.sel,+b.dataset.n);else S.setRanks(+b.dataset.n);kUi()});
   document.getElementById('kord').addEventListener('click',function(e){const b=e.target.closest('button');if(!b||!kS)return;const o=b.dataset.o;
     if(o==='fogo')kS.fire=!kS.fire;else if(o==='correr')kS.run=!kS.run;else if(o==='ve')kS.turn(Math.PI/4);else if(o==='vd')kS.turn(-Math.PI/4);else if(o==='reunir'){kS.sel=-1;kS.rejoin();kArm=null;kWagSel=false;if(kWagHold!==null){kWagHold=null;kToast('O comboio volta a seguir a companhia')}}else if(o==='parar'){if(kWagSel&&kWag){kWagHold=Math.max.apply(null,kWag.map(kWagS));kToast('Comboio parado')}else kS.halt()}else if(o==='ocupar'){kWagSel=false;kArm=kArm==='ocupar'?null:'ocupar';if(kArm)kToast('Toque numa casa para ocupá-la')}kUi()});
   // especialistas: escolhe o próximo homem de pé dessa classe e leva a câmera até ele

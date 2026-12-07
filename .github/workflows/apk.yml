@@ -3,7 +3,7 @@ name: Gerar APK
 on:
   push:
     branches: [main]
-    paths: ['game/**', 'vendor/**', 'tools/fontes.py', 'capacitor.config.json', 'package.json', '.github/workflows/apk.yml']
+    paths: ['game/**', 'vendor/**', 'tools/fontes.py', 'tools/android/**', 'capacitor.config.json', 'package.json', '.github/workflows/apk.yml']
   workflow_dispatch:
 
 permissions:
@@ -48,10 +48,11 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Tela cheia e sem barra de status
+      - name: Tela cheia de verdade (imersivo, recorte da câmera) e sem barra de status
         run: |
           STY=android/app/src/main/res/values/styles.xml
           sed -i 's#</style>#    <item name="android:windowFullscreen">true</item>\n    </style>#' "$STY" || true
+          cp tools/android/MainActivity.java android/app/src/main/java/com/mauerer/barricada1815/MainActivity.java
           MAN=android/app/src/main/AndroidManifest.xml
           sed -i 's#android:name=".MainActivity"#android:name=".MainActivity" android:screenOrientation="sensorLandscape"#' "$MAN"
 

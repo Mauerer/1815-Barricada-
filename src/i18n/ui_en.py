@@ -187,6 +187,12 @@ UI = [
  ('Não consegui carregar os dados do mapa (mapa/mundo.json).', 'Could not load the map data (mapa/mundo.json).'),
  ('Não consegui carregar os dados do mapa.', 'Could not load the map data.'),
  ('Marchar a partir de: ', 'March from: '),
+    # v77: formação por pelotão, formação de marcha, pausa, percurso, menu
+    ('Formação de marcha (a que foi salva)', 'March formation (the saved one)'), ('Salvar a formação de marcha', 'Save the march formation'),
+    ('Para criar a formação de marcha: posicione os pelotões e as carroças e toque em Salvar', 'To create the march formation: place the platoons and wagons, then tap Save'),
+    ('A companhia volta à formação de marcha', 'The company returns to the march formation'), ('Formação de marcha', 'March formation'),
+    ('Pausa', 'Pause'), ('Menu principal', 'Main menu'), ('Percurso', 'Route'), ('Voltar à marcha', 'Back to the march'), ('Continuar campanha', 'Continue campaign'),
+    ('Minimapa: toque para ver o percurso', 'Minimap: tap to see the route'), ('Aqui não dá para salvar', 'Cannot save here'), ('Marcha em andamento', 'March in progress'),
 ]
 
 # as notas compridas de baixo das abas
