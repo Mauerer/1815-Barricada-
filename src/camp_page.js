@@ -711,7 +711,7 @@ function kEvResg(S,x,z,nx,nz,e){const c=kEvLugar(S,x+nx*24,z+nz*24,10);if(!c)ret
 // com o campo limpo, Hougoumont resistiu: é a vitória da campanha
 let kCap2=null,kCap2Res=null,kHgEsp=null;
 // v80: hordas grandes. Na campanha, quatro ondas; em Hougoumont sozinho (o APK da batalha), seis, maiores
-const K_ONDAS=[70,110,160,230],K_ONDAS_HG=[40,70,90,110,130,145],K_ONDA_T=[0,45,48,50,52,55],K_ONDA_T_HG=[0,85,90,95,100,105],HG_RY=28*Math.PI/180,HG_C=Math.cos(HG_RY),HG_S=Math.sin(HG_RY),HG_SUL=HG_RY,HG_LESTE=HG_RY+Math.PI/2;
+const K_ONDAS=[70,110,160,230],K_ONDAS_HG=[45,75,100,120,140,160],K_ONDA_T=[0,45,48,50,52,55],K_ONDA_T_HG=[0,85,90,95,100,105],HG_RY=28*Math.PI/180,HG_C=Math.cos(HG_RY),HG_S=Math.sin(HG_RY),HG_SUL=HG_RY,HG_LESTE=HG_RY+Math.PI/2;
 function kOndas(){return K_ONDAS_HG}
 // o centro da fazenda (a casa do jardineiro) a partir da meta (fora do portão norte), e um ponto (u, v) no eixo da fazenda
 function kCap2V(S){return [S.goal[0]-(4.6*HG_C-78*HG_S),S.goal[1]+4.6*HG_S+78*HG_C]}

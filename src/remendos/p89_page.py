@@ -85,7 +85,7 @@ rep("kGenBusy=false;kCap2=null;kHgEsp=null;","kGenBusy=false;kCap2=null;kHgEsp=n
 rep("S.barHp=K_BAR_HP;S.fogoLos=1;kCap2Limpa(S);","S.barHp=K_BAR_HP;S.fogoLos=1;kCap2Limpa(S);if(HG||res){kHoraAlvo();kHora=kHoraT}")
 # ---- com a fazenda maior a horda demora mais a dar a volta e chega junta às entradas: as ondas saem mais espaçadas (a batalha
 # atravessa a noite) e as últimas são um pouco menores
-rep("K_ONDAS_HG=[70,112,150,195,235,275],","K_ONDAS_HG=[40,70,90,110,130,145],")
+rep("K_ONDAS_HG=[70,112,150,195,235,275],","K_ONDAS_HG=[45,75,100,120,140,160],")
 rep("K_BAR_HP=215,","K_BAR_HP=320,")
 # o 95º fica atrás do muro do sul diante do primeiro canteiro (como antes, a uns trinta metros dos prédios)
 
