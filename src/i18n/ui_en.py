@@ -195,6 +195,9 @@ UI = [
     ('Minimapa: toque para ver o percurso', 'Minimap: tap to see the route'), ('Aqui não dá para salvar', 'Cannot save here'), ('Marcha em andamento', 'March in progress'),
     # v79: Hougoumont
     ('Tenente', 'Lieutenant'), ('Corneteiro', 'Bugler'), ('Oficial', 'Officer'), ('95º Rifles', '95th Rifles'),
+    # v82: a preparação de Hougoumont
+    ('Começar', 'Begin'), ('Começar a batalha agora', 'Begin the battle now'), ('Barricada: toque no chão onde erguer', 'Barricade: tap the ground where to build it'),
+    ('Parapeito: toque no chão onde erguer', 'Breastwork: tap the ground where to build it'),
 ]
 
 # as notas compridas de baixo das abas

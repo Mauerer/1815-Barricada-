@@ -1068,29 +1068,43 @@
 },
 {
 "id": "ART_1",
-"pt": "As duas peças estão com metralha. Que venham.",
-"en": "Both guns are loaded with canister. Let them come.",
+"pt": "Temos duas peças e metralha para poucas descargas. Uma guarda o portão norte; a outra, a brecha na sebe do jardim.",
+"en": "We have two guns, and canister for only a few rounds. One covers the north gate; the other, the gap in the garden hedge.",
 "quem": "art",
 "nome": "Capitão Robert Gray (Royal Regiment of Artillery)",
-"quando": "Chegada a Hougoumont",
-"dir": "Seco, confiante; veterano.",
+"quando": "Chegada a Hougoumont: as duas entradas",
+"dir": "Calmo, educado, preciso; um oficial de carreira que expõe os fatos, sem bravata.",
 "orig": "en",
 "voz": {
-"en": "Both guns are loaded with canister. Let them come."
+"en": "We have two guns, and canister for only a few rounds. One covers the north gate; the other, the gap in the garden hedge."
 },
-"tag": "dry, confident veteran"
+"tag": "calm, courteous, measured, matter-of-fact"
+},
+{
+"id": "TEN_3",
+"pt": "Os muros aguentam. Eles dão a volta na fazenda e entram por esses dois lugares.",
+"en": "The walls hold. They go round the farm and come in at those two places.",
+"quem": "ten",
+"nome": "Tenente Edward Hale (95º Rifles)",
+"quando": "Chegada a Hougoumont: as duas entradas",
+"dir": "Sério, prático; aponta.",
+"orig": "en",
+"voz": {
+"en": "The walls hold. They go round the farm and come in at those two places."
+},
+"tag": "serious, practical"
 },
 {
 "id": "CAP_H_ORD",
-"pt": "Carroças junto do muro norte. Fuzileiros no muro do sul. Ninguém atira antes da ordem.",
-"en": "Wagons by the north wall. Riflemen on the south wall. Nobody fires before the order.",
+"pt": "Carroças no pátio do castelo. Pioneiros: barricadas no portão e na brecha, enquanto há tempo.",
+"en": "Wagons into the château yard. Pioneers: barricade the gate and the gap, while there's time.",
 "quem": "cap",
 "nome": "Capitão William Buckley",
 "quando": "Chegada a Hougoumont: as ordens",
 "dir": "Comando firme, metódico.",
 "orig": "en",
 "voz": {
-"en": "Wagons by the north wall. Riflemen on the south wall. Nobody fires before the order."
+"en": "Wagons into the château yard. Pioneers: barricade the gate and the gap, while there's time."
 },
 "tag": "firm, methodical command"
 },
@@ -1110,17 +1124,31 @@
 },
 {
 "id": "CAP_H_O2",
-"pt": "Mais do bosque! Segurem o portão do sul!",
-"en": "More from the wood! Hold the south gate!",
+"pt": "Mais do bosque! Estão dando a volta. Olho no portão norte e na brecha!",
+"en": "More from the wood! They're working round us. Watch the north gate and the gap!",
 "quem": "cap",
 "nome": "Capitão William Buckley",
 "quando": "Hougoumont: segunda onda",
 "dir": "Urgente.",
 "orig": "en",
 "voz": {
-"en": "More from the wood! Hold the south gate!"
+"en": "More from the wood! They're working round us. Watch the north gate and the gap!"
 },
 "tag": "urgent"
+},
+{
+"id": "CAP_H_BAR",
+"pt": "A barricada cedeu! Baionetas ali, já!",
+"en": "The barricade's down! Bayonets there, now!",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Hougoumont: uma barricada cede",
+"dir": "Gritado, urgente.",
+"orig": "en",
+"voz": {
+"en": "The barricade's down! Bayonets there, now!"
+},
+"tag": "shouting, urgent"
 },
 {
 "id": "CAP_H_O3",
@@ -1207,30 +1235,16 @@
 "tag": "low, firm, quiet pride"
 },
 {
-"id": "ART_HG",
-"pt": "As duas peças ficam. Se o bosque vier, recebe metralha.",
-"en": "Both guns stay. If the wood comes at us, it gets canister.",
-"quem": "art",
-"nome": "Capitão Robert Gray (Royal Regiment of Artillery)",
-"quando": "Hougoumont sozinho: a história",
-"dir": "Seco, decidido; veterano.",
-"orig": "en",
-"voz": {
-"en": "Both guns stay. If the wood comes at us, it gets canister."
-},
-"tag": "dry, decided veteran"
-},
-{
 "id": "CAP_HG",
-"pt": "Então ficamos também. Carroças na vereda. Fuzileiros no muro do jardim.",
-"en": "Then we stay too. Wagons in the lane. Riflemen on the garden wall.",
+"pt": "Então ficamos também. Pioneiros: barricadas no portão e na brecha, enquanto há tempo.",
+"en": "Then we stay too. Pioneers: barricade the gate and the gap, while there's time.",
 "quem": "cap",
 "nome": "Capitão William Buckley",
 "quando": "Hougoumont sozinho: a história",
 "dir": "Decidido, sem hesitar; ordem calma.",
 "orig": "en",
 "voz": {
-"en": "Then we stay too. Wagons in the lane. Riflemen on the garden wall."
+"en": "Then we stay too. Pioneers: barricade the gate and the gap, while there's time."
 },
 "tag": "decided, calm order"
 },
