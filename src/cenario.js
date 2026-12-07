@@ -1184,7 +1184,7 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
   // paredes ficarem a prumo e o telhado reto (o pé das paredes desce meio metro abaixo do chão, e cobre o declive); as
   // grandes e tudo o mais (árvores soltas, capim, plantações) seguem o chão vértice a vértice no fim (ver 'assenta')
   let putD=0;
-  const put=(x,z,ry,fn,ob)=>{ob=ob||{};const g=gc(x,z);let m;const p0=g.P.length,w0=g.W.length;putD++;try{g.at(x,0,z,ry,()=>{if(ob.gr&&ob.gp)ob.gr.at(x,0,z,ry,()=>{ob.gp.at(x,0,z,ry,()=>{m=fn(g,ob.gr)})});else if(ob.gr)ob.gr.at(x,0,z,ry,()=>{m=fn(g,ob.gr)});else m=fn(g)})}finally{putD--}let hx=ob.hx,hz=ob.hz;if(ob.r)hx=hz=ob.r;else if(hx===undefined&&m&&m.L){hx=m.L/2+.15;hz=m.D/2+.15}
+  const put=(x,z,ry,fn,ob)=>{ob=ob||{};const g=gc(x,z);let m;const p0=g.P.length,w0=g.W.length;putD++;try{g.at(x,0,z,ry,()=>{if(ob.gr&&ob.gp)ob.gr.at(x,0,z,ry,()=>{ob.gp.at(x,0,z,ry,()=>{m=fn(g,ob.gr)})});else if(ob.gr)ob.gr.at(x,0,z,ry,()=>{m=fn(g,ob.gr)});else m=fn(g)})}finally{putD--}let alt=0;for(let i=p0+1;i<g.P.length;i+=3)if(g.P[i]>alt)alt=g.P[i];let hx=ob.hx,hz=ob.hz;if(ob.r)hx=hz=ob.r;else if(hx===undefined&&m&&m.L){hx=m.L/2+.15;hz=m.D/2+.15}
     if(HG&&!putD){const h0=HG(x,z),r=hx===undefined?0:Math.max(hx,hz);let top=0;for(let i=p0+1;i<g.P.length;i+=3)if(g.P[i]>top)top=g.P[i];
       // inteira: as pequenas (até 2,5 m) e as construções altas (casas, celeiros, igrejas: as paredes têm pé); vértice a vértice: as
       // compridas e baixas (cercas, sebes, muros, plantações), que acompanham o chão
@@ -1193,7 +1193,7 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
       if(ob.gr){const P=ob.gr.P;for(let i=0;i<P.length;i+=3)P[i+1]+=big?HG(P[i],P[i+2]):h0}if(ob.gp){const P=ob.gp.P;for(let i=0;i<P.length;i+=3)P[i+1]+=big?HG(P[i],P[i+2]):h0}}
     if(hx!==undefined){const f=frame(x,z,ry,hx,hz);f.nome=ob.nome||'?';if(!ob.naEstrada&&roadGap(f)<3.7)erros.push('na estrada: '+f.nome+' '+x.toFixed(0)+','+z.toFixed(0));
       const q=occHit(f,-.15);if(q&&!ob.junto)erros.push('sobreposto: '+f.nome+' '+x.toFixed(0)+','+z.toFixed(0)+' x '+q.nome);occ.push(f);
-      if(!ob.passa){if(ob.r)obst.push({x,z,r:ob.r});else obst.push({x,z,hx,hz,ry})}if(ob.casa)ob.casa.ob=obst.length-1}return m};
+      if(!ob.passa){if(ob.r)obst.push({x,z,r:ob.r});else obst.push({x,z,hx,hz,ry,h:+(ob.H||alt).toFixed(2)})}if(ob.casa)ob.casa.ob=obst.length-1}return m};
   // ao lado da estrada: o ponto a d metros do eixo (s = -1 oeste, +1 leste) na altura zc, e o giro de quem olha para a estrada
   const lado=(zc,s,d)=>{const t=th(zc),c=Math.cos(t),sn=Math.sin(t);return {x:rx(zc)+s*d*c,z:zc-s*d*sn,ry:Math.atan2(-s*c,s*sn)}};
   const loc=(P,lx,lz)=>{const c=Math.cos(P.ry),s=Math.sin(P.ry);return [P.x+c*lx+s*lz,P.z-s*lx+c*lz]};     // ponto no quadro de uma peça
