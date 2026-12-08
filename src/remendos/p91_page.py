@@ -77,4 +77,12 @@ rep("function kSelPio(){",
     "  L.forEach(function(i){kGrp.push(i);kGrpS[i]=1});kGrpEst=true;S.man=-1;S.sel=-1;kWagSel=false;kArm=null;kFort=null;kMore=false;\n"
     "  kToast(kCap2?trL('Estado-maior escolhido: toque no chão para mandá-lo. \"Voltar à fila\" o traz de volta','Staff selected: tap the ground to send them. \"Back to ranks\" brings them back'):trL('Estado-maior escolhido: toque no chão para mandá-lo. \"Voltar à fila\" ou a bandeira da companhia trazem-no de volta','Staff selected: tap the ground to send them. \"Back to ranks\" or the company flag bring them back'));kGrpUi();kUi()}\n"
     "function kSelPio(){")
+# ---- v91d: CONTINUAR A CAMPANHA PELO MENU. "Continuar campanha" (e a retomada sozinha depois de recarregar) punha o ponto salvo
+# em kCarga mas não a distância dele na estrada: a companhia salva aparecia no acampamento do começo. E ali a abertura queria a fala
+# do capitão, que o ponto salvo já marcava como dita: a fala não vinha, a pausa da abertura nunca se soltava e o jogo ficava parado
+# (nem as ordens andavam). Agora kStart tira a distância do ponto salvo que estiver à espera, e a abertura sem fala solta a pausa
+rep("function kStart(o){o=o||{};kLoadShow();if(o.s!==undefined)kS0=o.s;if(o.carga){kCarga=o.carga;kS0=o.carga.s}",
+    "function kStart(o){o=o||{};kLoadShow();if(o.s!==undefined)kS0=o.s;if(o.carga){kCarga=o.carga;kS0=o.carga.s}else if(kCarga&&kCarga.s!==undefined)kS0=kCarga.s;")
+rep("if(kIntroAbre){kDlgW=1.5;kFala('abre',true);if(CFG.tut&&!kAvOff)kTutQueue()}else if(kDlgPause){kDlgPause=false;kPause=false;kUi()}}",
+    "if(kIntroAbre){kDlgW=1.5;kFala('abre',true);if(CFG.tut&&!kAvOff)kTutQueue();if(!kDlgC&&!kDlgQ.length&&kDlgPause){kDlgPause=false;kPause=false;kUi()}}else if(kDlgPause){kDlgPause=false;kPause=false;kUi()}}")
 open('boneco/camp_page.js','w',encoding='utf-8').write(s);print('page v91 ok',len(s))

@@ -10035,7 +10035,7 @@ function kHgAbs(u,v){return kHgAbsM(kHgU(u),v)}
 function kHgInicio(){const q=kHgAbs(16,66);return kWP.rotaPerto(q[0],q[1])[0]}
 function kHgCentro(){return kHgAbsM(72,26)}
 function kHgFixo(){return !!(kReal&&kWP&&(window.FSQ_HG||kCap2||kHgEsp))}
-function kStart(o){o=o||{};kLoadShow();if(o.s!==undefined)kS0=o.s;if(o.carga){kCarga=o.carga;kS0=o.carga.s}if(kReal===null&&window.K_FIC)kReal=0;if(kReal===null){if(kLoading)return;kLoading=true;kWait(true);kLoadWorld(function(ok){kReal=ok?1:0;kLoading=false;kWait(false);kStart()});return}
+function kStart(o){o=o||{};kLoadShow();if(o.s!==undefined)kS0=o.s;if(o.carga){kCarga=o.carga;kS0=o.carga.s}else if(kCarga&&kCarga.s!==undefined)kS0=kCarga.s;if(kReal===null&&window.K_FIC)kReal=0;if(kReal===null){if(kLoading)return;kLoading=true;kWait(true);kLoadWorld(function(ok){kReal=ok?1:0;kLoading=false;kWait(false);kStart()});return}
   kTok++;if(kBuildQ&&kBuildQ.g)kDispose(kBuildQ.g);kBuildQ=null;kGenBusy=false;kCap2=null;kHgEsp=null;kHora=0;
   if(kReal&&window.FSQ_HG&&!kCarga)kS0=kHgInicio();
   if(kReal){const C=kWP.camp,HG=!!window.FSQ_HG,Hc=HG?kHgCentro():null,q=HG?kHgAbs(11,47).concat([HG_S,HG_C]):kWP.rotaEm(kS0>0?kS0:C.s+30),cx=HG?Hc[0]:kSnap(q[0]),cz=HG?Hc[1]:kSnap(q[1]),tok=kTok;
@@ -10546,7 +10546,7 @@ function kIntroGo(){if(kIntroDone||!kS)return;kIntroDone=true;
   else if(kMap.real&&kWP&&kPtS){const s0=kS0>0?kS0:kWP.camp.s+30;let c=0;for(let k=0;k<kPtS.length;k++)if(kPtS[k]<=s0+170)c=k;const P=kWP.PT[c],C=K_CAPIT[c]||['',''];
     kLugL.forEach(function(L,k){if(L.cap!==undefined&&L.cap<=c)kLugSeen.add(k)});kAviso('CAPÍTULO '+C[0],P.n,C[1],'cap')}
   else kObjetivo('Chegar a Hougoumont com as carroças');
-  if(kIntroAbre){kDlgW=1.5;kFala('abre',true);if(CFG.tut&&!kAvOff)kTutQueue()}else if(kDlgPause){kDlgPause=false;kPause=false;kUi()}}
+  if(kIntroAbre){kDlgW=1.5;kFala('abre',true);if(CFG.tut&&!kAvOff)kTutQueue();if(!kDlgC&&!kDlgQ.length&&kDlgPause){kDlgPause=false;kPause=false;kUi()}}else if(kDlgPause){kDlgPause=false;kPause=false;kUi()}}
 // o que o capitão comenta (uma vez cada): os primeiros infectados à vista, o primeiro viral, a munição no fim, a vitória
 function kAvVer(S){if(S.won){kFala('fim');return}if(S.over)return;
   if(kVisZ>0)kFala('ve',false,null,false,function(){return kFight||kVisZ>0});
