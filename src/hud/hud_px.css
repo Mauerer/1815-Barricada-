@@ -337,7 +337,7 @@ html #mn-dif>button b{display:block;font:inherit;font-weight:400}
 html #mn-dif>button small{display:block;margin-top:calc(var(--px)*1);font:400 calc(var(--ps)*10)/calc(var(--ps)*12) "Barricada Px",monospace;color:#cbb88f;text-shadow:var(--ps) var(--ps) 0 #120b06}
 html .mn-col>button[data-d="0"]{--i:35}html .mn-col>button[data-d="1"]{--i:36}html .mn-col>button[data-d="2"]{--i:37}html #mn-dif>button[data-a="voltar"]{--i:11}html #mn-dif>button[data-a="continuar"]{--i:12}
 html #mn-dif>button[aria-pressed="true"]{color:#fff3d0}
-body[data-tut="pel"] #kros button.pel,body[data-tut="pel"] #ksel button[data-s="0"],body[data-tut="pel"] #ksel button[data-s="1"],body[data-tut="cia"] #kros button.cia,body[data-tut="cia"] #ksel button[data-s="-1"],body[data-tut="ord"] #kord button,body[data-tut="com"] #kros button.com:not(.pio):not(.est),body[data-tut="com"] #ksel button[data-w]{animation:ktut 1s steps(1,end) infinite}
+body[data-tut="pel"] #kros button.pel:not(.est),body[data-tut="pel"] #ksel button[data-s="0"],body[data-tut="pel"] #ksel button[data-s="1"],body[data-tut="cia"] #kros button.cia,body[data-tut="cia"] #ksel button[data-s="-1"],body[data-tut="ord"] #kord button,body[data-tut="com"] #kros button.com:not(.pio):not(.est),body[data-tut="com"] #ksel button[data-w]{animation:ktut 1s steps(1,end) infinite}
 @keyframes ktut{50%{filter:brightness(1.7) drop-shadow(0 0 calc(var(--px)*2) #e3bd5e)}}
 /* ===== v72: o menu dourado e transparente. Sem as tábuas: os botões são só a letra dourada (o título do jogo) com o contorno
    escuro de um pixel e o ícone tingido de ouro; em foco, a letra clareia e ganha um filete dourado embaixo. As configurações

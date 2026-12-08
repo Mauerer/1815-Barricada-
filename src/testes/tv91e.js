@@ -38,6 +38,7 @@ console.log('voltar à fila:',await ev(`JSON.stringify((function(){const S=kS;le
 await p.click('#kros button.est');await p.waitForTimeout(150);const a1=await ev('kRos.est.getAttribute("aria-pressed")+"/"+kGrp.length+" "+JSON.stringify(kGrp.map(function(i){return kS.kind[i]}))+" pioneiros: "+JSON.stringify((function(){const S=kS,o=[];for(let i=0;i<S.nS;i++)if(S.kind[i]===3)o.push("st"+S.ss[i]+" bk"+S.sbk[i]+" own"+S.sown[i]+" sec"+S.sec[i]);return o})())');await p.click('#kros button.est');await p.waitForTimeout(150);
 console.log('duas vezes:',a1,'->',await ev('kRos.est.getAttribute("aria-pressed")+"/"+kGrp.length+" cia "+kRos.cia.getAttribute("aria-pressed")'));
 // 7) na fala das carroças, quem pisca
+console.log('fala dos pelotões, pisca:',await ev(`JSON.stringify((function(){document.body.dataset.tut='pel';const o={pelotao1:getComputedStyle(kRos[0].b).animationName,estadoMaior:getComputedStyle(kRos.est).animationName};delete document.body.dataset.tut;return o})())`));
 console.log('fala das carroças, pisca:',await ev(`JSON.stringify((function(){document.body.dataset.tut='com';const o={};[['carroças',kRos.wag],['machado',kRos.pio],['estado-maior',kRos.est]].forEach(function(q){if(q[1])o[q[0]]=getComputedStyle(q[1]).animationName});delete document.body.dataset.tut;return o})())`));
 if(FIG){await p.screenshot({path:FIG+'_2_cartoes.png',clip:{x:0,y:300,width:460,height:112}})}
 console.log(errs.slice(0,5).join('\n')||'sem erros');await b.close()})();

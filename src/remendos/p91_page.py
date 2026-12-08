@@ -52,7 +52,8 @@ r'''function kMarchaStep(dt,S){if(!kMarcha.on||!kMarcha.F||!kWP||!kMap.real)retu
   if(nov)S.reslot()}
 ''')
 # ---- v91b: O CARTÃO DO ESTADO-MAIOR. Não havia como escolher só o grupinho do capitão (capitão, bandeiras, tambor, cirurgião e os
-# pioneiros que não estão a trabalhar) sem levar os pelotões. Agora há um cartão (o chapéu do capitão, com quantos estão de pé) logo
+# pioneiros que não estão a trabalhar) sem levar os pelotões. Agora há um cartão (v91c: uma flâmula como as dos pelotões, com "EM" e a
+# barra de quantos estão de pé; o chapéu solto num quadrado escuro destoava dos outros cartões) logo
 # depois do da companhia: toque e o estado-maior é um grupo escolhido, como o do quadro; toque no chão manda só eles; "Voltar à fila"
 # ou o cartão da companhia devolvem-nos à formação; tocar de novo no cartão larga a escolha
 rep("let kSelM=false,kGrp=[],kBox=null;","let kSelM=false,kGrp=[],kBox=null,kGrpEst=false;")
@@ -61,11 +62,11 @@ rep("kGrp.length=0;kGrpS.fill(0);if(x1-x0<14&&y1-y0<14){","kGrpEst=false;kGrp.le
 rep("const t=n+' '+trL(n>1?'homens':'homem',n>1?'men':'man'),e=kEl('kgrp-t');","const t=(kGrpEst?trL('Estado-maior','Staff')+' · ':'')+n+' '+trL(n>1?'homens':'homem',n>1?'men':'man'),e=kEl('kgrp-t');")
 rep("kRos.cia=mk('cia','<span class=\"lb\">Cia</span><em class=\"ct\"></em>','Companhia inteira, com o comboio',kSelCia);kRos.ciaCt=kRos.cia.querySelector('.ct');",
     "kRos.cia=mk('cia','<span class=\"lb\">Cia</span><em class=\"ct\"></em>','Companhia inteira, com o comboio',kSelCia);kRos.ciaCt=kRos.cia.querySelector('.ct');\n"
-    "  kRos.est=mk('com est','<span class=\"pi\" style=\"--i:'+K_PI.cap+'\"></span><em class=\"ct\"></em>',trL('Estado-maior: o capitão, as bandeiras, o tambor, o cirurgião e os pioneiros livres, sem os pelotões','Staff: the captain, the colours, the drummer, the surgeon and the free pioneers, without the platoons'),kSelEst);kRos.estCt=kRos.est.querySelector('.ct');kRos.estN=-1;")
+    "  kRos.est=mk('pel est','<span>'+trL('EM','HQ')+'</span><i><b></b></i><em class=\"ct\"></em>',trL('Estado-maior: o capitão, as bandeiras, o tambor, o cirurgião e os pioneiros livres, sem os pelotões','Staff: the captain, the colours, the drummer, the surgeon and the free pioneers, without the platoons'),kSelEst);kRos.estCt=kRos.est.querySelector('.ct');kRos.estBar=kRos.est.querySelector('b');kRos.estN=-1;")
 rep("if(kRos.cia)kRos.cia.setAttribute('aria-pressed',cia?'true':'false');",
     "if(kRos.cia)kRos.cia.setAttribute('aria-pressed',cia?'true':'false');if(kRos.est)kRos.est.setAttribute('aria-pressed',kGrpEst&&kGrp.length?'true':'false');")
 rep("tot=S.alive;if(kRos.ciaCt&&kRos.ciaN!==tot){kRos.ciaN=tot;kRos.ciaCt.textContent=tot}",
-    "tot=S.alive;if(kRos.ciaCt&&kRos.ciaN!==tot){kRos.ciaN=tot;kRos.ciaCt.textContent=tot}if(kRos.estCt){let ne=0;for(let i=0;i<S.nS;i++)if(S.sec[i]<0&&S.ss[i]<ST.S_DOWN&&!S.sdrv[i])ne++;if(kRos.estN!==ne){kRos.estN=ne;kRos.estCt.textContent=ne;kRos.est.classList.toggle('fora',ne===0)}}")
+    "tot=S.alive;if(kRos.ciaCt&&kRos.ciaN!==tot){kRos.ciaN=tot;kRos.ciaCt.textContent=tot}if(kRos.estCt){let ne=0,te=0;for(let i=0;i<S.nS;i++)if(S.sec[i]<0&&!S.sdrv[i]&&!S.sbrd[i]){te++;if(S.ss[i]<ST.S_DOWN)ne++}if(kRos.estN!==ne){kRos.estN=ne;kRos.estCt.textContent=ne;kRos.estBar.style.width=Math.round(ne*100/Math.max(1,te))+'%';kRos.est.classList.toggle('fora',ne===0)}}")
 rep("function kSelPio(){",
     "// v91b: quem do estado-maior pode ser mandado agora (de pé, fora das casas e das carroças, sem tratar nem arrastar ninguém; o\n"
     "// pioneiro só se não estiver numa obra)\n"
@@ -74,6 +75,6 @@ rep("function kSelPio(){",
     "function kSelEst(){const S=kS;if(!S||S.over)return;if(kGrpEst&&kGrp.length){kGrpLimpa();kUi();return}kGrpLimpa();const L=kEstQuem(S);\n"
     "  if(!L.length){kToast(trL('Ninguém do estado-maior pode ir agora','Nobody from the staff can go now'));kUi();return}\n"
     "  L.forEach(function(i){kGrp.push(i);kGrpS[i]=1});kGrpEst=true;S.man=-1;S.sel=-1;kWagSel=false;kArm=null;kFort=null;kMore=false;\n"
-    "  kToast(trL('Estado-maior escolhido: toque no chão para mandá-lo. \"Voltar à fila\" ou a bandeira da companhia trazem-no de volta','Staff selected: tap the ground to send them. \"Back to ranks\" or the company flag bring them back'));kGrpUi();kUi()}\n"
+    "  kToast(kCap2?trL('Estado-maior escolhido: toque no chão para mandá-lo. \"Voltar à fila\" o traz de volta','Staff selected: tap the ground to send them. \"Back to ranks\" brings them back'):trL('Estado-maior escolhido: toque no chão para mandá-lo. \"Voltar à fila\" ou a bandeira da companhia trazem-no de volta','Staff selected: tap the ground to send them. \"Back to ranks\" or the company flag bring them back'));kGrpUi();kUi()}\n"
     "function kSelPio(){")
 open('boneco/camp_page.js','w',encoding='utf-8').write(s);print('page v91 ok',len(s))
