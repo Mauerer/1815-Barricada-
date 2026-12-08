@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-07T16:45:18Z",
+ "gerado": "2026-12-08T00:23:26Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -7702,6 +7702,20 @@
     "asr": "Here, share mine.",
     "nota": 1.0
    }
+  },
+  "CAP_HG0": {
+   "en": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "NFG5qt843uXKj4pFvR7C",
+    "texto": "[dry, tired from the march, wants to know now] Lieutenant! Where is everyone else?",
+    "arq": "en/CAP_HG0.mp3",
+    "lingua": "en",
+    "dur": 2.72,
+    "kb": 43.7,
+    "asr": "Lieutenant, where is everyone else?",
+    "nota": 1.0
+   }
   }
  },
  "testes": [
@@ -8200,5 +8214,5 @@
    "en": "gUbIduqGzBP438teh4ZA"
   }
  },
- "eleven_gastos": 776
+ "eleven_gastos": 0
 }
