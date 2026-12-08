@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-08T23:44:10Z",
+ "gerado": "2026-12-08T23:47:16Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -8234,37 +8234,37 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "GgV5QStPLpmkN7FOHJtY",
-    "texto": "[fierce shout] Épaule contre épaule ! Personne ne quitte les rangs !",
+    "texto": "[fierce shout] Tenez la ligne ! Personne ne recule !",
     "arq": "fr/SOL_CEN_3_1.mp3",
     "lingua": "fr",
-    "dur": 2.96,
-    "kb": 47.4,
-    "asr": "Et pôle ton trépôle ! Personne ne quitte les rangs !",
-    "nota": 0.588
+    "dur": 2.56,
+    "kb": 40.9,
+    "asr": "Tenez la ligne ! Personne ne recule !",
+    "nota": 1.0
    },
    "fr_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "j9RedbMRSNQ74PyikQwD",
-    "texto": "[fierce shout] Épaule contre épaule ! Personne ne quitte les rangs !",
+    "texto": "[fierce shout] Tenez la ligne ! Personne ne recule !",
     "arq": "fr/SOL_CEN_3_2.mp3",
     "lingua": "fr",
-    "dur": 3.04,
-    "kb": 48.6,
-    "asr": "Épaules contre épaules ! Personne ne quitte les rangs !",
-    "nota": 0.75
+    "dur": 2.64,
+    "kb": 42.5,
+    "asr": "Je n'ai la ligne ! Personne ne recule !",
+    "nota": 0.714
    },
    "fr_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[fierce shout] Épaule contre épaule ! Personne ne quitte les rangs !",
+    "texto": "[fierce shout] Tenez la ligne ! Personne ne recule !",
     "arq": "fr/SOL_CEN_3_3.mp3",
     "lingua": "fr",
-    "dur": 3.12,
-    "kb": 49.8,
-    "asr": "Épaules contre épaules, personne ne quicleraient !",
-    "nota": 0.429
+    "dur": 2.48,
+    "kb": 39.6,
+    "asr": "Tenez la ligne ! Personne ne recule !",
+    "nota": 1.0
    }
   },
   "SOL_TIR_1": {
