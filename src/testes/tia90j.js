@@ -1,0 +1,10 @@
+// v90: tremedeira. Companhia marchando 60 s em coluna e em linha, e parada 30 s: caminho andado por cada homem / deslocamento real
+const CampSim=require('../boneco/camp_sim.js'),ST=CampSim.ST;
+function cia(form){const S=CampSim({half:150,seed:7,obst:[],casas:[],ammo:900});CampSim.company(S,0,100,Math.PI,2);S.setForm(form);for(let i=0;i<S.nS;i++){S.sx[i]=S.slx[i];S.sz[i]=S.slz[i];S.sf[i]=S.slf[i]}return S}
+function mede(S,T,ord){const n=S.nS,P=new Float64Array(n),X=Float64Array.from(S.sx),Z=Float64Array.from(S.sz),LX=Float64Array.from(S.sx),LZ=Float64Array.from(S.sz),REV=new Int32Array(n),HD=new Float64Array(n).fill(NaN),AX=new Float64Array(n),AZ=new Float64Array(n);
+  if(ord)ord(S);for(let k=0;k<T*20;k++){S.step(.05);S.events.length=0;for(let i=0;i<n;i++){const dx=S.sx[i]-LX[i],dz=S.sz[i]-LZ[i];P[i]+=Math.hypot(dx,dz);LX[i]=S.sx[i];LZ[i]=S.sz[i];
+      AX[i]+=dx;AZ[i]+=dz;if(k%10===9){const m=Math.hypot(AX[i],AZ[i]);if(m>.25){const hd=Math.atan2(AX[i],AZ[i]);if(!isNaN(HD[i])){const d=Math.abs(((hd-HD[i])%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI);if(d>2.1)REV[i]++}HD[i]=hd}AX[i]=0;AZ[i]=0}}}
+  let r=[],rv=0,mx=0;for(let i=0;i<n;i++){if(S.ss[i]>=ST.S_PIN)continue;const d=Math.hypot(S.sx[i]-X[i],S.sz[i]-Z[i]);r.push(d>1?P[i]/d:P[i]);rv+=REV[i]>=2?1:0;mx=Math.max(mx,REV[i])}r.sort((a,b)=>a-b);
+  return 'razão caminho/deslocamento: mediana '+r[r.length>>1].toFixed(2)+' p90 '+r[Math.floor(r.length*.9)].toFixed(2)+' máx '+r[r.length-1].toFixed(2)+' | homens com 2+ meias-voltas: '+rv+' (máx '+mx+')'}
+for(const f of ['coluna','linha']){const S=cia(f);console.log(f.padEnd(7),'marchando 60 s:',mede(S,60,S=>{S.gx=0;S.gz=-200;S.gf=Math.PI}));console.log(f.padEnd(7),'parada 30 s:   ',mede(S,30,S=>{S.halt()}))}
+{const S=cia('coluna');console.log('coluna  para, anda, para (4 ordens em 60 s):',mede(S,60,S=>{let t=0;const o=S.step;S.step=function(dt){t+=dt;if(Math.abs(t-15)<.03||Math.abs(t-45)<.03)S.halt();if(Math.abs(t-30)<.03){S.gx=S.ax;S.gz=S.az-60}o.call(S,dt)};S.gx=0;S.gz=40}))}

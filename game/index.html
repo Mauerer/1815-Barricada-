@@ -7770,9 +7770,13 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     const hpM=CLS[K].hp;let raw=Math.min(1,n3*.2+(n9-n3)*.045)+(hpM-S.shp[i])/hpM*.25+(c5===0?.22:c5===1?.1:c5>=4?-.12:0)-(lead?.15:0)-(S.sdrum[i]?.05:0)-(S.sin[i]?(S.sup[i]>=1?.3:.2):0);
     raw=Math.max(0,Math.min(1,raw))*(1.35-S.tne[i]);if(c5)raw=raw*.8+.2*sm/c5;const m=S.sme[i];S.sme[i]=Math.max(0,Math.min(1,m+(raw-m)*(raw>m?.5:.12)));
     const enc=c5<=1&&(n3>=3||st===S_GRAB);if(enc){if(!S.sls[i]){S.sls[i]=1;S.events.push([57,x,z,i,2])}S.slsT[i]=3}else if(S.sls[i]){S.slsT[i]-=.45;if(S.slsT[i]<=0)S.sls[i]=0}
-    if(!enc&&!S.sfg[i]&&K!==K_CAP&&c5<=1&&(n3>=1||n9>=3)&&S.sme[i]>.3+.35*S.tne[i]&&!S.sin[i]&&S.shs[i]<0&&!S.sdrv[i]&&!S.sbrd[i]&&st<S_PIN&&st!==S_GRAB&&st!==S_DRAG&&st!==S_HEAL&&S.svt[i]<=0){const ex=S.ax-x,ez=S.az-z;
+    if(!enc&&!S.sfg[i]&&K!==K_CAP&&c5<=1&&(n3>=1||n9>=3)&&(S.sme[i]>.3+.35*S.tne[i]||(n9>=3&&apertado(i,x,z)))&&!S.sin[i]&&S.shs[i]<0&&!S.sdrv[i]&&!S.sbrd[i]&&st<S_PIN&&st!==S_GRAB&&st!==S_DRAG&&st!==S_HEAL&&S.svt[i]<=0){const ex=S.ax-x,ez=S.az-z;
       if(ex*ex+ez*ez>144&&S.alive>3){S.sfg[i]=1;S.satk[i]=-1;if(S.sown[i]){S.sown[i]=0;S.sbk[i]=-1;if(st===S_BUILD)S.ss[i]=S_FORM;S._re=1}S.events.push([57,x,z,i,1])}}
     if(S.sfg[i]){const ex=S.slx[i]-x,ez=S.slz[i]-z;if(c5>=3||ex*ex+ez*ez<9)S.sfg[i]=0}}
+  // v90: em menor número de verdade? Conta os infectados a até 9 m que chegam nele (sem muro, sebe ou casa no meio)
+  function apertado(i,x,z){let n=0;const r=Math.ceil(9/CELL),gx=((x-G0)/CELL)|0,gz=((z-G0)/CELL)|0,hi=S.sin[i];
+    for(let a=Math.max(0,gz-r);a<=Math.min(GN-1,gz+r);a++)for(let b=Math.max(0,gx-r);b<=Math.min(GN-1,gx+r);b++)for(let q=head[a*GN+b];q>=0;q=next[q]){if(S.zs[q]>=Z_DYING||(S.zin[q]&&S.zin[q]!==hi))continue;
+      const dx=S.zx[q]-x,dz=S.zz[q]-z;if(dx*dx+dz*dz<81&&!muroEntre(x,z,S.zx[q],S.zz[q]))n++}return n>=4||(n>=3&&!S.sld[i])}
   // PULAR a cerca (fácil) ou o muro (difícil) que barra o caminho, quando o destino está do outro lado e a volta é longa.
   // Sebes altas, muros de mais de 2,4 m, casas e as obras da companhia não se pulam
   function pula(i,hb,fx,fz){const b=obst[hb];if(!b||b.r!==undefined)return false;const lg=b.hz<=b.hx,m=lg?b.hz:b.hx,L=lg?b.hx:b.hz,h=b.h||1.6;if(L<1.2||m>.5||(b.hx===1.55&&(b.hz===.5||b.hz===.45)))return false;
@@ -7979,7 +7983,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   // de gente da estrada (civis, aliados numa casa) não conta, a não ser já em cima: senão a linha fica em guarda e não recarrega
   function arrival(x,z){const r=6,gx=((x-G0)/CELL)|0,gz=((z-G0)/CELL)|0;let best=99,bi=-1;
     for(let a=Math.max(0,gz-r);a<=Math.min(GN-1,gz+r);a++)for(let b=Math.max(0,gx-r);b<=Math.min(GN-1,gx+r);b++)for(let i=head[a*GN+b];i>=0;i=next[i]){const st=S.zs[i];if(st!==Z_CHASE&&st!==Z_ATK)continue;
-        const dx=S.zx[i]-x,dz=S.zz[i]-z,d=Math.sqrt(dx*dx+dz*dz);if(S.ztg[i]<=-100&&d>4)continue;const t=Math.max(0,d-1.4)/(S.zsp[i]*S.zspK*(1-.18*S.chuva)*1.25);if(t<best){if(S.fogoLos&&d>1.6&&muroEntre(x,z,S.zx[i],S.zz[i]))continue;best=t;bi=i}}ARR[0]=best;ARR[1]=bi;return best}
+        const dx=S.zx[i]-x,dz=S.zz[i]-z,d=Math.sqrt(dx*dx+dz*dz);if(S.ztg[i]<=-100&&d>4)continue;if(d>6){const tg=S.ztg[i];if(tg>=0){const ex=S.sx[tg]-x,ez=S.sz[tg]-z;if(ex*ex+ez*ez>16)continue}else continue}const t=Math.max(0,d-1.4)/(S.zsp[i]*S.zspK*(1-.18*S.chuva)*1.25);if(t<best){if(S.fogoLos&&d>1.6&&muroEntre(x,z,S.zx[i],S.zz[i]))continue;best=t;bi=i}}ARR[0]=best;ARR[1]=bi;return best}
   // v82: há um muro (ou sebe, casa, barricada) entre (x0,z0) e (x1,z1)? Amostra a reta de meio em meio metro na grade dos obstáculos.
   // O infectado do outro lado do muro não chega: quem está atrás do muro continua a recarregar e a atirar, em vez de ficar em guarda
   function muroEntre(x0,z0,x1,z1){const dx=x1-x0,dz=z1-z0,d=Math.sqrt(dx*dx+dz*dz);if(d<1.2)return false;const n=Math.ceil(d/.5);
@@ -8225,7 +8229,8 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
               const gar=S.sgar[i]&&S.shs[i]>=0;
               if(t===-1&&fr&&S.nP&&!gar){const q=nearestMil(S.sx[i],S.sz[i],range+8);if(q>=0&&nearestZ(S.sx[i],S.sz[i],12,0,PI)<0)t=-100-q}
               if(t===-1&&fr&&gar){const P=S.sst[i]===2?S.H[S.shs[i]].posts[S.spost[i]]:null;if(P)t=nearestZ(S.sx[i],S.sz[i],range+(S.sup[i]>=1?5:1),P.f,1.0)}
-              if(t===-1&&fr&&!gar){t=nearestZA(S.sx[i],S.sz[i],S._zth<=3&&C.gun===1?Math.min(range,S.srif[i]?26:13):range,S.sown[i]||K!==K_FUZ||S.sal[i]>0?S.sf[i]:S.slf[i],S.sown[i]||K!==K_FUZ||S.sal[i]>0?PI:1.05);if(t>=0)ZAIM[t]++}
+              if(t===-1&&fr&&!gar){t=nearestZA(S.sx[i],S.sz[i],S._zth<=3&&C.gun===1?Math.min(range,S.srif[i]?26:13):range,S.sown[i]||K!==K_FUZ||S.sal[i]>0?S.sf[i]:S.slf[i],S.sown[i]||K!==K_FUZ||S.sal[i]>0?PI:1.05);
+                if(t<0&&!(S.sown[i]||K!==K_FUZ||S.sal[i]>0))t=nearestZA(S.sx[i],S.sz[i],Math.min(range,14),S.sf[i],PI);if(t>=0)ZAIM[t]++}
               // v65: sem infectado ao alcance, o miliciano que atira (de um pouco mais longe: a companhia responde ao fogo)
               if(t===-1&&fr&&S.nP){const q=nearestMil(S.sx[i],S.sz[i],range+8);if(q>=0)t=-100-q}if(t>=0||t<=-100){S.stg[i]=t;S.ss[i]=S_AIM;S.st[i]=0}else if(st===S_GUARD&&arrival(S.sx[i],S.sz[i])>6){S.ss[i]=S_FORM;S.st[i]=0}}}
           else{// descarregado: só recarrega se der tempo antes de o primeiro infectado chegar; senão, em guarda, de frente para ele
