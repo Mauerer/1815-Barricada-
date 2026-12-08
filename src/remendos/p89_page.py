@@ -96,14 +96,33 @@ rep(":[[ten,'Royal Scots! Achei que não sobrava ninguém do lado de lá.',pt],[
 # ---- v89b. (1) O fuzileiro de calça comprida (tipo 51, desde a v87c) ficava fora da tabela de figuras (K_NSET era 51: tipos 0 a
 # 50): nunca era fotografado no atlas e só se viam a sombra e o anel de uns 60% dos fuzileiros. (2) O painel Como jogar já não
 # abre sozinho (abria por cima do tutorial do capitão e não havia como fechá-lo no celular); só pelo botão Ajuda, e fecha com
-# um toque em qualquer lugar dele. (3) O tutorial do capitão ganha as ordens novas: Escolher, as obras do pioneiro, as tábuas e a Ajuda
+# um toque em qualquer lugar dele. (as quatro falas que a v89b pôs no tutorial do capitão saíram na v89c)
 rep("K_NSET=51,","K_NSET=52,")
 rep("function kGuide(dt,S){kAjudaAuto();","function kGuide(dt,S){")
 rep("el.addEventListener('click',function(e){e.stopPropagation();if(e.target.closest('button'))kAjuda(false)});","el.addEventListener('click',function(e){e.stopPropagation();kAjuda(false)});")
-rep("  ['Para mandar num homem só, toque nele.','homem',null,0],\n","  ['Para mandar num homem só, toque nele.','homem',null,0],\n  ['Para pegar um grupo, toque em Escolher, no alto, e arraste um quadro em volta dos homens.',null,'esc',0],\n")
-rep("  ['Embaixo, à direita, ficam as ordens: Fogo, Correr, Parar, Reunir e Ocupar; e, em cima delas, a formação.',null,'ord',0],\n",
-    "  ['Embaixo, à direita, ficam as ordens: Fogo, Correr, Parar, Reunir e Ocupar; e, em cima delas, a formação.',null,'ord',0],\n"
-    "  ['O cartão do machado chama um pioneiro. Na ficha dele estão as obras: barricada, parapeito e estacas. Escolha uma, segure o dedo no lugar e arraste para a direção.',null,'pio',0],\n"
-    "  ['Com Tábuas escolhida, toque numa casa: o pioneiro prega as janelas, e quem está dentro continua atirando pelas frestas.',null,null,0],\n")
-rep("  ['É isso. Em marcha, e ninguém fica para trás.',null,null,0]];","  ['Se esquecer alguma ordem, o botão Ajuda, no alto, mostra todas.',null,'aju',0],\n  ['É isso. Em marcha, e ninguém fica para trás.',null,null,0]];")
+# ---- v89c. (1) O QUADRO DE ESCOLHA escolhe só quem está dentro dele: o pelotão que estava escolhido deixa de estar (antes
+# ficava aceso por inteiro, como se o quadro tivesse pegado o pelotão), e o cartão da companhia não acende com um grupo.
+# (2) AS CARROÇAS: o cartão delas só acende quando o comboio está escolhido (acendia junto com o da companhia); tocar numa
+# carroça tira cartuchos mesmo com o comboio escolhido (antes o toque mandava o comboio andar); na fala do tutorial sobre
+# elas, o capitão mostra as carroças (anel embaixo delas e a câmera vai lá) e não o cartão do machado, que piscava junto.
+# (3) MARCHA E SALVAR ganham ícone e voltam à grade das ordens (o molde arruma a grade em 6 x 2). (4) As instruções de
+# construir aparecem na hora: na preparação de Hougoumont o cartão do machado pisca e duas dicas, uma de cada vez, explicam
+# a obra; na primeira casa ocupada, a dica das tábuas
+rep("if(kGrp.length){S.man=-1;kWagSel=false;kArm=null;kFort=null;kToast(kGrp.length+","if(kGrp.length){S.man=-1;S.sel=-1;kWagSel=false;kArm=null;kFort=null;kToast(kGrp.length+")
+rep("cia=man<0&&S.sel<0&&!kWagSel","cia=man<0&&S.sel<0&&!kWagSel&&!kGrp.length")
+rep("kRos.wag.setAttribute('aria-pressed',(kWagSel||cia)?'true':'false')","kRos.wag.setAttribute('aria-pressed',kWagSel?'true':'false')")
+rep("b.setAttribute('aria-pressed',(b.dataset.w?(kWagSel||cia):","b.setAttribute('aria-pressed',(b.dataset.w?kWagSel:")
+rep("if(kWagSel&&kWag&&kWP){const q=kWP.rotaPerto(","if(kWagSel&&kWag&&kWP&&kWagTap(p,-1)){kDrag=null;kUi();return}if(kWagSel&&kWag&&kWP){const q=kWP.rotaPerto(")
+rep("kToast('Comboio: toque na estrada para mandar as carroças até lá; Reunir faz voltarem a seguir')","kToast(trL('Carroças escolhidas: toque na estrada e elas vão até lá. Reunir: voltam a seguir a companhia','Wagons selected: tap the road and they go there. Rally: they follow the company again'))")
+rep("function kTutQueue(){kTutOn=true;K_TUT.forEach(function(q){kDlgQ.push({t:q[0],p:false,who:null,at:null,tut:1,w:q[1],alvo:q[2],wt:q[3]})})}",
+    "function kTutQueue(){kTutOn=true;K_TUT.forEach(function(q){const wg=q[2]==='com';kDlgQ.push({t:q[0],p:false,who:null,at:wg?kTutCarro:null,foco:wg?1:0,tut:1,w:q[1],alvo:wg?'carro':q[2],wt:q[3]})})}\nfunction kTutCarro(){if(!kWag)return null;for(let i=0;i<kWag.length;i++){const w=kWag[i];if(w.alive)return [w.bx,w.bz2]}return null}")
+rep("if(kWagSel&&kWag)kWag.forEach(function(w){RA[nr*16]=RA[nr*16+10]=2.4;","if((kWagSel||kTutSel==='carro')&&kWag)kWag.forEach(function(w){RA[nr*16]=RA[nr*16+10]=2.4;")
+rep('K_PI={"linha":0,','K_PI={"marcha":23,"salvar":30,"linha":0,')
+rep("if(el.hidden===on)el.hidden=!on;if(!on)return;if(prep&&!kFortDica){kFortDica=1;kToast(trL('Para fortificar, toque no machado (embaixo): o pioneiro faz barricada, parapeito, estacas e tábuas','To fortify, tap the axe (bottom): the pioneer builds barricades, breastworks, stakes and boards'))}",
+    "if(!prep&&kFortDica===1&&!kTutOn&&document.body.dataset.tut==='pio')kTutAlvo(null);if(el.hidden===on)el.hidden=!on;if(!on)return;\n"
+    "  if(prep&&!kFortDica){kFortDica=1;kToast(trL('Para fortificar, toque no cartão do machado, embaixo à esquerda: ele chama um pioneiro','To fortify, tap the axe card at the bottom left: it calls a pioneer'));if(!kTutOn)kTutAlvo('pio')}\n"
+    "  if(prep&&kFortDica===1&&S.man>=0&&S.kind[S.man]===CampSim.K.PIO){kFortDica=2;if(!kTutOn)kTutAlvo(null);kToast(trL('Na ficha do pioneiro, escolha Barricada, Parapeito ou Estacas; depois segure o dedo no lugar da obra e arraste para a direção','On the pioneer card, pick Barricade, Breastwork or Stakes; then hold your finger where the work goes and drag towards its facing'))}")
+rep("let kFort=null,kObras=[],","let kTabDica=0,kFort=null,kObras=[],")
+rep("kToast(n?'Ocupar a casa: '+n+(n>1?' homens':' homem')+(S.H[hi].andar?' (dois andares)':''):'Ninguém livre para ocupar a casa');if(n)kMarkAt(S.H[hi].x,S.H[hi].z)}",
+    "kToast(n?'Ocupar a casa: '+n+(n>1?' homens':' homem')+(S.H[hi].andar?' (dois andares)':''):'Ninguém livre para ocupar a casa');if(n)kMarkAt(S.H[hi].x,S.H[hi].z);if(n&&!kTabDica){kTabDica=1;setTimeout(function(){kToast(trL('Para reforçar as janelas: toque no cartão do machado, escolha Tábuas e toque na casa','To reinforce the windows: tap the axe card, pick Boards and tap the house'))},3200)}}")
 open('boneco/camp_page.js','w',encoding='utf-8').write(s);print('page v89 ok',len(s))
