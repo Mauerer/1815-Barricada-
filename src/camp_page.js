@@ -923,7 +923,7 @@ function kEvEvents(S,e){const k=e[0],ST=CampSim.ST;
   else if(k===26){kEvRodaOk(e[3])}
   else if(k===27){for(let q=0;q<2;q++)kSplat(e[1]+(Math.random()-.5)*1.2,e[2]+(Math.random()-.5)*1.2,.25+Math.random()*.4);if(e[4]===ST.P_CIV){SND.play('dor',kVol(e[1],e[2])*.8,1,4)}}
   else if(k===46){kHgEsp={res:null,t:0};kToast(trL('Hougoumont. A companhia chega ao portão norte','Hougoumont. The company reaches the north gate'))}
-  else if(k===45){kCanhaoFx(e[1],e[2],e[3])}
+  else if(k===58){kToast(e[3]===2?trL('A revista ficou para depois: a companhia se afastou','The search was called off: the company moved away'):e[3]===1?trL('A revista ficou para depois: ainda há infectados lá dentro','The search was called off: there are still infected inside'):trL('A revista ficou para depois: ninguém conseguiu entrar','The search was called off: nobody could get in'))}else if(k===45){kCanhaoFx(e[1],e[2],e[3])}
   else if(k===44){kToast(trL('Cirurgião: sem cobertura para chegar ao ferido. Protejam-no ou tragam o ferido para trás','Surgeon: no cover to reach the wounded. Protect him or bring the wounded back'))}
   else if(k===28){if(!kEvSalvo&&!kSobP.has(e[3])){kEvSalvo=true;const p=e[3],V=CampSim.NOMES_FR,SN=CampSim.SOBRENOMES_FR,sp=S.pset[p]||17,who={n:(K_SET_F.has(sp)?K_NOMES_F:K_NOMES_M)[p%5]+' '+['Peeters','Janssens','Maes','Jacobs','Mertens','Willems'][(p*3)%6]+trL(', de ',', of ')+(kNext||'Ophain'),s:sp};
       kConversa([[who,'Deus lhe pague, capitão. Os canibais entraram de noite, pela igreja. Ninguém tocou o sino.'],[who,'Leve isto. Para os seus homens.'],[null,'Subam nas carroças e segurem-se.']],false,function(){return [S.px[p],S.pz[p]]})}
@@ -1082,7 +1082,7 @@ let kPull={},kFaceRT=null,kRos=[],kRosN=-1,kRosW=-1,kRosM=-2,kWagSel=false,kWagH
 try{const v=+localStorage.getItem('barricada-div');if(v>=1&&v<=3)kDiv=v}catch(e){}
 // v64: quem recebe as ordens. Companhia (com o comboio atrás), um pelotão, um homem ou só o comboio (as carroças param ou
 // andam pela estrada até o ponto tocado e esperam; "Reunir" ou a flâmula da companhia fazem voltar a seguir)
-function kSelCia(){kGrpLimpa();if(!kS||kS.over)return;kS.sel=-1;kS.man=-1;kWagSel=false;kArm=null;if(kMarchaJunta(kS))kToast(trL('A companhia volta à formação de marcha','The company returns to the march formation'));kUi();kTutEv('cia')}
+function kSelCia(){kGrpLimpa();if(!kS||kS.over)return;kS.sel=-1;kS.man=-1;kWagSel=false;kArm=null;const nj=!kCap2&&kS.junta?kS.junta():0;if(kMarchaJunta(kS))kToast(trL('A companhia volta à formação de marcha','The company returns to the march formation'));else if(nj)kToast(trL('A companhia se reúne','The company regroups'));kUi();kTutEv('cia')}
 function kSelPel(k){kGrpLimpa();if(!kS||kS.over)return;kS.sel=(kS.sel===k&&kS.man<0&&!kWagSel)?-1:k;kS.man=-1;kWagSel=false;kArm=null;kUi();if(kS.sel===k)kTutEv('pelotao')}
 function kSelWag(){kGrpLimpa();if(!kS||kS.over||!kWag)return;kWagSel=!kWagSel;if(kWagSel){kS.sel=-1;kS.man=-1;kArm=null;kToast(trL('Carroças escolhidas: toque na estrada e elas vão até lá. Reunir: voltam a seguir a companhia','Wagons selected: tap the road and they go there. Rally: they follow the company again'))}kUi()}
 function kPelNome(k){if(kS&&k===kS.mixSec)return 'Pelotão misto';if(kS&&k===kS.rifSec)return trL('95º Rifles','95th Rifles');if(kS&&k===kS.fraSec)return trL('Pelotão francês','French platoon');if(kS&&k===kS.pruSec)return trL('Pelotão prussiano','Prussian platoon');return k<3?['1º','2º','3º'][k]+' pelotão':K_ROM[k]+' seção'}
