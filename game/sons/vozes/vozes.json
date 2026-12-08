@@ -9425,10 +9425,11 @@
     "texto": "[sharp grunt of effort, striking] Hah!",
     "arq": "en/GR_GOL_1_1.mp3",
     "lingua": "en",
-    "dur": 1.36,
-    "kb": 22.5,
+    "dur": 0.42,
+    "kb": 7.0,
     "asr": "Hup! Ha!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "en_2": {
     "motor": "eleven",
@@ -9437,10 +9438,11 @@
     "texto": "[sharp grunt of effort, striking] Hah!",
     "arq": "en/GR_GOL_1_2.mp3",
     "lingua": "en",
-    "dur": 1.52,
-    "kb": 24.9,
+    "dur": 0.34,
+    "kb": 5.8,
     "asr": "Ha! Ha!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "en_3": {
     "motor": "eleven",
@@ -9449,10 +9451,11 @@
     "texto": "[sharp grunt of effort, striking] Hah!",
     "arq": "en/GR_GOL_1_3.mp3",
     "lingua": "en",
-    "dur": 1.84,
-    "kb": 29.8,
+    "dur": 0.42,
+    "kb": 7.0,
     "asr": "Ha! Ha! Ha!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "en_4": {
     "motor": "eleven",
@@ -9461,10 +9464,11 @@
     "texto": "[sharp grunt of effort, striking] Hah!",
     "arq": "en/GR_GOL_1_4.mp3",
     "lingua": "en",
-    "dur": 1.36,
-    "kb": 22.5,
+    "dur": 0.5,
+    "kb": 8.2,
     "asr": "Ha! Ha!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "de_1": {
     "motor": "eleven",
@@ -9473,10 +9477,11 @@
     "texto": "[sharp grunt of effort, striking] Hah!",
     "arq": "de/GR_GOL_1_1.mp3",
     "lingua": "de",
-    "dur": 1.92,
-    "kb": 31.1,
+    "dur": 0.37,
+    "kb": 6.2,
     "asr": "Hup, hup, hup!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "de_2": {
     "motor": "eleven",
@@ -9485,10 +9490,11 @@
     "texto": "[sharp grunt of effort, striking] Hah!",
     "arq": "de/GR_GOL_1_2.mp3",
     "lingua": "de",
-    "dur": 1.52,
-    "kb": 24.9,
+    "dur": 0.47,
+    "kb": 7.8,
     "asr": "Hach! Hach!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "fr_1": {
     "motor": "eleven",
@@ -9497,10 +9503,11 @@
     "texto": "[sharp grunt of effort, striking] Hah !",
     "arq": "fr/GR_GOL_1_1.mp3",
     "lingua": "fr",
-    "dur": 1.76,
-    "kb": 28.6,
+    "dur": 0.47,
+    "kb": 7.8,
     "asr": "Ha ! Ha !",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "fr_2": {
     "motor": "eleven",
@@ -9509,10 +9516,11 @@
     "texto": "[sharp grunt of effort, striking] Hah !",
     "arq": "fr/GR_GOL_1_2.mp3",
     "lingua": "fr",
-    "dur": 1.44,
-    "kb": 23.7,
+    "dur": 0.81,
+    "kb": 13.1,
     "asr": "Hein !? Hein !?",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito (trocado por fr/GR_GOL_2_2.mp3)"
    },
    "fr_3": {
     "motor": "eleven",
@@ -9521,10 +9529,11 @@
     "texto": "[sharp grunt of effort, striking] Hah !",
     "arq": "fr/GR_GOL_1_3.mp3",
     "lingua": "fr",
-    "dur": 1.36,
-    "kb": 22.5,
+    "dur": 0.57,
+    "kb": 9.4,
     "asr": "Ha ! Ha !",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    }
   },
   "GR_GOL_2": {
@@ -9535,10 +9544,11 @@
     "texto": "[fierce yell, swinging a heavy blow] Hyaah!",
     "arq": "en/GR_GOL_2_1.mp3",
     "lingua": "en",
-    "dur": 1.84,
-    "kb": 29.8,
+    "dur": 0.63,
+    "kb": 10.2,
     "asr": "Hya! Hya!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "en_2": {
     "motor": "eleven",
@@ -9547,10 +9557,11 @@
     "texto": "[fierce yell, swinging a heavy blow] Hyaah!",
     "arq": "en/GR_GOL_2_2.mp3",
     "lingua": "en",
-    "dur": 1.84,
-    "kb": 29.8,
+    "dur": 0.34,
+    "kb": 5.8,
     "asr": "FRA! HELL!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito (trocado por en/GR_GOL_1_2.mp3)"
    },
    "en_3": {
     "motor": "eleven",
@@ -9559,10 +9570,11 @@
     "texto": "[fierce yell, swinging a heavy blow] Hyaah!",
     "arq": "en/GR_GOL_2_3.mp3",
     "lingua": "en",
-    "dur": 1.76,
-    "kb": 28.6,
+    "dur": 0.65,
+    "kb": 10.7,
     "asr": "Hya! Hya!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "en_4": {
     "motor": "eleven",
@@ -9571,10 +9583,11 @@
     "texto": "[fierce yell, swinging a heavy blow] Hyaah!",
     "arq": "en/GR_GOL_2_4.mp3",
     "lingua": "en",
-    "dur": 1.76,
-    "kb": 28.6,
+    "dur": 0.65,
+    "kb": 10.7,
     "asr": "HAH! HAH!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "de_1": {
     "motor": "eleven",
@@ -9583,10 +9596,11 @@
     "texto": "[fierce yell, swinging a heavy blow] Hyaah!",
     "arq": "de/GR_GOL_2_1.mp3",
     "lingua": "de",
-    "dur": 2.0,
-    "kb": 32.3,
+    "dur": 0.71,
+    "kb": 11.5,
     "asr": "HAH! HAH!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "de_2": {
     "motor": "eleven",
@@ -9595,10 +9609,11 @@
     "texto": "[fierce yell, swinging a heavy blow] Hyaah!",
     "arq": "de/GR_GOL_2_2.mp3",
     "lingua": "de",
-    "dur": 0.96,
-    "kb": 16.0,
+    "dur": 1.36,
+    "kb": 21.7,
     "asr": "Ja!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito (trocado por de/GR_GOL_3_2.mp3)"
    },
    "fr_1": {
     "motor": "eleven",
@@ -9607,10 +9622,11 @@
     "texto": "[fierce yell, swinging a heavy blow] Hyaah !",
     "arq": "fr/GR_GOL_2_1.mp3",
     "lingua": "fr",
-    "dur": 1.12,
-    "kb": 18.4,
+    "dur": 0.86,
+    "kb": 13.9,
     "asr": "Hya !",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "fr_2": {
     "motor": "eleven",
@@ -9619,10 +9635,11 @@
     "texto": "[fierce yell, swinging a heavy blow] Hyaah !",
     "arq": "fr/GR_GOL_2_2.mp3",
     "lingua": "fr",
-    "dur": 1.2,
-    "kb": 19.6,
+    "dur": 0.81,
+    "kb": 13.1,
     "asr": "Hya !",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "fr_3": {
     "motor": "eleven",
@@ -9631,10 +9648,11 @@
     "texto": "[fierce yell, swinging a heavy blow] Hyaah !",
     "arq": "fr/GR_GOL_2_3.mp3",
     "lingua": "fr",
-    "dur": 2.24,
-    "kb": 36.0,
+    "dur": 0.89,
+    "kb": 14.3,
     "asr": "HÉ ! HÉ !",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    }
   },
   "GR_GOL_3": {
@@ -9645,10 +9663,11 @@
     "texto": "[roaring with effort, striking] Rraagh!",
     "arq": "en/GR_GOL_3_1.mp3",
     "lingua": "en",
-    "dur": 2.8,
-    "kb": 44.9,
+    "dur": 1.04,
+    "kb": 16.8,
     "asr": "RAAH! RAAH!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "en_2": {
     "motor": "eleven",
@@ -9657,10 +9676,11 @@
     "texto": "[roaring with effort, striking] Rraagh!",
     "arq": "en/GR_GOL_3_2.mp3",
     "lingua": "en",
-    "dur": 1.6,
-    "kb": 26.2,
+    "dur": 0.34,
+    "kb": 5.8,
     "asr": "RUN!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito (trocado por en/GR_GOL_1_2.mp3)"
    },
    "en_3": {
     "motor": "eleven",
@@ -9669,10 +9689,11 @@
     "texto": "[roaring with effort, striking] Rraagh!",
     "arq": "en/GR_GOL_3_3.mp3",
     "lingua": "en",
-    "dur": 2.32,
-    "kb": 37.2,
+    "dur": 0.89,
+    "kb": 14.3,
     "asr": "RUH! RUH!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "en_4": {
     "motor": "eleven",
@@ -9681,10 +9702,11 @@
     "texto": "[roaring with effort, striking] Rraagh!",
     "arq": "en/GR_GOL_3_4.mp3",
     "lingua": "en",
-    "dur": 2.64,
-    "kb": 42.5,
+    "dur": 0.65,
+    "kb": 10.7,
     "asr": "RUN! RUN!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito (trocado por en/GR_GOL_2_4.mp3)"
    },
    "de_1": {
     "motor": "eleven",
@@ -9693,10 +9715,11 @@
     "texto": "[roaring with effort, striking] Rraagh!",
     "arq": "de/GR_GOL_3_1.mp3",
     "lingua": "de",
-    "dur": 2.56,
-    "kb": 40.9,
+    "dur": 1.07,
+    "kb": 17.2,
     "asr": "RAH! RAH!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "de_2": {
     "motor": "eleven",
@@ -9705,10 +9728,11 @@
     "texto": "[roaring with effort, striking] Rraagh!",
     "arq": "de/GR_GOL_3_2.mp3",
     "lingua": "de",
-    "dur": 1.6,
-    "kb": 26.2,
+    "dur": 1.36,
+    "kb": 21.7,
     "asr": "RAAAH!",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "fr_1": {
     "motor": "eleven",
@@ -9717,10 +9741,11 @@
     "texto": "[roaring with effort, striking] Rraagh !",
     "arq": "fr/GR_GOL_3_1.mp3",
     "lingua": "fr",
-    "dur": 2.72,
-    "kb": 43.7,
+    "dur": 1.2,
+    "kb": 19.2,
     "asr": "Râle ! Râle !",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "fr_2": {
     "motor": "eleven",
@@ -9729,10 +9754,11 @@
     "texto": "[roaring with effort, striking] Rraagh !",
     "arq": "fr/GR_GOL_3_2.mp3",
     "lingua": "fr",
-    "dur": 2.64,
-    "kb": 42.5,
+    "dur": 1.1,
+    "kb": 17.6,
     "asr": "RRRAAAAH ! RRAAAAH !",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    },
    "fr_3": {
     "motor": "eleven",
@@ -9741,10 +9767,11 @@
     "texto": "[roaring with effort, striking] Rraagh !",
     "arq": "fr/GR_GOL_3_3.mp3",
     "lingua": "fr",
-    "dur": 1.76,
-    "kb": 28.6,
+    "dur": 1.44,
+    "kb": 22.9,
     "asr": "RRRAAAAH !",
-    "nota": 0.0
+    "nota": 0.0,
+    "aparado": "primeiro grito"
    }
   }
  },

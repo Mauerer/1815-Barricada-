@@ -1388,7 +1388,7 @@
 "cat": "cen",
 "tag": "shouting",
 "de": "Das sind Hunderte! Schließt die Reihen!",
-"fr": "Ils sont des centaines ! Serrez les rangs !"
+"fr": "Ils sont des centaines ! Restez groupés !"
 },
 {
 "id": "SOL_CEN_2",
@@ -1412,7 +1412,7 @@
 "cat": "cen",
 "tag": "fierce shout",
 "de": "Schulter an Schulter! Keiner verlässt die Reihe!",
-"fr": "Épaule contre épaule ! Personne ne quitte le rang !"
+"fr": "Épaule contre épaule ! Personne ne quitte les rangs !"
 },
 {
 "id": "SOL_TIR_1",
@@ -1424,7 +1424,7 @@
 "cat": "tir",
 "tag": "shouting",
 "de": "Feuer! Holt sie runter!",
-"fr": "Feu ! Abattez-les !"
+"fr": "Feu ! Descendez-les !"
 },
 {
 "id": "SOL_TIR_2",
@@ -1914,7 +1914,7 @@
 "cat": "per",
 "tag": "straining shout",
 "de": "Drückt! Drückt sie zurück!",
-"fr": "Poussez ! Repoussez-les !"
+"fr": "Poussez ! Faites-les reculer !"
 },
 {
 "id": "SOL_PER_6",
@@ -1924,7 +1924,7 @@
 "nome": "Soldado",
 "quando": "Comentário (per)",
 "cat": "per",
-"tag": "snarling",
+"tag": "furious shout",
 "de": "Stirb, verdammt!",
 "fr": "Crève, maudit !"
 },
