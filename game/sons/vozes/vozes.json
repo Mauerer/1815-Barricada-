@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-08T23:22:47Z",
+ "gerado": "2026-12-08T23:44:10Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -8014,37 +8014,37 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "GgV5QStPLpmkN7FOHJtY",
-    "texto": "[shouting] Ils sont des centaines ! Serrez les rangs !",
+    "texto": "[shouting] Ils sont des centaines ! Restez groupés !",
     "arq": "fr/SOL_CEN_1_1.mp3",
     "lingua": "fr",
-    "dur": 2.56,
-    "kb": 40.9,
-    "asr": "Ils sont des centaines ! C'est réelérant !",
-    "nota": 0.571
+    "dur": 2.64,
+    "kb": 42.5,
+    "asr": "Ils sont des centaines ! Restez groupés !",
+    "nota": 1.0
    },
    "fr_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "j9RedbMRSNQ74PyikQwD",
-    "texto": "[shouting] Ils sont des centaines ! Serrez les rangs !",
+    "texto": "[shouting] Ils sont des centaines ! Restez groupés !",
     "arq": "fr/SOL_CEN_1_2.mp3",
     "lingua": "fr",
-    "dur": 2.72,
-    "kb": 43.7,
-    "asr": "Ils sont des centaines ! C'est réelérant !",
-    "nota": 0.571
+    "dur": 2.8,
+    "kb": 44.9,
+    "asr": "Ils sont des centaines! Restez groupés!",
+    "nota": 1.0
    },
    "fr_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[shouting] Ils sont des centaines ! Serrez les rangs !",
+    "texto": "[shouting] Ils sont des centaines ! Restez groupés !",
     "arq": "fr/SOL_CEN_1_3.mp3",
     "lingua": "fr",
-    "dur": 2.64,
-    "kb": 42.5,
-    "asr": "Ils sont des centaines ! C'est rénérant !",
-    "nota": 0.571
+    "dur": 2.88,
+    "kb": 46.2,
+    "asr": "Ils sont des centaines ! Restez groupés !",
+    "nota": 1.0
    }
   },
   "SOL_CEN_2": {
@@ -8234,37 +8234,37 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "GgV5QStPLpmkN7FOHJtY",
-    "texto": "[fierce shout] Épaule contre épaule ! Personne ne quitte le rang !",
+    "texto": "[fierce shout] Épaule contre épaule ! Personne ne quitte les rangs !",
     "arq": "fr/SOL_CEN_3_1.mp3",
     "lingua": "fr",
     "dur": 2.96,
     "kb": 47.4,
-    "asr": "Épaule ton trépole ! Personne ne quicle rangs !",
-    "nota": 0.4
+    "asr": "Et pôle ton trépôle ! Personne ne quitte les rangs !",
+    "nota": 0.588
    },
    "fr_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "j9RedbMRSNQ74PyikQwD",
-    "texto": "[fierce shout] Épaule contre épaule ! Personne ne quitte le rang !",
+    "texto": "[fierce shout] Épaule contre épaule ! Personne ne quitte les rangs !",
     "arq": "fr/SOL_CEN_3_2.mp3",
     "lingua": "fr",
     "dur": 3.04,
     "kb": 48.6,
-    "asr": "Épaule contre épaule ! Personne ne quitte le rang !",
-    "nota": 1.0
+    "asr": "Épaules contre épaules ! Personne ne quitte les rangs !",
+    "nota": 0.75
    },
    "fr_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[fierce shout] Épaule contre épaule ! Personne ne quitte le rang !",
+    "texto": "[fierce shout] Épaule contre épaule ! Personne ne quitte les rangs !",
     "arq": "fr/SOL_CEN_3_3.mp3",
     "lingua": "fr",
     "dur": 3.12,
     "kb": 49.8,
-    "asr": "Et balle contre épaule ! Personne ne quitte le rang !",
-    "nota": 0.824
+    "asr": "Épaules contre épaules, personne ne quicleraient !",
+    "nota": 0.429
    }
   },
   "SOL_TIR_1": {
@@ -8344,37 +8344,37 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "GgV5QStPLpmkN7FOHJtY",
-    "texto": "[shouting] Feu ! Abattez-les !",
+    "texto": "[shouting] Feu ! Descendez-les !",
     "arq": "fr/SOL_TIR_1_1.mp3",
     "lingua": "fr",
-    "dur": 1.84,
-    "kb": 29.8,
-    "asr": "Fou, à bâtiré !",
-    "nota": 0.0
+    "dur": 1.92,
+    "kb": 31.1,
+    "asr": "Fœu ! Descendez-les !",
+    "nota": 0.667
    },
    "fr_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "j9RedbMRSNQ74PyikQwD",
-    "texto": "[shouting] Feu ! Abattez-les !",
+    "texto": "[shouting] Feu ! Descendez-les !",
     "arq": "fr/SOL_TIR_1_2.mp3",
     "lingua": "fr",
-    "dur": 1.84,
-    "kb": 29.8,
-    "asr": "FU ! Abattenez !",
-    "nota": 0.0
+    "dur": 1.68,
+    "kb": 27.4,
+    "asr": "Feu ! Descendez-les !",
+    "nota": 1.0
    },
    "fr_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[shouting] Feu ! Abattez-les !",
+    "texto": "[shouting] Feu ! Descendez-les !",
     "arq": "fr/SOL_TIR_1_3.mp3",
     "lingua": "fr",
     "dur": 1.92,
     "kb": 31.1,
-    "asr": "Faut ! Abatteler !",
-    "nota": 0.0
+    "asr": "Feu ! Descendez-nez !",
+    "nota": 0.667
    }
   },
   "SOL_TIR_2": {
@@ -9274,37 +9274,37 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "GgV5QStPLpmkN7FOHJtY",
-    "texto": "[straining shout] Poussez ! Repoussez-les !",
+    "texto": "[straining shout] Poussez ! Faites-les reculer !",
     "arq": "fr/SOL_PER_5_1.mp3",
     "lingua": "fr",
-    "dur": 2.24,
-    "kb": 36.0,
-    "asr": "POUCEZ ! REPUCEZ-LES !",
-    "nota": 0.333
+    "dur": 2.48,
+    "kb": 39.6,
+    "asr": "POUCEZ ! Faites les reculer !",
+    "nota": 0.75
    },
    "fr_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "j9RedbMRSNQ74PyikQwD",
-    "texto": "[straining shout] Poussez ! Repoussez-les !",
+    "texto": "[straining shout] Poussez ! Faites-les reculer !",
     "arq": "fr/SOL_PER_5_2.mp3",
     "lingua": "fr",
-    "dur": 2.48,
-    "kb": 39.6,
-    "asr": "POUCEZ ! REPOUCEZ-LÈS !",
-    "nota": 0.333
+    "dur": 2.4,
+    "kb": 38.4,
+    "asr": "Poussez ! Faites-les reculer !",
+    "nota": 1.0
    },
    "fr_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[straining shout] Poussez ! Repoussez-les !",
+    "texto": "[straining shout] Poussez ! Faites-les reculer !",
     "arq": "fr/SOL_PER_5_3.mp3",
     "lingua": "fr",
-    "dur": 2.24,
-    "kb": 36.0,
-    "asr": "POUCER ! REPUCELER !",
-    "nota": 0.0
+    "dur": 2.32,
+    "kb": 37.2,
+    "asr": "POUCEZ ! Faites les reculer !",
+    "nota": 0.75
    }
   },
   "SOL_PER_6": {
@@ -9312,11 +9312,11 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "U5UjeJMsOvyhYhXfZdvZ",
-    "texto": "[snarling] Die, damn you!",
+    "texto": "[furious shout] Die, damn you!",
     "arq": "en/SOL_PER_6_1.mp3",
     "lingua": "en",
-    "dur": 2.88,
-    "kb": 46.2,
+    "dur": 1.68,
+    "kb": 27.4,
     "asr": "Die, damn you!",
     "nota": 1.0
    },
@@ -9324,35 +9324,35 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "y6p0SvBlfEe2MH4XN7BP",
-    "texto": "[snarling] Die, damn you!",
+    "texto": "[furious shout] Die, damn you!",
     "arq": "en/SOL_PER_6_2.mp3",
     "lingua": "en",
-    "dur": 2.72,
-    "kb": 43.7,
-    "asr": "Die, damn you!",
+    "dur": 1.84,
+    "kb": 29.8,
+    "asr": "DIE DAMN YOU!",
     "nota": 1.0
    },
    "en_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "Yb3ZTfswWNw4bvhJ05Fx",
-    "texto": "[snarling] Die, damn you!",
+    "texto": "[furious shout] Die, damn you!",
     "arq": "en/SOL_PER_6_3.mp3",
     "lingua": "en",
-    "dur": 2.96,
-    "kb": 47.4,
-    "asr": "Die, damn you!",
+    "dur": 1.68,
+    "kb": 27.4,
+    "asr": "DIE DAMN YOU!",
     "nota": 1.0
    },
    "en_4": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "gUbIduqGzBP438teh4ZA",
-    "texto": "[snarling] Die, damn you!",
+    "texto": "[furious shout] Die, damn you!",
     "arq": "en/SOL_PER_6_4.mp3",
     "lingua": "en",
-    "dur": 2.64,
-    "kb": 42.5,
+    "dur": 1.76,
+    "kb": 28.6,
     "asr": "Die, damn you!",
     "nota": 1.0
    },
@@ -9360,61 +9360,61 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "FTNCalFNG5bRnkkaP5Ug",
-    "texto": "[snarling] Stirb, verdammt!",
+    "texto": "[furious shout] Stirb, verdammt!",
     "arq": "de/SOL_PER_6_1.mp3",
     "lingua": "de",
-    "dur": 2.64,
-    "kb": 42.5,
-    "asr": "Störpferdant!",
-    "nota": 0.0
+    "dur": 1.76,
+    "kb": 28.6,
+    "asr": "Stirb verdammt!",
+    "nota": 1.0
    },
    "de_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "kkJxCnlRCckmfFvzDW5Q",
-    "texto": "[snarling] Stirb, verdammt!",
+    "texto": "[furious shout] Stirb, verdammt!",
     "arq": "de/SOL_PER_6_2.mp3",
     "lingua": "de",
-    "dur": 2.8,
-    "kb": 44.9,
-    "asr": "Stürm verdammt!",
-    "nota": 0.5
+    "dur": 1.76,
+    "kb": 28.6,
+    "asr": "Stirb verdammt!",
+    "nota": 1.0
    },
    "fr_1": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "GgV5QStPLpmkN7FOHJtY",
-    "texto": "[snarling] Crève, maudit !",
+    "texto": "[furious shout] Crève, maudit !",
     "arq": "fr/SOL_PER_6_1.mp3",
     "lingua": "fr",
-    "dur": 2.24,
-    "kb": 36.0,
-    "asr": "Crève, moudi !",
-    "nota": 0.5
+    "dur": 1.68,
+    "kb": 27.4,
+    "asr": "Crève ! Maudit !",
+    "nota": 1.0
    },
    "fr_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "j9RedbMRSNQ74PyikQwD",
-    "texto": "[snarling] Crève, maudit !",
+    "texto": "[furious shout] Crève, maudit !",
     "arq": "fr/SOL_PER_6_2.mp3",
     "lingua": "fr",
-    "dur": 2.64,
-    "kb": 42.5,
-    "asr": "Grrr ! Cralef ! Modez !",
-    "nota": 0.0
+    "dur": 1.68,
+    "kb": 27.4,
+    "asr": "Crève, m'audit !",
+    "nota": 0.4
    },
    "fr_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[snarling] Crève, maudit !",
+    "texto": "[furious shout] Crève, maudit !",
     "arq": "fr/SOL_PER_6_3.mp3",
     "lingua": "fr",
-    "dur": 2.56,
-    "kb": 40.9,
-    "asr": "Rrrrrr ! Crève, moody !",
-    "nota": 0.4
+    "dur": 1.6,
+    "kb": 26.2,
+    "asr": "Crève, moody !",
+    "nota": 0.5
    }
   },
   "GR_GOL_1": {
@@ -10271,5 +10271,5 @@
    "en": "gUbIduqGzBP438teh4ZA"
   }
  },
- "eleven_gastos": 2828
+ "eleven_gastos": 0
 }
