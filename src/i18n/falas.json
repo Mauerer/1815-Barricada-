@@ -1331,18 +1331,6 @@
 "fr": "Du calme, les gars. Attendez l’ordre."
 },
 {
-"id": "SOL_VE_3",
-"pt": "Deus do céu, são dezenas…",
-"en": "God above, there's dozens of them…",
-"quem": "sol",
-"nome": "Soldado",
-"quando": "Comentário (ve)",
-"cat": "ve",
-"tag": "afraid",
-"de": "Herrgott, das sind Dutzende…",
-"fr": "Mon Dieu, ils sont des dizaines…"
-},
-{
 "id": "SOL_VE_4",
 "pt": "Olhem os olhos deles. Não tem mais ninguém lá dentro.",
 "en": "Look at their eyes. There's nobody left in there.",
@@ -1353,6 +1341,150 @@
 "tag": "quiet, horrified",
 "de": "Seht euch ihre Augen an. Da ist keiner mehr drin.",
 "fr": "Regardez leurs yeux. Il n’y a plus personne là-dedans."
+},
+{
+"id": "SOL_VE_3",
+"pt": "Deus do céu, são dezenas…",
+"en": "God above, there's dozens of them…",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (dez)",
+"cat": "dez",
+"tag": "afraid",
+"de": "Herrgott, das sind Dutzende…",
+"fr": "Mon Dieu, ils sont des dizaines…"
+},
+{
+"id": "SOL_DEZ_1",
+"pt": "Não param de vir!",
+"en": "They just keep coming!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (dez)",
+"cat": "dez",
+"tag": "shouting, alarmed",
+"de": "Sie hören nicht auf zu kommen!",
+"fr": "Ils n’arrêtent pas d’arriver !"
+},
+{
+"id": "SOL_DEZ_2",
+"pt": "Quantos ainda tem lá fora?",
+"en": "How many more are out there?",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (dez)",
+"cat": "dez",
+"tag": "afraid, breathless",
+"de": "Wie viele sind da draußen noch?",
+"fr": "Combien il y en a encore là-dehors ?"
+},
+{
+"id": "SOL_CEN_1",
+"pt": "São centenas! Cerrem fileiras!",
+"en": "There's hundreds of them! Close up the ranks!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (cen)",
+"cat": "cen",
+"tag": "shouting",
+"de": "Das sind Hunderte! Schließt die Reihen!",
+"fr": "Ils sont des centaines ! Serrez les rangs !"
+},
+{
+"id": "SOL_CEN_2",
+"pt": "Não vamos aguentar tantos!",
+"en": "We can't hold this many!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (cen)",
+"cat": "cen",
+"tag": "panicked",
+"de": "So viele halten wir nicht!",
+"fr": "On ne tiendra pas contre autant !"
+},
+{
+"id": "SOL_CEN_3",
+"pt": "Ombro com ombro! Ninguém sai da fila!",
+"en": "Shoulder to shoulder! Nobody leaves the line!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (cen)",
+"cat": "cen",
+"tag": "fierce shout",
+"de": "Schulter an Schulter! Keiner verlässt die Reihe!",
+"fr": "Épaule contre épaule ! Personne ne quitte le rang !"
+},
+{
+"id": "SOL_TIR_1",
+"pt": "Fogo! Derrubem eles!",
+"en": "Fire! Bring them down!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (tir)",
+"cat": "tir",
+"tag": "shouting",
+"de": "Feuer! Holt sie runter!",
+"fr": "Feu ! Abattez-les !"
+},
+{
+"id": "SOL_TIR_2",
+"pt": "Mirem na cabeça!",
+"en": "Aim for the head!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (tir)",
+"cat": "tir",
+"tag": "shouting",
+"de": "Zielt auf den Kopf!",
+"fr": "Visez la tête !"
+},
+{
+"id": "SOL_TIR_3",
+"pt": "Cada tiro conta, rapazes!",
+"en": "Make every shot count, lads!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (tir)",
+"cat": "tir",
+"tag": "firm shout",
+"de": "Jeder Schuss zählt, Jungs!",
+"fr": "Chaque coup compte, les gars !"
+},
+{
+"id": "SOL_TIR_4",
+"pt": "Escolham o alvo! Não desperdicem pólvora!",
+"en": "Pick your mark! Don't waste powder!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (tir)",
+"cat": "tir",
+"tag": "barking orders",
+"de": "Sucht euch ein Ziel! Verschwendet kein Pulver!",
+"fr": "Choisissez votre cible ! Ne gaspillez pas la poudre !"
+},
+{
+"id": "SOL_TIR_5",
+"pt": "Continuem atirando! Não parem!",
+"en": "Keep firing! Don't stop!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (tir)",
+"cat": "tir",
+"tag": "shouting",
+"de": "Weiter feuern! Nicht aufhören!",
+"fr": "Continuez à tirer ! Ne vous arrêtez pas !"
+},
+{
+"id": "SOL_TIR_6",
+"pt": "Aquele ali! Derruba ele!",
+"en": "That one! Put it down!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (tir)",
+"cat": "tir",
+"tag": "urgent shout",
+"de": "Der da! Leg ihn um!",
+"fr": "Celui-là ! Abats-le !"
 },
 {
 "id": "SOL_CAI_1",
@@ -1643,6 +1775,16 @@
 "tag": "quick, kind"
 },
 {
+"id": "SOL_R_CEN_2",
+"pt": "Vamos sim. Não tem outro jeito.",
+"en": "We will. There's no other way.",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (rsp)",
+"cat": "rsp",
+"tag": "grim, steady"
+},
+{
 "id": "SOL_REC_1",
 "pt": "Recarregando! Me cubram!",
 "en": "Loading! Cover me!",
@@ -1737,6 +1879,54 @@
 "tag": "snarling",
 "de": "Zurück, du Teufel!",
 "fr": "Arrière, démon !"
+},
+{
+"id": "SOL_PER_3",
+"pt": "Sai de cima de mim! Sai!",
+"en": "Get off me! Get off!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (per)",
+"cat": "per",
+"tag": "struggling, desperate",
+"de": "Runter von mir! Runter!",
+"fr": "Lâche-moi ! Lâche-moi !"
+},
+{
+"id": "SOL_PER_4",
+"pt": "Baioneta neles!",
+"en": "Give them the bayonet!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (per)",
+"cat": "per",
+"tag": "fierce shout",
+"de": "Gebt ihnen das Bajonett!",
+"fr": "À la baïonnette !"
+},
+{
+"id": "SOL_PER_5",
+"pt": "Empurrem! Empurrem pra trás!",
+"en": "Push! Push them back!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (per)",
+"cat": "per",
+"tag": "straining shout",
+"de": "Drückt! Drückt sie zurück!",
+"fr": "Poussez ! Repoussez-les !"
+},
+{
+"id": "SOL_PER_6",
+"pt": "Morre, maldito!",
+"en": "Die, damn you!",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Comentário (per)",
+"cat": "per",
+"tag": "snarling",
+"de": "Stirb, verdammt!",
+"fr": "Crève, maudit !"
 },
 {
 "id": "SOL_MUN_1",
@@ -2037,5 +2227,41 @@
 "quando": "Grito (gr_mord)",
 "cat": "gr_mord",
 "tag": "shrieking in terror"
+},
+{
+"id": "GR_GOL_1",
+"pt": "Hah!",
+"en": "Hah!",
+"de": "Hah!",
+"fr": "Hah !",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_gol)",
+"cat": "gr_gol",
+"tag": "sharp grunt of effort, striking"
+},
+{
+"id": "GR_GOL_2",
+"pt": "Hyaah!",
+"en": "Hyaah!",
+"de": "Hyaah!",
+"fr": "Hyaah !",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_gol)",
+"cat": "gr_gol",
+"tag": "fierce yell, swinging a heavy blow"
+},
+{
+"id": "GR_GOL_3",
+"pt": "Rraagh!",
+"en": "Rraagh!",
+"de": "Rraagh!",
+"fr": "Rraagh !",
+"quem": "sol",
+"nome": "Soldado",
+"quando": "Grito (gr_gol)",
+"cat": "gr_gol",
+"tag": "roaring with effort, striking"
 }
 ]
