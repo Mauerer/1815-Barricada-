@@ -57,7 +57,7 @@ html #kbad button:not(.cia)::after{width:var(--px);height:calc(var(--px)*6);back
 html #kbad.sm button:not(.cia){width:calc(var(--ps)*14);height:calc(var(--ps)*20);margin:calc(var(--ps)*-10) 0 0 calc(var(--ps)*-7);font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*9);padding-top:calc(var(--ps)*3)}
 /* a companhia inteira: a bandeira do Rei no pique (no lugar do antigo símbolo do capitão) */
 html #kbad button.cia{width:calc(var(--px)*20);height:calc(var(--px)*22);margin:calc(var(--px)*-21) 0 0 calc(var(--px)*-3);border:0;border-radius:0;box-shadow:none;background:var(--k-rei) 0 0/100% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 var(--px) 0 #0009)}
-html #kbad button.cia::before{background:none;inset:calc(var(--px)*-4)}
+html #kbad button.cia::before{background:none;inset:calc(var(--px)*-4) calc(var(--px)*-4) 0}
 html #kbad button.cia::after{display:none}
 html #kbad button.cia[aria-pressed="true"]{background-image:var(--k-reion)}
 html #kbad.sm button.cia{width:calc(var(--ps)*20);height:calc(var(--ps)*22);margin:calc(var(--ps)*-21) 0 0 calc(var(--ps)*-3)}

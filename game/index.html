@@ -183,7 +183,7 @@ body.kfull #kcard{position:fixed;z-index:61}
 #kc-det dt{font:400 11px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#7a6030}#kc-det dd{margin:0}
 #kbad button{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;pointer-events:auto;display:flex;align-items:center;justify-content:center;font:400 13px var(--display);color:var(--ink);background:linear-gradient(180deg,#efe3c8,#cdbd98);border:1px solid #6b5a3a;border-radius:3px;box-shadow:0 2px 4px #000a;touch-action:none}
 #kbad button::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:10px;background:#efe3c8cc}
-#kbad button::before{content:"";position:absolute;inset:-8px}
+#kbad button::before{content:"";position:absolute;inset:-8px -8px 0}#kbad button::after{pointer-events:none}
 #kbad button[aria-pressed="true"]{background:radial-gradient(circle at 35% 28%,#b9362e,#7c1a16 72%);border-color:#e0bf78;color:#fff}
 #kbad button.cia{width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%}#kbad button svg{width:20px;height:20px;display:block}
 #kbad.sm button{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:10px}#kbad.sm button.cia{width:26px;height:26px;margin:-13px 0 0 -13px}#kbad.sm button svg{width:15px;height:15px}
@@ -337,7 +337,7 @@ html #kbad button:not(.cia)::after{width:var(--px);height:calc(var(--px)*6);back
 html #kbad.sm button:not(.cia){width:calc(var(--ps)*14);height:calc(var(--ps)*20);margin:calc(var(--ps)*-10) 0 0 calc(var(--ps)*-7);font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*9);padding-top:calc(var(--ps)*3)}
 /* a companhia inteira: a bandeira do Rei no pique (no lugar do antigo símbolo do capitão) */
 html #kbad button.cia{width:calc(var(--px)*20);height:calc(var(--px)*22);margin:calc(var(--px)*-21) 0 0 calc(var(--px)*-3);border:0;border-radius:0;box-shadow:none;background:var(--k-rei) 0 0/100% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 var(--px) 0 #0009)}
-html #kbad button.cia::before{background:none;inset:calc(var(--px)*-4)}
+html #kbad button.cia::before{background:none;inset:calc(var(--px)*-4) calc(var(--px)*-4) 0}
 html #kbad button.cia::after{display:none}
 html #kbad button.cia[aria-pressed="true"]{background-image:var(--k-reion)}
 html #kbad.sm button.cia{width:calc(var(--ps)*20);height:calc(var(--ps)*22);margin:calc(var(--ps)*-21) 0 0 calc(var(--ps)*-3)}
@@ -10288,7 +10288,7 @@ function kOnGnd(A,o,x,z,dy,y0){A[o+12]=x;A[o+14]=z;if(y0!==undefined){A[o+13]=y0
 function kHin(k){const c=kMap&&kMap.casas[k-1];return c&&c.h0||0}
 function kPickMan(cx,cy){const S=kS,r=stage.getBoundingClientRect(),W=r.width,H=r.height,x0=cx-r.left,y0=cy-r.top,ST=CampSim.ST;let best=-1,bd=1e9;
   for(let i=0;i<S.nS;i++){if(S.ss[i]>=ST.S_PIN||S.sdrv[i])continue;const gy=kHgt(S.sx[i],S.sz[i]);kBV.set(S.sx[i],gy,S.sz[i]).project(camK);if(kBV.z>1)continue;const fx=(kBV.x*.5+.5)*W,fy=(.5-kBV.y*.5)*H;
-    kBV.set(S.sx[i],gy+1.85,S.sz[i]).project(camK);const hy=(.5-kBV.y*.5)*H,hgt=Math.max(8,fy-hy),hw=Math.max(9,hgt*.24),pad=Math.max(4,hgt*.12);
+    kBV.set(S.sx[i],gy+1.85,S.sz[i]).project(camK);const hy=(.5-kBV.y*.5)*H,hgt=Math.max(8,fy-hy),hw=Math.max(12,hgt*.3),pad=Math.max(7,hgt*.14);
     if(x0<fx-hw||x0>fx+hw||y0<hy-pad||y0>fy+pad)continue;const my=(fy+hy)/2,d=Math.hypot((x0-fx)/hw,(y0-my)/(hgt*.5+pad))*(S.sel>=0&&S.sec[i]===S.sel?.75:1);if(d<bd){bd=d;best=i}}
   return best}
 let kBadTop=30;
@@ -10298,7 +10298,7 @@ function kBadges(S){const box=document.getElementById('kbad'),NS=S.nSec;if(kBad.
   // v62: as bandeirinhas do mundo não sobem por cima do HUD do alto (a ordem de batalha marca onde ele acaba)
   if(!(kFrame%30)){const st=stage.getBoundingClientRect();kBadTop=30;['khud','kros'].forEach(function(id){const ro=document.getElementById(id);if(ro&&!ro.hidden){const r=ro.getBoundingClientRect();if(r.height>0&&r.bottom<st.top+st.height*.5)kBadTop=Math.max(kBadTop,r.bottom-st.top+22)}})}
   const W=stage.clientWidth,H=stage.clientHeight,X=new Float32Array(NS+1),Z=new Float32Array(NS+1),N=new Int16Array(NS+1);for(let i=0;i<S.nS;i++){if(S.ss[i]>=CampSim.ST.S_PIN||S.sown[i]||S.sdrv[i])continue;const k=S.sec[i]<0||S.sec[i]>=NS?NS:S.sec[i];X[k]+=S.sx[i];Z[k]+=S.sz[i];N[k]++}
-  box.classList.toggle('sm',kHalf>24);for(let k=0;k<=NS;k++){const q=kBad[k];let on=N[k]>0&&!S.over&&(k===NS||kHalf<46),x=0,y=0;if(on){kBV.set(X[k]/N[k],(k===NS?4.6:2.9)+kHgt(X[k]/N[k],Z[k]/N[k]),Z[k]/N[k]).project(camK);x=Math.round((kBV.x*.5+.5)*W);y=Math.round((.5-kBV.y*.5)*H);on=kBV.z<1&&x>-20&&x<W+20&&y>kBadTop&&y<H+20}
+  box.classList.toggle('sm',kHalf>24);for(let k=0;k<=NS;k++){const q=kBad[k];let on=N[k]>0&&!S.over&&(k===NS||kHalf<46),x=0,y=0;if(on){kBV.set(X[k]/N[k],(k===NS?4.6:2.9)+kHgt(X[k]/N[k],Z[k]/N[k]),Z[k]/N[k]).project(camK);x=Math.round((kBV.x*.5+.5)*W);y=Math.round((.5-kBV.y*.5)*H);const vz=kBV.z;if(vz<1)y=kBadSobe(S,x,y,q.b,k===NS);on=vz<1&&x>-20&&x<W+20&&y>kBadTop&&y<H+20}
     if(on!==q.on){q.on=on;q.b.style.display=on?'':'none'}if(on&&(x!==q.x||y!==q.y)){q.x=x;q.y=y;q.b.style.transform='translate('+x+'px,'+y+'px)'}}}
 // densidade de pixels do cenário igual à das figuras: a cena é desenhada com tantas linhas quantas as figuras têm de
 // texels naquela distância (de perto fica tudo em pixels grossos, cenário e homens no mesmo grão)
@@ -10705,6 +10705,17 @@ function kV93Aplica(S,j,v){S.sinf[j]=v[0]|0;S.sinT[j]=+v[1]||0;S.sinN[j]=+v[2]||
   L.addEventListener('click',function(ev){const b=ev.target.closest('button');ev.stopPropagation();if(b&&b.dataset.o==='fechar')L.hidden=true});
   ['pointerdown','pointerup','pointermove','touchstart'].forEach(function(n){L.addEventListener(n,function(ev){ev.stopPropagation()})});
   ['kpausa','kfim'].forEach(function(id){const el=document.getElementById(id);if(el)el.addEventListener('click',function(ev){const b=ev.target.closest('button');if(b&&b.dataset.o==='livro')kLivroAbre()})})})();
+// v95: a bandeirinha de um pelotão (ou da companhia) não pode ficar por cima de um homem: tocar nele escolheria o pelotão
+// inteiro. Os homens cujo corpo (com a folga do toque) passa na largura dela são as caixas a evitar; ela sobe, a partir do lugar de
+// sempre, até a borda de baixo ficar acima de todos eles. O tamanho dela é medido de vez em quando (muda com o zoom)
+const kBadCx=[];
+function kBadSobe(S,x,y,b,cia){if(!b._h||kFrame%45===0){b._h=b.offsetHeight||40;b._w=b.offsetWidth||28}
+  const ST=CampSim.ST,W=stage.clientWidth,H=stage.clientHeight,hw=b._w/2+3,ab=cia?2:b._h/2,ac=b._h-ab;let n=0;
+  for(let i=0;i<S.nS;i++){if(S.ss[i]>=ST.S_DYING||S.sin[i])continue;const gy=kHgt(S.sx[i],S.sz[i]);kBV.set(S.sx[i],gy,S.sz[i]).project(camK);if(kBV.z>1)continue;const fx=(kBV.x*.5+.5)*W;
+    if(fx<x-hw-12||fx>x+hw+12)continue;const fy=(.5-kBV.y*.5)*H;kBV.set(S.sx[i],gy+1.85,S.sz[i]).project(camK);const hy=(.5-kBV.y*.5)*H,hg=Math.max(8,fy-hy),w=Math.max(12,hg*.3),pad=Math.max(7,hg*.14);
+    if(fx+w<x-hw||fx-w>x+hw||fy+pad<y-ac-200)continue;kBadCx[n++]=hy-pad;kBadCx[n++]=fy+pad}
+  for(let it=0;it<12;it++){let mov=false;for(let k=0;k<n;k+=2){if(kBadCx[k]<y+ab+2&&kBadCx[k+1]>y-ac){y=Math.floor(kBadCx[k]-ab-3);mov=true}}if(!mov)break}
+  return y}
 // v73: o jogo se joga deitado; com o celular em pé (no navegador; o APK fica sempre deitado), a tela #kgira cobre tudo e o
 // tempo do jogo para até deitar de novo
 let kGira=false;{const mq=window.matchMedia?matchMedia('(orientation:portrait) and (pointer:coarse)'):null;const f=function(){kGira=!!(mq&&mq.matches)};f();if(mq){if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f)}}
