@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: 'amostras2, amostras3…, falas ou musica'
+        description: 'amostras2, amostras3…, falas, confere (só transcreve de novo, sem gastar créditos) ou musica'
         required: false
         default: 'falas'
       falas:
-        description: 'no modo falas: só estas (ids ou papéis: cap, fer, sgt, pru, civ, sol); vazio grava o que falta'
+        description: 'no modo falas: só estas (ids ou papéis: cap, fer, sgt, pru, civ, sol; !lg/ARQ.mp3 regrava esse arquivo); vazio grava o que falta. No modo confere: os arquivos (lg/ARQ.mp3) ou ids'
         required: false
         default: ''
 
@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Instalar a conferência (ffmpeg e faster-whisper)
-        if: github.event.inputs.modo == 'falas'
+        if: github.event.inputs.modo == 'falas' || github.event.inputs.modo == 'confere'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           python -m pip install -q --upgrade pip && pip install -q faster-whisper

@@ -257,19 +257,26 @@ def pedidos(F, E, filtro):
     return P
 
 
-def confere(itens):
-    """transcrição automática de cada arquivo novo: nota de 0 a 1 contra o texto, e se alguma palavra da marca foi lida"""
+# v97: as interjeições (aaargh, ugh, hhkk…) não contam na nota: cada gravação as solta do seu jeito
+_INTER = r'^(a+h*|a+r+g+h*|u+g+h*|n+g+h*|h+k+|h+a+h*|h+y+a+h*|r+a+g+h*|o+h+|g+r+|e+h+|u+h+|m+h*|pff+t*|hmm+)$'
+
+
+def confere(itens, modelo=None):
+    """transcrição automática de cada arquivo: nota de 0 a 1 contra o texto, e se alguma palavra da marca foi lida.
+    v97: o modelo grande (large-v3, busca com 5 caminhos) por padrão: o pequeno errava muito nos gritos em francês"""
     try:
         from faster_whisper import WhisperModel
         import difflib, re, unicodedata
     except Exception as e:
         log('sem conferência pela transcrição:', repr(e))
         return
-    m = WhisperModel('small', device='cpu', compute_type='int8')
-    nrm = lambda t: re.sub(r'[^a-z0-9 ]', ' ', unicodedata.normalize('NFKD', t.lower()).encode('ascii', 'ignore').decode()).split()
+    modelo = modelo or os.environ.get('CONFERE_MODELO') or 'large-v3'
+    log('conferência pela transcrição:', modelo, '·', len(itens), 'arquivos')
+    m = WhisperModel(modelo, device='cpu', compute_type='int8')
+    nrm = lambda t: [w for w in re.sub(r"[^a-z0-9 ]", ' ', unicodedata.normalize('NFKD', t.lower().replace("'", ' ').replace('’', ' ')).encode('ascii', 'ignore').decode()).split() if not re.match(_INTER, w)]
     for d in itens:
         try:
-            segs, _ = m.transcribe(os.path.join(VOZES, d['arq']), language=d['lingua'], beam_size=1)
+            segs, _ = m.transcribe(os.path.join(VOZES, d['arq']), language=d['lingua'], beam_size=5, condition_on_previous_text=False)
             asr = ' '.join(x.text.strip() for x in segs)
         except Exception as e:
             d['asr'] = 'erro: %r' % e
@@ -283,6 +290,24 @@ def confere(itens):
             lidas = sorted(marca & set(b))
             if lidas:
                 d['marca_lida'] = lidas
+
+
+def conferir(filtro):
+    """v97: modo confere: transcreve de novo, sem gravar nada (não gasta créditos), os arquivos pedidos (lg/ARQ.mp3) ou as falas
+    pedidas (ids), e grava o resultado em src/vozpag/eleven/confere.json (o manifesto do jogo fica como está)"""
+    mp = os.path.join(VOZES, 'vozes.json')
+    MAN = json.load(open(mp))
+    quer = set(filtro)
+    itens = []
+    for fid, reg in MAN.get('falas', {}).items():
+        for k, d in reg.items():
+            if d.get('arq') in quer or fid in quer:
+                itens.append(dict(d, fid=fid, chave=k, asr_antes=d.get('asr'), nota_antes=d.get('nota')))
+    confere(itens)
+    os.makedirs(OUT, exist_ok=True)
+    json.dump({'gerado': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'itens': itens}, open(os.path.join(OUT, 'confere.json'), 'w'), ensure_ascii=False, indent=1)
+    for d in sorted(itens, key=lambda d: d.get('nota', 0)):
+        log('  %.2f (antes %.2f) %s | %s | ouvido: %s' % (d.get('nota', 0), d.get('nota_antes') or 0, d['arq'], d['texto'], d.get('asr')))
 
 
 def falas(filtro):
@@ -408,6 +433,8 @@ if __name__ == '__main__':
         falas(sys.argv[2:])
     elif modo == 'musica':
         musica()
+    elif modo == 'confere':
+        conferir(sys.argv[2:])
     else:
         print('modo desconhecido:', modo)
         sys.exit(1)
