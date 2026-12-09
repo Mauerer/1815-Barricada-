@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-09T17:48:51Z",
+ "gerado": "2026-12-09T17:50:18Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -12595,16 +12595,13 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "NFG5qt843uXKj4pFvR7C",
-    "texto": "[listing, the square part graver] Above the orders is the formation: Line to fire, Column to march, Square when they surround us. Tap Square.",
+    "texto": "[listing, steady] Above the orders is the formation: Line to fire, Column to march, Square when they surround us. Tap Square.",
     "arq": "en/TUT_FORMA.mp3",
     "lingua": "en",
-    "dur": 8.88,
-    "kb": 139.6,
-    "asr": "A square part, above the orders, is the formation. Line to fire, column to march, square when they surround us. Tap square.",
-    "nota": 0.927,
-    "marca_lida": [
-     "part"
-    ]
+    "dur": 7.68,
+    "kb": 120.9,
+    "asr": "Above the orders is the formation. Line to fire, column to march, square when they surround us. Tap square.",
+    "nota": 1.0
    }
   },
   "TUT_COLUNA": {
