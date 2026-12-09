@@ -1564,7 +1564,7 @@ function kLivroUi(){const el=document.getElementById('klivro'),L=document.getEle
 function kLivroAbre(){const el=document.getElementById('klivro');if(!el)return;kLivroUi();el.hidden=false;const l=document.getElementById('kl-l');if(l)l.scrollTop=0}
 // ---- os acontecimentos: contas dos veteranos e o livro (todos), e as reações às coisas novas
 function kEv93b(S,e){const k=e[0];if(k===2&&e[4]>=0&&e[4]<S.nS){if(e[3]===1)kVetM[e[4]]++;else kVetS[e[4]]++;kVetVe(S,e[4])}
-  else if(k===3&&e[4]>=0)kLivroMorte(S,e[4]);else if(k===20&&e[3]>=0){kVetE[e[3]]++;kVetVe(S,e[3])}else if(k===11&&e[4]>=0){kVetE[e[4]]++;kVetVe(S,e[4])}}
+  else if(k===3&&e[4]>=0)kLivroMorte(S,e[4]);else if(k===48)kHgBark(S,'hgb',e[1],e[2]);else if(k===51)kHgBark(S,'hgm',e[1],e[2],true);else if(k===20&&e[3]>=0){kVetE[e[3]]++;kVetVe(S,e[3])}else if(k===11&&e[4]>=0){kVetE[e[4]]++;kVetVe(S,e[4])}}
 function kEv93(S,e){const k=e[0],x=e[1],z=e[2],i=e[3],V=kVol(x,z);
   if(k===65){// mordido
     kToast(trL(kNomeV(i)+' foi mordido! Toque nele: Cirurgião ou Dar fim',kNomeV(i)+' has been bitten! Tap him: Surgeon or End it'));
@@ -1599,14 +1599,27 @@ function kBandToque(S,x,z){let B=null,bd=3.2;S.band.forEach(function(b){const d=
   kToast(j>=0?trL(kNomeV(j)+' vai buscar a bandeira',kNomeV(j)+' goes for the colour'):trL('Ninguém livre para buscar a bandeira','Nobody free to fetch the colour'));kMarkAt(B.x,B.z);return true}
 // tocar num caído com cartuchos, com um homem escolhido: ele vai recolhê-los (fica uns segundos ajoelhado, exposto)
 function kSaqToque(S,c){const i=S.man;if(c<0||!S.saquear(i,c))return false;kToast(trL(kNomeV(i)+': recolher os cartuchos do caído',kNomeV(i)+': take the cartridges from the fallen'));kMarkAt(S.cx[c],S.cz[c]);return true}
-// ---- os conhecidos: um escocês vê de perto (16 m) um infectado de casaca vermelha (o flanco que fugiu em Quatre-Bras) e, às vezes,
-// reconhece quem era; o medo dos que estão perto dele sobe. Cada infectado só é olhado uma vez
-function kConStep(S){const ST=CampSim.ST,B=kBk;if(!B||B.t>0||(B.c.con||0)>0||!kBarkLivre())return false;
-  for(let z=0;z<S.nZ;z++){if(S.ztype[z]!==0||S.zs[z]>=ST.Z_DYING||S.zin[z])continue;if(kConZ.has(z)&&kConZ.get(z)>S.time-600)continue;
-    let j=-1,jd=256;for(let i=0;i<S.nS;i++){if(S.snac[i]||S.ss[i]>=ST.S_PIN||S.sdrv[i]||S.sin[i]||i===S.cap)continue;const dx=S.sx[i]-S.zx[z],dz=S.sz[i]-S.zz[z],d2=dx*dx+dz*dz;if(d2<jd){jd=d2;j=i}}if(j<0)continue;
+// ---- em Hougoumont? (o capítulo da campanha, desde a chegada ao portão norte, ou o jogo de Hougoumont sozinho)
+function kNoHG(){return !!(kCap2||kHgEsp||window.FSQ_HG)}
+// ---- os conhecidos (v94: também franceses e prussianos; nunca em Hougoumont, onde, sitiados, não há tempo para isso): um soldado vê de
+// perto (16 m) um infectado da própria gente e, às vezes, reconhece quem era. O escocês, um de casaca vermelha (o 2º batalhão, o flanco
+// que fugiu em Quatre-Bras); o francês, um de casaca azul (o 45º de Linha); o prussiano, um do batalhão de Lützow (Ligny). O medo dos
+// que estão perto dele sobe. Cada infectado só é olhado uma vez
+const K_CONCAT=['con','cof','cop'],K_CONDICA=[['Esse infectado de casaca vermelha era um dos homens do 2º batalhão, o flanco que fugiu em Quatre-Bras','That red-coated infected was one of the 2nd battalion, the flank that broke at Quatre-Bras'],
+  ['Esse infectado de casaca azul era um dos franceses do 45º de Linha, que lutaram ao lado dos escoceses em Quatre-Bras','That blue-coated infected was one of the French 45th of the Line, who fought beside the Scots at Quatre-Bras'],
+  ['Esse infectado era um dos prussianos do batalhão de Lützow, desfeito em Ligny','That infected was one of the Prussians of Lützow’s battalion, broken at Ligny']];
+function kConStep(S){const ST=CampSim.ST,B=kBk;if(kNoHG()||!B||B.t>0||!kBarkLivre())return false;
+  for(let z=0;z<S.nZ;z++){const tz=S.ztype[z];if(tz>2||S.zs[z]>=ST.Z_DYING||S.zin[z])continue;const cat=K_CONCAT[tz];if((B.c[cat]||0)>0)continue;if(kConZ.has(z)&&kConZ.get(z)>S.time-600)continue;
+    let j=-1,jd=256;for(let i=0;i<S.nS;i++){if((S.snac[i]|0)!==tz||S.ss[i]>=ST.S_PIN||S.sdrv[i]||S.sin[i]||i===S.cap)continue;const dx=S.sx[i]-S.zx[z],dz=S.sz[i]-S.zz[z],d2=dx*dx+dz*dz;if(d2<jd){jd=d2;j=i}}if(j<0)continue;
     kConZ.set(z,S.time);if(kFogVis(S.zx[z],S.zz[z])<.3||Math.random()>.35)continue;
-    if(kBark(S,'con',S.sx[j],S.sz[j],j)){for(let i=0;i<S.nS;i++){if(S.ss[i]>=ST.S_PIN)continue;const dx=S.sx[i]-S.sx[j],dz=S.sz[i]-S.sz[j];if(dx*dx+dz*dz<100){const T=S.traco(i);S.sme[i]=Math.min(1,S.sme[i]+.22*(1.2-T[2]))}}
-      kDica93('con','Esse infectado de casaca vermelha era um dos homens do 2º batalhão, o flanco que fugiu em Quatre-Bras','That red-coated infected was one of the 2nd battalion, the flank that broke at Quatre-Bras',2600);return true}}return false}
+    if(kBark(S,cat,S.sx[j],S.sz[j],j)){for(let i=0;i<S.nS;i++){if(S.ss[i]>=ST.S_PIN)continue;const dx=S.sx[i]-S.sx[j],dz=S.sz[i]-S.sz[j];if(dx*dx+dz*dz<100){const T=S.traco(i);S.sme[i]=Math.min(1,S.sme[i]+.22*(1.2-T[2]))}}
+      kDica93(cat,K_CONDICA[tz][0],K_CONDICA[tz][1],4200);return true}}return false}
+// ---- v94: as falas de Hougoumont que vêm de um acontecimento: quem está mais perto dele fala (as urgentes passam na frente)
+function kHgBark(S,cat,x,z,forca){const j=kBarkQuem(S,x,z);if(j<0)return false;return forca?kBarkF(S,cat,x,z,j):kBark(S,cat,x,z,j)}
+// infectados no pátio (dentro dos muros da fazenda, fora das casas): o primeiro que entra faz alguém gritar
+let kHgDen=0,kHgT=0,kHgPend=0,kHgPx=0,kHgPz=0;
+function kHgDentro(S){const C=kCap2;if(!C||!C.V)return null;const ST=CampSim.ST;let n=0,x=0,z=0;for(let i=0;i<S.nZ;i++){if(S.zs[i]>=ST.Z_DYING||S.zin[i])continue;const dx=S.zx[i]-C.V[0],dz=S.zz[i]-C.V[1];
+    if(!kHgFora(dx*HG_C-dz*HG_S,-dx*HG_S-dz*HG_C)){if(!n){x=S.zx[i];z=S.zz[i]}n++}}return [n,x,z]}
 // ---- À bandeira!: na luta, com os homens perto de um porta-bandeira com medo, ele chama todos para ela
 function kBraStep(S){const ST=CampSim.ST,K=CampSim.K;for(let i=0;i<S.nS;i++){const k=S.kind[i];if((k!==K.BAN&&k!==K.BN2)||S.ss[i]>=ST.S_PIN)continue;let m=0,n=0;
     for(let j=0;j<S.nS;j++){if(S.ss[j]>=ST.S_PIN)continue;const dx=S.sx[j]-S.sx[i],dz=S.sz[j]-S.sz[i];if(dx*dx+dz*dz<196){m+=S.sme[j];n++}}if(n>=4&&m/n>.42)return kBark(S,'bra',S.sx[i],S.sz[i],i)}return false}
@@ -1617,7 +1630,7 @@ function kAutoSaq(S,dt){kAutoSaqT-=dt;kSaqT-=dt;if(kSaqAc&&kSaqT<=0){kToast(trL(
     let b=-1,bd=324;for(let i=0;i<S.nS;i++){if(S.kind[i]!==0||S.ss[i]!==ST.S_FORM||S.sown[i]||S.smv[i]||S.sdrv[i]||S.sin[i]||S.sbrd[i]||S.saq[i]>=0)continue;const dx=S.sx[i]-S.cx[c],dz=S.sz[i]-S.cz[c],d2=dx*dx+dz*dz;if(d2<bd){bd=d2;b=i}}
     if(b>=0&&S.saquear(b,c)){ativos++;kDica93('saq','Os homens recolhem os cartuchos dos caídos. Na luta, escolha um homem e toque no corpo para mandá-lo (fica exposto uns segundos)','The men gather cartridges from the fallen. In a fight, pick a man and tap the body to send him (he is exposed for a few seconds)',1500)}}}
 // ---- o passo de cada quadro (o tempo do jogo: parado na pausa)
-function kV93Step(S,dt){if(!S)return;kBandStep(S);kBerroStep(dt);if(dt<=0)return;kAutoSaq(S,dt);kV93T-=dt;if(kV93T>0)return;kV93T=1;kV93C++;if(kConStep(S))return;if(kFight&&kV93C%2===0)kBraStep(S)}
+function kV93Step(S,dt){if(!S)return;kBandStep(S);kBerroStep(dt);if(dt<=0)return;kAutoSaq(S,dt);if(kCap2&&kCap2.V){kHgT-=dt;if(kHgT<=0){kHgT=.25;const d=kHgDentro(S);if(d){if(d[0]&&!kHgDen){kHgDen=1;kHgPend=5;kHgPx=d[1];kHgPz=d[2]}else if(!d[0]&&kHgPend<=0)kHgDen=0}if(kHgPend>0){kHgPend-=.25;if(kHgBark(S,'hgd',kHgPx,kHgPz,true))kHgPend=0}}}kV93T-=dt;if(kV93T>0)return;kV93T=1;kV93C++;if(kConStep(S))return;if(kFight&&kV93C%2===0)kBraStep(S)}
 // ---- o que vai no ponto salvo de cada homem (v93) e a volta dele
 function kV93(i){const S=kS,r1=function(v){return Math.round(v*10)/10};return [S.sinf[i],r1(S.sinT[i]),r1(S.sinN[i]),r1(S.sinD[i]),S.svet[i],kNick[i],kVetS[i],kVetM[i],kVetL[i],kVetE[i],S.scau[i],kBandCai[i]]}
 function kV93Aplica(S,j,v){S.sinf[j]=v[0]|0;S.sinT[j]=+v[1]||0;S.sinN[j]=+v[2]||0;S.sinD[j]=+v[3]||0;S.svet[j]=v[4]|0;kNick[j]=v[5]===undefined?-1:v[5];kVetS[j]=v[6]|0;kVetM[j]=v[7]|0;kVetL[j]=v[8]|0;kVetE[j]=v[9]|0;S.scau[j]=v[10]|0;kBandCai[j]=v[11]|0}
@@ -1634,11 +1647,11 @@ let kGira=false;{const mq=window.matchMedia?matchMedia('(orientation:portrait) a
 // do tutorial ou de outro comentário: um a cada 9 s no mínimo, e cada ocasião tem a sua espera. Ocasiões: a luta começa (ve),
 // um homem cai (cai), infectados numa carroça (car), a luta acaba depois de durar (fim), e a marcha calma (mar; na chuva, chu)
 // v84: FALAS COM RESPOSTA (só cosmético): depois de certas falas, outro soldado ali perto responde
-const K_BARKR={SOL_MAR_1:'SOL_R_MAR_1',SOL_MAR_2:'SOL_R_MAR_2',SOL_MAR_3:'SOL_R_MAR_3',SOL_MAR_4:'SOL_R_MAR_4',SOL_MAR_5:'SOL_R_MAR_5',SOL_MAR_6:'SOL_R_MAR_6',SOL_FIM_2:'SOL_R_FIM_2',SOL_FIM_3:'SOL_R_FIM_3',SOL_REC_1:'SOL_R_REC_1',SOL_MUN_2:'SOL_R_MUN_2',SOL_VE_3:'SOL_VE_2',SOL_CEN_2:'SOL_R_CEN_2',SOL_CAI_1:'SOL_CAI_2',SOL_MOR_1:'SOL_MOR_2',SOL_CHU_1:'SOL_CHU_2'};
+const K_BARKR={SOL_MAR_1:'SOL_R_MAR_1',SOL_MAR_2:'SOL_R_MAR_2',SOL_MAR_3:'SOL_R_MAR_3',SOL_MAR_4:'SOL_R_MAR_4',SOL_MAR_5:'SOL_R_MAR_5',SOL_MAR_6:'SOL_R_MAR_6',SOL_FIM_2:'SOL_R_FIM_2',SOL_FIM_3:'SOL_R_FIM_3',SOL_REC_1:'SOL_R_REC_1',SOL_MUN_2:'SOL_R_MUN_2',SOL_VE_3:'SOL_VE_2',SOL_CEN_2:'SOL_R_CEN_2',SOL_HGC_4:'SOL_R_HGC_4',SOL_CAI_1:'SOL_CAI_2',SOL_MOR_1:'SOL_MOR_2',SOL_CHU_1:'SOL_CHU_2'};
 function kBarkResp(S){const B=kBk,R=B.rsp;B.rsp=null;if(!R||!kBarkLivre())return;const ST=CampSim.ST,a=R.de;if(a<0||a>=S.nS||S.ss[a]>=ST.S_DYING)return;let q=null;for(const c in K_BARK){const f=K_BARK[c].find(function(x){return x[0]===R.id});if(f){q=f;break}}if(!q)return;
   const n=q[2]||4;let b=-1,bd=81;for(let j=0;j<S.nS;j++){if(j===a||j===S.cap||S.sec8[j]<0||S.snac[j]||S.ss[j]>=ST.S_PIN)continue;const d=(S.sx[j]-S.sx[a])*(S.sx[j]-S.sx[a])+(S.sz[j]-S.sz[a])*(S.sz[j]-S.sz[a])+((j%n)===(a%n)?40:0);if(d<bd){bd=d;b=j}}if(b<0)return;
   B.i=b;B.t=Math.max(B.t,7);if(q[2]&&CFG.voz&&SND.voz)B.a=SND.voz('sons/vozes/en/'+q[0]+'_'+(b%q[2]+1)+'.mp3',Math.max(.45,kVol(S.sx[b],S.sz[b]))*1.1);const t=tr(q[1]);B.el.firstChild.textContent='“'+t+'”';B.vt=Math.max(2.4,1.3+t.split(' ').length*.32);B.el.hidden=false;kBarkPos(S)}
-const K_BARKW={ve:35,cai:16,car:25,fim:45,rec:40,fal:30,mor:30,per:18,mun:150,cmu:25,cra:25,cna:40,civ:60,mat:45,arr:45,fer:50,cor:150,dez:60,cen:90,tir:14,mrd:25,arh:30,feb:40,vir:15,prd:30,bcai:20,bpe:30,bra:60,con:100,saq:40,gri:20,gr2:30},K_BARKBAI={SOL_PER_1:1,SOL_PER_4:1};let kBk=null;
+const K_BARKW={ve:35,cai:16,car:25,fim:45,rec:40,fal:30,mor:30,per:18,mun:150,cmu:25,cra:25,cna:40,civ:60,mat:45,arr:45,fer:50,cor:150,dez:60,cen:90,tir:14,mrd:25,arh:30,feb:40,vir:15,prd:30,bcai:20,bpe:30,bra:60,con:100,saq:40,gri:20,gr2:30,cof:100,cop:100,hgo:45,hgm:25,hgb:20,hgd:40},K_BARKSO={cof:1,cop:1},K_BARKBAI={SOL_PER_1:1,SOL_PER_4:1};let kBk=null;
 function kBarkReset(){if(kBk&&kBk.el)kBk.el.hidden=true;kBk={t:14,c:{},ult:{},luta:false,lt:0,calmo:0,mar:55+Math.random()*45,el:kBk?kBk.el:null,i:-1,vt:0,a:null}}
 function kBarkLivre(){return !kDlgC&&!kDlgQ.length&&!(kVozA&&!kVozA.ended)&&!(kBk.a&&!kBk.a.ended)&&kIntroDone&&!kAvOff&&!(typeof kTutOn!=='undefined'&&kTutOn)}
 // quem fala: o mais perto (um pouco ao acaso), escocês, francês ou prussiano, nunca o capitão; cada um na própria língua
@@ -1648,7 +1661,7 @@ function kBarkQuem(S,x,z,so){const ST=CampSim.ST;let b=-1,bd=1e9;for(let i=0;i<S
 function kBark(S,cat,x,z,quem){const B=kBk;if(!B||B.t>0||(B.c[cat]||0)>0||!kBarkLivre())return false;const L=K_BARK[cat];if(!L||!L.length)return false;
   const px=x===undefined?kTx:x,pz=z===undefined?kTz:z;let i=quem>=0&&quem<S.nS&&quem!==S.cap&&S.ss[quem]<CampSim.ST.S_DYING?quem:kBarkQuem(S,px,pz);if(i<0)return false;let k=kBarkLg(S,i);
   // um prussiano ou francês sem fala nesta ocasião cede a vez ao escocês mais perto
-  let M=L.filter(function(q){return q[2+k]>0});if(!M.length&&k){i=kBarkQuem(S,px,pz,0);k=0;M=L.filter(function(q){return q[2]>0})}if(i<0)return false;if(!M.length)M=L;
+  let M=L.filter(function(q){return q[2+k]>0});if(!M.length&&k&&!K_BARKSO[cat]){i=kBarkQuem(S,px,pz,0);k=0;M=L.filter(function(q){return q[2]>0})}if(i<0)return false;if(!M.length)M=L;
   // v92: quem não tem baioneta (Rifles, pioneiros, sargentos, oficiais) não fala dela
   if(S.srif[i]||S.kind[i]!==0){const M2=M.filter(function(q){return !K_BARKBAI[q[0]]});if(M2.length)M=M2;else return false}
   let q=M[Math.floor(Math.random()*M.length)];if(M.length>1&&q[0]===B.ult[cat])q=M[(M.indexOf(q)+1)%M.length];
@@ -1682,14 +1695,14 @@ function kBarkStep(sim,dt,S){if(!kBk)kBarkReset();const B=kBk;
       if(B.fogo>=1.5){let cx=0,cz=0,n=0;for(let i=0;i<S.nS;i++){const st=S.ss[i];if(st===ST.S_FIRE||st===ST.S_AIM||st===ST.S_LOAD){cx+=S.sx[i];cz+=S.sz[i];n++}}
         if(n){cx/=n;cz/=n;let q=-1,qd=1e9;for(let i=0;i<S.nS;i++){if(i===S.cap||S.sec8[i]<0||S.ss[i]>=ST.S_PIN)continue;const st=S.ss[i],sg=S.kind[i]===CampSim.K.SGT;if(!sg&&st!==ST.S_FIRE&&st!==ST.S_AIM&&st!==ST.S_LOAD)continue;
           const d=Math.hypot(S.sx[i]-cx,S.sz[i]-cz)-(sg?25:0)+Math.random()*4;if(d<qd){qd=d;q=i}}if(q>=0&&kBark(S,'tir',S.sx[q],S.sz[q],q))return}}}
-    if(!kFight&&!kAmeaca){B.co=(B.co||0)-.5;if(B.co<=0){B.co=2;let n=0;for(let c=Math.max(0,S.nC-300);c<S.nC;c++)if(Math.hypot(S.cx[c]-S.ax,S.cz[c]-S.az)<12)n++;if(n>=4&&kBark(S,'cor',S.ax,S.az))return}}}
+    if(!kFight&&!kAmeaca){B.co=(B.co||0)-.5;if(B.co<=0){B.co=2;let n=0;for(let c=Math.max(0,S.nC-300);c<S.nC;c++)if(Math.hypot(S.cx[c]-S.ax,S.cz[c]-S.az)<12)n++;if(n>=4&&!kNoHG()&&kBark(S,'cor',S.ax,S.az))return}}}
   // v92: a luta começa com quem mira ou bate, ou com infectados acordados por perto; a fala da chegada depende de quantos são
   // (no teste: 26 infectados de uma vez dão uns 15 acordados ao mesmo tempo; uma horda de 70, uns 45)
   const luta=kFight||kAmeaca>0,nz=kAmeaca,K_DEZ=12,K_CEN=30;
   if(luta&&!B.luta){B.luta=true;B.lt=0;B.calmo=0;B.dez=nz>=K_DEZ;B.cen=nz>=K_CEN;if(!kBark(S,nz>=K_CEN?'cen':nz>=K_DEZ?'dez':'ve'))kBark(S,'ve');return}
   if(B.luta){B.lt+=sim;if(nz>=K_CEN&&!B.cen){if(kBark(S,'cen')){B.cen=true;B.dez=true;return}}else if(nz>=K_DEZ&&!B.dez){if(kBark(S,'dez')){B.dez=true;return}}
-    if(!luta){B.calmo+=sim;if(B.calmo>6){B.luta=false;B.mar=Math.max(B.mar,30);if(B.lt>15){kBark(S,'fim');kVetLuta(S)}}}else B.calmo=0;return}
-  B.mar-=sim;if(B.mar<=0)B.mar=kBark(S,kChuva>.5&&Math.random()<.5?'chu':'mar')?70+Math.random()*80:6}
+    if(!luta){B.calmo+=sim;if(B.calmo>6){B.luta=false;B.mar=Math.max(B.mar,30);if(B.lt>15){if(kNoHG())kBarkF(S,'hgo');else kBark(S,'fim');kVetLuta(S)}}}else B.calmo=0;return}
+  B.mar-=sim;if(B.mar<=0)B.mar=kBark(S,kChuva>.5&&Math.random()<.5?'chu':kNoHG()?'hgc':'mar')?70+Math.random()*80:6}
 let kAvQ=[],kAvT=0,kObjQ=[],kObjT=0,kDlgQ=[],kDlgC=null,kDlgN=0,kDlgT=0,kDlgW=0,kDlgPause=false,kSaid={},kLugL=null,kLugSeen=null,kAvChk=0,kObjK=-1,kFaceCap=-1,
   kIntroDone=true,kIntroAbre=false,kAvOff=false,kAvUi=false,kAmmo0=0,kLoadOn=false,kLoadP=0,kLoadHold=0,kLoadEnd=0,kLoadTipT=0,kLoadTipI=0;
 let kRdt=0,kUiLast=0;function kRealDt(){const n=performance.now(),d=kUiLast&&!window.kAvHold?Math.min(.5,(n-kUiLast)/1000):0;kUiLast=n;return d}
