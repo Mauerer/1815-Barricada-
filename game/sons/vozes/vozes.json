@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-09T20:03:14Z",
+ "gerado": "2026-12-09T21:40:23Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -3497,37 +3497,40 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "GgV5QStPLpmkN7FOHJtY",
-    "texto": "[frantic, under breath] Allez, allez… maudite baguette !",
+    "texto": "[frantic, under breath] Allez, allez… saleté de baguette !",
     "arq": "fr/SOL_REC_2_1.mp3",
     "lingua": "fr",
-    "dur": 2.64,
-    "kb": 42.5,
-    "asr": "Allez, allez, mozbagette !",
-    "nota": 0.571
+    "dur": 2.4,
+    "kb": 38.4,
+    "lufs_orig": -26.01,
+    "asr": "Allez, allez ! Saleté de baguette !",
+    "nota": 1.0
    },
    "fr_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "j9RedbMRSNQ74PyikQwD",
-    "texto": "[frantic, under breath] Allez, allez… maudite baguette !",
+    "texto": "[frantic, under breath] Allez, allez… saleté de baguette !",
     "arq": "fr/SOL_REC_2_2.mp3",
     "lingua": "fr",
-    "dur": 2.8,
-    "kb": 44.9,
-    "asr": "Allez, allez, mot baguette !",
-    "nota": 0.75
+    "dur": 2.4,
+    "kb": 38.4,
+    "lufs_orig": -23.75,
+    "asr": "Allez, allez, saleté de baguette !",
+    "nota": 1.0
    },
    "fr_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[frantic, under breath] Allez, allez… maudite baguette !",
+    "texto": "[frantic, under breath] Allez, allez… saleté de baguette !",
     "arq": "fr/SOL_REC_2_3.mp3",
     "lingua": "fr",
-    "dur": 2.56,
-    "kb": 40.9,
-    "asr": "Allez, allez, mon petit baguette !",
-    "nota": 0.667
+    "dur": 2.4,
+    "kb": 38.4,
+    "lufs_orig": -22.54,
+    "asr": "Allez, allez, saletés de baguettes !",
+    "nota": 0.6
    }
   },
   "SOL_FAL_1": {
@@ -8948,37 +8951,40 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "GgV5QStPLpmkN7FOHJtY",
-    "texto": "[shouting] Feu ! Descendez-les !",
+    "texto": "[shouting] Feu ! Descendez-les tous !",
     "arq": "fr/SOL_TIR_1_1.mp3",
     "lingua": "fr",
-    "dur": 1.92,
-    "kb": 31.1,
-    "asr": "Fœu ! Descendez-les !",
-    "nota": 0.667
+    "dur": 2.24,
+    "kb": 36.0,
+    "lufs_orig": -17.25,
+    "asr": "Feu ! Descendez-les tous !",
+    "nota": 1.0
    },
    "fr_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "j9RedbMRSNQ74PyikQwD",
-    "texto": "[shouting] Feu ! Descendez-les !",
+    "texto": "[shouting] Feu ! Descendez-les tous !",
     "arq": "fr/SOL_TIR_1_2.mp3",
     "lingua": "fr",
-    "dur": 1.68,
-    "kb": 27.4,
-    "asr": "Feu ! Descendez-les !",
+    "dur": 2.24,
+    "kb": 36.0,
+    "lufs_orig": -19.2,
+    "asr": "Feu ! Descendez-les tous !",
     "nota": 1.0
    },
    "fr_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[shouting] Feu ! Descendez-les !",
+    "texto": "[shouting] Feu ! Descendez-les tous !",
     "arq": "fr/SOL_TIR_1_3.mp3",
     "lingua": "fr",
-    "dur": 1.92,
-    "kb": 31.1,
-    "asr": "Feu ! Descendez-nez !",
-    "nota": 0.667
+    "dur": 2.24,
+    "kb": 36.0,
+    "lufs_orig": -18.06,
+    "asr": "Feu ! Descendez-les tous !",
+    "nota": 1.0
    }
   },
   "SOL_TIR_2": {
@@ -12756,8 +12762,9 @@
     "lingua": "de",
     "dur": 3.44,
     "kb": 54.7,
-    "asr": "Herr Gott, das ist Feldwebel Krause!",
-    "nota": 0.727
+    "lufs_orig": -26.87,
+    "asr": "Herrgott, das ist Feldwebel Krause!",
+    "nota": 1.0
    },
    "de_2": {
     "motor": "eleven",
@@ -14595,5 +14602,5 @@
    "en": "gUbIduqGzBP438teh4ZA"
   }
  },
- "eleven_gastos": 2408
+ "eleven_gastos": 136
 }
