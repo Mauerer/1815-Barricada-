@@ -1670,7 +1670,8 @@
 "nome": "Soldado",
 "quando": "Comentário (mar)",
 "cat": "mar",
-"tag": "haunted"
+"tag": "haunted",
+"fr": "J’ai vu le flanc s’enfuir aux Quatre-Bras. Je l’ai vu."
 },
 {
 "id": "SOL_MAR_5",
@@ -1752,7 +1753,9 @@
 "nome": "Soldado",
 "quando": "Comentário (rsp)",
 "cat": "rsp",
-"tag": "dry, tired"
+"tag": "dry, tired",
+"de": "Meine tun seit gestern nicht mehr weh. Das ist schlimmer.",
+"fr": "Les miens ont arrêté de me faire mal hier. C’est pire."
 },
 {
 "id": "SOL_R_MAR_2",
@@ -1772,7 +1775,9 @@
 "nome": "Soldado",
 "quando": "Comentário (rsp)",
 "cat": "rsp",
-"tag": "sceptical"
+"tag": "sceptical",
+"de": "Die sagen viel. Ich glaub’s, wenn ich kaue.",
+"fr": "On dit beaucoup de choses. J’y croirai quand je mâcherai."
 },
 {
 "id": "SOL_R_MAR_4",
@@ -1782,7 +1787,8 @@
 "nome": "Soldado",
 "quando": "Comentário (rsp)",
 "cat": "rsp",
-"tag": "firm, low"
+"tag": "firm, low",
+"fr": "On l’a tous vu. Maintenant, marche."
 },
 {
 "id": "SOL_R_MAR_5",
@@ -1792,7 +1798,9 @@
 "nome": "Soldado",
 "quando": "Comentário (rsp)",
 "cat": "rsp",
-"tag": "quiet, grim"
+"tag": "quiet, grim",
+"de": "Mir ist die Stille lieber als das, was danach kommt.",
+"fr": "Je préfère le silence à ce qui vient après."
 },
 {
 "id": "SOL_R_MAR_6",
@@ -1802,7 +1810,9 @@
 "nome": "Soldado",
 "quando": "Comentário (rsp)",
 "cat": "rsp",
-"tag": "quiet, steady"
+"tag": "quiet, steady",
+"de": "Abgemacht. Und du machst dasselbe für mich.",
+"fr": "D’accord. Et tu feras pareil pour moi."
 },
 {
 "id": "SOL_R_FIM_2",
@@ -1812,7 +1822,9 @@
 "nome": "Soldado",
 "quando": "Comentário (rsp)",
 "cat": "rsp",
-"tag": "weary laugh"
+"tag": "weary laugh",
+"de": "Wenn ich welchen hätte, hätte ich ihn längst getrunken.",
+"fr": "Si j’en avais, je l’aurais déjà bu."
 },
 {
 "id": "SOL_R_FIM_3",
@@ -1822,7 +1834,9 @@
 "nome": "Soldado",
 "quando": "Comentário (rsp)",
 "cat": "rsp",
-"tag": "gentle, low"
+"tag": "gentle, low",
+"de": "Meine auch. Das geht vorbei.",
+"fr": "Les miennes aussi. Ça passe."
 },
 {
 "id": "SOL_R_REC_1",
@@ -1832,7 +1846,9 @@
 "nome": "Soldado",
 "quando": "Comentário (rsp)",
 "cat": "rsp",
-"tag": "shouting"
+"tag": "shouting",
+"de": "Ich decke dich! Lade!",
+"fr": "Je te couvre ! Recharge !"
 },
 {
 "id": "SOL_R_MUN_2",
@@ -1842,7 +1858,9 @@
 "nome": "Soldado",
 "quando": "Comentário (rsp)",
 "cat": "rsp",
-"tag": "quick, kind"
+"tag": "quick, kind",
+"de": "Hier, teil mit mir.",
+"fr": "Tiens, partage avec moi."
 },
 {
 "id": "SOL_R_CEN_2",
@@ -1852,7 +1870,9 @@
 "nome": "Soldado",
 "quando": "Comentário (rsp)",
 "cat": "rsp",
-"tag": "grim, steady"
+"tag": "grim, steady",
+"de": "Doch, das schaffen wir. Es gibt keinen anderen Weg.",
+"fr": "Si, on tiendra. Il n’y a pas d’autre moyen."
 },
 {
 "id": "SOL_REC_1",
@@ -2174,7 +2194,9 @@
 "nome": "Soldado",
 "quando": "Comentário (arh)",
 "cat": "arh",
-"tag": "shaky, insisting"
+"tag": "shaky, insisting",
+"de": "Mir geht’s gut. Mir geht’s gut, ich schwöre.",
+"fr": "Ça va. Ça va, je le jure."
 },
 {
 "id": "SOL_FEB_1",
@@ -2196,7 +2218,9 @@
 "nome": "Soldado",
 "quando": "Comentário (feb)",
 "cat": "feb",
-"tag": "feverish, pleading"
+"tag": "feverish, pleading",
+"de": "Lasst mich nicht… lasst mich nicht zurück.",
+"fr": "Ne me laissez pas… ne me laissez pas derrière."
 },
 {
 "id": "SOL_VIR_1",
@@ -2218,7 +2242,9 @@
 "nome": "Soldado",
 "quando": "Comentário (vir)",
 "cat": "vir",
-"tag": "urgent shout"
+"tag": "urgent shout",
+"de": "Weg von ihm!",
+"fr": "Écartez-vous de lui !"
 },
 {
 "id": "SOL_PRD_1",
@@ -2252,7 +2278,9 @@
 "nome": "Soldado",
 "quando": "Comentário (bcai)",
 "cat": "bcai",
-"tag": "urgent shout"
+"tag": "urgent shout",
+"de": "Rettet die Fahne!",
+"fr": "Sauvez le drapeau !"
 },
 {
 "id": "SOL_BPE_1",
@@ -2262,7 +2290,9 @@
 "nome": "Soldado",
 "quando": "Comentário (bpe)",
 "cat": "bpe",
-"tag": "triumphant shout"
+"tag": "triumphant shout",
+"de": "Die Fahne steht!",
+"fr": "Le drapeau tient bon !"
 },
 {
 "id": "SOL_BRA_1",
@@ -2272,7 +2302,9 @@
 "nome": "Soldado",
 "quando": "Comentário (bra)",
 "cat": "bra",
-"tag": "rallying shout"
+"tag": "rallying shout",
+"de": "Zur Fahne, Jungs! Zur Fahne!",
+"fr": "Au drapeau, les gars ! Au drapeau !"
 },
 {
 "id": "SOL_CON_1",
@@ -2332,7 +2364,9 @@
 "nome": "Soldado",
 "quando": "Comentário (saq)",
 "cat": "saq",
-"tag": "quiet, apologetic"
+"tag": "quiet, apologetic",
+"de": "Tut mir leid, Kamerad. Du brauchst sie nicht mehr.",
+"fr": "Désolé, l’ami. Tu n’en auras plus besoin."
 },
 {
 "id": "SOL_SAQ_2",
@@ -2366,7 +2400,9 @@
 "nome": "Soldado",
 "quando": "Comentário (gri)",
 "cat": "gri",
-"tag": "urgent shout"
+"tag": "urgent shout",
+"de": "Der Bleiche! Schießt auf den Bleichen!",
+"fr": "Le pâle ! Tirez sur le pâle !"
 },
 {
 "id": "SOL_GR2_1",
@@ -2460,7 +2496,9 @@
 "nome": "Soldado",
 "quando": "Comentário (hgc)",
 "cat": "hgc",
-"tag": "dry humour"
+"tag": "dry humour",
+"de": "Wenigstens gibt es hier Brot.",
+"fr": "Au moins, ici, il y a du pain."
 },
 {
 "id": "SOL_HGC_2",
@@ -2506,7 +2544,9 @@
 "nome": "Soldado",
 "quando": "Comentário (hgc)",
 "cat": "hgc",
-"tag": "grim, low"
+"tag": "grim, low",
+"de": "Die Verwundeten in der Scheune hören nicht auf zu stöhnen.",
+"fr": "Les blessés dans la grange n’arrêtent pas de gémir."
 },
 {
 "id": "SOL_R_HGC_4",
@@ -2516,7 +2556,9 @@
 "nome": "Soldado",
 "quando": "Comentário (rsp)",
 "cat": "rsp",
-"tag": "gruff, low"
+"tag": "gruff, low",
+"de": "Zu lange. Augen auf die Mauer.",
+"fr": "Trop longtemps. Surveille le mur."
 },
 {
 "id": "SOL_HGO_1",
@@ -2538,7 +2580,9 @@
 "nome": "Soldado",
 "quando": "Comentário (hgo)",
 "cat": "hgo",
-"tag": "grim, firm"
+"tag": "grim, firm",
+"de": "Nachladen und die Lücken stopfen. Die kommen wieder.",
+"fr": "Rechargez et bouchez les trous. Ils vont revenir."
 },
 {
 "id": "SOL_HGM_1",

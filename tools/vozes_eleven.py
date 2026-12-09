@@ -9,6 +9,9 @@
 #     Eleven v4, com a marca de atuação de cada fala entre colchetes na frente (em inglês; o modelo não a lê em voz alta).
 #     Não regrava o que já está gravado com o mesmo texto, a mesma voz e o mesmo modelo. Depois confere cada arquivo pela
 #     transcrição automática (faster-whisper, se estiver instalado) e anota no manifesto game/sons/vozes/vozes.json.
+#     v97: um arquivo com ! na frente (ex.: !fr/SOL_CAI_1_1.mp3) é regravado mesmo que já exista (a fala saiu errada).
+#     v97: cada arquivo novo sai com a mesma sonoridade de todos (EBU R128, -17 LUFS; ganho fixo e um limitador só nos picos),
+#     para nenhuma voz sair baixa demais no jogo (precisa do ffmpeg).
 #
 # Só a biblioteca padrão do Python (o faster-whisper e o ffprobe são opcionais).
 import json, os, sys, time, urllib.request, urllib.parse, urllib.error
@@ -175,6 +178,33 @@ def falado(t, lg):
     return t
 
 
+def iguala(p, alvo=-17.0):
+    """v97: a mesma sonoridade para todas as vozes (EBU R128): mede, aplica o ganho que falta até o alvo e um limitador que
+    segura só os picos (-1,5 dB). Os gritos curtíssimos (sem medida integrada) vão pelo pico (-2 dB). Devolve a medida antiga"""
+    import subprocess, re
+    try:
+        r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', p, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'],
+                           capture_output=True, text=True, timeout=60)
+        m = re.search(r'"input_i"\s*:\s*"(-?inf|-?[\d.]+)"', r.stderr)
+        if m and 'inf' not in m.group(1) and float(m.group(1)) > -70:
+            lu = float(m.group(1))
+            af = 'volume=%.2fdB,alimiter=limit=0.84:attack=3:release=60:level=false:latency=true' % (alvo - lu)
+        else:
+            r2 = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', p, '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True, timeout=60)
+            lu = None
+            af = 'volume=%.2fdB' % (-2.0 - float(re.search(r'max_volume: (-?[\d.]+) dB', r2.stderr).group(1)))
+        tmp = p + '.tmp.mp3'
+        r3 = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-y', '-i', p, '-af', af, '-ar', '44100', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', tmp],
+                            capture_output=True, text=True, timeout=120)
+        if r3.returncode == 0:
+            os.replace(tmp, p)
+            return lu if lu is not None else 'pico'
+        log('  sem igualar o volume:', p, r3.stderr[-200:])
+    except Exception as e:
+        log('  sem igualar o volume:', p, repr(e))
+    return None
+
+
 def dur(p):
     try:
         import subprocess
@@ -262,11 +292,15 @@ def falas(filtro):
     mp = os.path.join(VOZES, 'vozes.json')
     MAN = json.load(open(mp)) if os.path.exists(mp) else {'falas': {}}
     MAN.setdefault('falas', {})
+    # v97: '!lg/ID_n.mp3' regrava esse arquivo mesmo que já exista (e a fala dele entra no filtro)
+    import re
+    forca = {f[1:] for f in filtro if f.startswith('!')}
+    filtro = [f for f in filtro if not f.startswith('!')] + [re.sub(r'_(\d+|m|f)$', '', os.path.basename(a)[:-4]) for a in forca]
     P = pedidos(F, E, set(filtro))
     falta = []
     for fid, chave, arq, lg, v, texto in P:
         old = MAN['falas'].get(fid, {}).get(chave, {})
-        if old.get('motor') == 'eleven' and old.get('voz') == v and old.get('texto') == texto and old.get('modelo') == modelo and os.path.exists(os.path.join(VOZES, arq)):
+        if arq not in forca and old.get('motor') == 'eleven' and old.get('voz') == v and old.get('texto') == texto and old.get('modelo') == modelo and os.path.exists(os.path.join(VOZES, arq)):
             continue
         falta.append((fid, chave, arq, lg, v, texto))
     nchar = sum(len(x[5]) for x in falta)
@@ -298,7 +332,10 @@ def falas(filtro):
             erros.append((arq, e))
             log('  ERRO', arq, e)
             continue
+        lu = iguala(dest)
         d = {'motor': 'eleven', 'modelo': modelo, 'voz': v, 'texto': texto, 'arq': arq, 'lingua': lg, 'dur': dur(dest), 'kb': round(os.path.getsize(dest) / 1024, 1)}
+        if lu is not None:
+            d['lufs_orig'] = lu
         MAN['falas'].setdefault(fid, {})[chave] = d
         novos.append(d)
         if n % 10 == 0:

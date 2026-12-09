@@ -500,6 +500,55 @@ BARK_FR = {'SOL_VE_1': 'Les voilà !',
  'SOL_HGB_1': 'La barricade ne tiendra pas !',
  'SOL_HGD_1': 'Ils sont dans la cour ! Ils sont entrés !'}
 # v94: os comentários que só um francês ou só um prussiano diz (gravados só nessa língua; no jogo, nunca na boca de um escocês)
+# v97: as falas que só existiam em inglês e cabem na boca de um prussiano ou de um francês: as respostas (agora quem responde fala
+# a própria língua), a mordida, a febre, a bandeira, os cartuchos dos caídos, o berrador e Hougoumont. Ficam só em inglês o porto
+# de Leith (e a resposta), os conhecidos do 2º batalhão e, para o prussiano, Quatre-Bras (os prussianos estavam em Ligny)
+BARK_DE.update({
+ 'SOL_R_MAR_1': 'Meine tun seit gestern nicht mehr weh. Das ist schlimmer.',
+ 'SOL_R_MAR_3': 'Die sagen viel. Ich glaub’s, wenn ich kaue.',
+ 'SOL_R_MAR_5': 'Mir ist die Stille lieber als das, was danach kommt.',
+ 'SOL_R_MAR_6': 'Abgemacht. Und du machst dasselbe für mich.',
+ 'SOL_R_FIM_2': 'Wenn ich welchen hätte, hätte ich ihn längst getrunken.',
+ 'SOL_R_FIM_3': 'Meine auch. Das geht vorbei.',
+ 'SOL_R_REC_1': 'Ich decke dich! Lade!',
+ 'SOL_R_MUN_2': 'Hier, teil mit mir.',
+ 'SOL_R_CEN_2': 'Doch, das schaffen wir. Es gibt keinen anderen Weg.',
+ 'SOL_R_HGC_4': 'Zu lange. Augen auf die Mauer.',
+ 'SOL_ARH_2': 'Mir geht’s gut. Mir geht’s gut, ich schwöre.',
+ 'SOL_FEB_2': 'Lasst mich nicht… lasst mich nicht zurück.',
+ 'SOL_VIR_2': 'Weg von ihm!',
+ 'SOL_BCA_2': 'Rettet die Fahne!',
+ 'SOL_BPE_1': 'Die Fahne steht!',
+ 'SOL_BRA_1': 'Zur Fahne, Jungs! Zur Fahne!',
+ 'SOL_SAQ_1': 'Tut mir leid, Kamerad. Du brauchst sie nicht mehr.',
+ 'SOL_GRI_2': 'Der Bleiche! Schießt auf den Bleichen!',
+ 'SOL_HGC_1': 'Wenigstens gibt es hier Brot.',
+ 'SOL_HGC_5': 'Die Verwundeten in der Scheune hören nicht auf zu stöhnen.',
+ 'SOL_HGO_2': 'Nachladen und die Lücken stopfen. Die kommen wieder.'})
+BARK_FR.update({
+ 'SOL_MAR_4': 'J’ai vu le flanc s’enfuir aux Quatre-Bras. Je l’ai vu.',
+ 'SOL_R_MAR_1': 'Les miens ont arrêté de me faire mal hier. C’est pire.',
+ 'SOL_R_MAR_3': 'On dit beaucoup de choses. J’y croirai quand je mâcherai.',
+ 'SOL_R_MAR_4': 'On l’a tous vu. Maintenant, marche.',
+ 'SOL_R_MAR_5': 'Je préfère le silence à ce qui vient après.',
+ 'SOL_R_MAR_6': 'D’accord. Et tu feras pareil pour moi.',
+ 'SOL_R_FIM_2': 'Si j’en avais, je l’aurais déjà bu.',
+ 'SOL_R_FIM_3': 'Les miennes aussi. Ça passe.',
+ 'SOL_R_REC_1': 'Je te couvre ! Recharge !',
+ 'SOL_R_MUN_2': 'Tiens, partage avec moi.',
+ 'SOL_R_CEN_2': 'Si, on tiendra. Il n’y a pas d’autre moyen.',
+ 'SOL_R_HGC_4': 'Trop longtemps. Surveille le mur.',
+ 'SOL_ARH_2': 'Ça va. Ça va, je le jure.',
+ 'SOL_FEB_2': 'Ne me laissez pas… ne me laissez pas derrière.',
+ 'SOL_VIR_2': 'Écartez-vous de lui !',
+ 'SOL_BCA_2': 'Sauvez le drapeau !',
+ 'SOL_BPE_1': 'Le drapeau tient bon !',
+ 'SOL_BRA_1': 'Au drapeau, les gars ! Au drapeau !',
+ 'SOL_SAQ_1': 'Désolé, l’ami. Tu n’en auras plus besoin.',
+ 'SOL_GRI_2': 'Le pâle ! Tirez sur le pâle !',
+ 'SOL_HGC_1': 'Au moins, ici, il y a du pain.',
+ 'SOL_HGC_5': 'Les blessés dans la grange n’arrêtent pas de gémir.',
+ 'SOL_HGO_2': 'Rechargez et bouchez les trous. Ils vont revenir.'})
 BARK_SO = {'SOL_COF_1': 'fr', 'SOL_COF_2': 'fr', 'SOL_COF_3': 'fr', 'SOL_COP_1': 'de', 'SOL_COP_2': 'de', 'SOL_COP_3': 'de'}
 # v71: o prussiano fala alemão e o grito do sargento é em francês, nas duas versões do jogo (a caixa de fala mostra a tradução
 # em português ou inglês); a voz destas é só a do idioma original
