@@ -1494,7 +1494,7 @@
 "cat": "tir",
 "tag": "shouting",
 "de": "Feuer! Holt sie runter!",
-"fr": "Feu ! Descendez-les !"
+"fr": "Feu ! Descendez-les tous !"
 },
 {
 "id": "SOL_TIR_2",
@@ -1896,7 +1896,7 @@
 "cat": "rec",
 "tag": "frantic, under breath",
 "de": "Komm schon, komm schon… verfluchter Ladestock!",
-"fr": "Allez, allez… maudite baguette !"
+"fr": "Allez, allez… saleté de baguette !"
 },
 {
 "id": "SOL_FAL_1",
