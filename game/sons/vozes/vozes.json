@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-09T17:50:18Z",
+ "gerado": "2026-12-09T20:03:14Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -1279,10 +1279,11 @@
     "texto": "[shouting] Les voilà !",
     "arq": "fr/SOL_VE_1_2.mp3",
     "lingua": "fr",
-    "dur": 1.28,
-    "kb": 20.9,
-    "asr": "LE VOIR A !",
-    "nota": 0.0
+    "dur": 1.12,
+    "kb": 18.4,
+    "lufs_orig": -16.64,
+    "asr": "LE VOILA !",
+    "nota": 0.5
    },
    "fr_3": {
     "motor": "eleven",
@@ -1709,8 +1710,9 @@
     "lingua": "fr",
     "dur": 1.28,
     "kb": 20.9,
-    "asr": "A NON A TÈRE !",
-    "nota": 0.25
+    "lufs_orig": -16.14,
+    "asr": "Allô Matère !",
+    "nota": 0.0
    },
    "fr_2": {
     "motor": "eleven",
@@ -1733,8 +1735,9 @@
     "lingua": "fr",
     "dur": 1.36,
     "kb": 22.5,
-    "asr": "Hé non ma terre !",
-    "nota": 0.25
+    "lufs_orig": -16.81,
+    "asr": "À Mermataire !",
+    "nota": 0.333
    }
   },
   "SOL_CAI_2": {
@@ -1843,8 +1846,9 @@
     "lingua": "fr",
     "dur": 1.76,
     "kb": 28.6,
-    "asr": "ROLVEZ-NE ! ROLVEZ-NE !",
-    "nota": 0.0
+    "lufs_orig": -16.13,
+    "asr": "ROLVEZ-LE ! ROLVEZ-LE !",
+    "nota": 0.5
    }
   },
   "SOL_CAI_3": {
@@ -2605,6 +2609,45 @@
     "kb": 64.9,
     "asr": "I saw the flank break at Catrebra. I saw it!",
     "nota": 0.857
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[haunted] J’ai vu le flanc s’enfuir aux Quatre-Bras. Je l’ai vu.",
+    "arq": "fr/SOL_MAR_4_1.mp3",
+    "lingua": "fr",
+    "dur": 3.84,
+    "kb": 60.9,
+    "lufs_orig": -23.32,
+    "asr": "J'ai vu le flanc s'enfuir au quatre bras. Je l'ai vu !",
+    "nota": 0.56
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[haunted] J’ai vu le flanc s’enfuir aux Quatre-Bras. Je l’ai vu.",
+    "arq": "fr/SOL_MAR_4_2.mp3",
+    "lingua": "fr",
+    "dur": 3.84,
+    "kb": 60.9,
+    "lufs_orig": -20.88,
+    "asr": "J'ai vu le flin s'enfuir au quatre bras. Je l'ai vu !",
+    "nota": 0.48
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[haunted] J’ai vu le flanc s’enfuir aux Quatre-Bras. Je l’ai vu.",
+    "arq": "fr/SOL_MAR_4_3.mp3",
+    "lingua": "fr",
+    "dur": 3.84,
+    "kb": 60.9,
+    "lufs_orig": -20.55,
+    "asr": "J'ai vu le flanc s'enfuir au quatribre bras. Je l'ai vu.",
+    "nota": 0.48
    }
   },
   "SOL_MAR_5": {
@@ -4141,9 +4184,10 @@
     "texto": "[snarling] Arrière, démon !",
     "arq": "fr/SOL_PER_2_3.mp3",
     "lingua": "fr",
-    "dur": 2.32,
-    "kb": 37.2,
-    "asr": "Arrière des mots !",
+    "dur": 2.4,
+    "kb": 38.4,
+    "lufs_orig": -18.18,
+    "asr": "Rrrrr... arrière, démons !",
     "nota": 0.4
    }
   },
@@ -4351,7 +4395,8 @@
     "lingua": "fr",
     "dur": 2.0,
     "kb": 32.3,
-    "asr": "Quelqu'un a de la peau de Rintraud ?",
+    "lufs_orig": -19.36,
+    "asr": "Quelqu'un a de la peau de rentro?",
     "nota": 0.4
    },
    "fr_3": {
@@ -7251,6 +7296,71 @@
     "kb": 57.2,
     "asr": "Mine stopped hurting yesterday. That's worse.",
     "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[dry, tired] Meine tun seit gestern nicht mehr weh. Das ist schlimmer.",
+    "arq": "de/SOL_R_MAR_1_1.mp3",
+    "lingua": "de",
+    "dur": 4.16,
+    "kb": 66.2,
+    "lufs_orig": -25.28,
+    "asr": "Meine Tun seit gestern nicht mehr weh. Das ist schlimmer.",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[dry, tired] Meine tun seit gestern nicht mehr weh. Das ist schlimmer.",
+    "arq": "de/SOL_R_MAR_1_2.mp3",
+    "lingua": "de",
+    "dur": 4.0,
+    "kb": 63.7,
+    "lufs_orig": -26.2,
+    "asr": "Meine tun seit gestern nicht mehr weh. Denn es ist schlimmer.",
+    "nota": 0.857
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[dry, tired] Les miens ont arrêté de me faire mal hier. C’est pire.",
+    "arq": "fr/SOL_R_MAR_1_1.mp3",
+    "lingua": "fr",
+    "dur": 3.44,
+    "kb": 54.7,
+    "lufs_orig": -27.02,
+    "asr": "Les mines ont arrêté de me faire mal hier. C'est pire.",
+    "nota": 0.783
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[dry, tired] Les miens ont arrêté de me faire mal hier. C’est pire.",
+    "arq": "fr/SOL_R_MAR_1_2.mp3",
+    "lingua": "fr",
+    "dur": 3.6,
+    "kb": 57.2,
+    "lufs_orig": -22.48,
+    "asr": "Les miens ont arrêté de me faire mal hier. C'est pire.",
+    "nota": 0.87
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[dry, tired] Les miens ont arrêté de me faire mal hier. C’est pire.",
+    "arq": "fr/SOL_R_MAR_1_3.mp3",
+    "lingua": "fr",
+    "dur": 3.36,
+    "kb": 53.5,
+    "lufs_orig": -18.85,
+    "asr": "Les niens ont arrêté de ne faire mal hier. C'est pire.",
+    "nota": 0.696
    }
   },
   "SOL_R_MAR_2": {
@@ -7351,6 +7461,71 @@
     "kb": 54.7,
     "asr": "They say a lot of things. I'll believe it when I'm chewing.",
     "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[sceptical] Die sagen viel. Ich glaub’s, wenn ich kaue.",
+    "arq": "de/SOL_R_MAR_3_1.mp3",
+    "lingua": "de",
+    "dur": 3.6,
+    "kb": 57.2,
+    "lufs_orig": -24.07,
+    "asr": "Die sagen viel. Ich glaub's, wenn ich kauer.",
+    "nota": 0.706
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[sceptical] Die sagen viel. Ich glaub’s, wenn ich kaue.",
+    "arq": "de/SOL_R_MAR_3_2.mp3",
+    "lingua": "de",
+    "dur": 3.36,
+    "kb": 53.5,
+    "lufs_orig": -24.74,
+    "asr": "Die sagen viel. Ich glaub's, wenn ich kauer.",
+    "nota": 0.706
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[sceptical] On dit beaucoup de choses. J’y croirai quand je mâcherai.",
+    "arq": "fr/SOL_R_MAR_3_1.mp3",
+    "lingua": "fr",
+    "dur": 3.44,
+    "kb": 54.7,
+    "lufs_orig": -25.39,
+    "asr": "On dit beaucoup de choses. J'y croirais quand je mâcherai.",
+    "nota": 0.762
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[sceptical] On dit beaucoup de choses. J’y croirai quand je mâcherai.",
+    "arq": "fr/SOL_R_MAR_3_2.mp3",
+    "lingua": "fr",
+    "dur": 3.36,
+    "kb": 53.5,
+    "lufs_orig": -21.54,
+    "asr": "On dit beaucoup de choses. J'y croirai quand je marcherai.",
+    "nota": 0.762
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[sceptical] On dit beaucoup de choses. J’y croirai quand je mâcherai.",
+    "arq": "fr/SOL_R_MAR_3_3.mp3",
+    "lingua": "fr",
+    "dur": 3.28,
+    "kb": 52.3,
+    "lufs_orig": -18.95,
+    "asr": "On dit beaucoup de choses. J'y croirais quand je mâcherai.",
+    "nota": 0.762
    }
   },
   "SOL_R_MAR_4": {
@@ -7401,6 +7576,45 @@
     "kb": 43.7,
     "asr": "We all saw it. Now walk.",
     "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[firm, low] On l’a tous vu. Maintenant, marche.",
+    "arq": "fr/SOL_R_MAR_4_1.mp3",
+    "lingua": "fr",
+    "dur": 2.48,
+    "kb": 39.6,
+    "lufs_orig": -27.98,
+    "asr": "On l'a tous vu. Maintenant, marche !",
+    "nota": 0.769
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[firm, low] On l’a tous vu. Maintenant, marche.",
+    "arq": "fr/SOL_R_MAR_4_2.mp3",
+    "lingua": "fr",
+    "dur": 2.8,
+    "kb": 44.9,
+    "lufs_orig": -22.92,
+    "asr": "On l'a tous vu. Maintenant, marche.",
+    "nota": 0.769
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[firm, low] On l’a tous vu. Maintenant, marche.",
+    "arq": "fr/SOL_R_MAR_4_3.mp3",
+    "lingua": "fr",
+    "dur": 2.56,
+    "kb": 40.9,
+    "lufs_orig": -20.83,
+    "asr": "On l'a tous vu. Maintenant, marche.",
+    "nota": 0.769
    }
   },
   "SOL_R_MAR_5": {
@@ -7450,6 +7664,71 @@
     "dur": 2.88,
     "kb": 46.2,
     "asr": "I'll take the quiet over what comes after it.",
+    "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[quiet, grim] Mir ist die Stille lieber als das, was danach kommt.",
+    "arq": "de/SOL_R_MAR_5_1.mp3",
+    "lingua": "de",
+    "dur": 3.44,
+    "kb": 54.7,
+    "lufs_orig": -26.01,
+    "asr": "Mir ist die Stille lieber als das, was danach kommt.",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[quiet, grim] Mir ist die Stille lieber als das, was danach kommt.",
+    "arq": "de/SOL_R_MAR_5_2.mp3",
+    "lingua": "de",
+    "dur": 3.36,
+    "kb": 53.5,
+    "lufs_orig": -24.27,
+    "asr": "Mir ist die Stille lieber als das, was danach kommt.",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[quiet, grim] Je préfère le silence à ce qui vient après.",
+    "arq": "fr/SOL_R_MAR_5_1.mp3",
+    "lingua": "fr",
+    "dur": 2.48,
+    "kb": 39.6,
+    "lufs_orig": -26.76,
+    "asr": "Je préfère le silence à ce qui vient après.",
+    "nota": 1.0
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[quiet, grim] Je préfère le silence à ce qui vient après.",
+    "arq": "fr/SOL_R_MAR_5_2.mp3",
+    "lingua": "fr",
+    "dur": 2.48,
+    "kb": 39.6,
+    "lufs_orig": -22.75,
+    "asr": "Je préfère le silence à ce qui vient après.",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[quiet, grim] Je préfère le silence à ce qui vient après.",
+    "arq": "fr/SOL_R_MAR_5_3.mp3",
+    "lingua": "fr",
+    "dur": 2.4,
+    "kb": 38.4,
+    "lufs_orig": -20.96,
+    "asr": "Je préfère le silence à ce qui vient après.",
     "nota": 1.0
    }
   },
@@ -7501,6 +7780,71 @@
     "kb": 42.5,
     "asr": "Aye, and you'll do the same for me.",
     "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[quiet, steady] Abgemacht. Und du machst dasselbe für mich.",
+    "arq": "de/SOL_R_MAR_6_1.mp3",
+    "lingua": "de",
+    "dur": 3.2,
+    "kb": 51.1,
+    "lufs_orig": -25.35,
+    "asr": "Abgemacht. Und du machst dasselbe für mich.",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[quiet, steady] Abgemacht. Und du machst dasselbe für mich.",
+    "arq": "de/SOL_R_MAR_6_2.mp3",
+    "lingua": "de",
+    "dur": 3.2,
+    "kb": 51.1,
+    "lufs_orig": -26.22,
+    "asr": "Abgemacht. Und du machst das selbe für mich.",
+    "nota": 0.8
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[quiet, steady] D’accord. Et tu feras pareil pour moi.",
+    "arq": "fr/SOL_R_MAR_6_1.mp3",
+    "lingua": "fr",
+    "dur": 2.64,
+    "kb": 42.5,
+    "lufs_orig": -29.91,
+    "asr": "D'accord. Et tu feras pareil pour moi.",
+    "nota": 0.8
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[quiet, steady] D’accord. Et tu feras pareil pour moi.",
+    "arq": "fr/SOL_R_MAR_6_2.mp3",
+    "lingua": "fr",
+    "dur": 2.72,
+    "kb": 43.7,
+    "lufs_orig": -26.5,
+    "asr": "D'accord. Et tu feras pareil pour moi.",
+    "nota": 0.8
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[quiet, steady] D’accord. Et tu feras pareil pour moi.",
+    "arq": "fr/SOL_R_MAR_6_3.mp3",
+    "lingua": "fr",
+    "dur": 2.48,
+    "kb": 39.6,
+    "lufs_orig": -21.06,
+    "asr": "D'accord. Et tu fais rapparait pour moi.",
+    "nota": 0.533
    }
   },
   "SOL_R_FIM_2": {
@@ -7551,6 +7895,71 @@
     "kb": 56.0,
     "asr": "If I had any, I'd have drunk it already.",
     "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[weary laugh] Wenn ich welchen hätte, hätte ich ihn längst getrunken.",
+    "arq": "de/SOL_R_FIM_2_1.mp3",
+    "lingua": "de",
+    "dur": 4.32,
+    "kb": 68.6,
+    "lufs_orig": -23.23,
+    "asr": "Wenn ich welchen hätte, hätte ich ihn längst getrunken.",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[weary laugh] Wenn ich welchen hätte, hätte ich ihn längst getrunken.",
+    "arq": "de/SOL_R_FIM_2_2.mp3",
+    "lingua": "de",
+    "dur": 4.24,
+    "kb": 67.4,
+    "lufs_orig": -21.77,
+    "asr": "Wenn ich welchen hätte, hätte ich ihn längst getrunken.",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[weary laugh] Si j’en avais, je l’aurais déjà bu.",
+    "arq": "fr/SOL_R_FIM_2_1.mp3",
+    "lingua": "fr",
+    "dur": 3.12,
+    "kb": 49.8,
+    "lufs_orig": -25.73,
+    "asr": "Si j'en avais, je l'aurais déjà bu.",
+    "nota": 0.625
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[weary laugh] Si j’en avais, je l’aurais déjà bu.",
+    "arq": "fr/SOL_R_FIM_2_2.mp3",
+    "lingua": "fr",
+    "dur": 3.76,
+    "kb": 59.6,
+    "lufs_orig": -20.69,
+    "asr": "Si j'en avais, je l'aurais déjà bu.",
+    "nota": 0.625
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[weary laugh] Si j’en avais, je l’aurais déjà bu.",
+    "arq": "fr/SOL_R_FIM_2_3.mp3",
+    "lingua": "fr",
+    "dur": 3.44,
+    "kb": 54.7,
+    "lufs_orig": -17.98,
+    "asr": "Si j'en avais, j'aurais déjà bu.",
+    "nota": 0.533
    }
   },
   "SOL_R_FIM_3": {
@@ -7600,6 +8009,71 @@
     "dur": 2.24,
     "kb": 36.0,
     "asr": "Mine too. It passes.",
+    "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[gentle, low] Meine auch. Das geht vorbei.",
+    "arq": "de/SOL_R_FIM_3_1.mp3",
+    "lingua": "de",
+    "dur": 2.72,
+    "kb": 43.7,
+    "lufs_orig": -24.94,
+    "asr": "Meine auch. Das geht vorbei.",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[gentle, low] Meine auch. Das geht vorbei.",
+    "arq": "de/SOL_R_FIM_3_2.mp3",
+    "lingua": "de",
+    "dur": 2.72,
+    "kb": 43.7,
+    "lufs_orig": -27.86,
+    "asr": "Meine auch. Das geht vorbei.",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[gentle, low] Les miennes aussi. Ça passe.",
+    "arq": "fr/SOL_R_FIM_3_1.mp3",
+    "lingua": "fr",
+    "dur": 2.24,
+    "kb": 36.0,
+    "lufs_orig": -28.53,
+    "asr": "Les miennes aussi, ça passe.",
+    "nota": 1.0
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[gentle, low] Les miennes aussi. Ça passe.",
+    "arq": "fr/SOL_R_FIM_3_2.mp3",
+    "lingua": "fr",
+    "dur": 2.24,
+    "kb": 36.0,
+    "lufs_orig": -24.63,
+    "asr": "Les miennes aussi. Ça passe.",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[gentle, low] Les miennes aussi. Ça passe.",
+    "arq": "fr/SOL_R_FIM_3_3.mp3",
+    "lingua": "fr",
+    "dur": 2.24,
+    "kb": 36.0,
+    "lufs_orig": -22.34,
+    "asr": "Les miennes aussi, ça passe.",
     "nota": 1.0
    }
   },
@@ -7651,6 +8125,71 @@
     "kb": 32.3,
     "asr": "I got you! Load!",
     "nota": 0.889
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[shouting] Ich decke dich! Lade!",
+    "arq": "de/SOL_R_REC_1_1.mp3",
+    "lingua": "de",
+    "dur": 2.16,
+    "kb": 34.7,
+    "lufs_orig": -17.39,
+    "asr": "Ich decke dich! Lade!",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[shouting] Ich decke dich! Lade!",
+    "arq": "de/SOL_R_REC_1_2.mp3",
+    "lingua": "de",
+    "dur": 2.16,
+    "kb": 34.7,
+    "lufs_orig": -15.83,
+    "asr": "Ich decke dich! Lade!",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[shouting] Je te couvre ! Recharge !",
+    "arq": "fr/SOL_R_REC_1_1.mp3",
+    "lingua": "fr",
+    "dur": 2.16,
+    "kb": 34.7,
+    "lufs_orig": -19.05,
+    "asr": "Je te couvre ! Recharge !",
+    "nota": 1.0
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[shouting] Je te couvre ! Recharge !",
+    "arq": "fr/SOL_R_REC_1_2.mp3",
+    "lingua": "fr",
+    "dur": 2.24,
+    "kb": 36.0,
+    "lufs_orig": -19.63,
+    "asr": "Je te couvre ! Recharge !",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[shouting] Je te couvre ! Recharge !",
+    "arq": "fr/SOL_R_REC_1_3.mp3",
+    "lingua": "fr",
+    "dur": 2.24,
+    "kb": 36.0,
+    "lufs_orig": -18.06,
+    "asr": "Je te couvre ! Recharge !",
+    "nota": 1.0
    }
   },
   "SOL_R_MUN_2": {
@@ -7700,6 +8239,71 @@
     "dur": 1.28,
     "kb": 20.9,
     "asr": "Here, share mine.",
+    "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[quick, kind] Hier, teil mit mir.",
+    "arq": "de/SOL_R_MUN_2_1.mp3",
+    "lingua": "de",
+    "dur": 1.52,
+    "kb": 24.9,
+    "lufs_orig": -18.5,
+    "asr": "Hier, teil mit mir!",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[quick, kind] Hier, teil mit mir.",
+    "arq": "de/SOL_R_MUN_2_2.mp3",
+    "lingua": "de",
+    "dur": 1.6,
+    "kb": 26.2,
+    "lufs_orig": -19.92,
+    "asr": "Hier, teil mit mir!",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[quick, kind] Tiens, partage avec moi.",
+    "arq": "fr/SOL_R_MUN_2_1.mp3",
+    "lingua": "fr",
+    "dur": 1.52,
+    "kb": 24.9,
+    "lufs_orig": -22.64,
+    "asr": "Tiens, partage avec moi.",
+    "nota": 1.0
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[quick, kind] Tiens, partage avec moi.",
+    "arq": "fr/SOL_R_MUN_2_2.mp3",
+    "lingua": "fr",
+    "dur": 1.52,
+    "kb": 24.9,
+    "lufs_orig": -19.78,
+    "asr": "Tiens, partage avec moi.",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[quick, kind] Tiens, partage avec moi.",
+    "arq": "fr/SOL_R_MUN_2_3.mp3",
+    "lingua": "fr",
+    "dur": 1.52,
+    "kb": 24.9,
+    "lufs_orig": -20.31,
+    "asr": "Tiens, partage avec moi !",
     "nota": 1.0
    }
   },
@@ -8911,8 +9515,9 @@
     "lingua": "fr",
     "dur": 1.76,
     "kb": 28.6,
-    "asr": "Celui-là, abonne !",
-    "nota": 0.571
+    "lufs_orig": -17.93,
+    "asr": "Celui-là, à balle !",
+    "nota": 0.5
    },
    "fr_3": {
     "motor": "eleven",
@@ -8923,8 +9528,9 @@
     "lingua": "fr",
     "dur": 1.76,
     "kb": 28.6,
-    "asr": "Celui-là, à balle !",
-    "nota": 0.5
+    "lufs_orig": -18.0,
+    "asr": "Celui-là, à pas le !",
+    "nota": 0.667
    }
   },
   "SOL_R_CEN_2": {
@@ -8975,6 +9581,71 @@
     "kb": 42.5,
     "asr": "We will. There's no other way.",
     "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[grim, steady] Doch, das schaffen wir. Es gibt keinen anderen Weg.",
+    "arq": "de/SOL_R_CEN_2_1.mp3",
+    "lingua": "de",
+    "dur": 4.16,
+    "kb": 66.2,
+    "lufs_orig": -27.01,
+    "asr": "Doch das schaffen wir. Es gibt keinen anderen Weg.",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[grim, steady] Doch, das schaffen wir. Es gibt keinen anderen Weg.",
+    "arq": "de/SOL_R_CEN_2_2.mp3",
+    "lingua": "de",
+    "dur": 4.24,
+    "kb": 67.4,
+    "lufs_orig": -24.18,
+    "asr": "Doch das schaffen wir. Es gibt keinen anderen Weg.",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[grim, steady] Si, on tiendra. Il n’y a pas d’autre moyen.",
+    "arq": "fr/SOL_R_CEN_2_1.mp3",
+    "lingua": "fr",
+    "dur": 3.36,
+    "kb": 53.5,
+    "lufs_orig": -25.83,
+    "asr": "Si, on tiendra, il n'y a pas d'autre moyen.",
+    "nota": 0.7
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[grim, steady] Si, on tiendra. Il n’y a pas d’autre moyen.",
+    "arq": "fr/SOL_R_CEN_2_2.mp3",
+    "lingua": "fr",
+    "dur": 3.52,
+    "kb": 56.0,
+    "lufs_orig": -22.36,
+    "asr": "Si, on tiendra, il n'y a pas d'autre moyen.",
+    "nota": 0.7
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[grim, steady] Si, on tiendra. Il n’y a pas d’autre moyen.",
+    "arq": "fr/SOL_R_CEN_2_3.mp3",
+    "lingua": "fr",
+    "dur": 3.12,
+    "kb": 49.8,
+    "lufs_orig": -20.49,
+    "asr": "Si, on tiendra, il n'y a pas d'autre moyen.",
+    "nota": 0.7
    }
   },
   "SOL_PER_3": {
@@ -9413,6 +10084,7 @@
     "lingua": "fr",
     "dur": 1.6,
     "kb": 26.2,
+    "lufs_orig": -17.05,
     "asr": "Crève, moody !",
     "nota": 0.5
    }
@@ -10042,6 +10714,71 @@
     "kb": 46.2,
     "asr": "I'm fine! I'm fine! I swear!",
     "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[shaky, insisting] Mir geht’s gut. Mir geht’s gut, ich schwöre.",
+    "arq": "de/SOL_ARH_2_1.mp3",
+    "lingua": "de",
+    "dur": 3.52,
+    "kb": 56.0,
+    "lufs_orig": -19.18,
+    "asr": "Mir gehts gut! Mir gehts gut! Ich schwöre!",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[shaky, insisting] Mir geht’s gut. Mir geht’s gut, ich schwöre.",
+    "arq": "de/SOL_ARH_2_2.mp3",
+    "lingua": "de",
+    "dur": 3.68,
+    "kb": 58.4,
+    "lufs_orig": -17.42,
+    "asr": "Mir gehts gut! Mir gehts gut! Ich schwöre!",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[shaky, insisting] Ça va. Ça va, je le jure.",
+    "arq": "fr/SOL_ARH_2_1.mp3",
+    "lingua": "fr",
+    "dur": 2.88,
+    "kb": 46.2,
+    "lufs_orig": -21.72,
+    "asr": "Ça va. Ça va ! Je le jure !",
+    "nota": 1.0
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[shaky, insisting] Ça va. Ça va, je le jure.",
+    "arq": "fr/SOL_ARH_2_2.mp3",
+    "lingua": "fr",
+    "dur": 2.64,
+    "kb": 42.5,
+    "lufs_orig": -19.49,
+    "asr": "Ça va. Ça va, je le jure.",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[shaky, insisting] Ça va. Ça va, je le jure.",
+    "arq": "fr/SOL_ARH_2_3.mp3",
+    "lingua": "fr",
+    "dur": 2.64,
+    "kb": 42.5,
+    "lufs_orig": -19.49,
+    "asr": "Ça va, ça va, je le jure !",
+    "nota": 1.0
    }
   },
   "SOL_FEB_1": {
@@ -10202,6 +10939,71 @@
     "kb": 43.7,
     "asr": "Don't leave me. Don't leave me behind.",
     "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[feverish, pleading] Lasst mich nicht… lasst mich nicht zurück.",
+    "arq": "de/SOL_FEB_2_1.mp3",
+    "lingua": "de",
+    "dur": 2.96,
+    "kb": 47.4,
+    "lufs_orig": -19.46,
+    "asr": "Lasst mich nicht! Lasst mich nicht zurück!",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[feverish, pleading] Lasst mich nicht… lasst mich nicht zurück.",
+    "arq": "de/SOL_FEB_2_2.mp3",
+    "lingua": "de",
+    "dur": 3.04,
+    "kb": 48.6,
+    "lufs_orig": -18.83,
+    "asr": "Lasst mich nicht! Lasst mich nicht zurück!",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[feverish, pleading] Ne me laissez pas… ne me laissez pas derrière.",
+    "arq": "fr/SOL_FEB_2_1.mp3",
+    "lingua": "fr",
+    "dur": 2.8,
+    "kb": 44.9,
+    "lufs_orig": -20.61,
+    "asr": "Ne me laissez pas. Ne me laissez pas derrière.",
+    "nota": 1.0
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[feverish, pleading] Ne me laissez pas… ne me laissez pas derrière.",
+    "arq": "fr/SOL_FEB_2_2.mp3",
+    "lingua": "fr",
+    "dur": 2.88,
+    "kb": 46.2,
+    "lufs_orig": -18.89,
+    "asr": "Ne me laissez pas ! Ne me laissez pas derrière !",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[feverish, pleading] Ne me laissez pas… ne me laissez pas derrière.",
+    "arq": "fr/SOL_FEB_2_3.mp3",
+    "lingua": "fr",
+    "dur": 2.72,
+    "kb": 43.7,
+    "lufs_orig": -17.45,
+    "asr": "Le me laissez pas. Le me laissez pas derrière.",
+    "nota": 0.778
    }
   },
   "SOL_VIR_1": {
@@ -10362,6 +11164,71 @@
     "kb": 23.7,
     "asr": "Get away from him!",
     "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[urgent shout] Weg von ihm!",
+    "arq": "de/SOL_VIR_2_1.mp3",
+    "lingua": "de",
+    "dur": 1.28,
+    "kb": 20.9,
+    "lufs_orig": -16.99,
+    "asr": "Weg von ihm!",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[urgent shout] Weg von ihm!",
+    "arq": "de/SOL_VIR_2_2.mp3",
+    "lingua": "de",
+    "dur": 1.2,
+    "kb": 19.6,
+    "lufs_orig": -14.78,
+    "asr": "Weg von ihm!",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[urgent shout] Écartez-vous de lui !",
+    "arq": "fr/SOL_VIR_2_1.mp3",
+    "lingua": "fr",
+    "dur": 1.28,
+    "kb": 20.9,
+    "lufs_orig": -15.29,
+    "asr": "Écarter vous de lui !",
+    "nota": 0.75
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[urgent shout] Écartez-vous de lui !",
+    "arq": "fr/SOL_VIR_2_2.mp3",
+    "lingua": "fr",
+    "dur": 1.36,
+    "kb": 22.5,
+    "lufs_orig": -16.43,
+    "asr": "Écarter vous de lui !",
+    "nota": 0.75
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[urgent shout] Écartez-vous de lui !",
+    "arq": "fr/SOL_VIR_2_3.mp3",
+    "lingua": "fr",
+    "dur": 1.44,
+    "kb": 23.7,
+    "lufs_orig": -15.38,
+    "asr": "Écarter vous de lui !",
+    "nota": 0.75
    }
   },
   "SOL_PRD_1": {
@@ -10632,6 +11499,71 @@
     "kb": 24.9,
     "asr": "Save the colors!",
     "nota": 0.667
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[urgent shout] Rettet die Fahne!",
+    "arq": "de/SOL_BCA_2_1.mp3",
+    "lingua": "de",
+    "dur": 1.52,
+    "kb": 24.9,
+    "lufs_orig": -17.52,
+    "asr": "Rettet die Fahne!",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[urgent shout] Rettet die Fahne!",
+    "arq": "de/SOL_BCA_2_2.mp3",
+    "lingua": "de",
+    "dur": 1.44,
+    "kb": 23.7,
+    "lufs_orig": -17.51,
+    "asr": "Rettet die Fahne!",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[urgent shout] Sauvez le drapeau !",
+    "arq": "fr/SOL_BCA_2_1.mp3",
+    "lingua": "fr",
+    "dur": 1.28,
+    "kb": 20.9,
+    "lufs_orig": -18.06,
+    "asr": "Sauvez le drapeau !",
+    "nota": 1.0
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[urgent shout] Sauvez le drapeau !",
+    "arq": "fr/SOL_BCA_2_2.mp3",
+    "lingua": "fr",
+    "dur": 1.36,
+    "kb": 22.5,
+    "lufs_orig": -19.45,
+    "asr": "Sauvez le drapeau !",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[urgent shout] Sauvez le drapeau !",
+    "arq": "fr/SOL_BCA_2_3.mp3",
+    "lingua": "fr",
+    "dur": 1.36,
+    "kb": 22.5,
+    "lufs_orig": -17.97,
+    "asr": "Sauvez le drapeau !",
+    "nota": 1.0
    }
   },
   "SOL_BPE_1": {
@@ -10682,6 +11614,71 @@
     "kb": 29.8,
     "asr": "The colors stand!",
     "nota": 0.667
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[triumphant shout] Die Fahne steht!",
+    "arq": "de/SOL_BPE_1_1.mp3",
+    "lingua": "de",
+    "dur": 1.76,
+    "kb": 28.6,
+    "lufs_orig": -21.24,
+    "asr": "Die Fahne steht!",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[triumphant shout] Die Fahne steht!",
+    "arq": "de/SOL_BPE_1_2.mp3",
+    "lingua": "de",
+    "dur": 1.84,
+    "kb": 29.8,
+    "lufs_orig": -18.64,
+    "asr": "Die Fahne steht!",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[triumphant shout] Le drapeau tient bon !",
+    "arq": "fr/SOL_BPE_1_1.mp3",
+    "lingua": "fr",
+    "dur": 1.76,
+    "kb": 28.6,
+    "lufs_orig": -18.47,
+    "asr": "Le drapeau tient bon !",
+    "nota": 1.0
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[triumphant shout] Le drapeau tient bon !",
+    "arq": "fr/SOL_BPE_1_2.mp3",
+    "lingua": "fr",
+    "dur": 1.76,
+    "kb": 28.6,
+    "lufs_orig": -18.75,
+    "asr": "Le drapeau tient bon !",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[triumphant shout] Le drapeau tient bon !",
+    "arq": "fr/SOL_BPE_1_3.mp3",
+    "lingua": "fr",
+    "dur": 1.76,
+    "kb": 28.6,
+    "lufs_orig": -17.34,
+    "asr": "Le drapeau tient bon !",
+    "nota": 1.0
    }
   },
   "SOL_BRA_1": {
@@ -10732,6 +11729,71 @@
     "kb": 44.9,
     "asr": "To the colors lads! To the colors!",
     "nota": 0.714
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[rallying shout] Zur Fahne, Jungs! Zur Fahne!",
+    "arq": "de/SOL_BRA_1_1.mp3",
+    "lingua": "de",
+    "dur": 2.56,
+    "kb": 40.9,
+    "lufs_orig": -17.88,
+    "asr": "Zur Fahne, Jungs! Zur Fahne!",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[rallying shout] Zur Fahne, Jungs! Zur Fahne!",
+    "arq": "de/SOL_BRA_1_2.mp3",
+    "lingua": "de",
+    "dur": 2.64,
+    "kb": 42.5,
+    "lufs_orig": -16.29,
+    "asr": "Zur Fahne, Jungs! Zur Fahne!",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[rallying shout] Au drapeau, les gars ! Au drapeau !",
+    "arq": "fr/SOL_BRA_1_1.mp3",
+    "lingua": "fr",
+    "dur": 2.32,
+    "kb": 37.2,
+    "lufs_orig": -20.86,
+    "asr": "Au drapeau les gars ! Au drapeau !",
+    "nota": 1.0
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[rallying shout] Au drapeau, les gars ! Au drapeau !",
+    "arq": "fr/SOL_BRA_1_2.mp3",
+    "lingua": "fr",
+    "dur": 2.4,
+    "kb": 38.4,
+    "lufs_orig": -19.57,
+    "asr": "Au drapeau les gars ! Au drapeau !",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[rallying shout] Au drapeau, les gars ! Au drapeau !",
+    "arq": "fr/SOL_BRA_1_3.mp3",
+    "lingua": "fr",
+    "dur": 2.4,
+    "kb": 38.4,
+    "lufs_orig": -18.11,
+    "asr": "Au drapeau les gars, au drapeau !",
+    "nota": 1.0
    }
   },
   "SOL_CON_1": {
@@ -11032,6 +12094,71 @@
     "kb": 42.5,
     "asr": "Sorry mate, you'll not be needing these.",
     "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[quiet, apologetic] Tut mir leid, Kamerad. Du brauchst sie nicht mehr.",
+    "arq": "de/SOL_SAQ_1_1.mp3",
+    "lingua": "de",
+    "dur": 3.2,
+    "kb": 51.1,
+    "lufs_orig": -26.68,
+    "asr": "Tut mir Leid, Kamerad. Du brauchst sie nicht mehr.",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[quiet, apologetic] Tut mir leid, Kamerad. Du brauchst sie nicht mehr.",
+    "arq": "de/SOL_SAQ_1_2.mp3",
+    "lingua": "de",
+    "dur": 2.96,
+    "kb": 47.4,
+    "lufs_orig": -28.82,
+    "asr": "Tut mir leid, Kamerad. Du brauchst sie nicht mehr.",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[quiet, apologetic] Désolé, l’ami. Tu n’en auras plus besoin.",
+    "arq": "fr/SOL_SAQ_1_1.mp3",
+    "lingua": "fr",
+    "dur": 2.88,
+    "kb": 46.2,
+    "lufs_orig": -28.6,
+    "asr": "Désolé, l'ami. Tu n'en auras plus besoin.",
+    "nota": 0.625
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[quiet, apologetic] Désolé, l’ami. Tu n’en auras plus besoin.",
+    "arq": "fr/SOL_SAQ_1_2.mp3",
+    "lingua": "fr",
+    "dur": 2.96,
+    "kb": 47.4,
+    "lufs_orig": -24.34,
+    "asr": "Désolé, Lami. Tu n'en auras plus besoin.",
+    "nota": 0.8
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[quiet, apologetic] Désolé, l’ami. Tu n’en auras plus besoin.",
+    "arq": "fr/SOL_SAQ_1_3.mp3",
+    "lingua": "fr",
+    "dur": 2.8,
+    "kb": 44.9,
+    "lufs_orig": -20.64,
+    "asr": "Désolé, l'ami. Tu n'en auras plus besoin.",
+    "nota": 0.625
    }
   },
   "SOL_SAQ_2": {
@@ -11302,6 +12429,71 @@
     "kb": 38.4,
     "asr": "The pale one! Shoot the pale one!",
     "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[urgent shout] Der Bleiche! Schießt auf den Bleichen!",
+    "arq": "de/SOL_GRI_2_1.mp3",
+    "lingua": "de",
+    "dur": 2.56,
+    "kb": 40.9,
+    "lufs_orig": -18.04,
+    "asr": "Der Bleiche schießt auf den Bleichen!",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[urgent shout] Der Bleiche! Schießt auf den Bleichen!",
+    "arq": "de/SOL_GRI_2_2.mp3",
+    "lingua": "de",
+    "dur": 2.56,
+    "kb": 40.9,
+    "lufs_orig": -15.64,
+    "asr": "Der Bleiche schießt auf den Bleichen!",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[urgent shout] Le pâle ! Tirez sur le pâle !",
+    "arq": "fr/SOL_GRI_2_1.mp3",
+    "lingua": "fr",
+    "dur": 2.24,
+    "kb": 36.0,
+    "lufs_orig": -16.12,
+    "asr": "Le pâle ! Tiré sur le pâle !",
+    "nota": 0.833
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[urgent shout] Le pâle ! Tirez sur le pâle !",
+    "arq": "fr/SOL_GRI_2_2.mp3",
+    "lingua": "fr",
+    "dur": 2.24,
+    "kb": 36.0,
+    "lufs_orig": -18.41,
+    "asr": "Le pal ! Tiré sur le pal !",
+    "nota": 0.5
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[urgent shout] Le pâle ! Tirez sur le pâle !",
+    "arq": "fr/SOL_GRI_2_3.mp3",
+    "lingua": "fr",
+    "dur": 2.24,
+    "kb": 36.0,
+    "lufs_orig": -19.0,
+    "asr": "Le pâle ! Tiré sur le pâle !",
+    "nota": 0.833
    }
   },
   "SOL_GR2_1": {
@@ -11653,6 +12845,71 @@
     "dur": 1.92,
     "kb": 31.1,
     "asr": "At least there's bread here.",
+    "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[dry humour] Wenigstens gibt es hier Brot.",
+    "arq": "de/SOL_HGC_1_1.mp3",
+    "lingua": "de",
+    "dur": 2.96,
+    "kb": 47.4,
+    "lufs_orig": -24.48,
+    "asr": "Hm, wenigstens gibt es hier Brot.",
+    "nota": 0.909
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[dry humour] Wenigstens gibt es hier Brot.",
+    "arq": "de/SOL_HGC_1_2.mp3",
+    "lingua": "de",
+    "dur": 2.48,
+    "kb": 39.6,
+    "lufs_orig": -25.58,
+    "asr": "Wenigstens gibt es hier Brot.",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[dry humour] Au moins, ici, il y a du pain.",
+    "arq": "fr/SOL_HGC_1_1.mp3",
+    "lingua": "fr",
+    "dur": 2.8,
+    "kb": 44.9,
+    "lufs_orig": -28.15,
+    "asr": "Au moins ici, il y a du pan.",
+    "nota": 0.875
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[dry humour] Au moins, ici, il y a du pain.",
+    "arq": "fr/SOL_HGC_1_2.mp3",
+    "lingua": "fr",
+    "dur": 3.04,
+    "kb": 48.6,
+    "lufs_orig": -23.1,
+    "asr": "Au moins ici, il y a du pain.",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[dry humour] Au moins, ici, il y a du pain.",
+    "arq": "fr/SOL_HGC_1_3.mp3",
+    "lingua": "fr",
+    "dur": 2.8,
+    "kb": 44.9,
+    "lufs_orig": -19.57,
+    "asr": "Au moins ici, il y a du pain.",
     "nota": 1.0
    }
   },
@@ -12034,6 +13291,71 @@
     "kb": 47.4,
     "asr": "The wounded men in the barn won't stop groaning.",
     "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[grim, low] Die Verwundeten in der Scheune hören nicht auf zu stöhnen.",
+    "arq": "de/SOL_HGC_5_1.mp3",
+    "lingua": "de",
+    "dur": 3.52,
+    "kb": 56.0,
+    "lufs_orig": -24.17,
+    "asr": "Die Verwundeten in der Scheune hören nicht aufzustönen.",
+    "nota": 0.778
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[grim, low] Die Verwundeten in der Scheune hören nicht auf zu stöhnen.",
+    "arq": "de/SOL_HGC_5_2.mp3",
+    "lingua": "de",
+    "dur": 3.52,
+    "kb": 56.0,
+    "lufs_orig": -24.02,
+    "asr": "Die Verwundeten in der Scheune hören nicht aufzustönen.",
+    "nota": 0.778
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[grim, low] Les blessés dans la grange n’arrêtent pas de gémir.",
+    "arq": "fr/SOL_HGC_5_1.mp3",
+    "lingua": "fr",
+    "dur": 2.88,
+    "kb": 46.2,
+    "lufs_orig": -27.69,
+    "asr": "Les blessés dans la grange n'arrêtent pas de j'émir.",
+    "nota": 0.7
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[grim, low] Les blessés dans la grange n’arrêtent pas de gémir.",
+    "arq": "fr/SOL_HGC_5_2.mp3",
+    "lingua": "fr",
+    "dur": 2.96,
+    "kb": 47.4,
+    "lufs_orig": -24.18,
+    "asr": "Les blessés dans la grange n'arrêtent pas de j'aimer.",
+    "nota": 0.7
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[grim, low] Les blessés dans la grange n’arrêtent pas de gémir.",
+    "arq": "fr/SOL_HGC_5_3.mp3",
+    "lingua": "fr",
+    "dur": 2.96,
+    "kb": 47.4,
+    "lufs_orig": -20.37,
+    "asr": "Les blessés dans la grange n'arrêtent pas de j'aimir.",
+    "nota": 0.7
    }
   },
   "SOL_R_HGC_4": {
@@ -12083,6 +13405,71 @@
     "dur": 2.16,
     "kb": 34.7,
     "asr": "Too long. Eyes on the wall.",
+    "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[gruff, low] Zu lange. Augen auf die Mauer.",
+    "arq": "de/SOL_R_HGC_4_1.mp3",
+    "lingua": "de",
+    "dur": 2.56,
+    "kb": 40.9,
+    "lufs_orig": -21.43,
+    "asr": "Zu lange Augen auf die Mauer",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[gruff, low] Zu lange. Augen auf die Mauer.",
+    "arq": "de/SOL_R_HGC_4_2.mp3",
+    "lingua": "de",
+    "dur": 2.8,
+    "kb": 44.9,
+    "lufs_orig": -18.57,
+    "asr": "Zu lange. Augen auf die Mauer.",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[gruff, low] Trop longtemps. Surveille le mur.",
+    "arq": "fr/SOL_R_HGC_4_1.mp3",
+    "lingua": "fr",
+    "dur": 2.24,
+    "kb": 36.0,
+    "lufs_orig": -23.98,
+    "asr": "Trop longtemps, surveillance.",
+    "nota": 0.5
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[gruff, low] Trop longtemps. Surveille le mur.",
+    "arq": "fr/SOL_R_HGC_4_2.mp3",
+    "lingua": "fr",
+    "dur": 2.32,
+    "kb": 37.2,
+    "lufs_orig": -22.85,
+    "asr": "Trop longtemps. Surveille le mur.",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[gruff, low] Trop longtemps. Surveille le mur.",
+    "arq": "fr/SOL_R_HGC_4_3.mp3",
+    "lingua": "fr",
+    "dur": 2.24,
+    "kb": 36.0,
+    "lufs_orig": -21.44,
+    "asr": "Trop longtemps, surveille le mur.",
     "nota": 1.0
    }
   },
@@ -12244,6 +13631,71 @@
     "kb": 51.1,
     "asr": "Reload and plug the gaps. They'll be back.",
     "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[grim, firm] Nachladen und die Lücken stopfen. Die kommen wieder.",
+    "arq": "de/SOL_HGO_2_1.mp3",
+    "lingua": "de",
+    "dur": 3.76,
+    "kb": 59.6,
+    "lufs_orig": -21.38,
+    "asr": "Nachlagen und die Lücken stopfen. Die kommen wieder.",
+    "nota": 0.875
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[grim, firm] Nachladen und die Lücken stopfen. Die kommen wieder.",
+    "arq": "de/SOL_HGO_2_2.mp3",
+    "lingua": "de",
+    "dur": 3.92,
+    "kb": 62.5,
+    "lufs_orig": -19.66,
+    "asr": "Nachladen und die Lücken stopfen. Die kommen wieder.",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[grim, firm] Rechargez et bouchez les trous. Ils vont revenir.",
+    "arq": "fr/SOL_HGO_2_1.mp3",
+    "lingua": "fr",
+    "dur": 3.2,
+    "kb": 51.1,
+    "lufs_orig": -20.94,
+    "asr": "Recharger et boucher les trous. Ils vont revenir.",
+    "nota": 0.75
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[grim, firm] Rechargez et bouchez les trous. Ils vont revenir.",
+    "arq": "fr/SOL_HGO_2_2.mp3",
+    "lingua": "fr",
+    "dur": 3.2,
+    "kb": 51.1,
+    "lufs_orig": -18.81,
+    "asr": "Recharger et boucher les trous. Ils vont revenir.",
+    "nota": 0.75
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[grim, firm] Rechargez et bouchez les trous. Ils vont revenir.",
+    "arq": "fr/SOL_HGO_2_3.mp3",
+    "lingua": "fr",
+    "dur": 3.2,
+    "kb": 51.1,
+    "lufs_orig": -17.8,
+    "asr": "Recharger et boucher les trous, ils vont revenir.",
+    "nota": 0.75
    }
   },
   "SOL_HGM_1": {
@@ -13143,5 +14595,5 @@
    "en": "gUbIduqGzBP438teh4ZA"
   }
  },
- "eleven_gastos": 0
+ "eleven_gastos": 2408
 }
