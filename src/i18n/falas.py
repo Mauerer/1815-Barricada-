@@ -214,7 +214,7 @@ TAG = {
  'CAP_CHUVA': 'shouting over wind and rain', 'CAP_FALHA': 'irritated but in control',
  'TUT_MARCHA': 'calm, instructive', 'TUT_FRENTE': 'approving, then explaining slowly', 'TUT_PELOTAO': 'instructive', 'TUT_HOMEM': 'curt',
  'TUT_CIA': 'instructive', 'TUT_CASA': 'instructive, serious', 'TUT_ORDENS': 'practical, brisk',
- 'TUT_QUADRO': 'instructive, unhurried', 'TUT_FORMA': 'listing, the square part graver', 'TUT_COLUNA': 'curt, approving',
+ 'TUT_QUADRO': 'instructive, unhurried', 'TUT_FORMA': 'listing, steady', 'TUT_COLUNA': 'curt, approving',
  'TUT_FOGO': 'practical, then a warning', 'TUT_AJUDA': 'light, almost fatherly',
  'TUT_MAPA': 'practical', 'TUT_CARROCA': 'practical, the last sentence graver', 'TUT_FIM': 'decisive',
  'FER_P1': 'weak, urgent', 'FER_P2': 'tired, a thread of hope', 'CAP_R_PAIOL': 'practical, decided',
