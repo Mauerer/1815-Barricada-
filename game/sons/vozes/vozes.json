@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-09T13:31:12Z",
+ "gerado": "2026-12-09T13:32:48Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -9961,37 +9961,37 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "GgV5QStPLpmkN7FOHJtY",
-    "texto": "[strained, trying to sound calm] Ce n’est rien… juste une égratignure.",
+    "texto": "[strained, trying to sound calm] Ce n’est rien… juste une petite blessure.",
     "arq": "fr/SOL_ARH_1_1.mp3",
     "lingua": "fr",
-    "dur": 3.04,
-    "kb": 48.6,
-    "asr": "Ce n'est rien. Juste une égratignure.",
-    "nota": 0.769
+    "dur": 3.2,
+    "kb": 51.1,
+    "asr": "Ce n'est rien. Juste une petite blessure.",
+    "nota": 0.8
    },
    "fr_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "j9RedbMRSNQ74PyikQwD",
-    "texto": "[strained, trying to sound calm] Ce n’est rien… juste une égratignure.",
+    "texto": "[strained, trying to sound calm] Ce n’est rien… juste une petite blessure.",
     "arq": "fr/SOL_ARH_1_2.mp3",
     "lingua": "fr",
-    "dur": 3.2,
-    "kb": 51.1,
-    "asr": "Ce n'est rien, juste une églatignure.",
-    "nota": 0.615
+    "dur": 3.52,
+    "kb": 56.0,
+    "asr": "Ce n'est rien. Juste une petite blessure.",
+    "nota": 0.8
    },
    "fr_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[strained, trying to sound calm] Ce n’est rien… juste une égratignure.",
+    "texto": "[strained, trying to sound calm] Ce n’est rien… juste une petite blessure.",
     "arq": "fr/SOL_ARH_1_3.mp3",
     "lingua": "fr",
-    "dur": 2.96,
-    "kb": 47.4,
-    "asr": "Ce n'est rien, juste une négatinure.",
-    "nota": 0.615
+    "dur": 3.2,
+    "kb": 51.1,
+    "asr": "Ce n'est rien, juste une petite blessure.",
+    "nota": 0.8
    }
   },
   "SOL_ARH_2": {
@@ -11221,37 +11221,37 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "GgV5QStPLpmkN7FOHJtY",
-    "texto": "[urgent shout] Celui-là va hurler ! Abattez-le !",
+    "texto": "[urgent shout] Celui-là va crier ! Tirez dessus !",
     "arq": "fr/SOL_GRI_1_1.mp3",
     "lingua": "fr",
-    "dur": 2.16,
-    "kb": 34.7,
-    "asr": "Ce n'est pas le cas !",
-    "nota": 0.167
+    "dur": 2.24,
+    "kb": 36.0,
+    "asr": "Celui-là va crier ! Tiré dessus !",
+    "nota": 0.833
    },
    "fr_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "j9RedbMRSNQ74PyikQwD",
-    "texto": "[urgent shout] Celui-là va hurler ! Abattez-le !",
+    "texto": "[urgent shout] Celui-là va crier ! Tirez dessus !",
     "arq": "fr/SOL_GRI_1_2.mp3",
     "lingua": "fr",
     "dur": 2.32,
     "kb": 37.2,
-    "asr": "Celui-là va hurler ! Amatez-le !",
+    "asr": "Celui-là va crier ! Tiré dessus !",
     "nota": 0.833
    },
    "fr_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[urgent shout] Celui-là va hurler ! Abattez-le !",
+    "texto": "[urgent shout] Celui-là va crier ! Tirez dessus !",
     "arq": "fr/SOL_GRI_1_3.mp3",
     "lingua": "fr",
-    "dur": 2.32,
-    "kb": 37.2,
-    "asr": "Celui-là va hurler ! Abattez-le !",
-    "nota": 1.0
+    "dur": 2.24,
+    "kb": 36.0,
+    "asr": "Celui-là va crier ! Tiré dessus !",
+    "nota": 0.833
    }
   },
   "SOL_GRI_2": {
@@ -11911,5 +11911,5 @@
    "en": "gUbIduqGzBP438teh4ZA"
   }
  },
- "eleven_gastos": 2433
+ "eleven_gastos": 0
 }
