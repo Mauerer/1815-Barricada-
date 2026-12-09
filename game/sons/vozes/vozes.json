@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-09T14:15:41Z",
+ "gerado": "2026-12-09T17:48:51Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -618,12 +618,12 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "NFG5qt843uXKj4pFvR7C",
-    "texto": "[listing, short pauses] Bottom right are the orders: Fire, Run, Halt, Rally and Occupy; and above them, the formation.",
+    "texto": "[practical, brisk] Run, Halt and Rally do what they say. Occupy, then a tap on a house, puts men at its windows.",
     "arq": "en/TUT_ORDENS.mp3",
     "lingua": "en",
-    "dur": 8.4,
-    "kb": 132.3,
-    "asr": "Bottom right are the orders – Fire, Run, Halt, Rally and Occupy, and above them the formation.",
+    "dur": 6.4,
+    "kb": 100.9,
+    "asr": "Run, halt and rally do what they say. Occupy, then a tap on a house, puts men at its windows.",
     "nota": 1.0
    }
   },
@@ -1178,13 +1178,13 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "NFG5qt843uXKj4pFvR7C",
-    "texto": "[practical] Top corner, the map: tap it to look there. And the two times button speeds things up when the road is quiet.",
+    "texto": "[practical] Top corner, the map: tap it to look there. And the 1× button, bottom right, speeds time up when the road is quiet.",
     "arq": "en/TUT_MAPA.mp3",
     "lingua": "en",
-    "dur": 6.96,
-    "kb": 109.8,
-    "asr": "Top corner, the map. Tap it to look there. And the two times button speeds things up when the road is quiet.",
-    "nota": 1.0
+    "dur": 8.16,
+    "kb": 128.6,
+    "asr": "top corner, the map, tap it to look there. And the one times button, bottom right, speeds time up when the road is quiet.",
+    "nota": 0.936
    }
   },
   "SOL_VE_1": {
@@ -12573,6 +12573,79 @@
     "dur": 2.32,
     "kb": 37.2,
     "asr": "Ils sont dans la cour ! Ils sont entrés !",
+    "nota": 1.0
+   }
+  },
+  "TUT_QUADRO": {
+   "en": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "NFG5qt843uXKj4pFvR7C",
+    "texto": "[instructive, unhurried] To command several men, tap Select at the top and drag a box around them. Then tap the ground.",
+    "arq": "en/TUT_QUADRO.mp3",
+    "lingua": "en",
+    "dur": 6.72,
+    "kb": 106.2,
+    "asr": "To command several men, tap Select at the top and drag a box around them. Then tap the ground.",
+    "nota": 1.0
+   }
+  },
+  "TUT_FORMA": {
+   "en": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "NFG5qt843uXKj4pFvR7C",
+    "texto": "[listing, the square part graver] Above the orders is the formation: Line to fire, Column to march, Square when they surround us. Tap Square.",
+    "arq": "en/TUT_FORMA.mp3",
+    "lingua": "en",
+    "dur": 8.88,
+    "kb": 139.6,
+    "asr": "A square part, above the orders, is the formation. Line to fire, column to march, square when they surround us. Tap square.",
+    "nota": 0.927,
+    "marca_lida": [
+     "part"
+    ]
+   }
+  },
+  "TUT_COLUNA": {
+   "en": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "NFG5qt843uXKj4pFvR7C",
+    "texto": "[curt, approving] Now Column, to follow the road.",
+    "arq": "en/TUT_COLUNA.mp3",
+    "lingua": "en",
+    "dur": 2.24,
+    "kb": 36.0,
+    "asr": "Now column to follow the road.",
+    "nota": 1.0
+   }
+  },
+  "TUT_FOGO": {
+   "en": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "NFG5qt843uXKj4pFvR7C",
+    "texto": "[practical, then a warning] Fire lets the men shoot at will. Off, they hold their fire: the noise of the shots draws more of the infected.",
+    "arq": "en/TUT_FOGO.mp3",
+    "lingua": "en",
+    "dur": 6.8,
+    "kb": 107.4,
+    "asr": "Fire lets the men shoot at will. Off they hold their fire. The noise of the shots draws more of the infected.",
+    "nota": 1.0
+   }
+  },
+  "TUT_AJUDA": {
+   "en": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "NFG5qt843uXKj4pFvR7C",
+    "texto": "[light, almost fatherly] Forgotten something? Under Help, at the top, short videos show how it is done.",
+    "arq": "en/TUT_AJUDA.mp3",
+    "lingua": "en",
+    "dur": 5.36,
+    "kb": 84.9,
+    "asr": "Forgotten something? Under help at the top short videos show how it is done.",
     "nota": 1.0
    }
   }
