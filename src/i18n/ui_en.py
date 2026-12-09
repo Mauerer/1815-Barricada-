@@ -216,6 +216,8 @@ UI = [
     ('Dar fim', 'End it'), ('Cirurgião: o mordido se deita e espera o cirurgião cauterizar a mordida', 'Surgeon: the bitten man lies down and waits for the surgeon to cauterise the bite'),
     ('Dar fim: um companheiro poupa o mordido de virar (toque duas vezes)', 'End it: a comrade spares the bitten man from turning (tap twice)'),
     ('Livro da Companhia', 'Company Roll'), ('Livro', 'Roll'), ('Fechar', 'Close'), ('3º Batalhão · Royal Scots', '3rd Battalion · Royal Scots'),
+    # v96: o tutorial que mostra
+    ('Ver como', 'Show me'), ('Assuntos', 'Topics'), ('Vídeo indisponível nesta versão', 'Video not available in this version'),
 ]
 
 # as notas compridas de baixo das abas

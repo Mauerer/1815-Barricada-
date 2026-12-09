@@ -462,6 +462,20 @@
 "tag": "curt"
 },
 {
+"id": "TUT_QUADRO",
+"pt": "Para mandar em vários homens, toque em Escolher, no alto, e arraste um quadro em volta deles. Depois, toque no chão.",
+"en": "To command several men, tap Select at the top and drag a box around them. Then tap the ground.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: escolher vários homens com um quadro",
+"dir": "Didático, sem pressa.",
+"orig": "en",
+"voz": {
+"en": "To command several men, tap Select at the top and drag a box around them. Then tap the ground."
+},
+"tag": "instructive, unhurried"
+},
+{
 "id": "TUT_CIA",
 "pt": "O cartão da bandeira, antes dos pelotões, chama a companhia inteira de volta. Toque nele.",
 "en": "The colour card, before the platoons, calls the whole company back. Tap it.",
@@ -490,30 +504,72 @@
 "tag": "instructive, serious"
 },
 {
+"id": "TUT_FORMA",
+"pt": "Em cima das ordens fica a formação: Linha para atirar, Coluna para marchar, Quadrado quando nos cercarem. Toque em Quadrado.",
+"en": "Above the orders is the formation: Line to fire, Column to march, Square when they surround us. Tap Square.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: a formação",
+"dir": "Enumerando; \"Quadrado quando nos cercarem\" mais sério.",
+"orig": "en",
+"voz": {
+"en": "Above the orders is the formation: Line to fire, Column to march, Square when they surround us. Tap Square."
+},
+"tag": "listing, the square part graver"
+},
+{
+"id": "TUT_COLUNA",
+"pt": "Agora Coluna, para seguirmos pela estrada.",
+"en": "Now Column, to follow the road.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: de volta à coluna",
+"dir": "Curto, aprovando.",
+"orig": "en",
+"voz": {
+"en": "Now Column, to follow the road."
+},
+"tag": "curt, approving"
+},
+{
+"id": "TUT_FOGO",
+"pt": "Fogo deixa os homens atirarem à vontade. Apagado, eles seguram o fogo: o barulho dos tiros atrai mais infectados.",
+"en": "Fire lets the men shoot at will. Off, they hold their fire: the noise of the shots draws more of the infected.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: o botão Fogo",
+"dir": "Prático; a segunda frase como advertência.",
+"orig": "en",
+"voz": {
+"en": "Fire lets the men shoot at will. Off, they hold their fire: the noise of the shots draws more of the infected."
+},
+"tag": "practical, then a warning"
+},
+{
 "id": "TUT_ORDENS",
-"pt": "Embaixo, à direita, ficam as ordens: Fogo, Correr, Parar, Reunir e Ocupar; e, em cima delas, a formação.",
-"en": "Bottom right are the orders: Fire, Run, Halt, Rally and Occupy; and above them, the formation.",
+"pt": "Correr, Parar e Reunir fazem o que dizem. Ocupar, e depois um toque numa casa, põe homens nas janelas dela.",
+"en": "Run, Halt and Rally do what they say. Occupy, then a tap on a house, puts men at its windows.",
 "quem": "cap",
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: os botões de ordem",
-"dir": "Enumerando, com pausa curta entre as ordens.",
+"dir": "Prático, rápido.",
 "orig": "en",
 "voz": {
-"en": "Bottom right are the orders: Fire, Run, Halt, Rally and Occupy; and above them, the formation."
+"en": "Run, Halt and Rally do what they say. Occupy, then a tap on a house, puts men at its windows."
 },
-"tag": "listing, short pauses"
+"tag": "practical, brisk"
 },
 {
 "id": "TUT_MAPA",
-"pt": "No canto de cima, o mapa: toque nele para olhar lá. E o botão 2× acelera o tempo quando a estrada estiver calma.",
-"en": "Top corner, the map: tap it to look there. And the 2× button speeds things up when the road is quiet.",
+"pt": "No canto de cima, o mapa: toque nele para olhar lá. E o botão 1×, embaixo à direita, acelera o tempo quando a estrada estiver calma.",
+"en": "Top corner, the map: tap it to look there. And the 1× button, bottom right, speeds time up when the road is quiet.",
 "quem": "cap",
 "nome": "Capitão William Buckley",
 "quando": "Tutorial: o minimapa e a velocidade",
-"dir": "Prático; \"2×\" se lê \"dois vezes\".",
+"dir": "Prático; \"1×\" se lê \"um vez\" (\"one times\").",
 "orig": "en",
 "voz": {
-"en": "Top corner, the map: tap it to look there. And the two times button speeds things up when the road is quiet."
+"en": "Top corner, the map: tap it to look there. And the one-times button, bottom right, speeds time up when the road is quiet."
 },
 "tag": "practical"
 },
@@ -530,6 +586,20 @@
 "en": "If ammunition runs out, tap a wagon to take more. Without the wagons, none of this matters."
 },
 "tag": "practical, the last sentence graver"
+},
+{
+"id": "TUT_AJUDA",
+"pt": "Esqueceu alguma coisa? Em Ajuda, no alto, vídeos curtos mostram como se faz.",
+"en": "Forgotten something? Under Help, at the top, short videos show how it is done.",
+"quem": "cap",
+"nome": "Capitão William Buckley",
+"quando": "Tutorial: a Ajuda com os vídeos",
+"dir": "Leve, quase paternal.",
+"orig": "en",
+"voz": {
+"en": "Forgotten something? Under Help, at the top, short videos show how it is done."
+},
+"tag": "light, almost fatherly"
 },
 {
 "id": "TUT_FIM",
