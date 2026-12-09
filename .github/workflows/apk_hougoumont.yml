@@ -38,6 +38,7 @@ jobs:
           if [ -d game/sons ]; then cp -r game/sons www/sons; fi
           rm -rf www/sons/vozes/testes www/sons/vozes/vozes.json
           if [ -d game/mapa ]; then cp -r game/mapa www/mapa; fi
+          if [ -d game/tutorial ]; then cp -r game/tutorial www/tutorial; fi   # os vídeos do "Como jogar" (v96)
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' www/index.html
           sed -i '1i <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>window.FSQ_HG=1</script></head><body>' www/index.html
           head -c 400 www/index.html
