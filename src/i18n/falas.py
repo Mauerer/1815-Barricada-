@@ -438,13 +438,13 @@ BARK_FR = {'SOL_VE_1': 'Les voilà !',
  'SOL_COR_1': 'Pauvres diables. On ne peut même pas les enterrer.',
  'SOL_COR_2': 'Ne regarde pas, petit. Continue d’avancer.',
  'SOL_MRD_1': 'Il s’est fait mordre !',
- 'SOL_ARH_1': 'Ce n’est rien… juste une égratignure.',
+ 'SOL_ARH_1': 'Ce n’est rien… juste une petite blessure.',
  'SOL_FEB_1': 'Je brûle… mon Dieu, je brûle…',
  'SOL_VIR_1': 'Il est devenu l’un d’eux !',
  'SOL_PRD_1': 'Pardonne-moi, petit.',
  'SOL_BCA_1': 'Le drapeau ! Le drapeau est tombé !',
  'SOL_SAQ_2': 'Encore des cartouches ici !',
- 'SOL_GRI_1': 'Celui-là va hurler ! Abattez-le !',
+ 'SOL_GRI_1': 'Celui-là va crier ! Tirez dessus !',
  'SOL_GR2_1': 'Il a appelé les autres !'}
 # v71: o prussiano fala alemão e o grito do sargento é em francês, nas duas versões do jogo (a caixa de fala mostra a tradução
 # em português ou inglês); a voz destas é só a do idioma original
