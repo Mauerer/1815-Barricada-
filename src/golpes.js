@@ -118,7 +118,7 @@ function gpBuild(wk,n){const sw=wk==='sw',G=sw?CQS_B:CQG_B,RH=sw?CQS_RH:CQG_RH,L
         er:kv(CQG_ER,[[GP_W,UP_ER]],TE),el:kv(CQG_EL,[[GP_W,UP_EL]],TE),
         lab:[[0,'Em guarda'],[GP_0,'Ergue o machado'],[GP_W,'Machadada de cima!'],[GP_F,'Em guarda']]};
       L.wu.forEach(function(k){if(k.t>GP_0&&k.t<TE)k.sp='f'})}
-    else{D=1.28;dk=ZD_IDX.machadoPeito;H2=GP_H+ZDEATH[dk].fim;TE=H2+1.05;nome='Crava e arranca com um chute';ev=[[GP_H,'sg','peito'],[H2,'po','barriga']];
+    else{D=1.28;dk=ZD_IDX.machadoPeito;H2=GP_H+ZDEATH[dk].fim;TE=H2+1.05;nome='Crava e arranca com um chute';ev=[[GP_H,'sg','peito'],[H2,'po','barriga'],[H2+.08,'sg','peito']];   // v97: o machado sai do peito e o sangue jorra
       // crava no peito: o machado desce de cima e fica preso; o corpo dele pende no ferro. O pioneiro firma a perna da frente,
       // recolhe o joelho de trás e solta a sola na barriga dele enquanto os braços puxam: o infectado sai do machado e cai
       const CH=B({ry:RY-.02,rz:.1,yaw:-.18,ty:.0,tx:.0,lhx:-.05,lkx:.1,rhx:-1.2,rkx:1.6}),KK=B({ry:RY-.01,rz:.22,yaw:-.15,rp:-.2,tx:.12,lhx:.2,lkx:.06,rhx:-1.38,rkx:.15});

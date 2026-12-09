@@ -8,12 +8,12 @@ function cfgSave(){try{localStorage.setItem('barricada-cfg2',JSON.stringify(CFG)
 // ---------- som. Os efeitos e os ambientes são gravações (BigSoundBank.com, de Joseph Sardin, em CC0), carregadas da pasta
 // sons/; se um arquivo faltar, toca a versão sintetizada. v75: a música do menu ("Luto") toca por um elemento de áudio, em
 // laço, sem decodificar a faixa inteira na memória (no celular a decodificação demorava ou falhava e a música não vinha).
-const SND=(function(){let musEl=null,musF=null,ac=null,mus=null,sfx=null,ambG=null,nbuf=null,on=false,unl=false,loading=false;const BUF={},AMB={},last={},
+const SND=(function(){let musEl=null,musF=null,ac=null,mus=null,sfx=null,ambG=null,vzG=null,nbuf=null,on=false,unl=false,loading=false;const BUF={},AMB={},last={},
   FILES=['amb_chuva','amb_vento','bandeira','corvos','corvo1','corvo2','corvo3','trovao1','trovao2','trovao3','trovao4','trovao5','amb_noite','amb_fogo','amb_dia','passos','comer','tiro1','tiro2','tiro3','pistola','corte','zunido','soco1','soco2','soco3','zumbi1','zumbi2','zumbi3','zumbi4','zumbi5','porta','ranger','madeira','queda','caixa1','caixa2','rufo','grito','saque','sino','amb_vendaval','amb_assobio','amb_coracao','moscas','sussurro','coruja','ossos1','ossos2','lama','rangido','canhao','dor','falha','berro'];
-  function ctx(){if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;try{ac=new AC()}catch(e){return null}mus=ac.createGain();sfx=ac.createGain();ambG=ac.createGain();const cp=ac.createDynamicsCompressor();mus.connect(cp);sfx.connect(cp);ambG.connect(cp);cp.connect(ac.destination);
+  function ctx(){if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;try{ac=new AC()}catch(e){return null}mus=ac.createGain();sfx=ac.createGain();ambG=ac.createGain();vzG=ac.createGain();const cp=ac.createDynamicsCompressor();mus.connect(cp);sfx.connect(cp);ambG.connect(cp);vzG.connect(cp);cp.connect(ac.destination);
       nbuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;vol()}
     if(ac.state==='suspended')ac.resume();return ac}
-  function vol(){if(mus){mus.gain.value=CFG.musica*.55;sfx.gain.value=CFG.efeitos*.9;ambG.gain.value=CFG.efeitos*.5}if(musEl&&on&&!musF)musEl.volume=Math.min(1,CFG.musica*.55)}
+  function vol(){if(mus){mus.gain.value=CFG.musica*.55;sfx.gain.value=CFG.efeitos*.9;ambG.gain.value=CFG.efeitos*.5;vzG.gain.value=CFG.efeitos>0?Math.max(.6,CFG.efeitos)*.95:0}if(musEl&&on&&!musF)musEl.volume=Math.min(1,CFG.musica*.55)}
   // carrega os arquivos um a um (os do menu primeiro); cada um que chega já pode tocar
   function load(){if(loading||!ac)return;loading=true;let k=0;const next=function(){if(k>=FILES.length)return;const n=FILES[k++],x=new XMLHttpRequest();x.open('GET','sons/'+n+'.mp3');x.responseType='arraybuffer';
       x.onload=function(){if(x.response&&x.response.byteLength>500){try{ac.decodeAudioData(x.response,function(b){BUF[n]=b;amb();next()},function(){next()})}catch(e){next()}}else next()};x.onerror=next;try{x.send()}catch(e){next()}};next();next()}
@@ -31,20 +31,32 @@ const SND=(function(){let musEl=null,musF=null,ac=null,mus=null,sfx=null,ambG=nu
   function tone(t,dur,f0,f1,g,dest,type){const o=ac.createOscillator();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur);const a=ac.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(a);a.connect(dest);o.start(t);o.stop(t+dur+.02)}
   // v71: as vozes das falas: cada arquivo é carregado na primeira vez e guardado; toca no canal dos efeitos e abaixa a música e
   // os ambientes enquanto fala. voz() devolve {ended, stop()}; sem áudio ligado (ou sem o arquivo), já vem terminada
-  const VZ={};let duckN=0,grN=0;
-  function vozCarrega(p,cb){let q=VZ[p];if(q){if(q.done){if(cb)cb(q.b)}else if(cb)q.cb.push(cb);return}
-    q=VZ[p]={b:null,done:false,cb:cb?[cb]:[]};const fim=function(b){q.b=b||null;q.done=true;const L=q.cb;q.cb=[];L.forEach(function(f){try{f(q.b)}catch(e){}})};
+  const VZ=new Map();let duckN=0,grN=0,vzSeg=0;
+  // v97: VZ guarda, por arquivo, o áudio já aberto ({b, done, cb}); a ordem do Map é a do uso (o mais antigo primeiro), e passando
+  // de K_VZMAX segundos guardados sai o usado há mais tempo
+  const K_VZMAX=240;
+  function vzUsa(k,q){VZ.delete(k);VZ.set(k,q);if(vzSeg<=K_VZMAX)return;for(const [kk,qq] of VZ){if(vzSeg<=K_VZMAX*.8)break;if(!qq.done||kk===k)continue;if(qq.b)vzSeg-=qq.b.duration;VZ.delete(kk)}}
+  function vzAbre(p,cb){let q=VZ.get(p);if(q){vzUsa(p,q);if(q.done){if(cb)cb(q.b)}else if(cb)q.cb.push(cb);return}
+    q={b:null,done:false,cb:cb?[cb]:[]};VZ.set(p,q);const fim=function(b){q.b=b||null;q.done=true;if(q.b)vzSeg+=q.b.duration;vzUsa(p,q);const L=q.cb;q.cb=[];L.forEach(function(f){try{f(q.b)}catch(e){}})};
     if(!ac){fim(null);return}const x=new XMLHttpRequest();x.open('GET',p);x.responseType='arraybuffer';
     x.onload=function(){if(x.response&&x.response.byteLength>500){try{ac.decodeAudioData(x.response,fim,function(){fim(null)})}catch(e){fim(null)}}else fim(null)};x.onerror=function(){fim(null)};try{x.send()}catch(e){fim(null)}}
-  function duck(d){duckN=Math.max(0,duckN+d);if(!mus||!ac)return;const t=ac.currentTime,k=duckN>0;mus.gain.setTargetAtTime(CFG.musica*.55*(k?.4:1),t,.15);ambG.gain.setTargetAtTime(CFG.efeitos*.5*(k?.5:1),t,.25)}
+  // v97: o índice dos pacotes (só existe na versão da web): {arquivo da voz: [pacote, início (s), duração (s)]}
+  let VPK;const VPKQ=[];
+  function vpkCarrega(){if(VPK!==undefined||vpkCarrega.on)return;vpkCarrega.on=1;const fim=function(v){VPK=v&&v.p?v.p:null;VPKQ.splice(0).forEach(function(f){try{f()}catch(e){}})};
+    const x=new XMLHttpRequest();x.open('GET','sons/vozes/pacotes.json');x.onload=function(){let v=null;if(x.status<400)try{v=JSON.parse(x.responseText)}catch(e){}fim(v)};x.onerror=function(){fim(null)};try{x.send()}catch(e){fim(null)}}
+  // a voz p: cb({b: o áudio, o: onde começa, d: quanto dura}) ou cb(null)
+  function vozCarrega(p,cb){if(VPK===undefined){VPKQ.push(function(){vozCarrega(p,cb)});vpkCarrega();return}
+    const k=VPK&&VPK[p];if(k){vzAbre(k[0],function(b){if(cb)cb(b?{b:b,o:k[1],d:k[2]}:null)});return}
+    vzAbre(p,function(b){if(cb)cb(b?{b:b,o:0,d:0}:null)})}
+  function duck(d){duckN=Math.max(0,duckN+d);if(!mus||!ac)return;const t=ac.currentTime,k=duckN>0;mus.gain.setTargetAtTime(CFG.musica*.55*(k?.4:1),t,.15);ambG.gain.setTargetAtTime(CFG.efeitos*.5*(k?.5:1),t,.25);sfx.gain.setTargetAtTime(CFG.efeitos*.9*(k?.62:1),t,.12)}
   function voz(p,g){const h={ended:false,src:null,stop:function(){if(h.src){try{h.src.stop()}catch(e){}}else h.ended=true}};
     if(!ac||ac.state!=='running'||CFG.efeitos<=0){h.ended=true;return h}
-    vozCarrega(p,function(b){if(h.ended)return;if(!b||!ac||ac.state==='closed'){h.ended=true;return}const s=ac.createBufferSource(),a=ac.createGain();s.buffer=b;a.gain.value=g||1;s.connect(a);a.connect(sfx);
-      s.onended=function(){if(h.src===s){h.src=null;h.ended=true;duck(-1)}};h.src=s;duck(1);s.start()});return h}
+    vozCarrega(p,function(e){if(h.ended)return;if(!e||!ac||ac.state==='closed'){h.ended=true;return}const s=ac.createBufferSource(),a=ac.createGain();s.buffer=e.b;a.gain.value=g||1;s.connect(a);a.connect(vzG||sfx);
+      s.onended=function(){if(h.src===s){h.src=null;h.ended=true;duck(-1)}};h.src=s;duck(1);if(e.d)s.start(0,e.o,e.d);else s.start()});return h}
   return {vol:vol,unlock:function(){unl=true;if(ctx())load()},play:play,seq:seq,has:function(n){return !!BUF[n]},amb:function(w){want=w||{};amb()},playing:function(){return on},
     voz:voz,vozPre:function(p){if(ac)vozCarrega(p)},
     // v75: um grito curto (sem abaixar a música nem os ambientes), no canal dos efeitos; no máximo três ao mesmo tempo
-    grito:function(p,g){if(!ac||ac.state!=='running'||CFG.efeitos<=0||grN>=3)return false;grN++;vozCarrega(p,function(b){if(!b||!ac||ac.state==='closed'){grN--;return}const s=ac.createBufferSource(),a=ac.createGain();s.buffer=b;s.playbackRate.value=.96+Math.random()*.08;a.gain.value=g||1;s.connect(a);a.connect(sfx);s.onended=function(){grN--};s.start()});return true},
+    grito:function(p,g){if(!ac||ac.state!=='running'||CFG.efeitos<=0||grN>=3)return false;grN++;vozCarrega(p,function(e){if(!e||!ac||ac.state==='closed'){grN--;return}const s=ac.createBufferSource(),a=ac.createGain();s.buffer=e.b;s.playbackRate.value=.96+Math.random()*.08;a.gain.value=g||1;s.connect(a);a.connect(sfx);s.onended=function(){grN--};if(e.d)s.start(0,e.o,e.d);else s.start()});return true},
     // v75: a música do menu entra e sai devagar (volume do elemento de áudio); sem o gesto do jogador o navegador recusa o play,
     // e ela tenta de novo no próximo toque
     music:function(go){if(go===on&&(!go||(musEl&&!musEl.paused)))return;on=go;if(!musEl){if(!go)return;musEl=new Audio('sons/musica_menu.mp3');musEl.loop=true;musEl.preload='auto';musEl.volume=0}
