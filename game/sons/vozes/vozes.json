@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-09T14:13:15Z",
+ "gerado": "2026-12-09T14:15:41Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -11495,37 +11495,37 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "GgV5QStPLpmkN7FOHJtY",
-    "texto": "[quiet, haunted] Celui-là s’est battu avec nous aux Quatre-Bras.",
+    "texto": "[quiet, haunted] Celui-là s’est battu avec nous à Quatre-Bras.",
     "arq": "fr/SOL_COF_3_1.mp3",
     "lingua": "fr",
-    "dur": 2.8,
-    "kb": 44.9,
-    "asr": "celui-là s'est battu avec nous aux quatre bras.",
+    "dur": 2.64,
+    "kb": 42.5,
+    "asr": "celui-là s'est battu avec nous à quatre bras.",
     "nota": 0.842
    },
    "fr_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "j9RedbMRSNQ74PyikQwD",
-    "texto": "[quiet, haunted] Celui-là s’est battu avec nous aux Quatre-Bras.",
+    "texto": "[quiet, haunted] Celui-là s’est battu avec nous à Quatre-Bras.",
     "arq": "fr/SOL_COF_3_2.mp3",
     "lingua": "fr",
-    "dur": 2.72,
-    "kb": 43.7,
-    "asr": "Celui-là s'est battu avec nous au quatribre bras.",
-    "nota": 0.632
+    "dur": 2.88,
+    "kb": 46.2,
+    "asr": "Celui-là s'est battu avec nous à quatre bras.",
+    "nota": 0.842
    },
    "fr_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[quiet, haunted] Celui-là s’est battu avec nous aux Quatre-Bras.",
+    "texto": "[quiet, haunted] Celui-là s’est battu avec nous à Quatre-Bras.",
     "arq": "fr/SOL_COF_3_3.mp3",
     "lingua": "fr",
-    "dur": 2.96,
-    "kb": 47.4,
-    "asr": "Celui-là s'est battu avec nous au quatre bras.",
-    "nota": 0.737
+    "dur": 2.88,
+    "kb": 46.2,
+    "asr": "Celui-là s'est battu avec nous à quatre bras.",
+    "nota": 0.842
    }
   },
   "SOL_COP_1": {
@@ -11771,49 +11771,49 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "U5UjeJMsOvyhYhXfZdvZ",
-    "texto": "[whispering, uneasy] Did you hear that? Out in the wood.",
+    "texto": "[whispering, uneasy] Did you hear that? Out there, in the wood.",
     "arq": "en/SOL_HGC_3_1.mp3",
     "lingua": "en",
-    "dur": 2.72,
-    "kb": 43.7,
-    "asr": "Did you hear that? Out in the wood.",
+    "dur": 3.36,
+    "kb": 53.5,
+    "asr": "Did you hear that? Out there in the wood.",
     "nota": 1.0
    },
    "en_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "y6p0SvBlfEe2MH4XN7BP",
-    "texto": "[whispering, uneasy] Did you hear that? Out in the wood.",
+    "texto": "[whispering, uneasy] Did you hear that? Out there, in the wood.",
     "arq": "en/SOL_HGC_3_2.mp3",
     "lingua": "en",
-    "dur": 2.56,
-    "kb": 40.9,
-    "asr": "Did you hear that? Out in the wood.",
+    "dur": 3.12,
+    "kb": 49.8,
+    "asr": "Did you hear that? Out there, in the wood.",
     "nota": 1.0
    },
    "en_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "Yb3ZTfswWNw4bvhJ05Fx",
-    "texto": "[whispering, uneasy] Did you hear that? Out in the wood.",
+    "texto": "[whispering, uneasy] Did you hear that? Out there, in the wood.",
     "arq": "en/SOL_HGC_3_3.mp3",
     "lingua": "en",
-    "dur": 2.72,
-    "kb": 43.7,
-    "asr": "Did you hear that? I win the woods.",
-    "nota": 0.625
+    "dur": 3.28,
+    "kb": 52.3,
+    "asr": "Did you hear that? Out there in the wood.",
+    "nota": 1.0
    },
    "en_4": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "gUbIduqGzBP438teh4ZA",
-    "texto": "[whispering, uneasy] Did you hear that? Out in the wood.",
+    "texto": "[whispering, uneasy] Did you hear that? Out there, in the wood.",
     "arq": "en/SOL_HGC_3_4.mp3",
     "lingua": "en",
-    "dur": 2.4,
-    "kb": 38.4,
-    "asr": "Did you hear that? Out in the wood.",
-    "nota": 1.0
+    "dur": 3.12,
+    "kb": 49.8,
+    "asr": "Did you hear that? Art there in the wood.",
+    "nota": 0.889
    },
    "de_1": {
     "motor": "eleven",
@@ -11843,37 +11843,37 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "GgV5QStPLpmkN7FOHJtY",
-    "texto": "[whispering, uneasy] Tu as entendu ? Là-bas, dans le bois.",
+    "texto": "[whispering, uneasy] Tu as entendu ? Là, dans le bois.",
     "arq": "fr/SOL_HGC_3_1.mp3",
     "lingua": "fr",
-    "dur": 2.64,
-    "kb": 42.5,
-    "asr": "Tu as entendu ? Là-bas, dans le bois.",
+    "dur": 2.56,
+    "kb": 40.9,
+    "asr": "Tu as entendu ? Là, dans le bois !",
     "nota": 1.0
    },
    "fr_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "j9RedbMRSNQ74PyikQwD",
-    "texto": "[whispering, uneasy] Tu as entendu ? Là-bas, dans le bois.",
+    "texto": "[whispering, uneasy] Tu as entendu ? Là, dans le bois.",
     "arq": "fr/SOL_HGC_3_2.mp3",
     "lingua": "fr",
-    "dur": 2.64,
-    "kb": 42.5,
-    "asr": "Tu as entendu ? Là-bas, dans le bois.",
+    "dur": 2.48,
+    "kb": 39.6,
+    "asr": "Tu as entendu ? Là, dans le bois.",
     "nota": 1.0
    },
    "fr_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "t4fHUMAMZxaaV2inHOnb",
-    "texto": "[whispering, uneasy] Tu as entendu ? Là-bas, dans le bois.",
+    "texto": "[whispering, uneasy] Tu as entendu ? Là, dans le bois.",
     "arq": "fr/SOL_HGC_3_3.mp3",
     "lingua": "fr",
-    "dur": 2.48,
-    "kb": 39.6,
-    "asr": "Tu as entendu ? Y'a pas ? Dans le bois !",
-    "nota": 0.706
+    "dur": 2.56,
+    "kb": 40.9,
+    "asr": "Tu as entendu ? Là, dans le bois.",
+    "nota": 1.0
    }
   },
   "SOL_HGC_4": {
@@ -11991,49 +11991,49 @@
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "U5UjeJMsOvyhYhXfZdvZ",
-    "texto": "[grim, low] The wounded in the barn won't stop groaning.",
+    "texto": "[grim, low] The wounded men in the barn won't stop groaning.",
     "arq": "en/SOL_HGC_5_1.mp3",
     "lingua": "en",
-    "dur": 2.8,
-    "kb": 44.9,
-    "asr": "The wounded in the barn won't stop groaning.",
+    "dur": 2.96,
+    "kb": 47.4,
+    "asr": "The wounded men in the barn won't stop groaning.",
     "nota": 1.0
    },
    "en_2": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "y6p0SvBlfEe2MH4XN7BP",
-    "texto": "[grim, low] The wounded in the barn won't stop groaning.",
+    "texto": "[grim, low] The wounded men in the barn won't stop groaning.",
     "arq": "en/SOL_HGC_5_2.mp3",
     "lingua": "en",
-    "dur": 2.72,
-    "kb": 43.7,
-    "asr": "The winded and the barn won't stop groaning.",
-    "nota": 0.778
+    "dur": 3.36,
+    "kb": 53.5,
+    "asr": "The wounded man and the barn won't stop groaning.",
+    "nota": 0.8
    },
    "en_3": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "Yb3ZTfswWNw4bvhJ05Fx",
-    "texto": "[grim, low] The wounded in the barn won't stop groaning.",
+    "texto": "[grim, low] The wounded men in the barn won't stop groaning.",
     "arq": "en/SOL_HGC_5_3.mp3",
     "lingua": "en",
-    "dur": 2.8,
-    "kb": 44.9,
-    "asr": "The wounded and the barn won't stop groaning.",
-    "nota": 0.889
+    "dur": 2.96,
+    "kb": 47.4,
+    "asr": "The wounded men in the barn won't stop groaning.",
+    "nota": 1.0
    },
    "en_4": {
     "motor": "eleven",
     "modelo": "eleven_v4",
     "voz": "gUbIduqGzBP438teh4ZA",
-    "texto": "[grim, low] The wounded in the barn won't stop groaning.",
+    "texto": "[grim, low] The wounded men in the barn won't stop groaning.",
     "arq": "en/SOL_HGC_5_4.mp3",
     "lingua": "en",
     "dur": 2.96,
     "kb": 47.4,
-    "asr": "The wounded and the barn won't stop groaning.",
-    "nota": 0.889
+    "asr": "The wounded men in the barn won't stop groaning.",
+    "nota": 1.0
    }
   },
   "SOL_R_HGC_4": {
@@ -13073,5 +13073,5 @@
    "en": "gUbIduqGzBP438teh4ZA"
   }
  },
- "eleven_gastos": 1872
+ "eleven_gastos": 0
 }
