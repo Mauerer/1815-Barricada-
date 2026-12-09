@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-09T13:32:48Z",
+ "gerado": "2026-12-09T14:13:15Z",
  "motores": {
   "kokoro": "0.9.4",
   "misaki": "0.9.4",
@@ -11413,6 +11413,1168 @@
     "asr": "Il a appelé les autres !",
     "nota": 1.0
    }
+  },
+  "SOL_COF_1": {
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[shocked] C’est Lefèvre… de ma compagnie !",
+    "arq": "fr/SOL_COF_1_1.mp3",
+    "lingua": "fr",
+    "dur": 2.48,
+    "kb": 39.6,
+    "asr": "C'est le fèvre de ma compagnie !",
+    "nota": 0.5
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[shocked] C’est Lefèvre… de ma compagnie !",
+    "arq": "fr/SOL_COF_1_2.mp3",
+    "lingua": "fr",
+    "dur": 2.48,
+    "kb": 39.6,
+    "asr": "C'est le fèvre de ma compagnie !",
+    "nota": 0.5
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[shocked] C’est Lefèvre… de ma compagnie !",
+    "arq": "fr/SOL_COF_1_3.mp3",
+    "lingua": "fr",
+    "dur": 2.48,
+    "kb": 39.6,
+    "asr": "C'est le fèvre de ma compagnie !",
+    "nota": 0.5
+   }
+  },
+  "SOL_COF_2": {
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[horrified, quiet] Mon Dieu… c’est le sergent Dubois.",
+    "arq": "fr/SOL_COF_2_1.mp3",
+    "lingua": "fr",
+    "dur": 3.12,
+    "kb": 49.8,
+    "asr": "Mon Dieu, c'est le sergent du bois.",
+    "nota": 0.571
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[horrified, quiet] Mon Dieu… c’est le sergent Dubois.",
+    "arq": "fr/SOL_COF_2_2.mp3",
+    "lingua": "fr",
+    "dur": 3.04,
+    "kb": 48.6,
+    "asr": "Mon Dieu, c'est le sergent du bois.",
+    "nota": 0.571
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[horrified, quiet] Mon Dieu… c’est le sergent Dubois.",
+    "arq": "fr/SOL_COF_2_3.mp3",
+    "lingua": "fr",
+    "dur": 2.8,
+    "kb": 44.9,
+    "asr": "Mon Dieu, c'est le sergent du bois.",
+    "nota": 0.571
+   }
+  },
+  "SOL_COF_3": {
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[quiet, haunted] Celui-là s’est battu avec nous aux Quatre-Bras.",
+    "arq": "fr/SOL_COF_3_1.mp3",
+    "lingua": "fr",
+    "dur": 2.8,
+    "kb": 44.9,
+    "asr": "celui-là s'est battu avec nous aux quatre bras.",
+    "nota": 0.842
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[quiet, haunted] Celui-là s’est battu avec nous aux Quatre-Bras.",
+    "arq": "fr/SOL_COF_3_2.mp3",
+    "lingua": "fr",
+    "dur": 2.72,
+    "kb": 43.7,
+    "asr": "Celui-là s'est battu avec nous au quatribre bras.",
+    "nota": 0.632
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[quiet, haunted] Celui-là s’est battu avec nous aux Quatre-Bras.",
+    "arq": "fr/SOL_COF_3_3.mp3",
+    "lingua": "fr",
+    "dur": 2.96,
+    "kb": 47.4,
+    "asr": "Celui-là s'est battu avec nous au quatre bras.",
+    "nota": 0.737
+   }
+  },
+  "SOL_COP_1": {
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[shocked] Das ist Becker… aus unserem Bataillon!",
+    "arq": "de/SOL_COP_1_1.mp3",
+    "lingua": "de",
+    "dur": 3.36,
+    "kb": 53.5,
+    "asr": "Das ist Bäcker! Aus unserem Battalion!",
+    "nota": 0.667
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[shocked] Das ist Becker… aus unserem Bataillon!",
+    "arq": "de/SOL_COP_1_2.mp3",
+    "lingua": "de",
+    "dur": 3.04,
+    "kb": 48.6,
+    "asr": "Das ist Bäcker aus unserem Battalion!",
+    "nota": 0.667
+   }
+  },
+  "SOL_COP_2": {
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[horrified, quiet] Herrgott… das ist Feldwebel Krause.",
+    "arq": "de/SOL_COP_2_1.mp3",
+    "lingua": "de",
+    "dur": 3.44,
+    "kb": 54.7,
+    "asr": "Herr Gott, das ist Feldwebel Krause!",
+    "nota": 0.727
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[horrified, quiet] Herrgott… das ist Feldwebel Krause.",
+    "arq": "de/SOL_COP_2_2.mp3",
+    "lingua": "de",
+    "dur": 3.44,
+    "kb": 54.7,
+    "asr": "Herr Gott, das ist Feldwebel Krause.",
+    "nota": 0.727
+   }
+  },
+  "SOL_COP_3": {
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[quiet, haunted] Der war mit uns bei Ligny.",
+    "arq": "de/SOL_COP_3_1.mp3",
+    "lingua": "de",
+    "dur": 2.0,
+    "kb": 32.3,
+    "asr": "Der war mit uns bei Lini.",
+    "nota": 0.833
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[quiet, haunted] Der war mit uns bei Ligny.",
+    "arq": "de/SOL_COP_3_2.mp3",
+    "lingua": "de",
+    "dur": 2.08,
+    "kb": 33.5,
+    "asr": "Da war mit uns bei Lini.",
+    "nota": 0.667
+   }
+  },
+  "SOL_HGC_1": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[dry humour] At least there's bread here.",
+    "arq": "en/SOL_HGC_1_1.mp3",
+    "lingua": "en",
+    "dur": 2.32,
+    "kb": 37.2,
+    "asr": "At least there's bread here.",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[dry humour] At least there's bread here.",
+    "arq": "en/SOL_HGC_1_2.mp3",
+    "lingua": "en",
+    "dur": 2.08,
+    "kb": 33.5,
+    "asr": "At least there's bread here.",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[dry humour] At least there's bread here.",
+    "arq": "en/SOL_HGC_1_3.mp3",
+    "lingua": "en",
+    "dur": 2.48,
+    "kb": 39.6,
+    "asr": "At least there's bread here.",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[dry humour] At least there's bread here.",
+    "arq": "en/SOL_HGC_1_4.mp3",
+    "lingua": "en",
+    "dur": 1.92,
+    "kb": 31.1,
+    "asr": "At least there's bread here.",
+    "nota": 1.0
+   }
+  },
+  "SOL_HGC_2": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[uneasy, low] These walls are thick. Pray God they're thick enough.",
+    "arq": "en/SOL_HGC_2_1.mp3",
+    "lingua": "en",
+    "dur": 4.0,
+    "kb": 63.7,
+    "asr": "These walls are thick. Pray God they're thick enough.",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[uneasy, low] These walls are thick. Pray God they're thick enough.",
+    "arq": "en/SOL_HGC_2_2.mp3",
+    "lingua": "en",
+    "dur": 3.84,
+    "kb": 60.9,
+    "asr": "These walls are thick. Pray God they're thick enough.",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[uneasy, low] These walls are thick. Pray God they're thick enough.",
+    "arq": "en/SOL_HGC_2_3.mp3",
+    "lingua": "en",
+    "dur": 3.68,
+    "kb": 58.4,
+    "asr": "These walls are thick. I pray God they're thick enough.",
+    "nota": 0.952
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[uneasy, low] These walls are thick. Pray God they're thick enough.",
+    "arq": "en/SOL_HGC_2_4.mp3",
+    "lingua": "en",
+    "dur": 3.84,
+    "kb": 60.9,
+    "asr": "These walls are thick. Pray God they're thick enough.",
+    "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[uneasy, low] Die Mauern sind dick. Gott gebe, dass es reicht.",
+    "arq": "de/SOL_HGC_2_1.mp3",
+    "lingua": "de",
+    "dur": 3.76,
+    "kb": 59.6,
+    "asr": "Die Mauern sind dick. Gott gebe, dass es reicht.",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[uneasy, low] Die Mauern sind dick. Gott gebe, dass es reicht.",
+    "arq": "de/SOL_HGC_2_2.mp3",
+    "lingua": "de",
+    "dur": 3.6,
+    "kb": 57.2,
+    "asr": "Die Mauern sind dick. Gott gebe, dass es reicht.",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[uneasy, low] Ces murs sont épais. Pourvu que ça suffise.",
+    "arq": "fr/SOL_HGC_2_1.mp3",
+    "lingua": "fr",
+    "dur": 3.2,
+    "kb": 51.1,
+    "asr": "Ces murs sont épais pour vu que ça suffise.",
+    "nota": 0.824
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[uneasy, low] Ces murs sont épais. Pourvu que ça suffise.",
+    "arq": "fr/SOL_HGC_2_2.mp3",
+    "lingua": "fr",
+    "dur": 3.44,
+    "kb": 54.7,
+    "asr": "Ces murs sont épais pourvu que ça suffise.",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[uneasy, low] Ces murs sont épais. Pourvu que ça suffise.",
+    "arq": "fr/SOL_HGC_2_3.mp3",
+    "lingua": "fr",
+    "dur": 3.28,
+    "kb": 52.3,
+    "asr": "Ces murs sont épais pour vu que ça suffise.",
+    "nota": 0.824
+   }
+  },
+  "SOL_HGC_3": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[whispering, uneasy] Did you hear that? Out in the wood.",
+    "arq": "en/SOL_HGC_3_1.mp3",
+    "lingua": "en",
+    "dur": 2.72,
+    "kb": 43.7,
+    "asr": "Did you hear that? Out in the wood.",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[whispering, uneasy] Did you hear that? Out in the wood.",
+    "arq": "en/SOL_HGC_3_2.mp3",
+    "lingua": "en",
+    "dur": 2.56,
+    "kb": 40.9,
+    "asr": "Did you hear that? Out in the wood.",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[whispering, uneasy] Did you hear that? Out in the wood.",
+    "arq": "en/SOL_HGC_3_3.mp3",
+    "lingua": "en",
+    "dur": 2.72,
+    "kb": 43.7,
+    "asr": "Did you hear that? I win the woods.",
+    "nota": 0.625
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[whispering, uneasy] Did you hear that? Out in the wood.",
+    "arq": "en/SOL_HGC_3_4.mp3",
+    "lingua": "en",
+    "dur": 2.4,
+    "kb": 38.4,
+    "asr": "Did you hear that? Out in the wood.",
+    "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[whispering, uneasy] Hast du das gehört? Da drüben im Wald.",
+    "arq": "de/SOL_HGC_3_1.mp3",
+    "lingua": "de",
+    "dur": 3.04,
+    "kb": 48.6,
+    "asr": "Hast du das gehört? Da drüben im Wald!",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[whispering, uneasy] Hast du das gehört? Da drüben im Wald.",
+    "arq": "de/SOL_HGC_3_2.mp3",
+    "lingua": "de",
+    "dur": 2.88,
+    "kb": 46.2,
+    "asr": "Hast du das gehört? Da drüben im Wald!",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[whispering, uneasy] Tu as entendu ? Là-bas, dans le bois.",
+    "arq": "fr/SOL_HGC_3_1.mp3",
+    "lingua": "fr",
+    "dur": 2.64,
+    "kb": 42.5,
+    "asr": "Tu as entendu ? Là-bas, dans le bois.",
+    "nota": 1.0
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[whispering, uneasy] Tu as entendu ? Là-bas, dans le bois.",
+    "arq": "fr/SOL_HGC_3_2.mp3",
+    "lingua": "fr",
+    "dur": 2.64,
+    "kb": 42.5,
+    "asr": "Tu as entendu ? Là-bas, dans le bois.",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[whispering, uneasy] Tu as entendu ? Là-bas, dans le bois.",
+    "arq": "fr/SOL_HGC_3_3.mp3",
+    "lingua": "fr",
+    "dur": 2.48,
+    "kb": 39.6,
+    "asr": "Tu as entendu ? Y'a pas ? Dans le bois !",
+    "nota": 0.706
+   }
+  },
+  "SOL_HGC_4": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[tired, quiet] How long till dawn?",
+    "arq": "en/SOL_HGC_4_1.mp3",
+    "lingua": "en",
+    "dur": 1.92,
+    "kb": 31.1,
+    "asr": "How long till dawn?",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[tired, quiet] How long till dawn?",
+    "arq": "en/SOL_HGC_4_2.mp3",
+    "lingua": "en",
+    "dur": 2.32,
+    "kb": 37.2,
+    "asr": "How long till dawn?",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[tired, quiet] How long till dawn?",
+    "arq": "en/SOL_HGC_4_3.mp3",
+    "lingua": "en",
+    "dur": 1.84,
+    "kb": 29.8,
+    "asr": "How long till dawn?",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[tired, quiet] How long till dawn?",
+    "arq": "en/SOL_HGC_4_4.mp3",
+    "lingua": "en",
+    "dur": 2.16,
+    "kb": 34.7,
+    "asr": "How long till dawn?",
+    "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[tired, quiet] Wie lange noch bis zum Morgen?",
+    "arq": "de/SOL_HGC_4_1.mp3",
+    "lingua": "de",
+    "dur": 2.32,
+    "kb": 37.2,
+    "asr": "Wie lange noch bis zum Morgen?",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[tired, quiet] Wie lange noch bis zum Morgen?",
+    "arq": "de/SOL_HGC_4_2.mp3",
+    "lingua": "de",
+    "dur": 2.32,
+    "kb": 37.2,
+    "asr": "Wie lange noch bis zum Morgen?",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[tired, quiet] Combien de temps avant l’aube ?",
+    "arq": "fr/SOL_HGC_4_1.mp3",
+    "lingua": "fr",
+    "dur": 1.92,
+    "kb": 31.1,
+    "asr": "combien de temps avant l'aube ?",
+    "nota": 0.727
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[tired, quiet] Combien de temps avant l’aube ?",
+    "arq": "fr/SOL_HGC_4_2.mp3",
+    "lingua": "fr",
+    "dur": 2.16,
+    "kb": 34.7,
+    "asr": "Combien de temps avant l'aube ?",
+    "nota": 0.727
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[tired, quiet] Combien de temps avant l’aube ?",
+    "arq": "fr/SOL_HGC_4_3.mp3",
+    "lingua": "fr",
+    "dur": 1.84,
+    "kb": 29.8,
+    "asr": "Combien de temps avant l'aube ?",
+    "nota": 0.727
+   }
+  },
+  "SOL_HGC_5": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[grim, low] The wounded in the barn won't stop groaning.",
+    "arq": "en/SOL_HGC_5_1.mp3",
+    "lingua": "en",
+    "dur": 2.8,
+    "kb": 44.9,
+    "asr": "The wounded in the barn won't stop groaning.",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[grim, low] The wounded in the barn won't stop groaning.",
+    "arq": "en/SOL_HGC_5_2.mp3",
+    "lingua": "en",
+    "dur": 2.72,
+    "kb": 43.7,
+    "asr": "The winded and the barn won't stop groaning.",
+    "nota": 0.778
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[grim, low] The wounded in the barn won't stop groaning.",
+    "arq": "en/SOL_HGC_5_3.mp3",
+    "lingua": "en",
+    "dur": 2.8,
+    "kb": 44.9,
+    "asr": "The wounded and the barn won't stop groaning.",
+    "nota": 0.889
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[grim, low] The wounded in the barn won't stop groaning.",
+    "arq": "en/SOL_HGC_5_4.mp3",
+    "lingua": "en",
+    "dur": 2.96,
+    "kb": 47.4,
+    "asr": "The wounded and the barn won't stop groaning.",
+    "nota": 0.889
+   }
+  },
+  "SOL_R_HGC_4": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[gruff, low] Too long. Eyes on the wall.",
+    "arq": "en/SOL_R_HGC_4_1.mp3",
+    "lingua": "en",
+    "dur": 2.48,
+    "kb": 39.6,
+    "asr": "Too long. Eyes on the wall.",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[gruff, low] Too long. Eyes on the wall.",
+    "arq": "en/SOL_R_HGC_4_2.mp3",
+    "lingua": "en",
+    "dur": 2.32,
+    "kb": 37.2,
+    "asr": "Too long. Eyes on the wall.",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[gruff, low] Too long. Eyes on the wall.",
+    "arq": "en/SOL_R_HGC_4_3.mp3",
+    "lingua": "en",
+    "dur": 2.32,
+    "kb": 37.2,
+    "asr": "Too long. Eyes on the wall.",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[gruff, low] Too long. Eyes on the wall.",
+    "arq": "en/SOL_R_HGC_4_4.mp3",
+    "lingua": "en",
+    "dur": 2.16,
+    "kb": 34.7,
+    "asr": "Too long. Eyes on the wall.",
+    "nota": 1.0
+   }
+  },
+  "SOL_HGO_1": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[out of breath] That's another one... how many more?",
+    "arq": "en/SOL_HGO_1_1.mp3",
+    "lingua": "en",
+    "dur": 3.28,
+    "kb": 52.3,
+    "asr": "That's another one. How many more?",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[out of breath] That's another one... how many more?",
+    "arq": "en/SOL_HGO_1_2.mp3",
+    "lingua": "en",
+    "dur": 2.96,
+    "kb": 47.4,
+    "asr": "That's another one. How many more?",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[out of breath] That's another one... how many more?",
+    "arq": "en/SOL_HGO_1_3.mp3",
+    "lingua": "en",
+    "dur": 2.88,
+    "kb": 46.2,
+    "asr": "That's another one. How many more?",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[out of breath] That's another one... how many more?",
+    "arq": "en/SOL_HGO_1_4.mp3",
+    "lingua": "en",
+    "dur": 3.12,
+    "kb": 49.8,
+    "asr": "That's another one. How many more?",
+    "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[out of breath] Noch eine… wie viele kommen noch?",
+    "arq": "de/SOL_HGO_1_1.mp3",
+    "lingua": "de",
+    "dur": 2.96,
+    "kb": 47.4,
+    "asr": "Noch eine. Wie viele kommen noch?",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[out of breath] Noch eine… wie viele kommen noch?",
+    "arq": "de/SOL_HGO_1_2.mp3",
+    "lingua": "de",
+    "dur": 3.28,
+    "kb": 52.3,
+    "asr": "Noch eine. Wie viele kommen noch?",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[out of breath] Encore une… combien encore ?",
+    "arq": "fr/SOL_HGO_1_1.mp3",
+    "lingua": "fr",
+    "dur": 2.72,
+    "kb": 43.7,
+    "asr": "Encore une... Combien encore ?",
+    "nota": 1.0
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[out of breath] Encore une… combien encore ?",
+    "arq": "fr/SOL_HGO_1_2.mp3",
+    "lingua": "fr",
+    "dur": 2.88,
+    "kb": 46.2,
+    "asr": "Encore une... Combien encore ?",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[out of breath] Encore une… combien encore ?",
+    "arq": "fr/SOL_HGO_1_3.mp3",
+    "lingua": "fr",
+    "dur": 3.2,
+    "kb": 51.1,
+    "asr": "Encore une... Combien encore ?",
+    "nota": 1.0
+   }
+  },
+  "SOL_HGO_2": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[grim, firm] Reload and plug the gaps. They'll be back.",
+    "arq": "en/SOL_HGO_2_1.mp3",
+    "lingua": "en",
+    "dur": 3.28,
+    "kb": 52.3,
+    "asr": "Reload and plug the gaps. They'll be back.",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[grim, firm] Reload and plug the gaps. They'll be back.",
+    "arq": "en/SOL_HGO_2_2.mp3",
+    "lingua": "en",
+    "dur": 3.28,
+    "kb": 52.3,
+    "asr": "Reload and plug the gaps. They'll be back.",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[grim, firm] Reload and plug the gaps. They'll be back.",
+    "arq": "en/SOL_HGO_2_3.mp3",
+    "lingua": "en",
+    "dur": 3.28,
+    "kb": 52.3,
+    "asr": "Reload and plug the gaps. They'll be back.",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[grim, firm] Reload and plug the gaps. They'll be back.",
+    "arq": "en/SOL_HGO_2_4.mp3",
+    "lingua": "en",
+    "dur": 3.2,
+    "kb": 51.1,
+    "asr": "Reload and plug the gaps. They'll be back.",
+    "nota": 1.0
+   }
+  },
+  "SOL_HGM_1": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[alarmed shout] They're coming over the wall!",
+    "arq": "en/SOL_HGM_1_1.mp3",
+    "lingua": "en",
+    "dur": 1.76,
+    "kb": 28.6,
+    "asr": "They're coming over the wall!",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[alarmed shout] They're coming over the wall!",
+    "arq": "en/SOL_HGM_1_2.mp3",
+    "lingua": "en",
+    "dur": 1.68,
+    "kb": 27.4,
+    "asr": "They're coming over the wall!",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[alarmed shout] They're coming over the wall!",
+    "arq": "en/SOL_HGM_1_3.mp3",
+    "lingua": "en",
+    "dur": 1.76,
+    "kb": 28.6,
+    "asr": "They're coming over the wall!",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[alarmed shout] They're coming over the wall!",
+    "arq": "en/SOL_HGM_1_4.mp3",
+    "lingua": "en",
+    "dur": 1.68,
+    "kb": 27.4,
+    "asr": "They're coming over the wall!",
+    "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[alarmed shout] Sie kommen über die Mauer!",
+    "arq": "de/SOL_HGM_1_1.mp3",
+    "lingua": "de",
+    "dur": 1.76,
+    "kb": 28.6,
+    "asr": "Sie kommen über die Mauer!",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[alarmed shout] Sie kommen über die Mauer!",
+    "arq": "de/SOL_HGM_1_2.mp3",
+    "lingua": "de",
+    "dur": 1.68,
+    "kb": 27.4,
+    "asr": "Sie kommen über die Mauer!",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[alarmed shout] Ils passent par-dessus le mur !",
+    "arq": "fr/SOL_HGM_1_1.mp3",
+    "lingua": "fr",
+    "dur": 1.6,
+    "kb": 26.2,
+    "asr": "Il passe par dessus le mur !",
+    "nota": 0.667
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[alarmed shout] Ils passent par-dessus le mur !",
+    "arq": "fr/SOL_HGM_1_2.mp3",
+    "lingua": "fr",
+    "dur": 1.76,
+    "kb": 28.6,
+    "asr": "Il passe par dessus le mur !",
+    "nota": 0.667
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[alarmed shout] Ils passent par-dessus le mur !",
+    "arq": "fr/SOL_HGM_1_3.mp3",
+    "lingua": "fr",
+    "dur": 1.76,
+    "kb": 28.6,
+    "asr": "Il passe par dessus le mur !",
+    "nota": 0.667
+   }
+  },
+  "SOL_HGB_1": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[alarmed shout] The barricade won't hold!",
+    "arq": "en/SOL_HGB_1_1.mp3",
+    "lingua": "en",
+    "dur": 1.92,
+    "kb": 31.1,
+    "asr": "The barricade won't hold!",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[alarmed shout] The barricade won't hold!",
+    "arq": "en/SOL_HGB_1_2.mp3",
+    "lingua": "en",
+    "dur": 1.76,
+    "kb": 28.6,
+    "asr": "The Barricade won't hold!",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[alarmed shout] The barricade won't hold!",
+    "arq": "en/SOL_HGB_1_3.mp3",
+    "lingua": "en",
+    "dur": 1.84,
+    "kb": 29.8,
+    "asr": "The barricade won't hold!",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[alarmed shout] The barricade won't hold!",
+    "arq": "en/SOL_HGB_1_4.mp3",
+    "lingua": "en",
+    "dur": 1.76,
+    "kb": 28.6,
+    "asr": "The barricade won't hold!",
+    "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[alarmed shout] Die Barrikade hält nicht!",
+    "arq": "de/SOL_HGB_1_1.mp3",
+    "lingua": "de",
+    "dur": 1.84,
+    "kb": 29.8,
+    "asr": "Die Barrikade hält nicht!",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[alarmed shout] Die Barrikade hält nicht!",
+    "arq": "de/SOL_HGB_1_2.mp3",
+    "lingua": "de",
+    "dur": 1.84,
+    "kb": 29.8,
+    "asr": "Die Barrikade hält nicht!",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[alarmed shout] La barricade ne tiendra pas !",
+    "arq": "fr/SOL_HGB_1_1.mp3",
+    "lingua": "fr",
+    "dur": 1.76,
+    "kb": 28.6,
+    "asr": "La barricade ne tiendra pas !",
+    "nota": 1.0
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[alarmed shout] La barricade ne tiendra pas !",
+    "arq": "fr/SOL_HGB_1_2.mp3",
+    "lingua": "fr",
+    "dur": 1.92,
+    "kb": 31.1,
+    "asr": "La barricade ne tiendra pas !",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[alarmed shout] La barricade ne tiendra pas !",
+    "arq": "fr/SOL_HGB_1_3.mp3",
+    "lingua": "fr",
+    "dur": 1.76,
+    "kb": 28.6,
+    "asr": "La barricade ne tiendra pas !",
+    "nota": 1.0
+   }
+  },
+  "SOL_HGD_1": {
+   "en_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "U5UjeJMsOvyhYhXfZdvZ",
+    "texto": "[panicked shout] They're in the yard! They're inside!",
+    "arq": "en/SOL_HGD_1_1.mp3",
+    "lingua": "en",
+    "dur": 2.56,
+    "kb": 40.9,
+    "asr": "They're in the yard! They're inside!",
+    "nota": 1.0
+   },
+   "en_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "y6p0SvBlfEe2MH4XN7BP",
+    "texto": "[panicked shout] They're in the yard! They're inside!",
+    "arq": "en/SOL_HGD_1_2.mp3",
+    "lingua": "en",
+    "dur": 2.48,
+    "kb": 39.6,
+    "asr": "They're in the yard! They're inside!",
+    "nota": 1.0
+   },
+   "en_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "Yb3ZTfswWNw4bvhJ05Fx",
+    "texto": "[panicked shout] They're in the yard! They're inside!",
+    "arq": "en/SOL_HGD_1_3.mp3",
+    "lingua": "en",
+    "dur": 2.4,
+    "kb": 38.4,
+    "asr": "They're in the yard! They're inside!",
+    "nota": 1.0
+   },
+   "en_4": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "gUbIduqGzBP438teh4ZA",
+    "texto": "[panicked shout] They're in the yard! They're inside!",
+    "arq": "en/SOL_HGD_1_4.mp3",
+    "lingua": "en",
+    "dur": 2.4,
+    "kb": 38.4,
+    "asr": "They're in the yard! They're inside!",
+    "nota": 1.0
+   },
+   "de_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "FTNCalFNG5bRnkkaP5Ug",
+    "texto": "[panicked shout] Sie sind im Hof! Sie sind drin!",
+    "arq": "de/SOL_HGD_1_1.mp3",
+    "lingua": "de",
+    "dur": 2.4,
+    "kb": 38.4,
+    "asr": "Sie sind im Hof! Sie sind drin!",
+    "nota": 1.0
+   },
+   "de_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "kkJxCnlRCckmfFvzDW5Q",
+    "texto": "[panicked shout] Sie sind im Hof! Sie sind drin!",
+    "arq": "de/SOL_HGD_1_2.mp3",
+    "lingua": "de",
+    "dur": 2.32,
+    "kb": 37.2,
+    "asr": "Sie sind im Hof! Sie sind drin!",
+    "nota": 1.0
+   },
+   "fr_1": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "GgV5QStPLpmkN7FOHJtY",
+    "texto": "[panicked shout] Ils sont dans la cour ! Ils sont entrés !",
+    "arq": "fr/SOL_HGD_1_1.mp3",
+    "lingua": "fr",
+    "dur": 2.24,
+    "kb": 36.0,
+    "asr": "Ils sont dans la cour ! Ils sont entrés !",
+    "nota": 1.0
+   },
+   "fr_2": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "j9RedbMRSNQ74PyikQwD",
+    "texto": "[panicked shout] Ils sont dans la cour ! Ils sont entrés !",
+    "arq": "fr/SOL_HGD_1_2.mp3",
+    "lingua": "fr",
+    "dur": 2.48,
+    "kb": 39.6,
+    "asr": "Ils sont dans la cour ! Ils sont entrés !",
+    "nota": 1.0
+   },
+   "fr_3": {
+    "motor": "eleven",
+    "modelo": "eleven_v4",
+    "voz": "t4fHUMAMZxaaV2inHOnb",
+    "texto": "[panicked shout] Ils sont dans la cour ! Ils sont entrés !",
+    "arq": "fr/SOL_HGD_1_3.mp3",
+    "lingua": "fr",
+    "dur": 2.32,
+    "kb": 37.2,
+    "asr": "Ils sont dans la cour ! Ils sont entrés !",
+    "nota": 1.0
+   }
   }
  },
  "testes": [
@@ -11911,5 +13073,5 @@
    "en": "gUbIduqGzBP438teh4ZA"
   }
  },
- "eleven_gastos": 0
+ "eleven_gastos": 1872
 }
