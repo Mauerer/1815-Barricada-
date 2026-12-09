@@ -606,6 +606,8 @@ function bicorneMesh(M,head){const hv=head,ys=hv.map(p=>p[1]),top=Math.max(...ys
     // debrum fino na borda de cima e na de baixo
     const B2=[],B3=[];for(let i=0;i<=NX;i++){B2.push(lerp(O[i][NY],I[i][NY],.5));B3.push(lerp(O[i][0],I[i][0],.5))}
     pathLoft(M,B2,()=>[.0042,.0046],4,w,ED,[0,1,0]);pathLoft(M,B3.slice(2,NX-1),()=>[.004,.004],4,w,ED,[0,1,0])}
+  // v92: debrum do meio do bicorne: as duas abas não se encontravam no alto (ficava uma fresta que deixava ver através)
+  {const C=[];for(let i=0;i<=NX;i++){const x=-XW+2*XW*i/NX;C.push([x,yAt(x,1),zc])}pathLoft(M,C,()=>[.0048,.0052],4,w,ED,[0,1,0])}
   // borlas douradas nas pontas
   for(const sx of [1,-1]){const c=[sx*(XW-.004),yBot(XW)+.004,zc];blob(M,c,[.009,.012,.009],6,4,GD,w);
     for(let k=0;k<6;k++){const a=2*Math.PI*k/6,q=add(c,[Math.cos(a)*.007,-.006,Math.sin(a)*.007]);pathLoft(M,[q,add(q,[sx*.004,-.02,0])],()=>[.0022,.0022],3,w,i=>GD,[1,0,0])}}
@@ -1454,9 +1456,11 @@ function hairMesh(S,M,style,hat){
   const topP=skin(0,0),tt={curto:.01,brutus:.022,repartido:.014,comprido:.022}[style]||.01,topO=add(topP,[0,tt,style==='brutus'?.006:0]);
   const shade=(ph,b)=>{const f=(.9+.12*Math.cos(ph)+(rnd()-.5)*.1)*(b||1);return [f,f,f]};
   const n=cols.length,NR=NJ+NC;S.tag={g:'cabelo'};
+  // v92: com chapéu, o cabelo todo dentro dele (os três cantos acima da aba) não se faz: nas costuras do chapéu ele aparecia
+  const T3=(a,b,c,col,o)=>{if(hat&&a[1]>yb+.003&&b[1]>yb+.003&&c[1]>yb+.003)return;S.tri(a,b,c,w,w,w,col,o)};
   for(let i=0;i<n;i++){const A=G[i],Bc=G[(i+1)%n];
-    S.tri(topO,A[0].o,Bc[0].o,w,w,w,shade(.1),O);
-    for(let j=0;j<NR-1;j++){const ph=(A[j].ph+A[j+1].ph)/2,dk=A[j].part||Bc[j].part?.62:1;S.tri(A[j].o,A[j+1].o,Bc[j+1].o,w,w,w,shade(ph,dk),O);S.tri(A[j].o,Bc[j+1].o,Bc[j].o,w,w,w,shade(ph,dk),O)}
+    T3(topO,A[0].o,Bc[0].o,shade(.1),O);
+    for(let j=0;j<NR-1;j++){const ph=(A[j].ph+A[j+1].ph)/2,dk=A[j].part||Bc[j].part?.62:1;T3(A[j].o,A[j+1].o,Bc[j+1].o,shade(ph,dk),O);T3(A[j].o,Bc[j+1].o,Bc[j].o,shade(ph,dk),O)}
     // lado de dentro da parte que cai (virado para a nuca)
     for(let j=NJ-1;j<NR-1;j++){if(!A[j+1].fall&&!Bc[j+1].fall)continue;const ref=avg([A[j].o,Bc[j].o,A[j+1].o,Bc[j+1].o]),dk=shade(2,.5);
       S.tri(A[j].p,A[j+1].p,Bc[j+1].p,w,w,w,dk,ref);S.tri(A[j].p,Bc[j+1].p,Bc[j].p,w,w,w,dk,ref)}

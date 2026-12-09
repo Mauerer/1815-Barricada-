@@ -742,7 +742,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       if(st===S_MELEE&&S.sfin[i]){const F=CampSim.FIN[S.sfc[i]][S.sfin[i]-1],t0=S.st[i];S.st[i]+=dt;S.smv[i]=0;const zi=S.stg[i];
         if(t0<F[2]&&S.st[i]>=F[2]&&zi>=0&&S.zs[zi]===Z_FIN&&S.ztg[zi]===i)killZ(zi,1,i,F[3]);
         if(S.st[i]>F[1]){S.ss[i]=S_GUARD;S.st[i]=0;S.sth[i]=0;S.sfin[i]=0}continue}
-      if(st===S_MELEE){const t0=S.st[i];S.st[i]+=dt*bm;if(t0<.45&&S.st[i]>=.45){const zi=S.stg[i];if(zi>=0&&S.zs[zi]<Z_DYING){const ex=S.zx[zi]-S.sx[i],ez=S.zz[zi]-S.sz[i];if(ex*ex+ez*ez<(C.reach+.4)*(C.reach+.4)){if(rnd()<C.kill+(S.sls[i]?.12:0))killZ(zi,1,i);else if(S.zs[zi]!==Z_MOUNT){unAtk(zi);S.zs[zi]=Z_HIT;S.zt[zi]=0}}}}
+      if(st===S_MELEE){const t0=S.st[i];S.st[i]+=dt*bm;if(t0<.45&&S.st[i]>=.45){const zi=S.stg[i];S.events.push([59,S.sx[i],S.sz[i],i]);if(zi>=0&&S.zs[zi]<Z_DYING){const ex=S.zx[zi]-S.sx[i],ez=S.zz[zi]-S.sz[i];if(ex*ex+ez*ez<(C.reach+.4)*(C.reach+.4)){if(rnd()<C.kill+(S.sls[i]?.12:0))killZ(zi,1,i);else if(S.zs[zi]!==Z_MOUNT){unAtk(zi);S.zs[zi]=Z_HIT;S.zt[zi]=0}}}}
         if(S.st[i]>C.sw){S.ss[i]=S_GUARD;S.st[i]=0;S.sth[i]=0}continue}
       if(st===S_FIRE){S.st[i]+=dt;if(S.st[i]>.25){S.ss[i]=S_FORM;S.st[i]=0;S.sth[i]=0}continue}
       if(st===S_DRAG)continue;

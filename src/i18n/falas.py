@@ -225,7 +225,7 @@ BARK = [
  ('SOL_VE_1', 've', 'Lá vêm eles!', 'Here they come!', 'shouting'),
  ('SOL_VE_2', 've', 'Firmes, rapazes. Esperem a ordem.', 'Steady, lads. Wait for the word.', 'tense'),
  ('SOL_VE_4', 've', 'Olhem os olhos deles. Não tem mais ninguém lá dentro.', "Look at their eyes. There's nobody left in there.", 'quiet, horrified'),
- # v92: quando há muitos de verdade (dez: umas duas dezenas acordados perto da companhia; cen: uma horda)
+ # v92: quando há muitos de verdade (dez: uma dúzia ou mais acordados perto da companhia; cen: trinta ou mais, uma horda)
  ('SOL_VE_3', 'dez', 'Deus do céu, são dezenas…', "God above, there's dozens of them…", 'afraid'),
  ('SOL_DEZ_1', 'dez', 'Não param de vir!', 'They just keep coming!', 'shouting, alarmed'),
  ('SOL_DEZ_2', 'dez', 'Quantos ainda tem lá fora?', 'How many more are out there?', 'afraid, breathless'),
