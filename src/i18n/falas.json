@@ -2343,7 +2343,7 @@
 "quando": "Comentário (cof)",
 "cat": "cof",
 "tag": "quiet, haunted",
-"fr": "Celui-là s’est battu avec nous aux Quatre-Bras.",
+"fr": "Celui-là s’est battu avec nous à Quatre-Bras.",
 "so": "fr"
 },
 {
@@ -2407,14 +2407,14 @@
 {
 "id": "SOL_HGC_3",
 "pt": "Ouviu isso? Lá no bosque.",
-"en": "Did you hear that? Out in the wood.",
+"en": "Did you hear that? Out there, in the wood.",
 "quem": "sol",
 "nome": "Soldado",
 "quando": "Comentário (hgc)",
 "cat": "hgc",
 "tag": "whispering, uneasy",
 "de": "Hast du das gehört? Da drüben im Wald.",
-"fr": "Tu as entendu ? Là-bas, dans le bois."
+"fr": "Tu as entendu ? Là, dans le bois."
 },
 {
 "id": "SOL_HGC_4",
@@ -2431,7 +2431,7 @@
 {
 "id": "SOL_HGC_5",
 "pt": "Os feridos no celeiro não param de gemer.",
-"en": "The wounded in the barn won't stop groaning.",
+"en": "The wounded men in the barn won't stop groaning.",
 "quem": "sol",
 "nome": "Soldado",
 "quando": "Comentário (hgc)",
