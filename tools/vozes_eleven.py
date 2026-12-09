@@ -210,6 +210,9 @@ def pedidos(F, E, filtro):
             for lg in ('en', 'de', 'fr'):
                 if not f.get(lg):
                     continue
+                # v94: o comentário que só um francês ou só um prussiano diz (BARK_SO) é gravado só nessa língua
+                if f.get('so') and lg != f['so']:
+                    continue
                 for k, v in enumerate((E.get('sol') or {}).get(lg, []), 1):
                     P.append((f['id'], '%s_%d' % (lg, k), '%s/%s_%d.mp3' % (lg, f['id'], k), lg, v, tx(lg, f[lg])))
             continue

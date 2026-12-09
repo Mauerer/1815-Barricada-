@@ -319,6 +319,27 @@ BARK = [
  ('SOL_GRI_1', 'gri', 'Aquele vai gritar! Derrubem ele!', "That one's going to scream! Drop him!", 'urgent shout'),
  ('SOL_GRI_2', 'gri', 'O pálido! Atirem no pálido!', 'The pale one! Shoot the pale one!', 'urgent shout'),
  ('SOL_GR2_1', 'gr2', 'Ele chamou os outros!', "He's called the rest of them!", 'alarmed'),
+ # v94: os conhecidos dos aliados (cada um só na própria língua, BARK_SO): o francês reconhece um do 45º de Linha, o prussiano um
+ # do batalhão de Lützow
+ ('SOL_COF_1', 'cof', 'É o Lefèvre… da minha companhia!', "It's Lefèvre… from my company!", 'shocked'),
+ ('SOL_COF_2', 'cof', 'Meu Deus… é o sargento Dubois.', "My God… it's Sergeant Dubois.", 'horrified, quiet'),
+ ('SOL_COF_3', 'cof', 'Esse aí lutou do nosso lado em Quatre-Bras.', 'That one fought beside us at Quatre-Bras.', 'quiet, haunted'),
+ ('SOL_COP_1', 'cop', 'É o Becker… do nosso batalhão!', "It's Becker… from our battalion!", 'shocked'),
+ ('SOL_COP_2', 'cop', 'Deus do céu… é o sargento Krause.', "Good God… it's Sergeant Krause.", 'horrified, quiet'),
+ ('SOL_COP_3', 'cop', 'Esse aí estava com a gente em Ligny.', 'That one was with us at Ligny.', 'quiet, haunted'),
+ # v94: Hougoumont. A conversa calma de lá (no lugar da de marcha e da dos corpos na estrada), o fim de uma onda (no lugar do
+ # "acabou"), infectados pulando o muro, a barricada estalando, infectados no pátio
+ ('SOL_HGC_1', 'hgc', 'Pelo menos aqui tem pão.', "At least there's bread here.", 'dry humour'),
+ ('SOL_HGC_2', 'hgc', 'Esses muros são grossos. Deus queira que bastem.', "These walls are thick. Pray God they're thick enough.", 'uneasy, low'),
+ ('SOL_HGC_3', 'hgc', 'Ouviu isso? Lá no bosque.', 'Did you hear that? Out in the wood.', 'whispering, uneasy'),
+ ('SOL_HGC_4', 'hgc', 'Quanto falta para amanhecer?', 'How long till dawn?', 'tired, quiet'),
+ ('SOL_HGC_5', 'hgc', 'Os feridos no celeiro não param de gemer.', "The wounded in the barn won't stop groaning.", 'grim, low'),
+ ('SOL_R_HGC_4', 'rsp', 'Muito. Olho no muro.', 'Too long. Eyes on the wall.', 'gruff, low'),
+ ('SOL_HGO_1', 'hgo', 'Mais uma… quantas ainda?', "That's another one… how many more?", 'out of breath'),
+ ('SOL_HGO_2', 'hgo', 'Recarreguem e tapem os buracos. Eles voltam.', "Reload and plug the gaps. They'll be back.", 'grim, firm'),
+ ('SOL_HGM_1', 'hgm', 'Estão pulando o muro!', "They're coming over the wall!", 'alarmed shout'),
+ ('SOL_HGB_1', 'hgb', 'A barricada não vai aguentar!', "The barricade won't hold!", 'alarmed shout'),
+ ('SOL_HGD_1', 'hgd', 'Estão no pátio! Estão dentro!', "They're in the yard! They're inside!", 'panicked shout'),
 ]
 # v73: os soldados falam a própria língua: os escoceses inglês (as falas em inglês acima), e os prussianos e os franceses do
 # pelotão misto alemão e francês (estes; o 'Leith' e o flanco de Quatre-Bras são coisa de escocês e ficam só em inglês)
@@ -383,7 +404,17 @@ BARK_DE = {'SOL_VE_1': 'Da kommen sie!',
  'SOL_BCA_1': 'Die Fahne! Die Fahne ist gefallen!',
  'SOL_SAQ_2': 'Hier sind noch Patronen!',
  'SOL_GRI_1': 'Der da will schreien! Legt ihn um!',
- 'SOL_GR2_1': 'Er hat die anderen gerufen!'}
+ 'SOL_GR2_1': 'Er hat die anderen gerufen!',
+ 'SOL_COP_1': 'Das ist Becker… aus unserem Bataillon!',
+ 'SOL_COP_2': 'Herrgott… das ist Feldwebel Krause.',
+ 'SOL_COP_3': 'Der war mit uns bei Ligny.',
+ 'SOL_HGC_2': 'Die Mauern sind dick. Gott gebe, dass es reicht.',
+ 'SOL_HGC_3': 'Hast du das gehört? Da drüben im Wald.',
+ 'SOL_HGC_4': 'Wie lange noch bis zum Morgen?',
+ 'SOL_HGO_1': 'Noch eine… wie viele kommen noch?',
+ 'SOL_HGM_1': 'Sie kommen über die Mauer!',
+ 'SOL_HGB_1': 'Die Barrikade hält nicht!',
+ 'SOL_HGD_1': 'Sie sind im Hof! Sie sind drin!'}
 BARK_FR = {'SOL_VE_1': 'Les voilà !',
  'SOL_VE_2': 'Du calme, les gars. Attendez l’ordre.',
  'SOL_VE_3': 'Mon Dieu, ils sont des dizaines…',
@@ -445,7 +476,19 @@ BARK_FR = {'SOL_VE_1': 'Les voilà !',
  'SOL_BCA_1': 'Le drapeau ! Le drapeau est tombé !',
  'SOL_SAQ_2': 'Encore des cartouches ici !',
  'SOL_GRI_1': 'Celui-là va crier ! Tirez dessus !',
- 'SOL_GR2_1': 'Il a appelé les autres !'}
+ 'SOL_GR2_1': 'Il a appelé les autres !',
+ 'SOL_COF_1': 'C’est Lefèvre… de ma compagnie !',
+ 'SOL_COF_2': 'Mon Dieu… c’est le sergent Dubois.',
+ 'SOL_COF_3': 'Celui-là s’est battu avec nous aux Quatre-Bras.',
+ 'SOL_HGC_2': 'Ces murs sont épais. Pourvu que ça suffise.',
+ 'SOL_HGC_3': 'Tu as entendu ? Là-bas, dans le bois.',
+ 'SOL_HGC_4': 'Combien de temps avant l’aube ?',
+ 'SOL_HGO_1': 'Encore une… combien encore ?',
+ 'SOL_HGM_1': 'Ils passent par-dessus le mur !',
+ 'SOL_HGB_1': 'La barricade ne tiendra pas !',
+ 'SOL_HGD_1': 'Ils sont dans la cour ! Ils sont entrés !'}
+# v94: os comentários que só um francês ou só um prussiano diz (gravados só nessa língua; no jogo, nunca na boca de um escocês)
+BARK_SO = {'SOL_COF_1': 'fr', 'SOL_COF_2': 'fr', 'SOL_COF_3': 'fr', 'SOL_COP_1': 'de', 'SOL_COP_2': 'de', 'SOL_COP_3': 'de'}
 # v71: o prussiano fala alemão e o grito do sargento é em francês, nas duas versões do jogo (a caixa de fala mostra a tradução
 # em português ou inglês); a voz destas é só a do idioma original
 ORIG = {
@@ -540,6 +583,7 @@ for b in BARK:
     j = {'id': b[0], 'pt': b[2], 'en': b[3], 'quem': 'sol', 'nome': 'Soldado', 'quando': 'Comentário (' + b[1] + ')', 'cat': b[1], 'tag': b[4]}
     if b[0] in BARK_DE: j['de'] = BARK_DE[b[0]]
     if b[0] in BARK_FR: j['fr'] = BARK_FR[b[0]]
+    if b[0] in BARK_SO: j['so'] = BARK_SO[b[0]]
     J.append(j)
 for g in GRITO:
     J.append({'id': g[0], 'pt': g[2], 'en': g[2], 'de': g[3], 'fr': g[4], 'quem': 'sol', 'nome': 'Soldado', 'quando': 'Grito (' + g[1] + ')', 'cat': g[1], 'tag': g[5]})
