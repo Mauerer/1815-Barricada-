@@ -46,5 +46,22 @@ for nome,tipo,dur,P,tit in MIX:
         if r.returncode:raise Exception(r.stderr[-200:])
         cred.append({"nome":nome,"som":'+'.join(q[0] for q in P),"titulo":tit,"bytes":os.path.getsize('game/sons/%s.mp3'%nome)})
     except Exception as e:falhas.append(nome+': '+str(e)[:160])
+# v93: o berro do infectado pálido (o berrador): dos rosnados do "Zombie #1", o trecho de 2,4 s mais forte (a média da energia em
+# janelas de 0,1 s), um pouco mais agudo (x1,1), com um eco curto, como quem grita num campo aberto
+AUTO=[("berro","2106",2.4,1.1,"Zombie #1 (o trecho mais forte, mais agudo, com eco)")]
+import array
+for nome,i,dur,tom,tit in AUTO:
+    try:
+        src='/tmp/sons/%s.mp3'%i
+        if not os.path.exists(src):open(src,'wb').write(urllib.request.urlopen(urllib.request.Request('https://bigsoundbank.com/UPLOAD/mp3/%s.mp3'%i,headers=UA),timeout=60).read())
+        raw=subprocess.run(['ffmpeg','-v','error','-i',src,'-ac','1','-ar','8000','-f','s16le','-'],capture_output=True).stdout
+        a=array.array('h');a.frombytes(raw[:len(raw)//2*2]);B=800
+        E=[sum(x*x for x in a[k:k+B]) for k in range(0,len(a)-B,B)];w=int(dur*10)
+        best=max(range(max(1,len(E)-w)),key=lambda k:sum(E[k:k+w]));ini=max(0,best/10-.1);sr=int(44100*tom)
+        af='aresample=44100,asetrate=%d,aresample=44100,aecho=0.8:0.55:70|140:0.3|0.15,afade=t=in:st=0:d=0.03,afade=t=out:st=%.2f:d=0.35,loudnorm=I=-14:TP=-1.5'%(sr,max(.1,(dur+.2)/tom-.35))
+        r=subprocess.run(['ffmpeg','-y','-v','error','-ss','%.2f'%ini,'-t','%.2f'%(dur+.2),'-i',src,'-ac','1','-af',af,'-ar','44100','-b:a','80k','game/sons/%s.mp3'%nome],capture_output=True,text=True)
+        if r.returncode:raise Exception(r.stderr[-200:])
+        cred.append({"nome":nome,"som":i,"titulo":tit,"inicio":round(ini,2),"bytes":os.path.getsize('game/sons/%s.mp3'%nome)})
+    except Exception as e:falhas.append(nome+': '+str(e)[:160])
 json.dump({"fonte":"BigSoundBank.com (Joseph Sardin), licença CC0","sons":cred,"falhas":falhas},open('game/sons/creditos.json','w'),ensure_ascii=False,indent=1)
 print(len(cred),'sons,',sum(c['bytes'] for c in cred)//1024,'KB; falhas:',falhas)

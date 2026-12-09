@@ -293,6 +293,32 @@ BARK = [
  ('SOL_FER_1', 'fer', 'Não me deixem aqui… por favor…', "Don't leave me here… please…", 'weak, pleading'),
  ('SOL_COR_1', 'cor', 'Coitados. Nem enterrar dá.', "Poor devils. Can't even bury them.", 'sombre'),
  ('SOL_COR_2', 'cor', 'Não olhe, rapaz. Continue andando.', "Don't look, lad. Keep walking.", 'quiet, gruff'),
+ # v93: a mordida que vira febre (quem vê, o próprio mordido, a febre, quem vira, quem dá fim)
+ ('SOL_MRD_1', 'mrd', 'Ele foi mordido!', "He's been bitten!", 'alarmed shout'),
+ ('SOL_ARH_1', 'arh', 'Não é nada… é só um arranhão.', "It's nothing… just a scratch.", 'strained, trying to sound calm'),
+ ('SOL_ARH_2', 'arh', 'Estou bem. Estou bem, juro.', "I'm fine. I'm fine, I swear.", 'shaky, insisting'),
+ ('SOL_FEB_1', 'feb', 'Está ardendo… estou ardendo…', "I'm burning up… God, I'm burning…", 'feverish, weak'),
+ ('SOL_FEB_2', 'feb', 'Não me deixem… não me deixem para trás.', "Don't leave me… don't leave me behind.", 'feverish, pleading'),
+ ('SOL_VIR_1', 'vir', 'Ele virou! Ele virou!', "He's turned! He's turned!", 'panicked shout'),
+ ('SOL_VIR_2', 'vir', 'Afastem-se dele!', 'Get away from him!', 'urgent shout'),
+ ('SOL_PRD_1', 'prd', 'Perdoa-me, rapaz.', 'Forgive me, lad.', 'quiet, grieving'),
+ # v93: a bandeira (caiu, de pé de novo, à bandeira!)
+ ('SOL_BCA_1', 'bcai', 'A bandeira! A bandeira caiu!', 'The colours! The colours are down!', 'desperate shout'),
+ ('SOL_BCA_2', 'bcai', 'Salvem a bandeira!', 'Save the colours!', 'urgent shout'),
+ ('SOL_BPE_1', 'bpe', 'A bandeira está de pé!', 'The colours stand!', 'triumphant shout'),
+ ('SOL_BRA_1', 'bra', 'À bandeira, rapazes! À bandeira!', 'To the colours, lads! To the colours!', 'rallying shout'),
+ # v93: os conhecidos do 2º batalhão (o flanco que fugiu em Quatre-Bras): só os escoceses os reconhecem
+ ('SOL_CON_1', 'con', 'É o Mackay… do 2º batalhão!', "It's Mackay… from the 2nd battalion!", 'shocked'),
+ ('SOL_CON_2', 'con', 'Meu Deus… é o Fraser.', "God help us… that's Fraser.", 'horrified, quiet'),
+ ('SOL_CON_3', 'con', 'Sargento Reid? Não… ele não.', 'Sergeant Reid? No… not him.', 'disbelieving, quiet'),
+ ('SOL_CON_4', 'con', 'Esse aí era dos nossos!', 'That one was one of ours!', 'shocked'),
+ ('SOL_CON_5', 'con', 'Eu bebi com esse homem em Bruxelas…', 'I drank with that man in Brussels…', 'quiet, haunted'),
+ # v93: os cartuchos dos caídos e o berrador
+ ('SOL_SAQ_1', 'saq', 'Desculpa, amigo. Você não vai precisar.', "Sorry, mate. You'll not be needing these.", 'quiet, apologetic'),
+ ('SOL_SAQ_2', 'saq', 'Mais cartuchos aqui!', 'More cartridges here!', 'calling out'),
+ ('SOL_GRI_1', 'gri', 'Aquele vai gritar! Derrubem ele!', "That one's going to scream! Drop him!", 'urgent shout'),
+ ('SOL_GRI_2', 'gri', 'O pálido! Atirem no pálido!', 'The pale one! Shoot the pale one!', 'urgent shout'),
+ ('SOL_GR2_1', 'gr2', 'Ele chamou os outros!', "He's called the rest of them!", 'alarmed'),
 ]
 # v73: os soldados falam a própria língua: os escoceses inglês (as falas em inglês acima), e os prussianos e os franceses do
 # pelotão misto alemão e francês (estes; o 'Leith' e o flanco de Quatre-Bras são coisa de escocês e ficam só em inglês)
@@ -348,7 +374,16 @@ BARK_DE = {'SOL_VE_1': 'Da kommen sie!',
  'SOL_ARR_1': 'Halt durch, ich hab dich!',
  'SOL_FER_1': 'Lasst mich nicht hier liegen… bitte…',
  'SOL_COR_1': 'Arme Teufel. Nicht mal begraben kann man sie.',
- 'SOL_COR_2': 'Schau nicht hin, Junge. Weitergehen.'}
+ 'SOL_COR_2': 'Schau nicht hin, Junge. Weitergehen.',
+ 'SOL_MRD_1': 'Er ist gebissen worden!',
+ 'SOL_ARH_1': 'Ist nichts… nur ein Kratzer.',
+ 'SOL_FEB_1': 'Ich glühe… Gott, ich brenne…',
+ 'SOL_VIR_1': 'Er hat sich verwandelt!',
+ 'SOL_PRD_1': 'Verzeih mir, Junge.',
+ 'SOL_BCA_1': 'Die Fahne! Die Fahne ist gefallen!',
+ 'SOL_SAQ_2': 'Hier sind noch Patronen!',
+ 'SOL_GRI_1': 'Der da will schreien! Legt ihn um!',
+ 'SOL_GR2_1': 'Er hat die anderen gerufen!'}
 BARK_FR = {'SOL_VE_1': 'Les voilà !',
  'SOL_VE_2': 'Du calme, les gars. Attendez l’ordre.',
  'SOL_VE_3': 'Mon Dieu, ils sont des dizaines…',
@@ -401,7 +436,16 @@ BARK_FR = {'SOL_VE_1': 'Les voilà !',
  'SOL_ARR_1': 'Tiens bon, je te tiens !',
  'SOL_FER_1': 'Ne me laissez pas ici… je vous en prie…',
  'SOL_COR_1': 'Pauvres diables. On ne peut même pas les enterrer.',
- 'SOL_COR_2': 'Ne regarde pas, petit. Continue d’avancer.'}
+ 'SOL_COR_2': 'Ne regarde pas, petit. Continue d’avancer.',
+ 'SOL_MRD_1': 'Il s’est fait mordre !',
+ 'SOL_ARH_1': 'Ce n’est rien… juste une égratignure.',
+ 'SOL_FEB_1': 'Je brûle… mon Dieu, je brûle…',
+ 'SOL_VIR_1': 'Il est devenu l’un d’eux !',
+ 'SOL_PRD_1': 'Pardonne-moi, petit.',
+ 'SOL_BCA_1': 'Le drapeau ! Le drapeau est tombé !',
+ 'SOL_SAQ_2': 'Encore des cartouches ici !',
+ 'SOL_GRI_1': 'Celui-là va hurler ! Abattez-le !',
+ 'SOL_GR2_1': 'Il a appelé les autres !'}
 # v71: o prussiano fala alemão e o grito do sargento é em francês, nas duas versões do jogo (a caixa de fala mostra a tradução
 # em português ou inglês); a voz destas é só a do idioma original
 ORIG = {
