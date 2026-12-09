@@ -324,10 +324,14 @@
    "som": "1992+0004",
    "titulo": "Pistol, cocking hammer #1 + Match #1 (clarão na caçoleta)",
    "bytes": 13684
+  },
+  {
+   "nome": "berro",
+   "som": "2106",
+   "titulo": "Zombie #1 (o trecho mais forte, mais agudo, com eco)",
+   "inicio": 10.6,
+   "bytes": 25700
   }
  ],
- "falhas": [],
- "musica": {
-  "musica_menu.mp3": "“Luto”, gerada no Eleven Music (ElevenLabs, Music v2.5) com o plano Starter: uso comercial permitido em jogo independente (termos do Eleven Music, Exhibit A e seção 4.8)"
- }
+ "falhas": []
 }
