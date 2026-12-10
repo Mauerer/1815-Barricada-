@@ -161,19 +161,37 @@ function kPinUp(u,k){const q=KPU[Math.max(0,Math.min(5,k|0))];setBody(u,{ry:q.ry
 // as poses de cada tipo: fn[quadro] = [pose, pose de reserva]. As quedas usam um segundo boneco (mexem nas armas e nas roupas)
 // v67: o civil sem arma: anda e corre balançando os braços; parado, braços caídos
 function kCivPose(u,t,mode){const B=fgBody(u,t,mode);if(mode==='idle'){fgHang(u,1,B.SP);fgHang(u,-1,B.SP)}else{swingArm(u.LA,1,-B.sR,B.run);swingArm(u.RA,-1,B.sR,B.run)}u.head.rotation.set(B.hd[0],B.hd[1]*(mode==='idle'?.8:1),B.hd[2])}
-// v103: RECARREGAR DE JOELHO (o fogo por fileiras). A mesma recarga (TL: as mãos, a vareta, a cabeça e o cartucho nos mesmos
-// tempos), com o corpo de joelho (o direito no chão, o pé esquerdo à frente) e, da hora de virar o mosquete até a vareta voltar, o
-// coice no chão bem à frente e a boca inclinada para o ombro direito (0,55 rad para trás, 0,14 para a direita): de joelho, o braço
-// não alcança a boca de um mosquete em pé. Desce logo depois do tiro, enquanto baixa a arma para escorvar, e levanta ao engatilhar.
-const K_TLK=(function(){const KN={ry:.52,lhx:-1.4,lkx:1.5,rhx:.05,rkx:1.62},B_KP=BP(Object.assign({yaw:-.3,ty:-.12,tx:.06,tz:-.02},KN)),B_KC=BP(Object.assign({yaw:-.12,ty:.02,tx:.04},KN));
-  const qx=new THREE.Quaternion(),qz=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),.14);
-  const inc=function(m,dz,ex){qx.setFromAxisAngle(new THREE.Vector3(1,0,0),-(.55+ex));const A=m.a.clone().applyQuaternion(qx).applyQuaternion(qz),U=m.u.clone().applyQuaternion(qx).applyQuaternion(qz);return MP([m.b.x-.06,m.b.y,.78+dz],[A.x,A.y,A.z],[U.x,U.y,U.z],'f')};
-  const KL=inc(CAST_L,-.05,-.06),KM=inc(CAST_M,0,0),KM2=inc(CAST_M2,0,0),sub=function(m){return m===CAST_L?KL:m===CAST_M?KM:m===CAST_M2?KM2:m};
+// v103.1: RECARREGAR DE JOELHO (o fogo por fileiras). A mesma recarga (TL: as mãos, o cartucho e a cabeça nos mesmos tempos), com o
+// corpo de joelho (o direito no chão, o pé esquerdo à frente) e o mosquete PERTO do corpo: para carregar e socar, o coice fica no
+// chão logo à frente dos joelhos (12 cm para a direita, 55 cm à frente) e a arma quase em pé, inclinada 17° para trás e 5° para a
+// direita, com a boca ao lado da barretina; a mão esquerda segura o cano na altura do peito. De joelho, a boca de um mosquete em pé
+// fica acima da cabeça: a mão direita sobe até ela com o braço erguido, e a vareta sai e entra em puxadas curtas (cinco em vez de
+// três), para a mão nunca passar de 10 cm acima da boca do cano. Conferido quadro a quadro (rel/_kcheck.js): a mão alcança sempre
+// (o braço tem 62 cm) e o cano não passa perto dos braços, do tronco, da cabeça nem das pernas. (A primeira versão plantava o coice
+// a 78 cm, no meio, e deitava a arma para o ombro direito: o cano atravessava o braço e o braço torcia para alcançar a boca.)
+const K_TLK=(function(){const KN={ry:.52,lhx:-1.4,lkx:1.5,rhx:.05,rkx:1.62},B_KP=BP(Object.assign({yaw:-.3,ty:-.12,tx:.06,tz:-.02},KN)),B_KC=BP(Object.assign({yaw:-.1,ty:.04,tx:.02},KN));
+  const mk=function(dx,dz,ex,el){const t=.29+ex,l=.08+el;return MP([-.12+dx,.004,.55+dz],[-Math.sin(l),Math.cos(t)*Math.cos(l),-Math.sin(t)],[0,Math.sin(t),Math.cos(t)],'f')};
+  const KL=mk(0,-.02,-.02,0),KM=mk(-.01,0,0,0),KM2=mk(-.01,.01,.02,.04);
   const body=[{t:0,b:B_AIM,f:0},{t:.2,b:B_AIM,f:0},{t:.62,b:BP({ry:RY-.15,yaw:-.36,ty:-.2,tx:.16,lhx:-.66,lkx:.62,rhx:.24,rkx:.66})},{t:1.0,b:BP({ry:.63,yaw:-.33,ty:-.15,tx:.12,lhx:-1.25,lkx:1.32,rhx:.12,rkx:1.38})},{t:1.3,b:B_KP,f:0},
     {t:1.65,b:BP({ty:-.24,tz:.03,tx:.07},B_KP)},{t:2.05,b:BP({ty:-.22,tz:.02,tx:.07},B_KP)},{t:2.45,b:BP({tx:.13,ty:-.1},B_KP)},{t:2.7,b:BP({tx:.16,ty:-.08},B_KP)},{t:3.05,b:B_KP},{t:3.6,b:B_KP,f:0},
-    {t:4.35,b:BP({tx:.17},B_KC),f:.3},{t:5.0,b:BP({tx:.16},B_KC)},{t:5.3,b:B_KC},{t:6.2,b:BP({tx:.03,tz:-.035},B_KC)},{t:7.1,b:B_KC},{t:7.6,b:BP({tx:.15},B_KC)},{t:8.0,b:BP({tx:.15},B_KC)},{t:8.85,b:BP({tx:.03,tz:-.035},B_KC)},{t:9.95,b:B_KC,f:0},
+    {t:4.35,b:BP({tx:.1},B_KC),f:.3},{t:5.0,b:BP({tx:.08},B_KC)},{t:5.3,b:B_KC},{t:6.6,b:BP({tz:-.03},B_KC)},{t:7.2,b:B_KC},{t:7.6,b:BP({tx:.08},B_KC)},{t:8.0,b:BP({tx:.08},B_KC)},{t:9.4,b:BP({tz:-.03},B_KC)},{t:9.95,b:B_KC,f:0},
     {t:10.35,b:BP({ry:.64,yaw:-.2,ty:-.12,tx:.22,lhx:-1.22,lkx:1.25,rhx:.12,rkx:1.32})},{t:10.68,b:BP({ry:RY-.12,yaw:-.28,ty:-.18,tx:.12,lhx:-.6,lkx:.55,rhx:.24,rkx:.5})},{t:10.95,b:B_READY},{t:11.4,b:B_AIM,f:0},{t:RT,b:B_AIM,f:0}];
-  return {mus:TL.mus.map(function(k){return {t:k.t,m:sub(k.m),f:k.f}}),body:body,rh:TL.rh,lh:TL.lh,er:TL.er,el:TL.el,head:TL.head,rod:TL.rod,rodOut:TL.rodOut,cart:TL.cart,gc:[]}})();
+  const mus=[{t:0,m:AIM_M,f:0},{t:.45,m:AIM_M,f:0},{t:1.0,m:PRIME_M,f:0},{t:1.6,m:PRIME_M2,f:.5},{t:2.2,m:PRIME_M2,f:.5},{t:3.0,m:PRIME_M,f:0},{t:3.6,m:PRIME_M,f:0},
+    {t:4.35,m:KL,f:0},{t:5.0,m:KL,f:0},{t:5.3,m:KM,f:0},{t:6.3,m:KM2,f:.4},{t:6.95,m:KM,f:.4},{t:8.4,m:KM,f:.4},{t:9.2,m:KM2,f:.4},{t:9.85,m:KM,f:0},{t:10.05,m:KM,f:0},
+    {t:10.65,m:READY_M,f:0},{t:10.85,m:READY_M,f:0},{t:11.4,m:AIM_M,f:0},{t:RT,m:AIM_M,f:0}];
+  // a vareta em puxadas curtas: a mão vai de 1,435 a 1,63 ao longo da arma (a boca do cano está em 1,53)
+  const H=1.63,rod=[RK(0,.985,CH,PI,-.45),RK(5.3,.985,CH,PI,-.45)];
+  let cy=.985,gg=-.45,t=5.3;const n=Math.ceil((1.95-.985)/(H-1.435)),st=(1.95-.985)/n,dt=(6.6-5.3)/n;
+  for(let k=0;k<n;k++){cy+=st;rod.push(RK(t+dt*.62,cy,CH,PI,gg));if(k<n-1){gg+=st;rod.push(RK(t+dt,cy,CH,PI,gg))}t+=dt}
+  rod.push(RK(6.95,1.975,BO,2*PI,cy-gg-1.975),RK(7.2,1.255,BO,2*PI,.305),RK(7.35,H-.44,BO,2*PI,.44),RK(7.58,1.13,BO,2*PI,.44),RK(7.72,H-.45,BO,2*PI,.44),RK(7.95,1.13,BO,2*PI,.44));
+  let c2=1.13,g2=.44;const m=Math.ceil((2.0-1.13)/(H-1.46)),s2=(2.0-1.13)/m,d2=(9.36-7.95)/m;t=7.95;
+  for(let k=0;k<m;k++){c2+=s2;rod.push(RK(t+d2*.6,c2,BO,2*PI,g2));if(k<m-1){g2-=s2;rod.push(RK(t+d2,c2,BO,2*PI,g2))}t+=d2}
+  rod.push(RK(9.62,1.925,CH,PI,1.925-(c2+g2)),RK(9.85,1.1,CH,PI,-.4),RK(10.0,.985,CH,PI,-.45),RK(RT,.985,CH,PI,-.45));
+  // a mão esquerda segura o cano na altura do peito; a cabeça olha a boca do cano (acima dela); o cotovelo direito abre para o lado
+  const lh=TL.lh.map(function(k){return (k.t>=4.35&&k.t<=10.05)?{t:k.t,a:['m',.03,.92,0],f:k.f}:k}),
+    head=TL.head.map(function(k){return (k.t>=5.8&&k.t<=10.1)?{t:k.t,look:['m',0,1.45,.03],dx:k.t>=7.2&&k.t<=8.0?.06:0}:k}),
+    er=TL.er.map(function(k){return (k.t>=5.3&&k.t<=9.75)?{t:k.t,v:[-.45,.42,-.02,.85],f:k.f}:k});
+  return {mus:mus,body:body,rh:TL.rh,lh:lh,er:er,el:TL.el,head:head,rod:rod,rodOut:TL.rodOut,cart:TL.cart,gc:[]}})();
 function poseKReload(u,t){runTL(u,K_TLK,Math.max(.0001,t),t,t>RT-.3?t:undefined)}
 function kPoses(set){const T2=2*Math.PI,T=kTabOf(set),FN=[],add=function(nm,fn,fb){const q=T[nm];if(!q)return;for(let k=0;k<q[1];k++)(function(k){FN[q[0]+k]=[function(u){fn(u,k,q[1])},fb]})(k)};let T1=0,Tm=0;
   const mortes=function(){add('rise',function(u,k){if(!Tm)Tm=soldDeathDemo(u,'morte2',0);soldDeathDemo(u,'morte2',Tm*(.8-k*.075))});add('down',function(u,k){if(!Tm)Tm=soldDeathDemo(u,'morte2',0);soldDeathDemo(u,'morte2',k?Tm*(1-.035*k):Tm+.03)});
