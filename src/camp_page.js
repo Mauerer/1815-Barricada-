@@ -482,22 +482,30 @@ function kDifA(a){return ((a%(2*Math.PI))+3*Math.PI)%(2*Math.PI)-Math.PI}
 // longe da estrada (mais de 25 m), no quadro da companhia
 function kMarchaOnde(S,A,longe,x,z,f){if(longe){const G=[Math.sin(S.gf),Math.cos(S.gf)],dx=x-S.ax,dz=z-S.az;return [Math.round((dx*G[0]+dz*G[1])*10)/10,Math.round((dx*G[1]-dz*G[0])*10)/10,kDifA(f-S.gf)]}
   const q=kRotaS(x,z),R=kWP.rotaEm(q[0]);return [Math.round((q[0]-A[0])*10)/10,Math.round(q[1]*10)/10,kDifA(f-Math.atan2(R[2],R[3]))]}
-// o lugar de cada homem do estado-maior (pela classe e pela ordem dentro dela: '3.1' é o primeiro pioneiro), tirado da vaga de agora
-function kMarchaEst(S,A,longe){const ST=CampSim.ST,est={},nk={};for(let i=0;i<S.nS;i++){if(S.sec[i]>=0||S.ss[i]>=ST.S_PIN||S.sdrv[i]||S.sbrd[i]||S.sown[i]||S.shs[i]>=0)continue;const K=S.kind[i],j=nk[K]=(nk[K]||0)+1;est[K+'.'+j]=kMarchaOnde(S,A,longe,S.slx[i],S.slz[i],S.slf[i])}return est}
+// o lugar de cada homem do estado-maior (pela classe e pela ordem dentro dela: '3.1' é o primeiro pioneiro), tirado da vaga de agora;
+// v98: quem foi mandado para algum lugar (botão do estado-maior, quadro) conta com o lugar para onde foi mandado
+// kMarchaEstConta: entra na contagem da classe (de pé, fora das carroças); kMarchaEstLivre: está só no lugar dele (não numa obra,
+// tratando ou arrastando alguém, recolhendo cartuchos, atacando ou dentro de casa)
+function kMarchaEstConta(S,i){const ST=CampSim.ST;return S.sec[i]<0&&S.ss[i]<ST.S_PIN&&!S.sdrv[i]&&!S.sbrd[i]}
+function kMarchaEstLivre(S,i){const ST=CampSim.ST,st=S.ss[i];return S.shs[i]<0&&!S.sin[i]&&S.satk[i]<0&&!S.ssaq[i]&&S.sbk[i]<0&&st!==ST.S_HEAL&&st!==ST.S_DRAG&&st!==ST.S_BUILD}
+function kMarchaEst(S,A,longe){const est={},nk={};for(let i=0;i<S.nS;i++){if(!kMarchaEstConta(S,i))continue;const K=S.kind[i],j=nk[K]=(nk[K]||0)+1;if(!kMarchaEstLivre(S,i))continue;est[K+'.'+j]=kMarchaOnde(S,A,longe,S.slx[i],S.slz[i],S.slf[i])}return est}
+// traz de volta à formação quem do estado-maior está com ordem própria (e não ocupado); devolve quantos
+function kMarchaEstVolta(S){let n=0;for(let i=0;i<S.nS;i++){if(!S.sown[i]||!kMarchaEstConta(S,i))continue;const ST=CampSim.ST,st=S.ss[i];if(S.shs[i]>=0||S.sin[i]||S.ssaq[i]||S.sbk[i]>=0||st===ST.S_HEAL||st===ST.S_DRAG||st===ST.S_BUILD)continue;S.sown[i]=0;S.satk[i]=-1;n++}if(n)S.reslot();return n}
 function kMarchaSalva(S){if(!S||!kWP||!kMap.real){kToast('A formação de marcha só vale na estrada da campanha');return}
   const ST=CampSim.ST,A=kRotaS(S.ax,S.az),longe=A[2]>25,sec=[],L=[];
   for(let k=0;k<S.nSec;k++){let n=0;for(let i=0;i<S.nS;i++){if(S.sec[i]!==k||S.ss[i]>=ST.S_PIN||S.sdrv[i]||S.sbrd[i]||S.sown[i]||S.shs[i]>=0)continue;n++}
     if(!n){sec.push(null);continue}const c=S.secAnc(k),q=kMarchaOnde(S,A,longe,c[0],c[1],S.secFace(k));sec.push([q[0],Math.max(-30,Math.min(30,q[1])),S.secOwn[k]?S.sform[k]:0,S.secOwn[k]?S.sfil[k]:0,q[2]]);L.push([q[0],kSecNome(S,k)])}
   const wag=(kWag||[]).map(function(w,i){const v=kWagHold!==null?Math.min(kWagHold,kProg+12)-i*10:kWagS(w);return Math.round((v-A[0])*10)/10});if(wag.length)L.push([wag.reduce(function(a,b){return a+b},0)/wag.length,trL('carroças','wagons')]);
-  kMarcha.F={sec:sec,wag:wag,div:S.div,est:kMarchaEst(S,A,longe),v:91};kMarchaGuarda(S);L.sort(function(a,b){return b[0]-a[0]});
+  const est=kMarchaEst(S,A,longe),eq=Object.keys(est).map(function(k){return est[k][0]});if(eq.length)L.push([eq.reduce(function(a,b){return a+b},0)/eq.length,trL('estado-maior','staff')]);
+  kMarcha.F={sec:sec,wag:wag,div:S.div,est:est,v:98};kMarchaGuarda(S);L.sort(function(a,b){return b[0]-a[0]});kMarchaEstVolta(S);if(kGrpEst)kGrpLimpa();
   for(let k=0;k<16;k++)S.secSolto[k]=0;kMarcha.on=true;kMarcha.t=0;kWagHold=null;S.sel=-1;S.man=-1;kWagSel=false;kMarchaStep(0,S);kUi();
   kToast(trL('Formação de marcha salva','March formation saved')+': '+L.map(function(q){return q[1]}).join(' · ')+'. '+trL('Toque na companhia para reorganizar.','Tap the company to regroup.'))}
-function kMarchaLiga(S,on,quieto){if(!S)return;if(on){if(!kMarcha.F||kMarcha.F.div!==S.div)kMarcha.F=kMarchaLe(S);if(!kMarcha.F){kToast('Para criar a formação de marcha: posicione os pelotões e as carroças e toque em Salvar');kMarcha.on=false;kUi();return}}
+function kMarchaLiga(S,on,quieto){if(!S)return;if(on){if(!kMarcha.F||kMarcha.F.div!==S.div)kMarcha.F=kMarchaLe(S);if(!kMarcha.F){kToast(trL('Para criar a formação de marcha: posicione os pelotões, o estado-maior e as carroças e toque em Salvar','To create the march formation: place the platoons, the staff and the wagons, then tap Save'));kMarcha.on=false;kUi();return}}
   const era=kMarcha.on;kMarcha.on=!!on;kMarcha.t=0;
-  if(on){S.sel=-1;S.man=-1;kWagSel=false;for(let k=0;k<16;k++)S.secSolto[k]=0;kWagHold=null;if(!quieto)kToast(trL('Formação de marcha','March formation'))}
+  if(on){S.sel=-1;S.man=-1;kWagSel=false;for(let k=0;k<16;k++)S.secSolto[k]=0;kWagHold=null;kMarchaEstVolta(S);if(!quieto)kToast(trL('Formação de marcha','March formation'))}
   else if(era)S.secSolta();kUi()}
 // tocar na companhia (ou mandá-la andar) com a formação de marcha ligada: quem saiu volta à sua vaga, e as carroças também
-function kMarchaJunta(S){if(!kMarcha.on||!S)return;let n=0;for(let k=0;k<S.nSec;k++)if(S.secSolto[k]){S.secSolto[k]=0;n++}if(kWagHold!==null){kWagHold=null;n++}kMarcha.t=0;return n}
+function kMarchaJunta(S){if(!kMarcha.on||!S)return;let n=0;for(let k=0;k<S.nSec;k++)if(S.secSolto[k]){S.secSolto[k]=0;n++}if(kWagHold!==null){kWagHold=null;n++}n+=kMarchaEstVolta(S);kMarcha.t=0;return n}
 function kOrdem(S,x,z,f){if(S.sel<0&&S.man<0&&!kWagSel)kMarchaJunta(S);S.order(x,z,f)}
 function kMarchaStep(dt,S){if(!kMarcha.on||!kMarcha.F||!kWP||!kMap.real)return;
   const F=kMarcha.F,A=kRotaS(S.ax,S.az),longe=A[2]>25,G=[Math.sin(S.gf),Math.cos(S.gf)];let nov=false;kMarcha.sA=A[0];kMarcha.longe=longe;
@@ -507,7 +515,7 @@ function kMarchaStep(dt,S){if(!kMarcha.on||!kMarcha.F||!kWP||!kMap.real)return;
     return [S.ax+G[0]*q[0]+G[1]*q[1],S.az+G[1]*q[0]-G[0]*q[1],S.gf+(q[4]||0)]};
   for(let k=0;k<S.nSec&&k<F.sec.length;k++){const q=F.sec[k];if(!q||S.secSolto[k])continue;const p=em(q);
     const era=S.secOwn[k]===2;S.secPrende(k,p[0],p[1],p[2]);if(!era){S.sform[k]=q[2]||0;S.sfil[k]=q[3]||0;nov=true}}
-  {const ST=CampSim.ST,nk={};for(let i=0;i<S.nS;i++){if(S.sec[i]>=0||S.ss[i]>=ST.S_PIN||S.sdrv[i]||S.sbrd[i]||S.sown[i]||S.shs[i]>=0)continue;const K=S.kind[i],j=nk[K]=(nk[K]||0)+1,q=F.est[K+'.'+j];if(!q)continue;const p=em([q[0],q[1],0,0,q[2]]);S.estVaga(i,p[0],p[1],p[2])}}
+  {const nk={};for(let i=0;i<S.nS;i++){if(!kMarchaEstConta(S,i))continue;const K=S.kind[i],j=nk[K]=(nk[K]||0)+1,q=F.est[K+'.'+j];if(S.sown[i]||S.shs[i]>=0)continue;if(!q){S.eon[i]=0;continue}const p=em([q[0],q[1],0,0,q[2]]);S.estVaga(i,p[0],p[1],p[2])}}
   if(nov)S.reslot()}
 // a vaga de cada carroça no comboio (ou null: a de sempre, atrás da companhia)
 function kMarchaWag(i){const F=kMarcha.F;return kMarcha.on&&F&&F.wag&&F.wag[i]!==undefined&&kMarcha.sA!==null&&!kMarcha.longe?kMarcha.sA+F.wag[i]:null}
@@ -1092,7 +1100,7 @@ let kPull={},kFaceRT=null,kRos=[],kRosN=-1,kRosW=-1,kRosM=-2,kWagSel=false,kWagH
 try{const v=+localStorage.getItem('barricada-div');if(v>=1&&v<=3)kDiv=v}catch(e){}
 // v64: quem recebe as ordens. Companhia (com o comboio atrás), um pelotão, um homem ou só o comboio (as carroças param ou
 // andam pela estrada até o ponto tocado e esperam; "Reunir" ou a flâmula da companhia fazem voltar a seguir)
-function kSelCia(){kGrpLimpa();if(!kS||kS.over)return;kS.sel=-1;kS.man=-1;kWagSel=false;kArm=null;const nj=!kCap2&&kS.junta?kS.junta():0;if(kMarchaJunta(kS))kToast(trL('A companhia volta à formação de marcha','The company returns to the march formation'));else if(nj)kToast(trL('A companhia se reúne','The company regroups'));kUi();kTutEv('cia')}
+function kSelCia(){kGrpLimpa();if(!kS||kS.over)return;kS.sel=-1;kS.man=-1;kWagSel=false;kArm=null;const nj=!kCap2&&kS.junta?kS.junta():0;if(kMarchaJunta(kS)||(kMarcha.on&&nj))kToast(trL('A companhia volta à formação de marcha','The company returns to the march formation'));else if(nj)kToast(trL('A companhia se reúne','The company regroups'));kUi();kTutEv('cia')}
 function kSelPel(k){kGrpLimpa();if(!kS||kS.over)return;kS.sel=(kS.sel===k&&kS.man<0&&!kWagSel)?-1:k;kS.man=-1;kWagSel=false;kArm=null;kUi();if(kS.sel===k)kTutEv('pelotao')}
 function kSelWag(){kGrpLimpa();if(!kS||kS.over||!kWag)return;kWagSel=!kWagSel;if(kWagSel){kS.sel=-1;kS.man=-1;kArm=null;kToast(trL('Carroças escolhidas: toque na estrada e elas vão até lá. Reunir: voltam a seguir a companhia','Wagons selected: tap the road and they go there. Rally: they follow the company again'))}kUi()}
 function kPelNome(k){if(kS&&k===kS.mixSec)return 'Pelotão misto';if(kS&&k===kS.rifSec)return trL('95º Rifles','95th Rifles');if(kS&&k===kS.fraSec)return trL('Pelotão francês','French platoon');if(kS&&k===kS.pruSec)return trL('Pelotão prussiano','Prussian platoon');return k<3?['1º','2º','3º'][k]+' pelotão':K_ROM[k]+' seção'}

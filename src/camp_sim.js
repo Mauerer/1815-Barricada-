@@ -114,26 +114,59 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       // a parede fina engorda até fechar a fileira de células e as quinas (nada vaza); ao comprido cresce um palmo, para o vão estreito continuar aberto
       const fino=m<.5,hx=fino&&b.hx<b.hz?Math.max(b.hx+.2,NT*NC):b.hx+(fino?NE:.2),hz=fino&&b.hz<=b.hx?Math.max(b.hz+.2,NT*NC):b.hz+(fino?NE:.2),R=Math.hypot(hx,hz),g0x=cel(b.x-R),g1x=cel(b.x+R),g0z=cel(b.z-R),g1z=cel(b.z+R);
       for(let gz=g0z;gz<=g1z;gz++)for(let gx=g0x;gx<=g1x;gx++){const cx=N0+(gx+.5)*NC-b.x,cz=N0+(gz+.5)*NC-b.z;if(Math.abs(cx*b.c-cz*b.s)<hx&&Math.abs(cx*b.s+cz*b.c)<hz){const q=gz*NN+gx;if(NRK[t]>NRK[nav[q]])nav[q]=t}}}
-    navSujo=0;S.navV=(S.navV|0)+1}
+    navLargura();navSujo=0;S.navV=(S.navV|0)+1}
+  // v98: OS GARGALOS. Para cada célula livre, os trechos livres seguidos que a atravessam (de leste a oeste, de norte a sul e
+  // nas duas diagonais): onde um deles tem até 3 m é gargalo (portão, porta, beco, o vão entre duas carroças); a beira de um
+  // muro comprido não é (ao longo dele o trecho é longo)
+  const nEst=new Uint8Array(NQ),nTr=new Uint8Array(NQ),nRes=new Uint8Array(NQ),nResS=new Uint16Array(NQ),nTrL=new Int32Array(MAXS*2+8),nResL=[];let nTrN=0,navTrf=0,nResT=0,nResK=0;const TRW=.35;
+  // a conta é feita aos pedaços (umas linhas da grade por passo), para não engasgar quando uma obra muda o mapa; na primeira vez,
+  // inteira. Em cada um dos 4 sentidos: na ida, quantas células livres seguidas até aqui (nGA, até 255); na volta, as de depois, e
+  // marca em nGF o bit d (o trecho todo tem até 3 m) e o bit 4+d (há ao menos 1,5 m livres para cada lado); no fim, o gargalo
+  const GDX=[1,0,1,1],GDZ=[0,1,1,-1],GDL=[1,1,1.4142,1.4142],GPP=[1,0,3,2],nGA=new Uint8Array(NQ),nGF=new Uint8Array(NQ),nGB0=new Uint8Array(NN),nGB1=new Uint8Array(NN);let nEJ=-1,nEZ=0,nE1=1,nGB=nGB0,nGC=nGB1;
+  function navLargura(){nEJ=0;nEZ=0;nGF.fill(0);if(nE1){nE1=0;navGargAnda(1e12)}}
+  function navGargAnda(orc){while(nEJ>=0&&orc>0){
+      if(nEJ<8){const d=nEJ>>1,dx=GDX[d],dz=GDZ[d];
+        if(!(nEJ&1)){const z=dz>=0?nEZ:NN-1-nEZ,pz=z-dz,okz=pz>=0&&pz<NN;for(let x=0;x<NN;x++){const q=z*NN+x;if(nav[q]!==0){nGA[q]=0;continue}const px=x-dx,a=okz&&px>=0&&px<NN?nGA[pz*NN+px]+1:1;nGA[q]=a>255?255:a}}
+        else{const z=dz>=0?NN-1-nEZ:nEZ,okz=nEZ>0||dz===0,L=GDL[d]*NC,bn=1<<d,bo=16<<d;let run=0;
+          for(let x=NN-1;x>=0;x--){const q=z*NN+x;let b=0;if(nav[q]===0){if(dz===0)b=run+1;else{const nx=x+dx;b=okz&&nx>=0&&nx<NN?nGB[nx]+1:1}if(b>255)b=255;const a=nGA[q];
+              if(a<255&&b<255&&(a+b-1)*L<=3.01)nGF[q]|=bn;if(Math.min(a,b)*L>=1.5)nGF[q]|=bo}nGC[x]=b;run=b}
+          const t=nGB;nGB=nGC;nGC=t}
+        orc-=NN;if(++nEZ>=NN){nEZ=0;nEJ++;nGB.fill(0)}}
+      else{// gargalo: num dos sentidos o vão tem até 3 m e, no sentido de través, há chão livre dos dois lados (ao menos 1,5 m): é
+        // uma passagem entre dois lugares, não o canto entre um muro e uma casa
+        const z=nEZ;for(let x=0;x<NN;x++){const q=z*NN+x,f=nGF[q];let g=0;for(let d=0;d<4&&!g;d++)if((f&(1<<d))&&(f&(16<<GPP[d])))g=1;nEst[q]=g}
+        orc-=NN;if(++nEZ>=NN)nEJ=-1}}}
+  // o trânsito de agora: quantos soldados de pé em cada célula de gargalo (refeito a cada passo) e a fila: quantos têm um caminho
+  // que ainda vai passar por ela (refeita a cada meio segundo; quem acaba de pedir um caminho entra nela na hora)
+  function navTrafego(dt){for(let k=0;k<nTrN;k++)nTr[nTrL[k]]=0;nTrN=0;for(let i=0;i<S.nS;i++){if(S.ss[i]>=S_PIN||S.sin[i]||S.sdrv[i]||S.sbrd[i])continue;const q=navQ(S.sx[i],S.sz[i]);if(q<0||!nEst[q])continue;if(!nTr[q]&&nTrN<nTrL.length)nTrL[nTrN++]=q;if(nTr[q]<250)nTr[q]++}
+    nResT-=dt;if(nResT<=0){nResT=.5;for(let k=0;k<nResL.length;k++)nRes[nResL[k]]=0;nResL.length=0;
+      for(let i=0;i<S.nS;i++){if(!S.spn[i]||S.ss[i]>=S_PIN||S.sin[i]||S.sdrv[i]||S.sbrd[i])continue;const P=SPa[i];if(!P)continue;if(++nResK>65535){nResS.fill(0);nResK=1}let px=S.sx[i],pz=S.sz[i],L=0;
+        for(let k=S.spi[i];k<S.spn[i]&&L<25;k++){const qx=P[k*2],qz=P[k*2+1],d=Math.hypot(qx-px,qz-pz),m=Math.max(1,Math.ceil(d/(NC*.9)));
+          for(let j=1;j<=m;j++){const q=navQ(px+(qx-px)*j/m,pz+(qz-pz)*j/m);if(q<0||!nEst[q]||nResS[q]===nResK)continue;nResS[q]=nResK;if(!nRes[q])nResL.push(q);if(nRes[q]<250)nRes[q]++}L+=d;px=qx;pz=qz}}}}
+  // quanto o caminho P (do ponto k0 até n, a partir de x, z) passa por gargalos com gente ou reservados (até uns 25 m)
+  function navAperto(x,z,P,k0,n){let s=0,L=0,px=x,pz=z;for(let k=k0;k<n&&L<25;k++){const qx=P[k*2],qz=P[k*2+1],d=Math.hypot(qx-px,qz-pz),m=Math.max(1,Math.ceil(d/(NC*.9)));
+      for(let j=1;j<=m;j++){const q=navQ(px+(qx-px)*j/m,pz+(qz-pz)*j/m);if(q>=0&&nEst[q])s+=nTr[q]+nRes[q]}L+=d;px=qx;pz=qz}return s}
+  // reserva a passagem: os gargalos do último caminho achado (o PT, do destino até a saída)
+  function navReserva(n){for(let k=0;k<n;k++){const q=PT[k];if(!nEst[q])continue;if(!nRes[q])nResL.push(q);if(nRes[q]<250)nRes[q]++}}
   // a célula por onde se pode andar mais perto de q (até 5 m): para o soldado (sold) ou para o infectado
   function navPerto(q,sold){if(q<0)return -1;const ok=function(v){return sold?NS[v]>=0:(v===0||v===3)};if(ok(nav[q]))return q;const gx=q%NN,gz=(q/NN)|0,RM=Math.round(5/NC);
     for(let r=1;r<=RM;r++)for(let a=-r;a<=r;a++)for(let sd=0;sd<4;sd++){const x=gx+(sd<2?a:sd===2?-r:r),z=gz+(sd===0?-r:sd===1?r:a);if(x<0||z<0||x>=NN||z>=NN)continue;const pp=z*NN+x;if(ok(nav[pp]))return pp}return -1}
   // linha livre na grade entre dois pontos. md 0: o infectado (só pelo livre); 1: o soldado, que pula cerca e muro; 2: o soldado,
   // mas o muro alto barra (para ele pesar se dá a volta ou se pula)
   function navLos(x0,z0,x1,z1,md){const dx=x1-x0,dz=z1-z0,d=Math.sqrt(dx*dx+dz*dz),n=Math.ceil(d/(.5*NC));for(let k=1;k<n;k++){const q=navQ(x0+dx*k/n,z0+dz*k/n);if(q<0)continue;const v=nav[q];if(v===0)continue;if(md===0||v===2||v===3||(md===2&&v===5))return false}return true}
-  const NVX=[1,-1,0,0,1,1,-1,-1],NVZ=[0,0,1,-1,1,-1,1,-1],PT=new Int32Array(8192);
+  const NVX=[1,-1,0,0,1,1,-1,-1],NVZ=[0,0,1,-1,1,-1,1,-1],PT=new Int32Array(8192);let navPTn=0;
   // o caminho do soldado de (x0, z0) a (x1, z1): devolve em out até max pontos (x, z) e quantos são (0 = não há, ou é perto demais)
   function navPath(x0,z0,x1,z1,out,max){const s0=navPerto(navQ(x0,z0),1),g0=navQ(x1,z1),g=navPerto(g0,1);navCusto=1e9;navIt=0;if(s0<0||g<0||s0===g)return 0;
     const gxG=g%NN,gzG=(g/NN)|0,st=++nStamp,LIM=Math.round(30000/(NC*NC));HPn=0;nG[s0]=0;nSt[s0]=st;nPa[s0]=-1;hPush(s0,0);let it=0,ok=false;
     while(HPn>0&&it++<LIM){const q=hPop();if(nCl[q]===st)continue;nCl[q]=st;if(q===g){ok=true;break}const qx=q%NN,qz=(q/NN)|0,gq=nG[q];
       for(let k=0;k<8;k++){const x=qx+NVX[k],z=qz+NVZ[k];if(x<0||z<0||x>=NN||z>=NN)continue;const pp=z*NN+x,c0=NS[nav[pp]];if(c0<0||nCl[pp]===st)continue;if(k>=4&&(NS[nav[qz*NN+x]]<0||NS[nav[z*NN+qx]]<0))continue;
-        const c=gq+(k<4?NC:1.4142*NC)+c0;if(nSt[pp]!==st||c<nG[pp]){nG[pp]=c;nSt[pp]=st;nPa[pp]=q;const ex=Math.abs(x-gxG),ez=Math.abs(z-gzG);hPush(pp,c+(ex>ez?ex+.4142*ez:ez+.4142*ex)*NC)}}}
-    navIt=it;if(!ok)return 0;navCusto=nG[g];let n=0;for(let q=g;q>=0&&n<8192;q=nPa[q])PT[n++]=q;
+        const c=gq+(k<4?NC:1.4142*NC)+c0+(navTrf&&nEst[pp]?(nTr[pp]+nRes[pp])*TRW:0);if(nSt[pp]!==st||c<nG[pp]){nG[pp]=c;nSt[pp]=st;nPa[pp]=q;const ex=Math.abs(x-gxG),ez=Math.abs(z-gzG);hPush(pp,c+(ex>ez?ex+.4142*ez:ez+.4142*ex)*NC)}}}
+    navIt=it;if(!ok)return 0;navCusto=nG[g];let n=0;for(let q=g;q>=0&&n<8192;q=nPa[q])PT[n++]=q;navPTn=n;
     // estica: de cada ponto, a célula livre mais adiante que se vê; onde o caminho pula um muro, o ponto seguinte é a primeira livre do outro lado
     let m=0,cx=x0,cz=z0,i=n-1;const lim=max||10,LK=Math.round(36/NC);while(i>0&&m<lim){let j=Math.max(0,i-LK),f=-1;for(;j<i;j++){const q=PT[j];if(nav[q]===0&&navLos(cx,cz,ncx(q),ncz(q),2)){f=j;break}}
       if(f<0){f=i-1;while(f>0&&nav[PT[f]]!==0)f--}const q=PT[f];cx=ncx(q);cz=ncz(q);out[m*2]=cx;out[m*2+1]=cz;m++;i=f}
     if(g===g0&&m>0&&i===0){out[(m-1)*2]=x1;out[(m-1)*2+1]=z1}return m}
-  S.navPath=function(x0,z0,x1,z1){if(navSujo)navFaz();const o=new Float32Array(40),n=navPath(x0,z0,x1,z1,o,20);return {n:n,custo:navCusto,it:navIt,p:Array.prototype.slice.call(o,0,n*2)}};S.navLos=function(a,b,c,d,md){if(navSujo)navFaz();return navLos(a,b,c,d,md===undefined?2:md)};S.navEm=function(x,z){if(navSujo)navFaz();const q=navQ(x,z);return q<0?-1:nav[q]};S.navDump=function(){if(navSujo)navFaz();return {NN:NN,N0:N0,NC:NC,nav:nav,zF:zF}};
+  S.navPath=function(x0,z0,x1,z1){if(navSujo)navFaz();const o=new Float32Array(40),n=navPath(x0,z0,x1,z1,o,20);return {n:n,custo:navCusto,it:navIt,p:Array.prototype.slice.call(o,0,n*2)}};S.navLos=function(a,b,c,d,md){if(navSujo)navFaz();return navLos(a,b,c,d,md===undefined?2:md)};S.navEm=function(x,z){if(navSujo)navFaz();const q=navQ(x,z);return q<0?-1:nav[q]};S.navDump=function(){if(navSujo)navFaz();return {NN:NN,N0:N0,NC:NC,nav:nav,zF:zF,est:nEst}};
   // a âncora k (0 a 15, a de cada pelotão destacado; 16, a da companhia) a caminho de (gx, gz): devolve em AW o ponto para onde anda agora
   const AP=[],APn=new Uint8Array(17),APi=new Uint8Array(17),APgx=new Float32Array(17),APgz=new Float32Array(17),APt=new Float32Array(17),AW=[0,0];
   function ancVia(k,ax,az,gx,gz,dt){AW[0]=gx;AW[1]=gz;const e2=(gx-ax)*(gx-ax)+(gz-az)*(gz-az);APt[k]-=dt;if(APn[k]&&(e2<1||(gx-APgx[k])*(gx-APgx[k])+(gz-APgz[k])*(gz-APgz[k])>2.25))APn[k]=0;
@@ -159,7 +192,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   // um colega ao lado, a caminho do mesmo lugar, já tem o caminho: o soldado i aproveita-o (uma companhia inteira não pede 100 caminhos iguais)
   const SPa=[];for(let i=0;i<MAXS;i++)SPa.push(null);S.spa=SPa;
   function navCola(i,sx,sz,tx,tz){for(let j=0;j<S.nS;j++){if(j===i||!S.spn[j]||S.spi[j]>=S.spn[j])continue;const ax=S.sx[j]-sx,az=S.sz[j]-sz;if(ax*ax+az*az>20)continue;const bx=S.spgx[j]-tx,bz=S.spgz[j]-tz;if(bx*bx+bz*bz>30)continue;
-      const k0=S.spi[j],A=SPa[j];if(!navLos(sx,sz,A[k0*2],A[k0*2+1],2))continue;if(!SPa[i])SPa[i]=new Float32Array(24);const B=SPa[i];let n=0;for(let k=k0;k<S.spn[j];k++){B[n*2]=A[k*2];B[n*2+1]=A[k*2+1];n++}S.spn[i]=n;S.spi[i]=0;S.spgx[i]=tx;S.spgz[i]=tz;return true}return false}
+      const k0=S.spi[j],A=SPa[j],ke=(S.spn[j]-1)*2;if(!navLos(sx,sz,A[k0*2],A[k0*2+1],2))continue;if(!navLos(A[ke],A[ke+1],tx,tz,2))continue;if(navAperto(sx,sz,A,k0,S.spn[j])>=24)continue;if(!SPa[i])SPa[i]=new Float32Array(24);const B=SPa[i];let n=0;for(let k=k0;k<S.spn[j];k++){B[n*2]=A[k*2];B[n*2+1]=A[k*2+1];n++}S.spn[i]=n;S.spi[i]=0;S.spgx[i]=tx;S.spgz[i]=tz;return true}return false}
   // ---------- casas onde se pode entrar: por fora valem como um bloco (o obstáculo 'ob'); quem tem a marca da casa (sin, zin)
   // passa pela porta aberta e, lá dentro, esbarra nas paredes (retângulos no quadro da casa, com os vãos das portas)
   function mkHouse(c,id){const h={id:id,key:c.key,x:c.x,z:c.z,c:Math.cos(c.ry),s:Math.sin(c.ry),hx:c.L/2,hz:c.D/2,E:c.E||.28,ob:c.ob,open:c.ruina?1:0,looted:0,lt:0,loot:c.loot,nome:c.nome,d:[],jw:[],walls:[],slots:[]};
@@ -693,12 +726,46 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   // v77: os soldados têm corpo: dois homens não ocupam o mesmo lugar (meio metro entre eles). Quem está atirando, recarregando
   // parado, no corpo a corpo, tratando ou arrastando alguém não é empurrado; quem anda ou espera dá o lugar
   const SEPI=new Int16Array(MAXS);
+  // v98: O TRÂNSITO. TVX, TVZ: para onde e quão depressa cada um quer andar (o passo que deu de vontade própria, suavizado; o
+  // empurrão dos outros não conta: quem espera a vez, mesmo empurrado, está parado); SESP: há quanto tempo espera atrás de alguém;
+  // SYL: está esperando agora (fica de pé, virado para onde vai); SRP: quando pediu o último caminho novo
+  const TIX=new Float32Array(MAXS),TIZ=new Float32Array(MAXS),TVX=new Float32Array(MAXS),TVZ=new Float32Array(MAXS),SESP=new Float32Array(MAXS),SYL=new Uint8Array(MAXS),SRP=new Float32Array(MAXS);let TUX=0,TUZ=0,TESP=0;
+  S.tvx=TVX;S.tvz=TVZ;S.sesp=SESP;S.syl=SYL;
+  function trafIni(){for(let i=0;i<S.nS;i++){TIX[i]=0;TIZ[i]=0}}
+  function trafFim(dt){if(dt<=0)return;const a=Math.min(1,dt*7);for(let i=0;i<S.nS;i++){TVX[i]+=(TIX[i]-TVX[i])*a;TVZ[i]+=(TIZ[i]-TVZ[i])*a}}
+  // há lugar para um corpo em (x, z)? (sem muro, casa ou cerca a menos de um palmo)
+  function trafLivre(x,z){return hitAt(x,z,.24,-2)<0}
+  // o passo do soldado i, que quer andar na direção (ux, uz) a distância stp: devolve quanto do passo dá (0 a 1) e, em TUX, TUZ,
+  // a direção de verdade (com o desvio para o lado)
+  function trafego(i,ux,uz,stp,dt){TUX=ux;TUZ=uz;TESP=0;const xi=S.sx[i],zi=S.sz[i],px=uz,pz=-ux;let esc=1,lat=0,espera=0;
+    for(let j=0;j<S.nS;j++){if(j===i)continue;const ax=S.sx[j]-xi;if(ax>1.4||ax<-1.4)continue;const az=S.sz[j]-zi;if(az>1.4||az<-1.4)continue;const sj=S.ss[j];if(sj>=S_PIN||S.sin[j]||S.sdrv[j]||S.sbrd[j])continue;
+      const fr=ax*ux+az*uz;if(fr<=.1||fr>1.35)continue;const sd=ax*px+az*pz,asd=sd<0?-sd:sd;if(asd>.56)continue;
+      const vx=TVX[j],vz=TVZ[j],vj=Math.sqrt(vx*vx+vz*vz);
+      if(vj>.3){const vf=vx*ux+vz*uz,c=vf/vj;
+        if(c>.4){// o mesmo sentido: atrás dele, na fila (folga de 0,52 m, contando o que ele anda neste passo); ombro a ombro, não
+          if(asd<.4){const f=fr-.52+vf*dt;if(f<stp){const e=f>0?f/Math.max(stp,1e-4):0;if(e<esc){esc=e;if(e<.5)espera=1}}}}
+        else if(c<-.4){// de frente: cada um para o lado oposto ao do outro (bem no meio, para a direita); se desse lado há parede, o outro
+          let s=asd<.06?1:sd>0?-1:1;if(!trafLivre(xi+px*s*.45+ux*fr*.5,zi+pz*s*.45+uz*fr*.5))s=-s;lat+=s*(1.35-fr)*(.6-asd)*2.2;if(fr<.6)esc=Math.min(esc,.45)}
+        else if(fr<1){// cruzando: só se, do jeito que os dois vão, chegarem a menos de 0,45 m um do outro no próximo segundo; aí passa
+          // primeiro quem está mais perto do cruzamento (fr: quanto o outro está à minha frente; pj: quanto eu estou à frente dele); se
+          // ele não vem para o meu lado, ele vai na frente; empatados, o de número menor
+          const mv=stp/Math.max(dt,1e-4),wx=vx-ux*mv,wz=vz-uz*mv,w2=wx*wx+wz*wz,ts=w2>1e-4?-(ax*wx+az*wz)/w2:0,qx=ax+wx*ts,qz=az+wz*ts;
+          if(ts>0&&ts<1.1&&qx*qx+qz*qz<.2){const pj=-(ax*vx+az*vz)/vj;if(pj<.1||fr>pj+.08||(fr>pj-.08&&j<i)){const e=Math.max(0,fr-.5)/1.2;if(e<esc){esc=e;espera=1}}}}}
+      else if(sj!==S_DOWN){// parado no caminho: contorna pelo lado de menor desvio, se ali cabe um corpo; senão pelo outro; sem lugar
+        // dos dois lados, espera (e, esperando, acaba pedindo outro caminho ou passando apertado)
+        let s=sd>0?-1:1;const bx=S.sx[j],bz=S.sz[j];if(!trafLivre(bx+px*s*.55,bz+pz*s*.55)){s=-s;if(!trafLivre(bx+px*s*.55,bz+pz*s*.55))s=0}
+        if(s){lat+=s*(1.35-fr)*(.6-asd)*2.6;if(fr<.55)esc=Math.min(esc,.55)}else if(fr<.7){const e=Math.max(0,fr-.56)/Math.max(stp,1e-4);if(e<esc){esc=Math.min(1,e);espera=1}}}}
+    if(lat){if(lat>1.6)lat=1.6;else if(lat<-1.6)lat=-1.6;let nx=ux+px*lat,nz=uz+pz*lat;const l=Math.sqrt(nx*nx+nz*nz)||1;TUX=nx/l;TUZ=nz/l}
+    if(espera){TESP=1;SESP[i]+=dt;if(SESP[i]>3){esc=Math.max(esc,.6);TESP=0}
+      // esperando num aperto com um caminho na mão: pede outro (talvez haja outra passagem), no máximo a cada 3 s
+      if(SESP[i]>1.2&&S.spn[i]&&S.time-SRP[i]>3){SRP[i]=S.time;S.spn[i]=0;S.spt[i]=0}}
+    else SESP[i]=Math.max(0,SESP[i]-dt*2);SYL[i]=esc<.15?1:0;return esc}
   function sepSoldados(){let n=0;for(let i=0;i<S.nS;i++){const st=S.ss[i];if(!up(i)||st>=S_PIN||S.sin[i]||S.shs[i]>=0||S.sdrv[i]||S.sbrd[i])continue;SEPI[n++]=i}
     const D=.5,D2=D*D;for(let a=0;a<n;a++){const i=SEPI[a],xi=S.sx[i],zi=S.sz[i];for(let b=a+1;b<n;b++){const j=SEPI[b],dx=S.sx[j]-xi;if(dx>D||dx<-D)continue;const dz=S.sz[j]-zi;if(dz>D||dz<-D)continue;const d2=dx*dx+dz*dz;if(d2>=D2)continue;
         const si=S.ss[i],sj=S.ss[j],fi=(si===S_FIRE||si===S_MELEE||si===S_GRAB||si===S_HEAL||si===S_DRAG||si===S_BUILD||si===S_OPEN)?0:1,fj=(sj===S_FIRE||sj===S_MELEE||sj===S_GRAB||sj===S_HEAL||sj===S_DRAG||sj===S_BUILD||sj===S_OPEN)?0:1;if(!fi&&!fj)continue;
         let d=Math.sqrt(d2),nx,nz;if(d<1e-4){const a2=(i*2.399)%TAU;nx=Math.sin(a2);nz=Math.cos(a2);d=0}else{nx=dx/d;nz=dz/d}const push=(D-d)*.5,wi=fi/(fi+fj),wj=fj/(fi+fj);
         S.sx[i]-=nx*push*2*wi;S.sz[i]-=nz*push*2*wi;S.sx[j]+=nx*push*2*wj;S.sz[j]+=nz*push*2*wj}}}
-  S.step=function(dt){if(S.over)return;S.time+=dt;if(S.navOn){if(navSujo)navFaz();navOrc=12000;zEsp-=dt;if(!zJob&&zEsp<=0&&S.zAlive>0){zEsp=1.5;zCampoIni()}if(zJob)zCampoAnda(Math.round(6000/(NC*NC)))}S._bt=(S._bt||0)+dt;if(S._bt>=.5){if(S.works.length)barDano(S._bt);pilha(S._bt);S._bt=0}gridBuild();zAimCount();if(S.guns.length)gunsStep(dt);let cx=0,cz=0,al=0;S._rt=(S._rt||0)-dt;if(S._rt<=0||S._re){S._rt=4;if(S._re||S.lost!==S._l){S._l=S.lost;S._re=0;S.reslot()}}anchors(dt);
+  S.step=function(dt){if(S.over)return;S.time+=dt;trafIni();if(S.navOn){if(navSujo)navFaz();if(nEJ>=0)navGargAnda(30000);navOrc=12000;navTrafego(dt);zEsp-=dt;if(!zJob&&zEsp<=0&&S.zAlive>0){zEsp=1.5;zCampoIni()}if(zJob)zCampoAnda(Math.round(6000/(NC*NC)))}S._bt=(S._bt||0)+dt;if(S._bt>=.5){if(S.works.length)barDano(S._bt);pilha(S._bt);S._bt=0}gridBuild();zAimCount();if(S.guns.length)gunsStep(dt);let cx=0,cz=0,al=0;S._rt=(S._rt||0)-dt;if(S._rt<=0||S._re){S._rt=4;if(S._re||S.lost!==S._l){S._l=S.lost;S._re=0;S.reslot()}}anchors(dt);
     // o tambor: quem está a menos de 32 m de um tamborista de pé ouve o ritmo
     let dx0=1e9,dz0=1e9,cir=-1,drv=0;for(let i=0;i<S.nS;i++){if(!up(i))continue;if(S.kind[i]===K_TAM){dx0=S.sx[i];dz0=S.sz[i]}else if(S.kind[i]===K_CIR)cir=i}
     const GF=fwd(S.gf);S.snat.fill(0);S.snea.fill(0);S.pnat.fill(0);for(let i=0;i<S.nZ;i++){const zs=S.zs[i],j=S.ztg[i];if(j<=-100){if(zs===Z_ATK&&-100-j<MAXP)S.pnat[-100-j]++;continue}if(j<0)continue;if(zs===Z_ATK)S.snat[j]++;else if(zs===Z_EATW)S.snea[j]++}
@@ -767,7 +834,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       if(S.navOn&&!carry&&!S.sin[i]){const sx=S.sx[i],sz=S.sz[i],e2=(tx-sx)*(tx-sx)+(tz-sz)*(tz-sz);S.spt[i]-=dt;
         if(S.spn[i]){const m2=(tx-S.spgx[i])*(tx-S.spgx[i])+(tz-S.spgz[i])*(tz-S.spgz[i]);if(m2>16||(e2<36&&m2>1.5))S.spn[i]=0}
         if(S.spt[i]<=0){S.spt[i]=.55+rnd()*.3;const los=e2<1.2||navLos(sx,sz,tx,tz,2);if(S.spn[i]){if(los)S.spn[i]=0}
-          else if(!los&&!navCola(i,sx,sz,tx,tz)&&navOrc>0){if(!SPa[i])SPa[i]=new Float32Array(24);const n=navPath(sx,sz,tx,tz,SPa[i],12);navOrc-=navIt+300;if(n){S.spn[i]=n;S.spi[i]=0;S.spgx[i]=tx;S.spgz[i]=tz;S.sdt[i]=0;S.sstk[i]=0}else S.spt[i]=3+rnd()*2}}
+          else if(!los&&!navCola(i,sx,sz,tx,tz)&&navOrc>0){if(!SPa[i])SPa[i]=new Float32Array(24);navTrf=1;const n=navPath(sx,sz,tx,tz,SPa[i],12);navTrf=0;if(n)navReserva(navPTn);navOrc-=navIt+300;if(n){S.spn[i]=n;S.spi[i]=0;S.spgx[i]=tx;S.spgz[i]=tz;S.sdt[i]=0;S.sstk[i]=0}else S.spt[i]=3+rnd()*2}}
         if(S.spn[i]){const k=S.spi[i],P=SPa[i],wx=P[k*2],wz=P[k*2+1];if((wx-sx)*(wx-sx)+(wz-sz)*(wz-sz)<.5){if(++S.spi[i]>=S.spn[i])S.spn[i]=0;else{tx=P[k*2+2];tz=P[k*2+3]}}else{tx=wx;tz=wz}}}
       const fx=tx,fz=tz;let dsv=0;if(S.sdt[i]>0){S.sdt[i]-=dt;const ex=S.sdx[i]-S.sx[i],ez=S.sdz[i]-S.sz[i];if(ex*ex+ez*ez<.12)S.sdt[i]=0;else{tx=S.sdx[i];tz=S.sdz[i];dsv=1}}
       const fm=(S.sown[i]||S.shs[i]>=0||carry)?0:(S.sec[i]>=0&&S.secOwn[S.sec[i]]?S.samv[S.sec[i]]:S.amv);
@@ -776,12 +843,12 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       if(S.iaOn){if(fm){if(!S.sfm0[i]&&S.sfz[i]>.8)S.smt[i]=S.tre[i];S.sfz[i]=0;S.smw[i]=Math.min(1,S.smw[i]+dt*1.5)}else{S.sfz[i]+=dt;S.smw[i]=Math.max(0,S.smw[i]-dt*(.5+S.tre[i]))}S.sfm0[i]=fm?1:0;if(S.smt[i]>0)S.smt[i]-=dt;
         if(S.smw[i]>0&&!S.sown[i]&&S.shs[i]<0&&!carry&&S.sdt[i]<=0){const w=S.smw[i]*S.tdr[i],t=S.time;tx+=Math.sin(t*(.45+S.tre[i])+i*1.7)*.12*w;tz+=Math.cos(t*(.38+S.tre[i]*.8)+i*2.3)*.1*w}}
       const dx=tx-S.sx[i],dz=tz-S.sz[i],d=Math.sqrt(dx*dx+dz*dz),busy=st===S_MELEE||st===S_FIRE||st===S_BUILD;let mv=0;
-      if(d>(fm?.015:.12)&&!busy&&S.smt[i]<=0){let v=sp*(d>3&&!carry?1.25:fm&&S.iaOn?1+Math.min(.22,d*.3):1)*(1-.18*S.chuva);if(S.iaOn&&S.swd[i]&&v>1.75)v=1.75;if(!carry&&st!==S_DRAG&&!(S.sal[i]>0)&&!S.sfg[i]&&(d>=.5||(fm&&S.sflf[i]))){const ks=S.sec[i],ft=d>=.5?Math.atan2(dx,dz):(ks>=0&&S.secOwn[ks]?S.shd[ks]:S.ahd),ad=Math.abs(wrap(ft-S.sf[i]));if(ad>1.3)v*=.2;else if(ad>.78)v*=.55}const stp=Math.min(d,v*dt),ox=S.sx[i],oz=S.sz[i];
+      if(d>(fm?.015:.12)&&!busy&&S.smt[i]<=0){let v=sp*(d>3&&!carry?1.25:fm&&S.iaOn?1+Math.min(.22,d*.3):1)*(1-.18*S.chuva);if(S.iaOn&&S.swd[i]&&v>1.75)v=1.75;if(!carry&&st!==S_DRAG&&!(S.sal[i]>0)&&!S.sfg[i]&&(d>=.5||(fm&&S.sflf[i]))){const ks=S.sec[i],ft=d>=.5?Math.atan2(dx,dz):(ks>=0&&S.secOwn[ks]?S.shd[ks]:S.ahd),ad=Math.abs(wrap(ft-S.sf[i]));if(ad>1.3)v*=.2;else if(ad>.78)v*=.55}let stp=Math.min(d,v*dt);const ox=S.sx[i],oz=S.sz[i];let TE=1;TUX=dx/d;TUZ=dz/d;TESP=0;SYL[i]=0;if(S.iaOn&&d>.35&&!carry&&st!==S_DRAG&&!S.sin[i]&&S.shs[i]<0){TE=trafego(i,dx/d,dz/d,stp,dt);stp*=TE}
         if(S.iaOn){if(stp>=2.0*dt){S.sfo[i]-=dt/(55*S.tfo[i]);if(S.sfo[i]<=0){S.sfo[i]=0;if(!S.swd[i]){S.swd[i]=1;S.events.push([57,ox,oz,i,3])}}}else{S.sfo[i]=Math.min(1,S.sfo[i]+dt/45);if(S.swd[i]&&S.sfo[i]>.3)S.swd[i]=0}}
-       S.sx[i]+=dx/d*stp;S.sz[i]+=dz/d*stp;S.sph[i]+=fm?Math.max(stp,sp*.94*dt*.8):stp;mv=(d>.5||fm)?1:0;S.svl[i]=v;
+       S.sx[i]+=TUX*stp;S.sz[i]+=TUZ*stp;TIX[i]=TUX*stp/dt;TIZ[i]=TUZ*stp/dt;S.sph[i]+=fm&&TE>.5?Math.max(stp,sp*.94*dt*.8):stp;mv=SYL[i]?0:(d>.5||fm)?1:0;if(SYL[i])S.sf[i]+=wrap(Math.atan2(dx,dz)-S.sf[i])*Math.min(1,dt*5);S.svl[i]=v;
         if(mv){let fa=fm&&d<.5?S.slf[i]:Math.atan2(dx,dz);if(fm&&d<.5){const ks=S.sec[i],ow=ks>=0&&S.secOwn[ks];if((ow?S.str[ks]:S.atr)&&!(S.sal[i]>0)){const hd=ow?S.shd[ks]:S.ahd,of=Math.abs(wrap(hd-S.slf[i]));if(of>.8)S.sflf[i]=1;else if(of<.5)S.sflf[i]=0;if(S.sflf[i])fa=hd}else S.sflf[i]=0}S.sf[i]+=wrap(fa-S.sf[i])*Math.min(1,dt*8);if(st===S_AIM||st===S_GUARD){S.ss[i]=S_FORM}else if(st===S_LOAD){S.slt[i]=S.st[i];S.ss[i]=S_FORM;S.st[i]=0}}
-        const hin=S.sin[i]?S.H[S.sin[i]-1]:null,hb=pushOut(S.sx,S.sz,i,.3,hin?hin.ob:-2);if(hin)pushWalls(hin,S.sx,S.sz,i,.2);const hm=S.mov.length?MOVH:-1;if(hb<0&&hm>=0&&S.sdt[i]<=0&&!dsv&&!hin&&S.shs[i]<0&&!carry){const px=S.sx[i]-ox,pz=S.sz[i]-oz;if(px*dx+pz*dz<stp*d*.45){desvCarro(hm,S.sx[i],S.sz[i],fx,fz,DT);S.sdx[i]=DT[0];S.sdz[i]=DT[1];S.sdt[i]=2.5}}if(hb>=0&&S.sdt[i]<=0&&!dsv&&(S.shs[i]<0||(S.sst[i]===0&&!S.sin[i]))){const px=S.sx[i]-ox,pz=S.sz[i]-oz;if(px*dx+pz*dz<stp*d*.45){if(!carry&&!hin&&S.shs[i]<0&&st!==S_DRAG&&pula(i,hb,fx,fz)){S.smv[i]=1;continue}detour(hb,S.sx[i],S.sz[i],fx,fz,.3,DT);S.sdx[i]=DT[0];S.sdz[i]=DT[1];S.sdt[i]=S.spn[i]?1.1:7}}if(!hin&&S.shs[i]<0&&!carry){const e0=Math.hypot(fx-ox,fz-oz),e1=Math.hypot(fx-S.sx[i],fz-S.sz[i]);if(e0>.8&&e0-e1<stp*.3)S.sstk[i]+=dt;else S.sstk[i]=Math.max(0,S.sstk[i]-dt*2);if(S.sstk[i]>1.1&&S.sdt[i]<=0){S.sside[i]^=1;const sd=S.sside[i]?1:-1,ux=(fx-S.sx[i])/(e1||1),uz=(fz-S.sz[i])/(e1||1);S.sdx[i]=S.sx[i]+uz*sd*1.7+ux*.8;S.sdz[i]=S.sz[i]-ux*sd*1.7+uz*.8;S.sdt[i]=1.4;S.sstk[i]=0;if(S.navOn){S.spn[i]=0;S.spt[i]=Math.min(S.spt[i],1.3)}}}}
-      if(!mv&&st!==S_DRAG&&!busy&&st!==S_GUARD&&st!==S_AIM)S.sf[i]+=wrap(S.slf[i]-S.sf[i])*Math.min(1,dt*6);S.smv[i]=mv;if(!mv&&S.iaOn){S.sfo[i]=Math.min(1,S.sfo[i]+dt/20);if(S.swd[i]&&S.sfo[i]>.3)S.swd[i]=0}
+        const hin=S.sin[i]?S.H[S.sin[i]-1]:null,hb=pushOut(S.sx,S.sz,i,.3,hin?hin.ob:-2);if(hin)pushWalls(hin,S.sx,S.sz,i,.2);const hm=S.mov.length?MOVH:-1;if(hb<0&&hm>=0&&S.sdt[i]<=0&&!dsv&&!hin&&S.shs[i]<0&&!carry){const px=S.sx[i]-ox,pz=S.sz[i]-oz;if(px*dx+pz*dz<stp*d*.45){desvCarro(hm,S.sx[i],S.sz[i],fx,fz,DT);S.sdx[i]=DT[0];S.sdz[i]=DT[1];S.sdt[i]=2.5}}if(hb>=0&&S.sdt[i]<=0&&!dsv&&(S.shs[i]<0||(S.sst[i]===0&&!S.sin[i]))){const px=S.sx[i]-ox,pz=S.sz[i]-oz;if(px*dx+pz*dz<stp*d*.45){if(!carry&&!hin&&S.shs[i]<0&&st!==S_DRAG&&pula(i,hb,fx,fz)){S.smv[i]=1;continue}detour(hb,S.sx[i],S.sz[i],fx,fz,.3,DT);S.sdx[i]=DT[0];S.sdz[i]=DT[1];S.sdt[i]=S.spn[i]?1.1:7}}if(!hin&&S.shs[i]<0&&!carry){const e0=Math.hypot(fx-ox,fz-oz),e1=Math.hypot(fx-S.sx[i],fz-S.sz[i]);if(e0>.8&&e0-e1<stp*.3&&!TESP)S.sstk[i]+=dt;else S.sstk[i]=Math.max(0,S.sstk[i]-dt*2);if(S.sstk[i]>1.1&&S.sdt[i]<=0){S.sside[i]^=1;const sd=S.sside[i]?1:-1,ux=(fx-S.sx[i])/(e1||1),uz=(fz-S.sz[i])/(e1||1);S.sdx[i]=S.sx[i]+uz*sd*1.7+ux*.8;S.sdz[i]=S.sz[i]-ux*sd*1.7+uz*.8;S.sdt[i]=1.4;S.sstk[i]=0;if(S.navOn){S.spn[i]=0;S.spt[i]=Math.min(S.spt[i],1.3)}}}}
+      if(!mv&&!SYL[i]&&st!==S_DRAG&&!busy&&st!==S_GUARD&&st!==S_AIM)S.sf[i]+=wrap(S.slf[i]-S.sf[i])*Math.min(1,dt*6);S.smv[i]=mv;if(!mv&&S.iaOn){S.sfo[i]=Math.min(1,S.sfo[i]+dt/20);if(S.swd[i]&&S.sfo[i]>.3)S.swd[i]=0}
       // obra do pioneiro: chegou ao lugar, trabalha
       if(S.sbk[i]>=0&&st===S_FORM&&((!mv&&d<.4)||((!mv||S.sstk[i]>.7)&&(S.sbx[i]-S.sx[i])*(S.sbx[i]-S.sx[i])+(S.sbz[i]-S.sz[i])*(S.sbz[i]-S.sz[i])<4.4))){S.ss[i]=S_BUILD;S.st[i]=S.slt[i];S.sf[i]=S.sbf[i];continue}
       if(st===S_BUILD){S.st[i]+=dt*bm*(S.sbk[i]>=2&&K!==K_PIO?.6:1);S.smv[i]=0;if(S.sbk[i]<0){S.ss[i]=S_FORM;continue}if(S.st[i]>(S.sbk[i]>=2?REP_T:BUILD_T)){finishWork(i);S.ss[i]=S_FORM;S.st[i]=0;S.slt[i]=0}
@@ -832,7 +899,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
         if(S.st[i]>(C.gun===2?.6:.85)+S.sph[i]%.3){const dist=Math.sqrt(ex*ex+ez*ez),p=C.gun===2?Math.max(.25,Math.min(.85,.95-dist/14)):S.srif[i]?Math.max(.15,Math.min(.9,.98-dist/58)):Math.max(.08,Math.min(.82,.92-dist/27-Math.max(0,dist-12)*Math.max(0,dist-12)/1100));S.ss[i]=S_FIRE;S.st[i]=0;S.sld[i]=0;S.slt[i]=0;S.shots++;if(misfire(i))continue;S.events.push([C.gun===2?9:1,S.sx[i],S.sz[i],S.sf[i]]);
           if(rnd()<(S.zs[zi]===Z_MOUNT?p*.5:p)*mira(i))killZ(zi,0,i);noise(S.sx[i],S.sz[i],C.gun===2?70:105)}}
       else if(s2===S_LOAD){if(!mv)S.st[i]+=dt*bm*(1-.25*S.chuva)*(1-.2*S.sme[i]);if(S.st[i]>RELOAD*(S.srif[i]?1.3:1)){if(S.ammo>0){S.ammo--;S.sld[i]=1}S.slt[i]=0;S.ss[i]=S_FORM;S.st[i]=0}}}
-    sepSoldados();
+    sepSoldados();trafFim(dt);
     S.alive=al+drv;if(al){S.ccx=cx/al;S.ccz=cz/al}
     // feridos sem ninguém: o homem livre mais perto (fuzileiro de preferência) larga a fila e vai buscá-lo
     S._wt=(S._wt||0)-dt;if(S._wt<=0&&S.down>0){S._wt=.5;for(let w=0;w<S.nS;w++){if(S.ss[w]!==S_DOWN||S.sby[w]>=0||S.ssafe[w]||S.snea[w]||S.sin[w])continue;let b=-1,bd=18*18;
