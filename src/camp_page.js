@@ -30,9 +30,9 @@ window.campZoom=function(v){if(v===undefined)return kHalfT;kHalfT=Math.max(2.4,M
 // virava o quadro de outro: um infectado de pé, arranhando, onde devia estar o corpo)
 const K_ND=24,K_FMAX=512,K_ZND=12;
 function kTab(L){const T={n:0};L.forEach(function(q){T[q[0]]=[T.n,q[1]];T.n+=q[1]});return T}
-const K_TF=kTab([['walk',16],['stand',1],['aim',6],['fire',8],['load',64],['melee',16],['guard',1],['grab',6],['kick',6],['drag',8],['rise',8],['down',3],['fall',10],['corpse',1],['run',12],['sit',2],['pin',8],['pinup',6],['f1',10],['f2',10],['f3',10],['a1',20],['a2',20],['a3',20],['c1',1],['c2',1],['c3',1],['ae1',1],['ae2',1],['ae3',1],['care',12],['pc',1],['g1',20],['g2',20]]),
+const K_TF=kTab([['walk',16],['stand',1],['aim',6],['fire',8],['load',64],['melee',16],['guard',1],['grab',6],['kick',6],['drag',8],['rise',8],['down',3],['fall',10],['corpse',1],['run',12],['sit',2],['pin',8],['pinup',6],['f1',10],['f2',10],['f3',10],['a1',20],['a2',20],['a3',20],['c1',1],['c2',1],['c3',1],['ae1',1],['ae2',1],['ae3',1],['care',12],['pc',1],['g1',20],['g2',20],['kload',64]]),
   K_TE=kTab([['walk',16],['stand',1],['melee',14],['guard',1],['grab',4],['rise',8],['down',2],['fall',10],['corpse',1],['run',12],['pin',8],['pinup',6],['f1',10],['f2',10],['f3',10],['a1',20],['a2',20],['a3',20],['c1',1],['c2',1],['c3',1],['ae1',1],['ae2',1],['ae3',1],['care',12],['pc',1],['kn',6],['heal',12],['g1',20],['g2',20],['g3',20],['g4',20],['dig1',8],['dig2',8],['build',8],['drum',16],['drumw',16],['aim',4],['fire',8],['load',32]]),
-  K_TB=kTab([['walk',12],['stand',8],['melee',8],['guard',1],['grab',4]]),K_TZ=kTab([['walk',12],['idle',6],['claw',12],['swipe',10],['hit',6],['eat',8],['fall',10],['corpse',1],['fall2',8],['corpse2',1],['run',12],['leap',6],['mount',8]].concat(ZDEATH.map(function(d,k){return ['d'+k,Math.max(12,Math.min(26,Math.round(d.T*7)))]}),ZDEATH.map(function(d,k){return ['zc'+k,1]}))),K_ALT={aim:'guard',fire:'guard',load:'stand',kick:'melee',drag:'walk',run:'walk',sit:'stand',pin:'down',pinup:'rise',leap:'walk',mount:'eat'},K_DEATH={rise:1,down:1,fall:1,corpse:1,fall2:1,corpse2:1,pin:1,pinup:1,f1:1,f2:1,f3:1,a1:1,a2:1,a3:1,c1:1,c2:1,c3:1,ae1:1,ae2:1,ae3:1,care:1,pc:1},
+  K_TB=kTab([['walk',12],['stand',8],['melee',8],['guard',1],['grab',4]]),K_TZ=kTab([['walk',12],['idle',6],['claw',12],['swipe',10],['hit',6],['eat',8],['fall',10],['corpse',1],['fall2',8],['corpse2',1],['run',12],['leap',6],['mount',8]].concat(ZDEATH.map(function(d,k){return ['d'+k,Math.max(12,Math.min(26,Math.round(d.T*7)))]}),ZDEATH.map(function(d,k){return ['zc'+k,1]}))),K_ALT={aim:'guard',fire:'guard',load:'stand',kload:'load',kick:'melee',drag:'walk',run:'walk',sit:'stand',pin:'down',pinup:'rise',leap:'walk',mount:'eat'},K_DEATH={rise:1,down:1,fall:1,corpse:1,fall2:1,corpse2:1,pin:1,pinup:1,f1:1,f2:1,f3:1,a1:1,a2:1,a3:1,c1:1,c2:1,c3:1,ae1:1,ae2:1,ae3:1,care:1,pc:1},
   K_CP={corpse:1,corpse2:1,c1:1,c2:1,c3:1,ae1:1,ae2:1,ae3:1,pc:1},K_MOV={};
   [K_TF,K_TE,K_TB,K_TZ].forEach(function(T){if(T.n>K_FMAX)console.error('K_FMAX: tabela com '+T.n+' quadros')});
 // v67: os corpos dos infectados (um por jeito de morrer) também ficam presos no atlas, de oito lados: antes a célula deles podia
@@ -161,6 +161,20 @@ function kPinUp(u,k){const q=KPU[Math.max(0,Math.min(5,k|0))];setBody(u,{ry:q.ry
 // as poses de cada tipo: fn[quadro] = [pose, pose de reserva]. As quedas usam um segundo boneco (mexem nas armas e nas roupas)
 // v67: o civil sem arma: anda e corre balançando os braços; parado, braços caídos
 function kCivPose(u,t,mode){const B=fgBody(u,t,mode);if(mode==='idle'){fgHang(u,1,B.SP);fgHang(u,-1,B.SP)}else{swingArm(u.LA,1,-B.sR,B.run);swingArm(u.RA,-1,B.sR,B.run)}u.head.rotation.set(B.hd[0],B.hd[1]*(mode==='idle'?.8:1),B.hd[2])}
+// v103: RECARREGAR DE JOELHO (o fogo por fileiras). A mesma recarga (TL: as mãos, a vareta, a cabeça e o cartucho nos mesmos
+// tempos), com o corpo de joelho (o direito no chão, o pé esquerdo à frente) e, da hora de virar o mosquete até a vareta voltar, o
+// coice no chão bem à frente e a boca inclinada para o ombro direito (0,55 rad para trás, 0,14 para a direita): de joelho, o braço
+// não alcança a boca de um mosquete em pé. Desce logo depois do tiro, enquanto baixa a arma para escorvar, e levanta ao engatilhar.
+const K_TLK=(function(){const KN={ry:.52,lhx:-1.4,lkx:1.5,rhx:.05,rkx:1.62},B_KP=BP(Object.assign({yaw:-.3,ty:-.12,tx:.06,tz:-.02},KN)),B_KC=BP(Object.assign({yaw:-.12,ty:.02,tx:.04},KN));
+  const qx=new THREE.Quaternion(),qz=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),.14);
+  const inc=function(m,dz,ex){qx.setFromAxisAngle(new THREE.Vector3(1,0,0),-(.55+ex));const A=m.a.clone().applyQuaternion(qx).applyQuaternion(qz),U=m.u.clone().applyQuaternion(qx).applyQuaternion(qz);return MP([m.b.x-.06,m.b.y,.78+dz],[A.x,A.y,A.z],[U.x,U.y,U.z],'f')};
+  const KL=inc(CAST_L,-.05,-.06),KM=inc(CAST_M,0,0),KM2=inc(CAST_M2,0,0),sub=function(m){return m===CAST_L?KL:m===CAST_M?KM:m===CAST_M2?KM2:m};
+  const body=[{t:0,b:B_AIM,f:0},{t:.2,b:B_AIM,f:0},{t:.62,b:BP({ry:RY-.15,yaw:-.36,ty:-.2,tx:.16,lhx:-.66,lkx:.62,rhx:.24,rkx:.66})},{t:1.0,b:BP({ry:.63,yaw:-.33,ty:-.15,tx:.12,lhx:-1.25,lkx:1.32,rhx:.12,rkx:1.38})},{t:1.3,b:B_KP,f:0},
+    {t:1.65,b:BP({ty:-.24,tz:.03,tx:.07},B_KP)},{t:2.05,b:BP({ty:-.22,tz:.02,tx:.07},B_KP)},{t:2.45,b:BP({tx:.13,ty:-.1},B_KP)},{t:2.7,b:BP({tx:.16,ty:-.08},B_KP)},{t:3.05,b:B_KP},{t:3.6,b:B_KP,f:0},
+    {t:4.35,b:BP({tx:.17},B_KC),f:.3},{t:5.0,b:BP({tx:.16},B_KC)},{t:5.3,b:B_KC},{t:6.2,b:BP({tx:.03,tz:-.035},B_KC)},{t:7.1,b:B_KC},{t:7.6,b:BP({tx:.15},B_KC)},{t:8.0,b:BP({tx:.15},B_KC)},{t:8.85,b:BP({tx:.03,tz:-.035},B_KC)},{t:9.95,b:B_KC,f:0},
+    {t:10.35,b:BP({ry:.64,yaw:-.2,ty:-.12,tx:.22,lhx:-1.22,lkx:1.25,rhx:.12,rkx:1.32})},{t:10.68,b:BP({ry:RY-.12,yaw:-.28,ty:-.18,tx:.12,lhx:-.6,lkx:.55,rhx:.24,rkx:.5})},{t:10.95,b:B_READY},{t:11.4,b:B_AIM,f:0},{t:RT,b:B_AIM,f:0}];
+  return {mus:TL.mus.map(function(k){return {t:k.t,m:sub(k.m),f:k.f}}),body:body,rh:TL.rh,lh:TL.lh,er:TL.er,el:TL.el,head:TL.head,rod:TL.rod,rodOut:TL.rodOut,cart:TL.cart,gc:[]}})();
+function poseKReload(u,t){runTL(u,K_TLK,Math.max(.0001,t),t,t>RT-.3?t:undefined)}
 function kPoses(set){const T2=2*Math.PI,T=kTabOf(set),FN=[],add=function(nm,fn,fb){const q=T[nm];if(!q)return;for(let k=0;k<q[1];k++)(function(k){FN[q[0]+k]=[function(u){fn(u,k,q[1])},fb]})(k)};let T1=0,Tm=0;
   const mortes=function(){add('rise',function(u,k){if(!Tm)Tm=soldDeathDemo(u,'morte2',0);soldDeathDemo(u,'morte2',Tm*(.8-k*.075))});add('down',function(u,k){if(!Tm)Tm=soldDeathDemo(u,'morte2',0);soldDeathDemo(u,'morte2',k?Tm*(1-.035*k):Tm+.03)});
     add('fall',function(u,k){if(!T1)T1=soldDeathDemo(u,'morte1',0);soldDeathDemo(u,'morte1',T1*(k+1)/11)});add('corpse',function(u){if(!T1)T1=soldDeathDemo(u,'morte1',0);soldDeathDemo(u,'morte1',T1+.03)});
@@ -169,7 +183,7 @@ function kPoses(set){const T2=2*Math.PI,T=kTabOf(set),FN=[],add=function(nm,fn,f
       add('a'+w,function(u,k){kDieAg(u,m,TT(u)+(u.officer?.03:AG_T*(k+.5)/20))});add('ae'+w,function(u){kDieAg(u,m,TT(u)+(u.officer?.03:AG_T))})});
     add('care',function(u,k){kCarePose(u,SU_T*(k+.5)/12)});add('pc',function(u){kPinPose(u,0)})};
   if((set===0||set>=17)&&!K_OFI[set]){const st=function(u){poseStand(u,0)},by=function(u){poseBayonet(u,.95)};add('walk',function(u,k,n){poseMarch(u,k/n*MARCH_T,false)});add('run',function(u,k,n){poseMarch(u,k/n*RUN_T,true)});add('stand',st);
-    add('aim',function(u,k,n){if(k<n-1)poseRaise(u,(k+1)/n*.95);else poseAim(u,0,9)},function(u){poseAim(u,0,9)});add('fire',function(u,k,n){poseAim(u,0,.01+.23*Math.pow(k/(n-1),1.3))});add('load',function(u,k,n){poseReload(u,RT*(k+.5)/n)},st);
+    add('aim',function(u,k,n){if(k<n-1)poseRaise(u,(k+1)/n*.95);else poseAim(u,0,9)},function(u){poseAim(u,0,9)});add('fire',function(u,k,n){poseAim(u,0,.01+.23*Math.pow(k/(n-1),1.3))});add('load',function(u,k,n){poseReload(u,RT*(k+.5)/n)},st);add('kload',function(u,k,n){poseKReload(u,RT*(k+.5)/n)},st);
     add('melee',function(u,k,n){poseBayonet(u,.3+k*1.53/(n-1))});add('guard',function(u){kStrike(u,'bloqueio',.5)},function(u){poseBayonet(u,.5)});add('grab',function(u,k){runTL(u,HURT_S.dano1[0],HURT_S.dano1[1]*(.12+k*.15))});
     add('kick',function(u,k){kStrike(u,'chute1',GP_H*(.35+k*.13))},by);add('drag',function(u,k,n){kDragPose(u,k/n)},st);[1,2].forEach(function(n){add('g'+n,function(u,k){kFinPose(u,n,k)},st)});add('sit',function(u,k){kSitPose(u,k)},st);add('pin',function(u,k){kPinPose(u,k)},st);add('pinup',function(u,k){kPinUp(u,k)},st);if((set>=32&&set<=36)||(set>=44&&set<=50)){add('walk',function(u,k,n){kCivPose(u,k/n*MARCH_T,'march')});add('run',function(u,k,n){kCivPose(u,k/n*RUN_T,'run')});add('stand',function(u){kCivPose(u,0,'idle')})}
     mortes();return {mk:function(p){if(set>=17){const v=K_PV[set-17];if(v[0]==='fuzileiro')return unit(false,p,GH,v[2]);return unit(false,p,GH,Object.assign({kind:'infectado',vivo:true,zvar:v[0],zcor:v[1]},v[2]||{}))}return unit(false,p,GH,{})},fn:FN}}
@@ -1573,6 +1587,16 @@ function kLivroAbre(){const el=document.getElementById('klivro');if(!el)return;k
 // ---- os acontecimentos: contas dos veteranos e o livro (todos), e as reações às coisas novas
 function kEv93b(S,e){const k=e[0];if(k===2&&e[4]>=0&&e[4]<S.nS){if(e[3]===1)kVetM[e[4]]++;else kVetS[e[4]]++;kVetVe(S,e[4])}
   else if(k===3&&e[4]>=0)kLivroMorte(S,e[4]);else if(k===48)kHgBark(S,'hgb',e[1],e[2]);else if(k===51)kHgBark(S,'hgm',e[1],e[2],true);else if(k===20&&e[3]>=0){kVetE[e[3]]++;kVetVe(S,e[3])}else if(k===11&&e[4]>=0){kVetE[e[4]]++;kVetVe(S,e[4])}}
+// v103: o fogo por fileiras (73: uma linha passa a atirar por fileiras, e[4] = 1, ou volta ao fogo à vontade, 0; 74: uma salva) e a
+// retaguarda (75: um dos de trás mira num infectado pelas costas da linha). Um sargento perto da linha diz uma das falas já gravadas
+let kFfT=-999,kTrasT=-999;
+function kFfiBark(){if(K_BARK.ffi)return;const P=function(c,id){return (K_BARK[c]||[]).filter(function(q){return q[0]===id})};K_BARK.ffi=P('ve','SOL_VE_2').concat(P('cen','SOL_CEN_3'),P('tir','SOL_TIR_3'));K_BARKW.ffi=40}
+function kEv103(S,e){const k=e[0],x=e[1],z=e[2],now=S.time||0;if(now<kFfT)kFfT=-999;if(now<kTrasT)kTrasT=-999;   // jogo novo: o relógio volta a zero
+  if(k===73&&e[4]===1){if(now-kFfT<60)return;kFfT=now;
+    if(!kDicas93.ff)kDica93('ff','Fogo por fileiras! Contra uma horda enorme, a linha parada espera os infectados chegarem perto: uma fileira atira e se ajoelha para recarregar, enquanto a outra atira','Fire by ranks! Against a huge horde, the halted line waits for the infected to come close: one rank fires and kneels to reload while the other fires',0);
+    else kToast(trL('Fogo por fileiras!','Fire by ranks!'));
+    try{kFfiBark();let q=-1,qd=1e9;for(let i=0;i<S.nS;i++){if(i===S.cap||S.ss[i]>=CampSim.ST.S_PIN||S.sec8[i]<0)continue;const sg=S.kind[i]===CampSim.K.SGT,d=Math.hypot(S.sx[i]-x,S.sz[i]-z)-(sg?30:0);if(d<qd){qd=d;q=i}}if(q>=0)kBarkF(S,'ffi',S.sx[q],S.sz[q],q)}catch(er){}}
+  else if(k===75){if(now-kTrasT<45)return;kTrasT=now;kToast(trL('Infectados pelas costas! Os de trás se viram primeiro','Infected from behind! The rear rank turns first'))}}
 function kEv93(S,e){const k=e[0],x=e[1],z=e[2],i=e[3],V=kVol(x,z);
   if(k===65){// mordido
     kToast(trL(kNomeV(i)+' foi mordido! Toque nele: Cirurgião ou Dar fim',kNomeV(i)+' has been bitten! Tap him: Surgeon or End it'));
@@ -2226,6 +2250,7 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtx
     else if(k===40)kFalha(e);
     else if(k===59){if(Math.random()<.4)kGrito(S,'gr_gol',e[3],e[1],e[2])}
     else if(k>=60&&k<=70)kEv93(S,e);
+    else if(k===73||k===75)kEv103(S,e);
     else if(k===41){const q=S.W[e[4]],w=q&&q.w;if(w&&w.alive){kSenta(w,S.pset[e[3]]);if(!kCivEmb){kCivEmb=true;kToast('Civis sobem nas carroças')}}}
     else if(k===33){kDoors.forEach(function(q){if(q.h===e[1]&&q.d===e[2])q.at=q.a0});SND.door(0)}
     else if(k===34){const t=performance.now();if(!kBateT[e[3]]||t-kBateT[e[3]]>420){kBateT[e[3]]=t;SND.play('soco',kVol(e[1],e[2])*.75,.55,.25);kFx.puff(new THREE.Vector3(e[1],kHgt(e[1],e[2])+1.1,e[2]),0x8a7a60,2,.5,.5,.03,1)}}
@@ -2269,7 +2294,7 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtx
     else if(st===ST.S_MELEE){const sf=S.sfin[i];if(sf&&CampSim.FIN&&CampSim.FIN[S.sfc[i]]){const F=CampSim.FIN[S.sfc[i]][sf-1];nm='g'+F[0];k=t/F[1]*20}else{nm='melee';k=t/CampSim.CLS[K].sw*(K?14:16)}}else if(st===ST.S_BUILD){if(K===3){if(S.sbk[i]===1){if(t<CampSim.BUILD_T*.5){nm='dig1';k=Math.floor(t/1.2*8)%8}else{nm='dig2';k=Math.floor(t/1.75*8)%8}}else{nm='build';k=Math.floor(t/1.1*8)%8}}else{nm='melee';k=Math.floor(t*14)%(K?14:16)}}
     else if(st===ST.S_OPEN){if(K===0){nm='kick';k=t/.9*6}else{nm='melee';k=K===3?Math.floor(t*12)%14:t/.6*14}}else if(st===ST.S_HEAL){if(K===5){if(t<1.2){nm='kn';k=t/1.2*6}else{nm='heal';k=(t-1.2)/(CampSim.HEAL_T-1.2)*12}}else{nm='rise';k=2}}
     else if(st===ST.S_DRAG&&S.sth[i]>50){nm='drag';k=Math.floor(S.sph[i]/.7*8)%8;face+=Math.PI}
-    else if(S.smv[i]){if(S.svl[i]>2.05&&K<6){nm='run';k=Math.floor(S.sph[i]/2.05*12)%12}else{const nw=K>=6&&K<=7?12:16;nm='walk';k=Math.floor(S.sph[i]/1.392*nw)%nw}}else if(st===ST.S_GUARD)nm='guard';else if(st===ST.S_AIM){nm='aim';k=t/.075}else if(st===ST.S_FIRE){nm='fire';k=t/.03125}else if(st===ST.S_LOAD){nm='load';k=K?t/8*32:t/8*64}
+    else if(S.smv[i]){if(S.svl[i]>2.05&&K<6){nm='run';k=Math.floor(S.sph[i]/2.05*12)%12}else{const nw=K>=6&&K<=7?12:16;nm='walk';k=Math.floor(S.sph[i]/1.392*nw)%nw}}else if(st===ST.S_GUARD)nm='guard';else if(st===ST.S_AIM){nm='aim';k=t/.075}else if(st===ST.S_FIRE){nm='fire';k=t/.03125}else if(st===ST.S_LOAD){if(!K&&S.sajo&&S.sajo[i]){nm='kload';k=t/(S.srif[i]?10.4:8)*64}else{nm='load';k=K?t/8*32:t/8*64}}
     if(K===4&&st<ST.S_PIN&&(nm==='walk'||nm==='run'||nm==='stand')){const bug=S.sset[i]===42;if(S.smv[i]){nm='drumw';k=Math.floor(S.sph[i]/1.392*16)%16;if(!bug)kDrumSnd(i,S.sph[i]/1.392,true)}else if(kFight){nm='drum';const pt=S.time%DR_T;k=Math.floor(pt/DR_T*16);if(!bug)kDrumSnd(i,pt,false)}}
     const drv=S.sdrv[i]&&st<ST.S_GRAB;if(drv){nm='sit';k=S.time%3<.4?1:0;face=S.sf[i]}else if(S.saq[i]>=0&&S.saqT[i]>0&&st<ST.S_PIN){nm='rise';k=2}
     // v64: o condutor arrancado do banco: cai do alto da carroça até o chão, ao lado do infectado, em pouco mais de meio segundo

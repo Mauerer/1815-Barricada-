@@ -495,7 +495,7 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
   // v100: A VELOCIDADE DE CADA ÂNCORA (AVX, AVZ; alisada em 0,25 s), para quem espera a vaga saber se ela vem e em quanto tempo
   // chega; DFv: a coluna do desfile andando sozinha; ESP: o soldado está esperando a vaga (conta como formado, a marcha não para por ele)
   const AVX=new Float32Array(17),AVZ=new Float32Array(17),AVP=new Float32Array(34).fill(NaN),DFv=new Float32Array(17),ESP=new Uint8Array(MAXS);S.esp=ESP;
-  function ancVel(dt){ESP.fill(0);if(!(dt>0))return;for(let a=0;a<17;a++){if(a<16&&a>=S.nSec)continue;const x=a===16?S.ax:S.sax[a],z=a===16?S.az:S.saz[a],px=AVP[a*2],pz=AVP[a*2+1];AVP[a*2]=x;AVP[a*2+1]=z;if(px!==px)continue;
+  function ancVel(dt){ESP.fill(0);if(dt>0){fileiras(dt);avT-=dt}if(!(dt>0))return;for(let a=0;a<17;a++){if(a<16&&a>=S.nSec)continue;const x=a===16?S.ax:S.sax[a],z=a===16?S.az:S.saz[a],px=AVP[a*2],pz=AVP[a*2+1];AVP[a*2]=x;AVP[a*2+1]=z;if(px!==px)continue;
       const vx=(x-px)/dt,vz=(z-pz)/dt,f=Math.min(1,dt/.25);if(vx*vx+vz*vz>36){AVX[a]=0;AVZ[a]=0;continue}AVX[a]+=(vx-AVX[a])*f;AVZ[a]+=(vz-AVZ[a])*f}}
   // v100: DO OUTRO LADO DO VÃO, QUEM SAI PRIMEIRO VAI MAIS LONGE. Os do meio entram primeiro na coluna (e saem primeiro); se fossem
   // para as vagas de sempre (no meio da linha), as pontas sairiam por último e ainda teriam a linha inteira para atravessar. Então,
@@ -579,6 +579,46 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
     let vai=T2<T1-1||(w2>w1+.5&&T2<T1+1.5);if(S._passa!==undefined)vai=!!S._passa;
     S._pass={a:a,w1:+w1.toFixed(2),L1:+L1.toFixed(1),T1:+T1.toFixed(1),w2:+w2.toFixed(2),wa:+wa.toFixed(1),L2:+L2.toFixed(1),T2:+T2.toFixed(1),frente:+sp.toFixed(1),fundo:+fu.toFixed(1),n:n,vai:vai,P:Array.prototype.slice.call(APP,0,n3*2).map(function(v){return +v.toFixed(1)})};
     if(vai){if(!AP[a]||AP[a].length<n3*2)AP[a]=new Float32Array(48);AP[a].set(APP.subarray(0,n3*2));APn[a]=n3;APi[a]=0;APgx[a]=gx;APgz[a]=gz;APfix[a]=1;APt[a]=.5}}
+
+  // v103: O FOGO POR FILEIRAS (veja o rel/p103_sim.py). SFI: a fileira de cada um (0 = a da frente); SFU: está na última (ou atrás da
+  // linha); FFon: a unidade (0 a 15, o pelotão com ordem própria; 16, a companhia) atira por fileiras; FFg: a vez (0, as fileiras
+  // pares; 1, as ímpares); FFw: a salva em curso (segundos que faltam); FFesp: desde a última salva; FFlow: há quanto tempo há poucos
+  // infectados; FFn: quantos vêm pela frente a menos de 35 m; FFm: a menos de 60 m; FFd: a que distância da fileira da frente está o
+  // mais perto (dentro da largura da linha); FFsus: os infectados chegaram na linha, cada um atira à vontade. S.sajo: recarrega de joelho
+  const SFI=new Uint8Array(MAXS),SFU=new Uint8Array(MAXS),FFon=new Uint8Array(17),FFg=new Uint8Array(17),FFw=new Float32Array(17),FFesp=new Float32Array(17),FFlow=new Float32Array(17),FFn=new Uint16Array(17),FFm=new Uint16Array(17),FFd=new Float32Array(17).fill(99),FFtem=new Uint8Array(17),FFfz=new Uint16Array(17),FFsus=new Uint8Array(17),SAV=new Float32Array(MAXS);let ffT=0,avT=0;
+  const FFP={ati:1.25,min:50,dv:14,jan:1.4,sus:4,eu:5,car:.5,esp:2.5,joelho:1,eta:1.5};
+  S.sajo=new Uint8Array(MAXS);S.ffon=FFon;S.ffg=FFg;S.ffw=FFw;S.ffsus=FFsus;S.ffm=FFm;S.sfi=SFI;S.sfu=SFU;S.ffp=FFP;
+  function ffUnid(i){const k=S.sec[i];return k<0?-1:(S.secOwn[k]?k:16)}
+  // recarrega confiando na outra fileira: fuzileiro na linha de uma unidade que atira por fileiras
+  function ffRecarga(i,K){if(K!==K_FUZ||!ffNaLinha(i))return false;const u=ffUnid(i);return u>=0&&FFon[u]===1}
+  // segura o fogo: fuzileiro de uma unidade que atira por fileiras, fora da vez da fileira dele, sem infectado perto e sem alvo próprio
+  function ffNaLinha(i){return up(i)&&!S.sown[i]&&S.shs[i]<0&&!S.sdrv[i]&&!S.sbrd[i]}
+  function ffSegura(i,K){if(K!==K_FUZ||!ffNaLinha(i))return false;const u=ffUnid(i);if(u<0||!FFon[u]||FFsus[u]||S.satk[i]>=0)return false;if((SFI[i]&1)===FFg[u]&&FFw[u]>0)return false;return nearestZ(S.sx[i],S.sz[i],FFP.eu,0,PI)<0}
+  function fileiras(dt){ffT-=dt;const conta=ffT<=0;if(conta)ffT=.25;for(let i=0;i<S.nS;i++)if(SAV[i]>0)SAV[i]-=dt;
+    if(conta){const rm=new Int8Array(16).fill(-1);FFtem.fill(0);FFfz.fill(0);
+      for(let i=0;i<S.nS;i++){const k=S.sec[i];if(k<0||!up(i))continue;const r=Math.max(0,Math.min(15,Math.round(-SOV[i]/RANK)));SFI[i]=r;if(S.kind[i]!==K_SGT&&r>rm[k])rm[k]=r}
+      for(let i=0;i<S.nS;i++){const k=S.sec[i];SFU[i]=k<0||S.kind[i]===K_SGT||SFI[i]>=rm[k]?1:0;if(k>=0&&S.kind[i]===K_FUZ&&ffNaLinha(i)){const u=S.secOwn[k]?k:16;FFfz[u]++;if(SFI[i]>=1)FFtem[u]=1}}}
+    for(let u=0;u<17;u++){let ax,az,f,mov,linha;
+      if(u===16){ax=S.ax;az=S.az;f=GFW?GFC:S.gf;mov=S.amv&&S.atr;linha=S.form==='linha'}
+      else{if(u>=S.nSec||!S.secOwn[u]){FFon[u]=0;continue}ax=S.sax[u];az=S.saz[u];f=SFW[u]?SFC[u]:S.secf[u];mov=S.samv[u]&&S.str[u];linha=secLinha(u)}
+      if(conta){const F=fwd(f);let lo=1e9,hi=-1e9,n=0,m=0,dm=99;
+        for(let i=0;i<S.nS;i++){if(!ffNaLinha(i)||ffUnid(i)!==u)continue;const l=(S.sx[i]-ax)*F[1]-(S.sz[i]-az)*F[0];if(l<lo)lo=l;if(l>hi)hi=l}
+        if(lo<=hi)for(let q=0;q<S.nZ;q++){const zs=S.zs[q];if(zs>=Z_DYING||zs===Z_FIN||S.zin[q])continue;const dx=S.zx[q]-ax,dz=S.zz[q]-az,fw=dx*F[0]+dz*F[1],l=dx*F[1]-dz*F[0];
+          if(fw<-3||fw>60||l<lo-15||l>hi+15||(S.fogoLos&&fogoBarrado(ax,az,S.zx[q],S.zz[q])))continue;m++;if(fw<=35&&l>=lo-10&&l<=hi+10)n++;if(l>=lo-3&&l<=hi+3&&fw<dm)dm=Math.max(0,fw)}
+        FFn[u]=n;FFm[u]=m;FFd[u]=dm}
+      if(!FFon[u]){if(conta&&linha&&!mov&&FFtem[u]&&FFfz[u]>=6&&FFm[u]>=Math.max(FFP.min,FFfz[u]*FFP.ati)&&FFd[u]>8){FFon[u]=1;FFg[u]=0;FFw[u]=0;FFesp[u]=0;FFlow[u]=0;FFsus[u]=0;S.events.push([73,ax,az,u,1])}continue}
+      if(FFn[u]<8)FFlow[u]+=dt;else FFlow[u]=0;
+      if(FFlow[u]>3||mov||!linha||!FFtem[u]){FFon[u]=0;FFsus[u]=0;S.events.push([73,ax,az,u,0]);continue}
+      if(conta)FFsus[u]=FFd[u]<FFP.sus?1:FFd[u]>FFP.sus+3?0:FFsus[u];
+      if(FFw[u]>0){FFw[u]-=dt;if(FFw[u]<=0){FFg[u]^=1;FFesp[u]=0}continue}
+      FFesp[u]+=dt;let tot=0,car=0;
+      for(let i=0;i<S.nS;i++){if(S.kind[i]!==K_FUZ||!ffNaLinha(i)||ffUnid(i)!==u||(SFI[i]&1)!==FFg[u])continue;const st=S.ss[i];if(st!==S_FORM&&st!==S_AIM&&st!==S_LOAD&&st!==S_GUARD&&st!==S_FIRE)continue;tot++;if(S.sld[i])car++}
+      if(!tot){FFg[u]^=1;FFesp[u]=0;continue}
+      if(FFd[u]<FFP.dv&&(car>=tot*FFP.car||(FFesp[u]>FFP.esp&&car>0))){FFw[u]=FFP.jan;S.events.push([74,ax,az,u,FFg[u]]);
+        for(let i=0;i<S.nS;i++)if(S.kind[i]===K_FUZ&&S.sld[i]&&(S.ss[i]===S_FORM||S.ss[i]===S_GUARD)&&ffUnid(i)===u&&(SFI[i]&1)===FFg[u])S.sth[i]=Math.min(S.sth[i],rnd()*.12)}}}
+  // v103: quem mira num infectado pelas costas avisa os vizinhos (a menos de 2,6 m): por 3 s eles procuram em volta, até 14 m (SAV)
+  function avisaTras(i){const x=S.sx[i],z=S.sz[i];for(let j=0;j<S.nS;j++){if(j===i||S.ss[j]>=S_PIN)continue;const dx=S.sx[j]-x,dz=S.sz[j]-z;if(dx*dx+dz*dz<6.76)SAV[j]=3}
+    if(avT<=0){avT=4;S.events.push([75,x,z,i])}}
   // liga o desfile da âncora a, se houver gargalo à frente e a formação não couber nele
   function dfLiga(a,ax,az,gx,gz,hd){if(!dfBusca(a,ax,az,gx,gz))return;const ex=DFQ[3],ez=DFQ[4];let dx=ex-DFQ[1],dz=ez-DFQ[2];const L=Math.hypot(dx,dz);if(L<.5){dx=DFQ[5];dz=DFQ[6]}else{dx/=L;dz/=L}
     const mx=(DFQ[1]+DFQ[8])/2,mz=(DFQ[2]+DFQ[9])/2,w=dfLarg(mx,mz,dx,dz),cen=DFQ[7];if(w>6)return;let K=Math.max(1,Math.min(8,Math.floor((w+.06)/DFE)+1)),sd=0;
@@ -1141,7 +1181,7 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
             if(near<=1){const f=Math.floor(rnd()*FL.length),F=fwd(S.sf[i]),D=FL[f][4],X=FL[f][5]||0;S.sfin[i]=f+1;unAtk(zi);S.zs[zi]=Z_FIN;S.zt[zi]=0;S.ztg[zi]=i;S.zx[zi]=S.sx[i]+F[0]*D+F[1]*X;S.zz[zi]=S.sz[i]+F[1]*D-F[0]*X;S.zf[zi]=S.sf[i]+PI}}
           continue}
         if(C.gun&&!mv){const range=(C.gun===1?(S.ammo>250?21:S.ammo>100?16:11)*(S.srif[i]?1.6:1):11)*(S.iaOn?1+.1*S.tmi[i]:1);   /* com pouca munição só se atira de perto, onde o tiro é certo */
-          if(S.sld[i]){if((st===S_FORM||st===S_GUARD||st===S_LOAD)&&(S.fire||S.satk[i]>=0)){let t=-1;const fr=S.fire;
+          if(S.sld[i]){if((st===S_FORM||st===S_GUARD||st===S_LOAD)&&(S.fire||S.satk[i]>=0)){let t=-1;const fr=S.fire&&!ffSegura(i,K);
               // proteger a retirada dos feridos: primeiro o infectado que vai em cima de quem arrasta um companheiro
               for(let j=0;j<S.nS&&t<0&&fr;j++)if(S.ss[j]===S_PIN&&S.sgz[j]>=0){const q=S.sgz[j],ex=S.zx[q]-S.sx[i],ez=S.zz[q]-S.sz[i];if(ex*ex+ez*ez<Math.min(range,10)*Math.min(range,10))t=q}
               for(let j=0;j<S.nS&&t<0&&fr;j++)if((S.ss[j]===S_DRAG&&S.sth[j]>50)||(S.ss[j]===S_DOWN&&S.snea[j])){const q=nearestZ(S.sx[j],S.sz[j],S.ss[j]===S_DOWN?1.6:9,0,PI);if(q>=0){const ex=S.zx[q]-S.sx[i],ez=S.zz[q]-S.sz[i];if(ex*ex+ez*ez<range*range)t=q}}
@@ -1152,16 +1192,16 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
               if(t===-1&&fr&&gar){const P=S.sst[i]===2?S.H[S.shs[i]].posts[S.spost[i]]:null;if(P)t=nearestZ(S.sx[i],S.sz[i],range+(S.sup[i]>=1?5:1),P.f,1.0)}
               if(t===-1&&fr&&!gar&&S.ngr){const q=grAlvo(S.sx[i],S.sz[i],range*1.3);if(q>=0){t=q;ZAIM[q]++}}
               if(t===-1&&fr&&!gar){t=nearestZA(S.sx[i],S.sz[i],S._zth<=3&&C.gun===1?Math.min(range,S.srif[i]?26:13):range,S.sown[i]||K!==K_FUZ||S.sal[i]>0?S.sf[i]:S.slf[i],S.sown[i]||K!==K_FUZ||S.sal[i]>0?PI:1.05);
-                if(t<0&&!(S.sown[i]||K!==K_FUZ||S.sal[i]>0))t=nearestZA(S.sx[i],S.sz[i],Math.min(range,14),S.sf[i],PI);if(t>=0)ZAIM[t]++}
+                if(t<0&&!(S.sown[i]||K!==K_FUZ||S.sal[i]>0)){t=nearestZA(S.sx[i],S.sz[i],Math.min(range,12),S.slf[i],2.1);if(t<0)t=nearestZA(S.sx[i],S.sz[i],SAV[i]>0?Math.min(range,14):SFU[i]?8:3,S.slf[i],PI)}if(t>=0)ZAIM[t]++}
               // v65: sem infectado ao alcance, o miliciano que atira (de um pouco mais longe: a companhia responde ao fogo)
-              if(t===-1&&fr&&S.nP){const q=nearestMil(S.sx[i],S.sz[i],range+8);if(q>=0)t=-100-q}if(t>=0||t<=-100){S.stg[i]=t;S.ss[i]=S_AIM;S.st[i]=0}else if(st===S_GUARD&&arrival(S.sx[i],S.sz[i])>6){S.ss[i]=S_FORM;S.st[i]=0}}}
+              if(t===-1&&fr&&S.nP){const q=nearestMil(S.sx[i],S.sz[i],range+8);if(q>=0)t=-100-q}if(t>=0||t<=-100){S.stg[i]=t;S.ss[i]=S_AIM;S.st[i]=0;if(t>=0&&K===K_FUZ&&!S.sown[i]&&S.sec[i]>=0&&Math.abs(wrap(Math.atan2(S.zx[t]-S.sx[i],S.zz[t]-S.sz[i])-S.slf[i]))>1.75)avisaTras(i)}else if(st===S_GUARD&&arrival(S.sx[i],S.sz[i])>6){S.ss[i]=S_FORM;S.st[i]=0}}}
           else{// descarregado: só recarrega se der tempo antes de o primeiro infectado chegar; senão, em guarda, de frente para ele
             const left=RELOAD*(S.srif[i]?1.3:1)/(bm*(1-.25*S.chuva))-(st===S_LOAD?S.st[i]:S.slt[i]),ta=arrival(S.sx[i],S.sz[i]);
             if(S.ammo<=0){if(st===S_LOAD){S.ss[i]=S_FORM;S.st[i]=0}if(ta<5&&st!==S_GUARD){S.ss[i]=S_GUARD;S.st[i]=0;if(ARR[1]>=0)S.stg[i]=ARR[1]}else if(ta>=6&&st===S_GUARD){S.ss[i]=S_FORM;S.st[i]=0}}
-            else if(ta<left+.6){if(st!==S_GUARD){if(st===S_LOAD)S.slt[i]=S.st[i];S.ss[i]=S_GUARD;S.st[i]=0}if(ARR[1]>=0)S.stg[i]=ARR[1]}
-            else if(st!==S_LOAD){S.ss[i]=S_LOAD;S.st[i]=S.slt[i]}}}
+            else if(ta<(ffRecarga(i,K)?Math.min(left+.6,FFP.eta):left+.6)){if(st!==S_GUARD){if(st===S_LOAD)S.slt[i]=S.st[i];S.ss[i]=S_GUARD;S.st[i]=0}if(ARR[1]>=0)S.stg[i]=ARR[1]}
+            else if(st!==S_LOAD){S.ss[i]=S_LOAD;S.st[i]=S.slt[i];if(K===K_FUZ&&ffNaLinha(i)){const fu=ffUnid(i);if(fu>=0&&FFon[fu]&&!FFsus[fu]&&FFP.joelho)S.sajo[i]=1}}}}
         else if(!C.gun&&!mv){const ta=arrival(S.sx[i],S.sz[i]);if(ta<5){if(st!==S_GUARD){S.ss[i]=S_GUARD;S.st[i]=0}if(ARR[1]>=0)S.stg[i]=ARR[1]}else if(st===S_GUARD){S.ss[i]=S_FORM;S.st[i]=0}}}
-      const s2=S.ss[i];
+      if(S.sajo[i]&&S.ss[i]!==S_LOAD)S.sajo[i]=0;const s2=S.ss[i];
       if(s2===S_GUARD){S.st[i]+=dt;const zi=S.stg[i];if(zi>=0&&S.zs[zi]<Z_DYING){const ex=S.zx[zi]-S.sx[i],ez=S.zz[zi]-S.sz[i];S.sf[i]+=wrap(Math.atan2(ex,ez)-S.sf[i])*Math.min(1,dt*7)}}
       else if(s2===S_AIM&&S.stg[i]<=-100){S.st[i]+=dt;const q=-100-S.stg[i];if(q>=S.nP||S.ps[q]>=P_DYING||(S.ps[q]===P_HIDE&&!S.pinfo[q])){S.ss[i]=S_FORM;S.sth[i]=0;S.stg[i]=-1;continue}const ex=S.px[q]-S.sx[i],ez=S.pz[q]-S.sz[i];S.sf[i]+=wrap(Math.atan2(ex,ez)-S.sf[i])*Math.min(1,dt*7);
         if(S.st[i]>(C.gun===2?.6:.85)+S.sph[i]%.3){const dist=Math.sqrt(ex*ex+ez*ez),p=C.gun===2?Math.max(.15,Math.min(.7,.85-dist/14)):Math.max(.2,Math.min(.7,.85-dist/40));S.ss[i]=S_FIRE;S.st[i]=0;S.sld[i]=0;S.slt[i]=0;S.shots++;S.stg[i]=-1;if(misfire(i))continue;S.events.push([C.gun===2?9:1,S.sx[i],S.sz[i],S.sf[i]]);
@@ -1169,7 +1209,7 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
       else if(s2===S_AIM){S.st[i]+=dt;const zi=S.stg[i];if(zi<0||S.zs[zi]>=Z_DYING){S.ss[i]=S_FORM;S.sth[i]=0;continue}const ex=S.zx[zi]-S.sx[i],ez=S.zz[zi]-S.sz[i];S.sf[i]+=wrap(Math.atan2(ex,ez)-S.sf[i])*Math.min(1,dt*7);
         if(S.st[i]>(C.gun===2?.6:.85)+S.sph[i]%.3){const dist=Math.sqrt(ex*ex+ez*ez),p=C.gun===2?Math.max(.25,Math.min(.85,.95-dist/14)):S.srif[i]?Math.max(.15,Math.min(.9,.98-dist/58)):Math.max(.08,Math.min(.82,.92-dist/27-Math.max(0,dist-12)*Math.max(0,dist-12)/1100));S.ss[i]=S_FIRE;S.st[i]=0;S.sld[i]=0;S.slt[i]=0;S.shots++;if(misfire(i))continue;S.events.push([C.gun===2?9:1,S.sx[i],S.sz[i],S.sf[i]]);
           if(rnd()<(S.zs[zi]===Z_MOUNT?p*.5:p)*mira(i))killZ(zi,0,i);noise(S.sx[i],S.sz[i],C.gun===2?70:105)}}
-      else if(s2===S_LOAD){if(!mv)S.st[i]+=dt*bm*(1-.25*S.chuva)*(1-.2*S.sme[i]);if(S.st[i]>RELOAD*(S.srif[i]?1.3:1)){if(S.ammo>0){S.ammo--;S.sld[i]=1}S.slt[i]=0;S.ss[i]=S_FORM;S.st[i]=0}}}
+      else if(s2===S_LOAD){if(!mv)S.st[i]+=dt*bm*(1-.25*S.chuva)*(1-.2*S.sme[i]);if(S.st[i]>RELOAD*(S.srif[i]?1.3:1)){if(S.ammo>0){S.ammo--;S.sld[i]=1}S.slt[i]=0;S.ss[i]=S_FORM;S.st[i]=0;S.sajo[i]=0}}}
     sepSoldados();trafFim(dt);
     S.alive=al+drv;if(al){S.ccx=cx/al;S.ccz=cz/al}
     // feridos sem ninguém: o homem livre mais perto (fuzileiro de preferência) larga a fila e vai buscá-lo
