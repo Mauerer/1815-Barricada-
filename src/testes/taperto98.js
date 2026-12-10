@@ -22,6 +22,12 @@ const CEN={
   dois_vaos:{obst:[muro(-60,-4.9,0),muro(-3.1,4,0),muro(24,60,0)],ini:[0,14,Math.PI],form:'linha',sec:2,ordem:[0,-18,Math.PI],portoes:[-4,14]},
   // v100: a coluna com um portão de 1,8 m 2 m à esquerda e um de 5 m 5 m à direita: deve ir pelo largo, sem estreitar
   dois_vaos_coluna:{obst:[muro(-60,-2.9,0),muro(-1.1,2.5,0),muro(7.5,60,0)],ini:[0,16,Math.PI],form:'coluna',sec:2,ordem:[0,-22,Math.PI],portoes:[-2,5]},
+  // v101: a linha passa ao lado de uma casa (8 x 8 m) que pega a ponta direita dela: quem dá a volta por fora (x > 14) e quem
+  // passa por dentro (x < 6)
+  casa:{obst:[{x:10,z:0,hx:4,hz:4,ry:0,h:5}],ini:[0,14,Math.PI],form:'linha',sec:2,ordem:[0,-18,Math.PI],portoes:[2,18]},
+  // v101: a linha ao longo de um muro comprido (como no cercado do tsim86): o muro passa no meio da linha, ninguém deve ir para o
+  // outro lado
+  ao_muro:{obst:[muro(4,60,6)],ini:[0,20,Math.PI],form:'linha',sec:2,ordem:[0,-14,Math.PI],portoes:[0,30]},
   // o mesmo portão de 1,8 m num muro fino girado 28 graus (como o de Hougoumont): a grade não o vê pelas corridas retas
   portao_torto:{obst:[torto(-20.45,0,19.55,.28),torto(20.45,0,19.55,.28)],ini:[0,14,Math.PI],form:'linha',sec:2,ordem:[0,-18,Math.PI]},
   portao_torto_coluna:{obst:[torto(-20.45,0,19.55,.28),torto(20.45,0,19.55,.28)],ini:[0,16,Math.PI],form:'coluna',sec:2,ordem:[0,-22,Math.PI]},
