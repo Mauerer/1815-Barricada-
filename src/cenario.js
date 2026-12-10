@@ -1235,7 +1235,7 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
       if(ob.gr){const P=ob.gr.P;for(let i=0;i<P.length;i+=3)P[i+1]+=big?HG(P[i],P[i+2]):h0}if(ob.gp){const P=ob.gp.P;for(let i=0;i<P.length;i+=3)P[i+1]+=big?HG(P[i],P[i+2]):h0}}
     if(hx!==undefined){const f=frame(x,z,ry,hx,hz);f.nome=ob.nome||'?';if(!ob.naEstrada&&roadGap(f)<3.7)erros.push('na estrada: '+f.nome+' '+x.toFixed(0)+','+z.toFixed(0));
       const q=occHit(f,-.15);if(q&&!ob.junto)erros.push('sobreposto: '+f.nome+' '+x.toFixed(0)+','+z.toFixed(0)+' x '+q.nome);occ.push(f);
-      if(!ob.passa){if(ob.r)obst.push({x,z,r:ob.r});else obst.push({x,z,hx,hz,ry,h:+(ob.H||alt).toFixed(2)})}if(ob.casa)ob.casa.ob=obst.length-1}return m};
+      if(!ob.passa){if(ob.r)obst.push({x,z,r:ob.r});else{const o2={x,z,hx,hz,ry,h:+(ob.H||alt).toFixed(2)};if(m&&m.set)o2.set=m.set;if(ob.sebe)o2.sebe=1;obst.push(o2)}}if(ob.casa)ob.casa.ob=obst.length-1}return m};
   // ao lado da estrada: o ponto a d metros do eixo (s = -1 oeste, +1 leste) na altura zc, e o giro de quem olha para a estrada
   const lado=(zc,s,d)=>{const t=th(zc),c=Math.cos(t),sn=Math.sin(t);return {x:rx(zc)+s*d*c,z:zc-s*d*sn,ry:Math.atan2(-s*c,s*sn)}};
   const loc=(P,lx,lz)=>{const c=Math.cos(P.ry),s=Math.sin(P.ry);return [P.x+c*lx+s*lz,P.z-s*lx+c*lz]};     // ponto no quadro de uma peça
@@ -1327,7 +1327,7 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
         // muro reto de (u0,v0) a (u1,v1): pedra alta (com seteiras se pedir) ou tijolo
         M=(u0,v0,u1,v1,o)=>{u0=hgU(u0);u1=hgU(u1);const len=Math.hypot(u1-u0,v1-v0);if(len<.3)return;const n=Math.max(1,Math.ceil(len/14)),du=(u1-u0)/n,dv=(v1-v0)/n,rot=Math.atan2(dv,du);for(let k=0;k<n;k++){const l=len/n,cu=u0+du*(k+.5),cv=v0+dv*(k+.5),sd=Math.round(cu*7+cv*3)+k;
           P0(cu,cv,rot,g=>o&&o.tijolo?muroTijolo(g,l,sd,o.H||1.9,o.seteira):muro(g,l,{seteira:o&&o.seteira?1:0,seed:sd,H:o&&o.H||2.6,cal:o&&o.nome?0:1}),{hx:l/2+.35,hz:.3,nome:o&&o.nome||'muro de Hougoumont'})}},
-        S=(u0,v0,u1,v1,sd)=>{u0=hgU(u0);u1=hgU(u1);const len=Math.hypot(u1-u0,v1-v0),n=Math.max(1,Math.ceil(len/12)),du=(u1-u0)/n,dv=(v1-v0)/n,rot=Math.atan2(dv,du);for(let k=0;k<n;k++)P0(u0+du*(k+.5),v0+dv*(k+.5),rot,g=>sebe(g,len/n,sd+k),{hx:len/n/2+.4,hz:.45,nome:'sebe'})};
+        S=(u0,v0,u1,v1,sd)=>{u0=hgU(u0);u1=hgU(u1);const len=Math.hypot(u1-u0,v1-v0),n=Math.max(1,Math.ceil(len/12)),du=(u1-u0)/n,dv=(v1-v0)/n,rot=Math.atan2(dv,du);for(let k=0;k<n;k++)P0(u0+du*(k+.5),v0+dv*(k+.5),rot,g=>sebe(g,len/n,sd+k),{hx:len/n/2+.4,hz:.45,nome:'sebe',sebe:1})};
       lugares.push(['Hougoumont',x,z]);for(const y of [[5,49,24],[4,15,17]]){const q=L(y[0],y[1]);yards.push({x:q[0],z:q[1],r:y[2]})}
       // v89: A FAZENDA COMO NA GRAVURA de antes de 1815 ("Château de Goumont") e na planta numerada: tudo caiado; telha nos prédios
       // da quinta, ardósia no castelo, na capela, na torre e na casa do jardineiro. Fila do sul: (13) o telheiro, o portão sul, (14)
@@ -1336,13 +1336,13 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
       // castelo com (16) a torre da escada e (10) a capela; pegada a ele, a leste, (11) a casa do fazendeiro. Ao norte, (1) o
       // estábulo grande das vacas e, no canto, (5) o outro. Do pátio de cima sai-se para o terraço pela porta do jardim, em arco
       P(-7.9,3.2,Math.PI,g=>celeiroF(g,{L:17.4,D:6,H:3,mat:'telha',cor:CAL3},g),{hx:8.8,hz:3.1,nome:'telheiro'});
-      P(5.1,3.15,0,g=>arcoHG(g,0,CAL3),{hx:2.6,hz:.5,nome:'portão sul (fechado e escorado)'});M(.9,3.15,2.9,3.15,{H:3});
-      Hs(13,3.15,Math.PI,Object.assign({},CASAS.sobradoT,{L:11.6,D:6.2,H:5.4,k:1.25,cor:CAL3,mat:'ardosia',portas:[[0,.3]],janelas:[[0,.7],[1,.2],[1,.5],[1,.8],[2,.5],[0,.3,2.95],[0,.7,2.95],[1,.2,2.95],[1,.5,2.95],[1,.8,2.95]]}),'casa do jardineiro',4801);
+      P(5.1,3.15,0,g=>arcoHG(g,0,CAL3),{hx:2.08,hz:.5,nome:'portão sul (fechado e escorado)'});M(.9,3.15,2.9,3.15,{H:3});
+      Hs(13,3.15,Math.PI,Object.assign({},CASAS.sobradoT,{L:11.6,D:6.2,H:5.4,k:1.25,cor:CAL3,mat:'ardosia',portas:[[0,.3]],janelas:[[0,.7],[1,.2],[1,.5],[1,.8],[0,.3,2.95],[0,.7,2.95],[1,.2,2.95],[1,.5,2.95],[1,.8,2.95]]}),'casa do jardineiro',4801);
       P(23.7,3.2,Math.PI,g=>celeiroF(g,{L:9,D:6,H:3,mat:'telha',cor:CAL3},g),{hx:5.1,hz:3.1,nome:'estrebaria e escritório'});
       P(-13.7,17.3,Math.PI/2,g=>celeiroF(g,{L:22,D:6.6,H:3,mat:'telha',cor:CAL3},g),{hx:11,hz:3.4,nome:'estrebarias'});
       M(-17,28.3,-17,37.1,{H:2.8});P(-17,32.6,Math.PI/2,g=>portaTrancada(g),{});
       // a arcada entre os dois pátios (aberta) e os muros que a ligam às estrebarias e ao castelo
-      P(-4.2,29.5,0,g=>arcoHG(g,1,CAL3),{});for(const k of [-1,1])P(-4.2+k*1.9,29.5,0,g=>{},{hx:.32,hz:3.1,nome:'arcada'});M(-10.4,29.5,-6.4,29.5,{H:3});M(-2,29.5,2.2,29.5,{H:3});
+      P(-4.2,29.5,0,g=>arcoHG(g,1,CAL3),{});for(const k of [-1,1])P(-4.2+k*1.9,29.5,0,g=>{},{hx:.32,hz:3.1,nome:'arcada'});M(-10.4,29.5,-6.4,29.5,{H:3});M(-2,29.5,1.83,29.5,{H:3});
       Hs(9.5,25.5,0,{L:14.6,D:9.6,H:6.6,andar:1,k:1.3,mat:'ardosia',piso:'tabuas',portas:[[0,.5,1.3],[1,.4]],janelas:[[0,.15],[0,.32],[0,.8],[1,.12],[1,.65],[1,.85],[3,.5],[0,.15,3.2],[0,.5,3.2],[0,.8,3.2],[1,.12,3.2],[1,.5,3.2],[1,.85,3.2],[3,.5,3.2]],porta:HEX(0x4a3626),portadas:HEX(0x6a3a2c),seed:41},'castelo de Hougoumont',4711);
       P(18.4,25.5,0,g=>torreHG(g,12.6,CAL3,5.4),{hx:1.7,hz:1.7,nome:'torre do castelo'});
       P(14.2,16.9,0,g=>capelaF(g,{cor:CAL3},g),{hx:2.9,hz:3.6,nome:'capela de Hougoumont'});
@@ -1375,16 +1375,16 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
       // sebe ao norte. Do castelo se entra no jardim baixo, das groselheiras, que termina no terraço de pedra com a balaustrada
       // (43 balaústres, pilastras com bolas de pedra); sobem-se uns degraus para os canteiros
       M(28.3,-1,30.1,-1,{tijolo:1,H:2,nome:'muro do jardim'});M(31.7,-1,110,-1,{tijolo:1,seteira:1,H:2,nome:'muro do jardim'});M(28.3,-1.2,28.3,.6,{tijolo:1,H:2,nome:'muro do jardim'});
-      {const Lh=hgU(110)-34.7,nh=Math.ceil(Lh/11.7),l=Lh/nh;for(let k=0;k<nh;k++)P0(34.7+l*(k+.5),-3.5,0,g=>g.at(0,0,0,0,()=>sebe(g,l/1.8,150+k),1.8),{hx:l/2+.4,hz:.75,nome:'sebe alta'})}
+      {const Lh=hgU(110)-34.7,nh=Math.ceil(Lh/11.7),l=Lh/nh;for(let k=0;k<nh;k++)P0(34.7+l*(k+.5),-3.5,0,g=>g.at(0,0,0,0,()=>sebe(g,l/1.8,150+k),1.8),{hx:l/2+.4,hz:.75,nome:'sebe alta',sebe:1})}
       M(110,-1,110,68,{H:2.1,nome:'muro do jardim'});S(29,68,58,68,70);S(62,68,110,68,80);
       // v89: o JARDIM PEQUENO (a horta murada ao sul da casa do jardineiro e da estrebaria, de canteiros direitos), o TERRAÇO ao longo
       // do muro dos prédios, com a balaustrada aberta diante da porta do jardim, e os teixos aparados
-      M(7.6,.2,7.6,-11.6,{tijolo:1,H:1.9,nome:'muro do jardim pequeno'});M(7.6,-11.6,34,-11.6,{tijolo:1,H:1.9,nome:'muro do jardim pequeno'});M(34,-11.6,34,-1,{tijolo:1,H:1.9,nome:'muro do jardim pequeno'});
+      M(7.6,-.02,7.6,-11.6,{tijolo:1,H:1.9,nome:'muro do jardim pequeno'});M(7.6,-11.6,34,-11.6,{tijolo:1,H:1.9,nome:'muro do jardim pequeno'});M(34,-11.6,34,-1,{tijolo:1,H:1.9,nome:'muro do jardim pequeno'});
       for(let k=0;k<6;k++){const q=L0(12.4+(k%3)*7.3,k<3?-3.6:-8.5),f=frame(q[0],q[1],A.ry,3.1,1.9);f.tipo='horta';f.ry=A.ry;fields.push(f)}
       {const a=L0(8.4,-6.05),b=L0(33.2,-6.05);paths.push([a[0],a[1],b[0],b[1],1.2]);const c=L0(30.9,-.6),d=L0(30.9,-10.8);paths.push([c[0],c[1],d[0],d[1],1.2]);const e=L0(16.05,-.5),f2=L0(16.05,-6);paths.push([e[0],e[1],f2[0],f2[1],1])}
       P(16.05,.05,0,g=>{portaTrancada(g);box(g,[0,.07,-.55],[.8,.07,.3],PEDRA[1]);box(g,[0,.07,.55],[.8,.07,.3],PEDRA[1])},{});   // a porta da casa para o jardim pequeno
       {const q=L0(34.3,16.6),f=frame(q[0],q[1],A.ry,5.6,17.3);f.tipo='terraco';f.ry=A.ry;fields.push(f)}
-      P(40,9.1,Math.PI/2,g=>balaustradaHG(g,19.4),{hx:9.7,hz:.25,nome:'balaustrada'});P(40,27.7,Math.PI/2,g=>balaustradaHG(g,12.2),{hx:6.1,hz:.25,nome:'balaustrada'});P(34.6,33.9,0,g=>balaustradaHG(g,10.8),{hx:5.4,hz:.25,nome:'balaustrada'});
+      P(40,9.1,Math.PI/2,g=>balaustradaHG(g,19.4),{hx:9.7,hz:.25,nome:'balaustrada'});P(40,27.7,Math.PI/2,g=>balaustradaHG(g,12.2),{hx:6.1,hz:.25,nome:'balaustrada'});P(35.5,33.9,0,g=>balaustradaHG(g,9),{hx:4.5,hz:.25,nome:'balaustrada'});
       for(const v of [2.5,9,15.5,25,31])P(38.4,v,v,g=>topiaria(g,1.9,Math.round(v)),{r:.35,nome:'teixo aparado'});
             for(let k=0;k<6;k++){const c=[[63,15],[104,15],[139,13]][k>>1],q=L0(c[0],k%2?50:17),f=frame(q[0],q[1],A.ry,c[1],12);f.tipo=k<4?'parterre':'horta';f.vr=k;f.ry=A.ry;fields.push(f);if(k<4){const cv=k%2?50:17;P0(c[0],cv,k,g=>topiaria(g,2.5,20+k),{r:.4,nome:'teixo aparado'});for(const sx of [-1,1])for(const sz of [-1,1])P0(c[0]+sx*(c[1]-1.5),cv+sz*10.5,sx+sz,g=>topiaria(g,1.7,30+k*4+sx+sz*2),{r:.3,nome:'teixo aparado'})}}
       {const pl=[[40.5,20.1],[44,20.1],[44,33.5],[hgU(110)-1.5,33.5]];for(let k=0;k+1<pl.length;k++){const a=L0(pl[k][0],pl[k][1]),b=L0(pl[k+1][0],pl[k+1][1]);paths.push([a[0],a[1],b[0],b[1],2.2])}{const a=L0(44,3),b=L0(44,65);paths.push([a[0],a[1],b[0],b[1],2.2])}for(const um of [hgU(60),122.5]){const c=L0(um,.5),d=L0(um,67);paths.push([c[0],c[1],d[0],d[1],2.4])}}
@@ -1583,9 +1583,9 @@ function cercaVaras(g,len,seed){const R=rng(seed||5),n=Math.max(1,Math.round(len
 function palicada(g,len,seed){const R=rng(seed||9),n=Math.max(2,Math.round(len/.26));for(let i=0;i<n;i++){const x=-len/2+(i+.5)*len/n,H=1.5+R()*.25,c=K(MADF[i%3],.85+R()*.25);prism(g,[x,-.1,(R()-.5)*.04],[x+(R()-.5)*.03,H,(R()-.5)*.04],.12,.11,4,c);prism(g,[x,H,0],[x,H+.24,0],.11,.01,4,c)}
   viga(g,[-len/2,1.0,-.13],[len/2,1.0,-.13],.05,.1,MADF[1])}
 // muro de tijolo com pilares e capeamento de pedra
-function muroTijolo(g,len,seed,H,set){H=H||1.5;const R=rng(seed||12),n=Math.max(1,Math.round(len/.9));for(let i=0;i<n;i++){const x=-len/2+(i+.5)*len/n;for(let r=0;r<3;r++)box(g,[x,H*(r+.5)/3,0],[len/n/2,H/6,.14],K(TJ[(i+r)%4],.9+R()*.2))}
-  if(set){const n2=Math.max(1,Math.round(len/2.15));for(let i=0;i<n2;i++){const x=-len/2+(i+.3+R()*.4)*len/n2,y=Math.min(H-.35,.95+R()*.6);for(const z of [.142,-.142])g.quad([x-.07,y,z],[x+.07,y,z],[x+.07,y+.24,z],[x-.07,y+.24,z],VIDRO,[x,y+.12,0])}}
-  box(g,[0,H+.05,0],[len/2+.02,.05,.19],CALC);for(const k of [-1,1]){box(g,[k*len/2,(H+.2)/2,0],[.2,(H+.2)/2,.2],TJ[1]);box(g,[k*len/2,H+.26,0],[.25,.06,.25],CALC)}}
+function muroTijolo(g,len,seed,H,set){H=H||1.5;const SE=[];const R=rng(seed||12),n=Math.max(1,Math.round(len/.9));for(let i=0;i<n;i++){const x=-len/2+(i+.5)*len/n;for(let r=0;r<3;r++)box(g,[x,H*(r+.5)/3,0],[len/n/2,H/6,.14],K(TJ[(i+r)%4],.9+R()*.2))}
+  if(set){const n2=Math.max(1,Math.round(len/2.15));for(let i=0;i<n2;i++){const x=-len/2+(i+.3+R()*.4)*len/n2,y=Math.min(H-.35,.95+R()*.6);SE.push([+x.toFixed(3),+y.toFixed(3)]);for(const z of [.142,-.142])g.quad([x-.07,y,z],[x+.07,y,z],[x+.07,y+.24,z],[x-.07,y+.24,z],VIDRO,[x,y+.12,0])}}
+  box(g,[0,H+.05,0],[len/2+.02,.05,.19],CALC);for(const k of [-1,1]){box(g,[k*len/2,(H+.2)/2,0],[.2,(H+.2)/2,.2],TJ[1]);box(g,[k*len/2,H+.26,0],[.25,.06,.25],CALC)}return SE.length?{set:SE}:undefined}
 // muro caiado de quintal, com a fiada de telhas por cima; o reboco caiu num ou noutro ponto e mostra o tijolo
 function muroCaiado(g,len,seed,H){H=H||1.7;const R=rng(seed||14);box(g,[0,H/2,0],[len/2,H/2,.16],{top:CAL2,side:CAL,bot:CAL2});box(g,[0,.14,0],[len/2+.01,.14,.18],K(PEDRA[1],.8));
   for(let x=-len/2+.15;x<len/2;x+=.3)box(g,[x,H+.06,0],[.14,.06,.24],TELHA[Math.floor(R()*3)]);

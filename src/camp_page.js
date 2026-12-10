@@ -804,15 +804,18 @@ function kCap2Start(S,res){if(kCap2)return;const ST=CampSim.ST,V=kCap2V(S),onda0
   // norte; o segundo no jardim, de frente para a brecha da sebe (um terceiro fica de reserva no pátio); os franceses no portão
   // entre os estábulos e os prussianos na porta do jardim; o capitão, as bandeiras, o tambor, o cirurgião e os pioneiros no meio do pátio
   if(HG){S.setForm('linha');const q=P(10.5,50);S.ax=S.gx=q[0];S.az=S.gz=q[1];S.gf=NORTE;
-    kCap2Posto(S,0,10.5,53,NORTE,2);kCap2Posto(S,1,60,49,NORTE,2);if(kDiv>2)kCap2Posto(S,2,10.5,41.5,NORTE,2);kCap2Posto(S,S.fraSec,19.5,44.25,HG_LESTE,2);kCap2Posto(S,S.pruSec,23.5,20,HG_LESTE,2)}
+    kCap2Posto(S,0,6.5,54.5,NORTE,2);kCap2Posto(S,1,56,52.5,NORTE,2);if(kDiv>2)kCap2Posto(S,2,10.5,41.5,NORTE,2);kCap2Posto(S,S.fraSec,19.5,44.25,HG_LESTE,2);kCap2Posto(S,S.pruSec,23.5,20,HG_LESTE,2)}
   kCap2Posto(S,S.rifSec,64,2.4,HG_SUL,1);kCap2.casa.forEach(function(i){S.sown[i]=1});S.reslot();
   for(let i=0;i<S.nS;i++){if(S.ss[i]>=ST.S_DOWN||S.sdrv[i]||S.shs[i]>=0||S.sown[i]||(!HG&&S.sec8[i]!==10))continue;S.sx[i]=S.slx[i];S.sz[i]=S.slz[i];S.sf[i]=S.slf[i]}
+  if(S.rifSec>=0&&S.seteiraOcupa){const q=P(64,-1),o=S.sel,om=S.man;S.sel=S.rifSec;S.man=-1;const n=S.seteiraOcupa(q[0],q[1],function(i){return kCap2.casa.indexOf(i)<0});S.sel=o;S.man=om;
+    if(n)for(let i=0;i<S.nS;i++)if(S.sspt[i]>=0&&S.sown[i]&&S.sec[i]===S.rifSec){S.sx[i]=S.slx[i];S.sz[i]=S.slz[i];S.sf[i]=S.slf[i]}}
   // o tenente do 95º vai ao encontro do capitão (no pátio; na campanha, no portão norte, por onde a companhia chega)
   if(!res)for(let i=0;i<S.nS;i++)if(S.sec8[i]===10&&S.sset[i]===43&&S.ss[i]<ST.S_DOWN){const q=HG?P(8.2,47.4):P(3,67.4),c=S.cap>=0?[S.sx[S.cap],S.sz[S.cap]]:P(10.5,46.5),f=Math.atan2(c[0]-q[0],c[1]-q[1]);
     S.sown[i]=1;S.sx[i]=S.slx[i]=q[0];S.sz[i]=S.slz[i]=q[1];S.sf[i]=S.slf[i]=f;kCap2.ten=i;break}
   // a Royal Regiment of Artillery: uma peça no pátio da quinta, apontada para o portão norte; a outra no jardim, apontada para a
   // brecha da sebe; cada uma atrás de um parapeito. Guarnições de quatro, um sargento e dois artilheiros de mosquete por peça
-  const GP=[[4.75,64.5,NORTE,.5],[60,57,NORTE,.5]];
+  // v104: de flanco, a uns 20 m da entrada, apontadas para o lado de dentro dela (u, v da peça; u, v do ponto de mira; meio leque)
+  const GP=[[18.5,55.5,0,.5,4.6,65.5],[74.4,55,0,.5,60,66]].map(function(g){const a=P(g[0],g[1]),b=P(g[4],g[5]);g[2]=Math.atan2(b[0]-a[0],b[1]-a[1]);return g});
   GP.forEach(function(g0,gi){const q=P(g0[0],g0[1]);kEvProp(q[0],q[1],g0[2],function(g){Cenario.canhao(g,{})});{const wx=q[0]+Math.sin(g0[2])*2.3,wz=q[1]+Math.cos(g0[2])*2.3;if(!S.works.some(function(w){return Math.abs(w[0]-wx)<.5&&Math.abs(w[1]-wz)<.5}))S.addWork(wx,wz,g0[2],1)}
     const crew=[];for(let k=0;k<4;k++){const sd=k%2?1:-1,bk=k<2?1.4:2.8,x=q[0]+Math.cos(g0[2])*sd*1.3-Math.sin(g0[2])*bk,z=q[1]-Math.sin(g0[2])*sd*1.3-Math.cos(g0[2])*bk;const p=S.addPerson(x,z,g0[2],ST.P_ALI,[44,45,46,47][k],{nac:0,rk:k===2?1:0});if(p>=0){S.pinfo[p]=0;S.pld[p]=1;crew.push(p);kCap2.P.push(p)}}
     const gi2=S.addGun(q[0],q[1],g0[2],crew);S.guns[gi2].arc=g0[3];S.guns[gi2].mun=10;kCap2.G.push(gi2)});
@@ -1236,7 +1239,10 @@ function kPointer(kind,e){if(!kS)return;
     if(!kArm&&S.man>=0){const w=S.pickDown(p[0],p[1],.8);if(w>=0&&w!==S.man&&S.rescue(S.man,w)){kToast('Socorrer '+kNome(w));kMarkAt(S.sx[w],S.sz[w]);kDrag=null;return}}if(!kArm){const im=kPickMan(e.clientX,e.clientY);if(im>=0){S.man=im;kWagSel=false;kMore=false;kUi();kDrag=null;kTutEv('homem');return}}
     // v66: Ocupar armado: a casa tocada recebe a guarnição (ou, se já tem, ela sai)
     if(kArm==='tabuas'){const hi=S.houseAt(p[0],p[1]);kArm=null;if(hi<0)kToast('Tábuas: toque numa casa');else kTabPede(S,hi);kUi();kDrag=null;return}
-    if(kArm==='ocupar'){const hi=S.houseAt(p[0],p[1]);kArm=null;if(hi<0)kToast('Ocupar: toque numa casa');else if(S.garrisonN(hi)){S.ungarrison(hi);kToast('A guarnição sai da casa')}
+    if(kArm==='ocupar'){const hi=S.houseAt(p[0],p[1]);kArm=null;if(hi<0){const ks=S.seteiraPerto?S.seteiraPerto(p[0],p[1],3.5):-1;
+        if(ks<0)kToast(trL('Ocupar: toque numa casa ou num muro com seteiras','Occupy: tap a house or a loopholed wall'));else if(S.seteiraN(p[0],p[1])){const n=S.seteiraSai(p[0],p[1]);kToast(trL('Saem das seteiras: ','Leaving the loopholes: ')+n)}
+        else{const n=S.seteiraOcupa(p[0],p[1]);kToast(n?trL('Nas seteiras: ','At the loopholes: ')+n+trL(n>1?' homens':' homem',n>1?' men':' man'):trL('Ninguém livre para as seteiras','Nobody free for the loopholes'));if(n)kMarkAt(p[0],p[1])}}
+      else if(S.garrisonN(hi)){S.ungarrison(hi);kToast('A guarnição sai da casa')}
       else if(!S.H[hi].posts.length)kToast('Esta casa não tem janelas para atirar');else{const n=S.garrison(hi);kToast(n?'Ocupar a casa: '+n+(n>1?' homens':' homem')+(S.H[hi].andar?' (dois andares)':''):'Ninguém livre para ocupar a casa');if(n)kMarkAt(S.H[hi].x,S.H[hi].z);if(n&&!kTabDica){kTabDica=1;setTimeout(function(){kToast(trL('Para reforçar as janelas: toque no cartão do machado, escolha Tábuas e toque na casa','To reinforce the windows: tap the axe card, pick Boards and tap the house'))},3200)}}kUi();kDrag=null;return}
     if(kWagSel&&kWag&&kWP&&kWagTap(p,-1)){kDrag=null;kUi();return}if(kWagSel&&kWag&&kWP){const q=kWP.rotaPerto(p[0]+kOx,p[1]+kOz),s0=Math.min(q[0],kProg+12);kWagHold=s0;const r=kWP.rotaEm(s0);kMarkAt(r[0]-kOx,r[1]-kOz);kToast(q[1]>25?'Comboio: as carroças só andam pela estrada; vão até o ponto mais perto':'Comboio: as carroças vão até ali e esperam');kUi();kDrag=null;return}
     if(kArm&&S.man>=0){const zi=S.nearestZ(p[0],p[1],45,0,9),f=zi>=0?Math.atan2(S.zx[zi]-p[0],S.zz[zi]-p[1]):S.gf;if(kObraPaga(S,kObraTipo(kArm)))S.build(S.man,p[0],p[1],f,kObraTipo(kArm));kArm=null;kMarkAt(p[0],p[1]);kUi()}
