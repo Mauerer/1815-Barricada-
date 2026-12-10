@@ -122,32 +122,32 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   // a conta é feita aos pedaços (umas linhas da grade por passo), para não engasgar quando uma obra muda o mapa; na primeira vez,
   // inteira. Em cada um dos 4 sentidos: na ida, quantas células livres seguidas até aqui (nGA, até 255); na volta, as de depois, e
   // marca em nGF o bit d (o trecho todo tem até 3 m) e o bit 4+d (há ao menos 1,5 m livres para cada lado); no fim, o gargalo
-  const GDX=[1,0,1,1],GDZ=[0,1,1,-1],GDL=[1,1,1.4142,1.4142],GPP=[1,0,3,2],nGA=new Uint8Array(NQ),nGF=new Uint8Array(NQ),nGB0=new Uint8Array(NN),nGB1=new Uint8Array(NN);let nEJ=-1,nEZ=0,nE1=1,nGB=nGB0,nGC=nGB1;
-  function navLargura(){nEJ=0;nEZ=0;nGF.fill(0);if(nE1){nE1=0;navGargAnda(1e12)}}
+  const GDX=[1,0,1,1],GDZ=[0,1,1,-1],GDL=[1,1,1.4142,1.4142],GPP=[1,0,3,2],nGA=new Uint8Array(NQ),nGF=new Uint8Array(NQ),nGF3=new Uint8Array(NQ),nGB0=new Uint8Array(NN),nGB1=new Uint8Array(NN);let nEJ=-1,nEZ=0,nE1=1,nGB=nGB0,nGC=nGB1;
+  function navLargura(){nEJ=0;nEZ=0;nGF.fill(0);nGF3.fill(0);if(nE1){nE1=0;navGargAnda(1e12)}}
   function navGargAnda(orc){while(nEJ>=0&&orc>0){
       if(nEJ<8){const d=nEJ>>1,dx=GDX[d],dz=GDZ[d];
         if(!(nEJ&1)){const z=dz>=0?nEZ:NN-1-nEZ,pz=z-dz,okz=pz>=0&&pz<NN;for(let x=0;x<NN;x++){const q=z*NN+x;if(nav[q]!==0){nGA[q]=0;continue}const px=x-dx,a=okz&&px>=0&&px<NN?nGA[pz*NN+px]+1:1;nGA[q]=a>255?255:a}}
         else{const z=dz>=0?NN-1-nEZ:nEZ,okz=nEZ>0||dz===0,L=GDL[d]*NC,bn=1<<d,bo=16<<d;let run=0;
           for(let x=NN-1;x>=0;x--){const q=z*NN+x;let b=0;if(nav[q]===0){if(dz===0)b=run+1;else{const nx=x+dx;b=okz&&nx>=0&&nx<NN?nGB[nx]+1:1}if(b>255)b=255;const a=nGA[q];
-              if(a<255&&b<255&&(a+b-1)*L<=3.01)nGF[q]|=bn;if(Math.min(a,b)*L>=1.5)nGF[q]|=bo}nGC[x]=b;run=b}
+              if(a<255&&b<255){const w=(a+b-1)*L;if(w<=6.01)nGF[q]|=bn;if(w<=3.01)nGF3[q]|=bn}if(Math.min(a,b)*L>=1.5)nGF[q]|=bo}nGC[x]=b;run=b}
           const t=nGB;nGB=nGC;nGC=t}
         orc-=NN;if(++nEZ>=NN){nEZ=0;nEJ++;nGB.fill(0)}}
       else{// gargalo: num dos sentidos o vão tem até 3 m e, no sentido de través, há chão livre dos dois lados (ao menos 1,5 m): é
         // uma passagem entre dois lugares, não o canto entre um muro e uma casa
-        const z=nEZ;for(let x=0;x<NN;x++){const q=z*NN+x,f=nGF[q];let g=0;for(let d=0;d<4&&!g;d++)if((f&(1<<d))&&(f&(16<<GPP[d])))g=1;nEst[q]=g}
+        const z=nEZ;for(let x=0;x<NN;x++){const q=z*NN+x,f=nGF[q];let g=0;const f3=nGF3[q];for(let d=0;d<4;d++)if(f&(16<<GPP[d])){if(f&(1<<d))g|=2;if(f3&(1<<d))g|=1}nEst[q]=g}
         orc-=NN;if(++nEZ>=NN)nEJ=-1}}}
   // o trânsito de agora: quantos soldados de pé em cada célula de gargalo (refeito a cada passo) e a fila: quantos têm um caminho
   // que ainda vai passar por ela (refeita a cada meio segundo; quem acaba de pedir um caminho entra nela na hora)
-  function navTrafego(dt){for(let k=0;k<nTrN;k++)nTr[nTrL[k]]=0;nTrN=0;for(let i=0;i<S.nS;i++){if(S.ss[i]>=S_PIN||S.sin[i]||S.sdrv[i]||S.sbrd[i])continue;const q=navQ(S.sx[i],S.sz[i]);if(q<0||!nEst[q])continue;if(!nTr[q]&&nTrN<nTrL.length)nTrL[nTrN++]=q;if(nTr[q]<250)nTr[q]++}
+  function navTrafego(dt){for(let k=0;k<nTrN;k++)nTr[nTrL[k]]=0;nTrN=0;for(let i=0;i<S.nS;i++){if(S.ss[i]>=S_PIN||S.sin[i]||S.sdrv[i]||S.sbrd[i])continue;const q=navQ(S.sx[i],S.sz[i]);if(q<0||!(nEst[q]&1))continue;if(!nTr[q]&&nTrN<nTrL.length)nTrL[nTrN++]=q;if(nTr[q]<250)nTr[q]++}
     nResT-=dt;if(nResT<=0){nResT=.5;for(let k=0;k<nResL.length;k++)nRes[nResL[k]]=0;nResL.length=0;
       for(let i=0;i<S.nS;i++){if(!S.spn[i]||S.ss[i]>=S_PIN||S.sin[i]||S.sdrv[i]||S.sbrd[i])continue;const P=SPa[i];if(!P)continue;if(++nResK>65535){nResS.fill(0);nResK=1}let px=S.sx[i],pz=S.sz[i],L=0;
         for(let k=S.spi[i];k<S.spn[i]&&L<25;k++){const qx=P[k*2],qz=P[k*2+1],d=Math.hypot(qx-px,qz-pz),m=Math.max(1,Math.ceil(d/(NC*.9)));
-          for(let j=1;j<=m;j++){const q=navQ(px+(qx-px)*j/m,pz+(qz-pz)*j/m);if(q<0||!nEst[q]||nResS[q]===nResK)continue;nResS[q]=nResK;if(!nRes[q])nResL.push(q);if(nRes[q]<250)nRes[q]++}L+=d;px=qx;pz=qz}}}}
+          for(let j=1;j<=m;j++){const q=navQ(px+(qx-px)*j/m,pz+(qz-pz)*j/m);if(q<0||!(nEst[q]&1)||nResS[q]===nResK)continue;nResS[q]=nResK;if(!nRes[q])nResL.push(q);if(nRes[q]<250)nRes[q]++}L+=d;px=qx;pz=qz}}}}
   // quanto o caminho P (do ponto k0 até n, a partir de x, z) passa por gargalos com gente ou reservados (até uns 25 m)
   function navAperto(x,z,P,k0,n){let s=0,L=0,px=x,pz=z;for(let k=k0;k<n&&L<25;k++){const qx=P[k*2],qz=P[k*2+1],d=Math.hypot(qx-px,qz-pz),m=Math.max(1,Math.ceil(d/(NC*.9)));
-      for(let j=1;j<=m;j++){const q=navQ(px+(qx-px)*j/m,pz+(qz-pz)*j/m);if(q>=0&&nEst[q])s+=nTr[q]+nRes[q]}L+=d;px=qx;pz=qz}return s}
+      for(let j=1;j<=m;j++){const q=navQ(px+(qx-px)*j/m,pz+(qz-pz)*j/m);if(q>=0&&(nEst[q]&1))s+=nTr[q]+nRes[q]}L+=d;px=qx;pz=qz}return s}
   // reserva a passagem: os gargalos do último caminho achado (o PT, do destino até a saída)
-  function navReserva(n){for(let k=0;k<n;k++){const q=PT[k];if(!nEst[q])continue;if(!nRes[q])nResL.push(q);if(nRes[q]<250)nRes[q]++}}
+  function navReserva(n){for(let k=0;k<n;k++){const q=PT[k];if(!(nEst[q]&1))continue;if(!nRes[q])nResL.push(q);if(nRes[q]<250)nRes[q]++}}
   // a célula por onde se pode andar mais perto de q (até 5 m): para o soldado (sold) ou para o infectado
   function navPerto(q,sold){if(q<0)return -1;const ok=function(v){return sold?NS[v]>=0:(v===0||v===3)};if(ok(nav[q]))return q;const gx=q%NN,gz=(q/NN)|0,RM=Math.round(5/NC);
     for(let r=1;r<=RM;r++)for(let a=-r;a<=r;a++)for(let sd=0;sd<4;sd++){const x=gx+(sd<2?a:sd===2?-r:r),z=gz+(sd===0?-r:sd===1?r:a);if(x<0||z<0||x>=NN||z>=NN)continue;const pp=z*NN+x;if(ok(nav[pp]))return pp}return -1}
@@ -160,7 +160,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     const gxG=g%NN,gzG=(g/NN)|0,st=++nStamp,LIM=Math.round(30000/(NC*NC));HPn=0;nG[s0]=0;nSt[s0]=st;nPa[s0]=-1;hPush(s0,0);let it=0,ok=false;
     while(HPn>0&&it++<LIM){const q=hPop();if(nCl[q]===st)continue;nCl[q]=st;if(q===g){ok=true;break}const qx=q%NN,qz=(q/NN)|0,gq=nG[q];
       for(let k=0;k<8;k++){const x=qx+NVX[k],z=qz+NVZ[k];if(x<0||z<0||x>=NN||z>=NN)continue;const pp=z*NN+x,c0=NS[nav[pp]];if(c0<0||nCl[pp]===st)continue;if(k>=4&&(NS[nav[qz*NN+x]]<0||NS[nav[z*NN+qx]]<0))continue;
-        const c=gq+(k<4?NC:1.4142*NC)+c0+(navTrf&&nEst[pp]?(nTr[pp]+nRes[pp])*TRW:0);if(nSt[pp]!==st||c<nG[pp]){nG[pp]=c;nSt[pp]=st;nPa[pp]=q;const ex=Math.abs(x-gxG),ez=Math.abs(z-gzG);hPush(pp,c+(ex>ez?ex+.4142*ez:ez+.4142*ex)*NC)}}}
+        const c=gq+(k<4?NC:1.4142*NC)+c0+(navTrf&&(nEst[pp]&1)?(nTr[pp]+nRes[pp])*TRW:0);if(nSt[pp]!==st||c<nG[pp]){nG[pp]=c;nSt[pp]=st;nPa[pp]=q;const ex=Math.abs(x-gxG),ez=Math.abs(z-gzG);hPush(pp,c+(ex>ez?ex+.4142*ez:ez+.4142*ex)*NC)}}}
     navIt=it;if(!ok)return 0;navCusto=nG[g];let n=0;for(let q=g;q>=0&&n<8192;q=nPa[q])PT[n++]=q;navPTn=n;
     // estica: de cada ponto, a célula livre mais adiante que se vê; onde o caminho pula um muro, o ponto seguinte é a primeira livre do outro lado
     let m=0,cx=x0,cz=z0,i=n-1;const lim=max||10,LK=Math.round(36/NC);while(i>0&&m<lim){let j=Math.max(0,i-LK),f=-1;for(;j<i;j++){const q=PT[j];if(nav[q]===0&&navLos(cx,cz,ncx(q),ncz(q),2)){f=j;break}}
@@ -363,7 +363,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   function ownSec(s){if(S.secOwn[s])return;const c=secCen(s,[0,0]);S.sax[s]=S.secx[s]=c[0];S.saz[s]=S.secz[s]=c[1];S.secf[s]=wrap(S.gf+S.srot[s]);S.secOwn[s]=1}
   // v91: o rasto de cada âncora (0..15 os pelotões, 16 a companhia): pontos a cada 0,5 m, o mais novo em TRH; trAt dá o ponto (e o
   // rumo, para a frente) à distância s atrás da âncora, seguindo o rasto (para lá do fim, em linha reta)
-  const TN=256,TRX=S.trx=F32(17*TN),TRZ=S.trz=F32(17*TN),TRH=new Int32Array(17),TRL=new Int32Array(17),TQ=new Float32Array(4),TCC=new Uint8Array(17),TRR=new Uint8Array(17);S.cobra=o.cobra===undefined?1:o.cobra;S.ctr=1;
+  const TN=256,TRX=S.trx=F32(34*TN),TRZ=S.trz=F32(34*TN),TRH=new Int32Array(34),TRL=new Int32Array(34),TQ=new Float32Array(4),TCC=new Uint8Array(17),TRR=new Uint8Array(17);S.cobra=o.cobra===undefined?1:o.cobra;S.ctr=1;
   function trReset(a,x,z,f){const F=fwd(f),b=a*TN;TRH[a]=0;TRL[a]=TN;for(let k=0;k<TN;k++){TRX[b+k]=x-F[0]*.5*k;TRZ[b+k]=z-F[1]*.5*k}}
   function trAnda(a,x,z,f){if(!TRL[a]){trReset(a,x,z,f);return}const b=a*TN;let h=TRH[a],px=TRX[b+h],pz=TRZ[b+h],d=Math.hypot(x-px,z-pz);if(d>3){trReset(a,x,z,f);return}
     while(d>=.5){const nx=px+(x-px)/d*.5,nz=pz+(z-pz)/d*.5;h=(h+TN-1)%TN;TRX[b+h]=nx;TRZ[b+h]=nz;px=nx;pz=nz;d=Math.hypot(x-px,z-pz)}TRH[a]=h}
@@ -376,7 +376,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       else if((S.secOwn[k]?TCC[k]:cc)&&!(S.sqm[i]&&!S.secOwn[k])){const so=S.secOwn[k];trAt(so?k:16,so?S.sax[k]:S.ax,so?S.saz[k]:S.az,so?-SOV[i]:-(S.spv[k]+SOV[i]),TQ);const u=SOU[i]+(so?0:S.spu[k]);S.slx[i]=TQ[0]+TQ[3]*u;S.slz[i]=TQ[1]-TQ[2]*u;S.slf[i]=Math.atan2(TQ[2],TQ[3])}
       else if(k<0||(S.sqm[i]&&!S.secOwn[k])){S.slx[i]=S.ax+Rx*SOU[i]+F[0]*SOV[i];S.slz[i]=S.az+Rz*SOU[i]+F[1]*SOV[i];S.slf[i]=S.gf+(k<0?0:S.srt[i])}
       else{S.slx[i]=SCX[k]+SFZ[k]*SOU[i]+SFX[k]*SOV[i];S.slz[i]=SCZ[k]-SFX[k]*SOU[i]+SFZ[k]*SOV[i];S.slf[i]=SFF[k]+(S.secOwn[k]&&S.sform[k]===3?S.srt[i]:0)}
-      if(S.shs[i]<0)pushOut(S.slx,S.slz,i,.3,-2)}}
+      SPU[i]=S.shs[i]<0&&pushOut(S.slx,S.slz,i,.3,-2)>=0?1:0}}
   S.reslot=function(){const n=S.nSec,f=S.gf,F=fwd(f),Rx=F[1],Rz=-F[0],col=S.form==='coluna',W=S.secW(),own=[],c=[0,0];
     for(let k=0;k<n;k++)if(S.secOwn[k]){const sf=S.sform[k];if(sf===3)secSquare(k);else secAssign(k,S.secf[k],sf?sf===2:col)}else{secCen(k,c);own.push([k,(c[0]-S.ax)*Rx+(c[1]-S.az)*Rz,(c[0]-S.ax)*F[0]+(c[1]-S.az)*F[1]])}
     const m=own.length,P=[];let back=S.ranks*RANK+1.5;
@@ -400,14 +400,126 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     place()};
   // a âncora anda para o destino; a fração de homens formados que já está na vaga dita o passo (com três quartos no lugar,
   // marcha cheia; com a companhia desfeita, quase parada, à espera)
-  function anchors(dt){let n=0,ok=0;for(let i=0;i<S.nS;i++){if(S.ss[i]!==S_FORM||S.sown[i]||S.shs[i]>=0)continue;const ex=S.slx[i]-S.sx[i],ez=S.slz[i]-S.sz[i];n++;if(ex*ex+ez*ez<2.6)ok++}
-    const k=n?Math.max(.2,Math.min(1,(ok/n-.3)/.42)):1,stp=(S.run?2.7:S.form==='coluna'?1.55:1.25)*.94*k*dt*(1-.18*S.chuva);S.coh=n?ok/n:1;
+
+  // v99: O DESFILE (veja o rel/p99_sim.py). DFon: o desfile da âncora a (0 a 15, o pelotão; 16, a companhia) está ligado; DFk:
+  // quantas filas; DFc: quanto o meio do vão fica para o lado do caminho da âncora; DFsd: o desvio para a direita (dois sentidos no
+  // mesmo vão); DFex, DFez: um metro depois do vão; DFdx, DFdz: o sentido da passagem; DFmx, DFmz: o meio do vão; DFsh: quanto a
+  // coluna já andou sozinha (âncora parada depois do vão); DFr: o espaço entre as fileiras; DFxx, DFxz: a saída do vão; DFgx,
+  // DFgz: o destino quando ligou (outra ordem desliga); SDA: o desfile de que o soldado faz parte (a+1; 0, nenhum); SDR, SDF: a
+  // fileira e a fila dele na coluna
+  const DFT=17,DFon=new Uint8Array(17),DFk=new Uint8Array(17),DFc=new Float32Array(17),DFsd=new Float32Array(17),DFex=new Float32Array(17),DFez=new Float32Array(17),DFdx=new Float32Array(17),DFdz=new Float32Array(17),
+    DFmx=new Float32Array(17),DFmz=new Float32Array(17),DFxx=new Float32Array(17),DFxz=new Float32Array(17),DFsh=new Float32Array(17),DFr=new Float32Array(17).fill(.64),DFt=new Float32Array(17),DFgx=new Float32Array(17),DFgz=new Float32Array(17),DFlx=new Float32Array(17),DFlz=new Float32Array(17),
+    SDA=new Uint8Array(MAXS),SDR=new Uint16Array(MAXS),SDF=new Uint8Array(MAXS),DFQ=new Float32Array(10),DFA=new Float32Array(6),DFL=[],DFE=.55,DFRW=.64;let dfT=0;S.dfon=DFon;S.sda=SDA;S.dfk=DFk;
+  // a âncora a: [x, z, destino x, destino z, rumo, anda para longe (1/0)]
+  function dfAnc(a){if(a===16){DFA[0]=S.ax;DFA[1]=S.az;DFA[2]=S.gx;DFA[3]=S.gz;DFA[4]=isFinite(S.ahd)?S.ahd:S.gf;DFA[5]=S.amv&&S.atr?1:0}
+    else{DFA[0]=S.sax[a];DFA[1]=S.saz[a];DFA[2]=S.secx[a];DFA[3]=S.secz[a];DFA[4]=isFinite(S.shd[a])?S.shd[a]:S.secf[a];DFA[5]=S.secOwn[a]===1&&S.samv[a]&&S.str[a]?1:0}return DFA}
+  // o soldado i anda com a âncora a e pode entrar na coluna (de pé, sem ordem própria, fora de casas e carroças, sem tratar,
+  // arrastar, construir ou abrir porta)
+  function dfPode(i,a){if(!up(i)||S.sown[i]||S.shs[i]>=0||S.sdrv[i]||S.sbrd[i]||S.sin[i])return false;const st=S.ss[i];if(st===S_DRAG||st===S_HEAL||st===S_BUILD||st===S_OPEN)return false;const k=S.sec[i];
+    return a===16?(k>=0?!S.secOwn[k]:!S.eon[i]):(k===a&&S.secOwn[a]===1)}
+  // O GARGALO EM QUALQUER ÂNGULO. As corridas de célula em célula (leste-oeste, norte-sul e as diagonais) não acham o portão num
+  // muro fino torto (o de Hougoumont está a 28 graus): a reta escapa pelo lado. Aqui, na hora, para a célula de (x, z): em 8 sentidos
+  // (de 22,5 em 22,5 graus), a soma das distâncias até a parede para um lado e para o outro; algum sentido com até 6 m e, de
+  // través, chão livre dos dois lados (1,5 m) é gargalo. A resposta fica guardada por célula até o mapa mudar
+  const GMm=new Uint8Array(NQ);let GMv=-1;
+  function raio(x,z,dx,dz,mx){for(let t=.25;t<=mx;t+=.25){const q=navQ(x+dx*t,z+dz*t);if(q<0||nav[q]!==0)return t-.25}return mx}
+  function garg(q){if(q<0||nav[q]!==0)return false;if(GMv!==S.navV){GMm.fill(0);GMv=S.navV}if(GMm[q])return GMm[q]===2;const x=N0+(q%NN+.5)*NC,z=N0+(((q/NN)|0)+.5)*NC;let g=false;
+    for(let d=0;d<8&&!g;d++){const a=d*PI/8,cx=Math.sin(a),cz=Math.cos(a);if(raio(x,z,cx,cz,6.5)+raio(x,z,-cx,-cz,6.5)>6)continue;if(raio(x,z,cz,-cx,1.5)>=1.5&&raio(x,z,-cz,cx,1.5)>=1.5)g=true}
+    GMm[q]=g?2:1;return g}
+  // o primeiro gargalo no caminho da âncora a (de x, z até gx, gz, pelos pontos do caminho dela, se houver) a menos de 12 m: em DFQ
+  // [distância, x, z da entrada, x, z de um metro depois da saída, sentido x, z na entrada, -, x, z da saída]
+  function dfBusca(a,ax,az,gx,gz){let px=ax,pz=az,L=0,ini=-1,ix=0,iz=0,dx=0,dz=0;const P=AP[a],n=APn[a]||0;
+    for(let k=n?APi[a]:0;k<=n;k++){const qx=k<n?P[k*2]:gx,qz=k<n?P[k*2+1]:gz,d=Math.hypot(qx-px,qz-pz);if(d<1e-3)continue;const ux=(qx-px)/d,uz=(qz-pz)/d,m=Math.ceil(d/.25);
+      for(let j=1;j<=m;j++){const t=Math.min(d,j*.25),x=px+ux*t,z=pz+uz*t,g=garg(navQ(x,z));
+        if(ini<0){if(g){ini=L+t;ix=x;iz=z;dx=ux;dz=uz}else if(L+t>12)return false}
+        else if(!g){DFQ[0]=ini;DFQ[1]=ix;DFQ[2]=iz;DFQ[3]=x+ux;DFQ[4]=z+uz;DFQ[5]=dx;DFQ[6]=dz;DFQ[8]=x;DFQ[9]=z;return true}}
+      L+=d;px=qx;pz=qz}
+    if(ini<0)return false;DFQ[0]=ini;DFQ[1]=ix;DFQ[2]=iz;DFQ[3]=px;DFQ[4]=pz;DFQ[5]=dx;DFQ[6]=dz;DFQ[8]=px;DFQ[9]=pz;return true}
+  // a largura útil do vão em (x, z) de través ao sentido (dx, dz): onde cabe o centro de um corpo (a 0,3 m das paredes); em DFQ[7],
+  // quanto o meio dele fica para a direita do ponto. Mais de 6 m de través ao caminho: não é passagem (o canto de dois muros)
+  function dfLarg(x,z,dx,dz){const px=dz,pz=-dx;let l=0,r=0;while(l<3.5&&hitAt(x-px*(l+.05),z-pz*(l+.05),.3,-2)<0)l+=.05;while(r<3.5&&hitAt(x+px*(r+.05),z+pz*(r+.05),.3,-2)<0)r+=.05;DFQ[7]=(r-l)/2;return l+r}
+  // a ordem na coluna: primeiro os que vão mais longe para o lado quando a linha se refizer do outro lado (as pontas, em faixas de
+  // 1,5 m) e, na mesma faixa, os da frente; de K em K, uma fileira, e na fileira cada um na fila do seu lado (os da esquerda à
+  // esquerda). Assim os que saem primeiro têm mais chão a andar e os últimos a passar ficam perto da vaga; numa coluna, que é toda
+  // uma faixa só, a ordem é a da própria coluna. de=1: só muda o número de filas (na ordem que tinham)
+  function dfArruma(a,ax,az,hd,de){const F=fwd(hd),Rx=F[1],Rz=-F[0],K=DFk[a];DFL.length=0;
+    for(let i=0;i<S.nS;i++){const era=SDA[i]===a+1;if(!de&&era)SDA[i]=0;if(de?!era:!dfPode(i,a))continue;if(!de&&dfG2&&Math.hypot(S.sx[i]-dfG2x,S.sz[i]-dfG2z)+2<Math.hypot(S.sx[i]-dfG1x,S.sz[i]-dfG1z))continue;
+      if(de)DFL.push([i,0,-(SDR[i]*8+SDF[i])]);else{const ex=S.slx[i]-ax,ez=S.slz[i]-az;DFL.push([i,ex*Rx+ez*Rz,ex*F[0]+ez*F[1]])}}
+    const n=DFL.length;if(n<2)return 0;
+    // o espaço entre as fileiras: a coluna do desfile tem o comprimento da formação (uma coluna que estreita fica onde estava, cada
+    // um só dá um passo de lado); a linha, que é rasa, vira uma coluna cerrada (0,64 m)
+    // (numa formação mais funda que larga, uma coluna, as faixas de lado não contam: a ordem é só a da frente para trás)
+    let fx=1.5;if(!de){let v0=1e9,v1=-1e9,u0=1e9,u1=-1e9;for(let k=0;k<n;k++){const u=DFL[k][1],v=DFL[k][2];if(v<v0)v0=v;if(v>v1)v1=v;if(u<u0)u0=u;if(u>u1)u1=u}DFr[a]=Math.max(DFRW,Math.min(1.2,(v1-v0)/Math.ceil(n/K)));if(v1-v0>u1-u0)fx=1e9}
+    DFL.sort(function(p,q){return (Math.floor(Math.abs(q[1])/fx)-Math.floor(Math.abs(p[1])/fx))||(q[2]-p[2])});
+    for(let r=0;r*K<n;r++){const G=DFL.slice(r*K,Math.min(n,(r+1)*K));G.sort(function(p,q){return p[1]-q[1]});const o=(K-G.length)>>1;
+      for(let f=0;f<G.length;f++){const i=G[f][0];SDA[i]=a+1;SDR[i]=r;SDF[i]=f+(de?0:o)}}
+    return n}
+  function dfDesliga(a){DFon[a]=0;for(let i=0;i<S.nS;i++)if(SDA[i]===a+1)SDA[i]=0}
+  // OUTRO VÃO PERTO: com as células do primeiro gargalo fechadas por um instante, a âncora acharia caminho até o destino por outro,
+  // não mais de 15 m mais longo? Então quem está mais perto da entrada do outro (2 m ou mais) não entra na coluna: vai pelo outro
+  // vão, pelo seu caminho (com dois portões, cada ponta da linha passa pelo seu)
+  const DFP=new Float32Array(40),DFB=[];let dfG2=0,dfG2x=0,dfG2z=0,dfG1x=0,dfG1z=0;
+  function dfOutro(ax,az,gx,gz,mx,mz,ix,iz){dfG2=0;let q0=navQ(mx,mz);if(!garg(q0))q0=navQ(ix,iz);if(!garg(q0))return;
+    if(!navPath(ax,az,gx,gz,DFP,20))return;const L1=navCusto;DFB.length=0;DFB.push(q0);const vis=new Set([q0]);
+    for(let k=0;k<DFB.length&&DFB.length<900;k++){const q=DFB[k],qx=q%NN,qz=(q/NN)|0;for(let d=0;d<8;d++){const x=qx+NVX[d],z=qz+NVZ[d];if(x<0||z<0||x>=NN||z>=NN)continue;const pp=z*NN+x;if(!vis.has(pp)&&garg(pp)){vis.add(pp);DFB.push(pp)}}}
+    for(let k=0;k<DFB.length;k++)nav[DFB[k]]=2;const n=navPath(ax,az,gx,gz,DFP,20),L2=navCusto;for(let k=0;k<DFB.length;k++)nav[DFB[k]]=0;if(!n||L2>L1+15)return;
+    let px=ax,pz=az;for(let k=0;k<n;k++){const qx=DFP[k*2],qz=DFP[k*2+1],d=Math.hypot(qx-px,qz-pz),m=Math.max(1,Math.ceil(d/.25));
+      for(let j=1;j<=m;j++){const x=px+(qx-px)*j/m,z=pz+(qz-pz)*j/m;if(garg(navQ(x,z))){dfG2=1;dfG2x=x;dfG2z=z;dfG1x=ix;dfG1z=iz;return}}px=qx;pz=qz}}
+  // liga o desfile da âncora a, se houver gargalo à frente e a formação não couber nele
+  function dfLiga(a,ax,az,gx,gz,hd){if(!dfBusca(a,ax,az,gx,gz))return;const ex=DFQ[3],ez=DFQ[4];let dx=ex-DFQ[1],dz=ez-DFQ[2];const L=Math.hypot(dx,dz);if(L<.5){dx=DFQ[5];dz=DFQ[6]}else{dx/=L;dz/=L}
+    const mx=(DFQ[1]+DFQ[8])/2,mz=(DFQ[2]+DFQ[9])/2,w=dfLarg(mx,mz,dx,dz),cen=DFQ[7];if(w>6)return;let K=Math.max(1,Math.min(8,Math.floor((w+.06)/DFE)+1)),sd=0;
+    {const px=dz,pz=-dx;let u0=1e9,u1=-1e9,n=0;for(let i=0;i<S.nS;i++){if(!dfPode(i,a))continue;const u=(S.slx[i]-mx)*px+(S.slz[i]-mz)*pz;if(u<u0)u0=u;if(u>u1)u1=u;n++}if(n<2||u1-u0<=(K-1)*DFE+.25)return}
+    // outro desfile no mesmo vão, no sentido contrário: cada um com a metade, pela sua direita
+    for(let b=0;b<17;b++){if(b===a||!DFon[b]||Math.hypot(DFmx[b]-mx,DFmz[b]-mz)>4||DFdx[b]*dx+DFdz[b]*dz>-.5)continue;const kh=Math.max(1,Math.floor(K/2)),off=Math.min(w/4,DFE);K=kh;sd=off;
+      if(DFk[b]!==kh||Math.abs(DFsd[b]-off)>.01){DFk[b]=kh;DFsd[b]=off;const B=dfAnc(b);dfArruma(b,B[0],B[1],B[4],1)}}
+    DFon[a]=1;DFk[a]=K;DFc[a]=cen;DFsd[a]=sd;DFex[a]=ex;DFez[a]=ez;DFxx[a]=DFQ[8];DFxz[a]=DFQ[9];DFdx[a]=dx;DFdz[a]=dz;DFmx[a]=mx;DFmz[a]=mz;DFsh[a]=0;DFt[a]=0;DFgx[a]=gx;DFgz[a]=gz;DFlx[a]=ax;DFlz[a]=az;
+    trReset(DFT+a,ax,az,hd);dfOutro(ax,az,gx,gz,mx,mz,DFQ[1],DFQ[2]);if(!dfArruma(a,ax,az,hd))DFon[a]=0;dfG2=0}
+  // a cada passo, depois das vagas de sempre: liga, acompanha e desliga os desfiles e põe cada um da coluna na sua vaga nela
+  function desfile(dt){dfT-=dt;const busca=dfT<=0;if(busca)dfT=.3;
+    for(let a=0;a<17;a++){const A=dfAnc(a),ax=A[0],az=A[1],gx=A[2],gz=A[3],hd=A[4],vai=A[5];
+      if(!DFon[a]){if(busca&&vai&&!(a===16&&S.form==='quadrado')&&!(a<16&&S.sform[a]===3))dfLiga(a,ax,az,gx,gz,hd);continue}
+      // outra ordem desfaz a coluna (e procura de novo); parar onde está (o tiroteio) não: a coluna termina de passar
+      DFt[a]+=dt;const g2=Math.hypot(gx-DFgx[a],gz-DFgz[a]),alto=g2>2&&Math.hypot(gx-ax,gz-az)<.6,nova=g2>2&&!alto;if(alto){DFgx[a]=gx;DFgz[a]=gz}
+      if(nova||(DFt[a]>150&&vai)||(a===16&&S.form==='quadrado')||(a<16&&(S.secOwn[a]!==1||S.sform[a]===3))){dfDesliga(a);if(nova&&vai)dfLiga(a,ax,az,gx,gz,hd);continue}
+      trAnda(DFT+a,ax,az,hd);
+      // a âncora já passou do vão e quase não anda (chegou): a coluna segue sozinha, um passo de homem por segundo
+      const mv=Math.hypot(ax-DFlx[a],az-DFlz[a]);DFlx[a]=ax;DFlz[a]=az;if(mv<.6*dt&&(ax-DFex[a])*DFdx[a]+(az-DFez[a])*DFdz[a]>0)DFsh[a]+=1.2*dt;
+      // quem passou do vão, se a vaga de sempre dele também já está do outro lado, volta a ela (quem não pode mais andar com a coluna
+      // também); com a âncora parada, também quem tem a vaga de sempre no vão ou antes dele (o fim de uma coluna comprida): vai direto
+      // para ela, sem atravessar e voltar; os outros, a vaga na coluna
+      const K=DFk[a],u0=(K-1)/2;let n=0;
+      for(let i=0;i<S.nS;i++){if(SDA[i]!==a+1)continue;if(!dfPode(i,a)){SDA[i]=0;continue}const alem=(S.slx[i]-DFxx[a])*DFdx[a]+(S.slz[i]-DFxz[a])*DFdz[a]>.35;
+        if((alem&&(S.sx[i]-DFex[a])*DFdx[a]+(S.sz[i]-DFez[a])*DFdz[a]>0)||(!vai&&!alem)){SDA[i]=0;continue}n++;SPU[i]=0;
+        trAt(DFT+a,ax,az,Math.max(.35,(SDR[i]+1)*DFr[a]-DFsh[a]),TQ);const u=(SDF[i]-u0)*DFE+DFc[a]+DFsd[a];S.slx[i]=TQ[0]+TQ[3]*u;S.slz[i]=TQ[1]-TQ[2]*u;S.slf[i]=Math.atan2(TQ[2],TQ[3])}
+      if(!n)DFon[a]=0}
+    vagasLivres(dt)}
+  // v99: AS VAGAS QUE CAEM NO MURO. A vaga que fica dentro de um muro, de uma casa ou de uma cerca é empurrada para a beira, muitas
+  // vezes por cima da de outro (o fim de uma coluna parada num portão, a linha encostada num muro): os dois nunca chegavam e ficavam
+  // esperando. Com a âncora dele parada, quem tem a vaga empurrada e encavalada com outra vai para o lugar livre mais perto que não é
+  // a vaga de ninguém (procura em anéis de 0,55 m, começando do lado da formação); a conta é refeita a cada meio segundo
+  const SPU=new Uint8Array(MAXS),SRX=new Float32Array(MAXS),SRZ=new Float32Array(MAXS),SVP=new Float32Array(MAXS*2),SRK=new Uint8Array(MAXS),VLI=new Int16Array(MAXS);let vlT=0;
+  // a reta de (x0, z0) para (x1, z1), nos primeiros 3 m, passa a menos de um corpo de um muro alto ou de uma casa?
+  function quina(x0,z0,x1,z1){const dx=x1-x0,dz=z1-z0,d=Math.sqrt(dx*dx+dz*dz);if(d<.3)return false;const L=Math.min(d,3),m=Math.ceil(L/.25);for(let k=1;k<=m;k++){const t=k*L/m/d,b=hitAt(x0+dx*t,z0+dz*t,.27,-2);if(b>=0&&(obst[b].h||1.6)>2.45)return true}return false}
+  function vlParado(i){const k=S.sec[i];return k>=0&&S.secOwn[k]?!S.samv[k]:!S.amv}
+  function vlLivre(x,z,i,n){if(hitAt(x,z,.26,-2)>=0)return false;const q=navQ(x,z);if(q<0||nav[q]!==0)return false;for(let k=0;k<n;k++){const j=VLI[k];if(j===i)continue;const dx=S.slx[j]-x;if(dx>.5||dx<-.5)continue;const dz=S.slz[j]-z;if(dx*dx+dz*dz<.25)return false}return true}
+  function vagasLivres(dt){vlT-=dt;const refaz=vlT<=0;if(refaz)vlT=.5;let n=0;
+    for(let i=0;i<S.nS;i++){if(!up(i)||S.sown[i]||S.shs[i]>=0||S.sdrv[i]||S.sbrd[i]){SRK[i]=0;continue}VLI[n++]=i}
+    for(let k=0;k<n;k++){const i=VLI[k];if(!SPU[i]||!vlParado(i)){SRK[i]=0;continue}
+      // a vaga de sempre (empurrada) mudou desde a conta: refaz na próxima
+      if(SRK[i]&&(Math.abs(SVP[i*2]-S.slx[i])>.05||Math.abs(SVP[i*2+1]-S.slz[i])>.05))SRK[i]=0;
+      if(!refaz){if(SRK[i]===2){S.slx[i]=SRX[i];S.slz[i]=SRZ[i]}continue}
+      SVP[i*2]=S.slx[i];SVP[i*2+1]=S.slz[i];SRK[i]=1;if(vlLivre(S.slx[i],S.slz[i],i,n))continue;
+      const cx=S.sec[i]>=0&&S.secOwn[S.sec[i]]?S.sax[S.sec[i]]:S.ax,cz=S.sec[i]>=0&&S.secOwn[S.sec[i]]?S.saz[S.sec[i]]:S.az,a0=Math.atan2(cx-S.slx[i],cz-S.slz[i]);let ok=false;
+      for(let r=1;r<=6&&!ok;r++){const m=6+r*4;for(let q=0;q<m&&!ok;q++){const da=(q+1>>1)*(q&1?1:-1)*TAU/m,x=S.slx[i]+Math.sin(a0+da)*r*.55,z=S.slz[i]+Math.cos(a0+da)*r*.55;
+        if(vlLivre(x,z,i,n)){SRX[i]=x;SRZ[i]=z;SRK[i]=2;S.slx[i]=x;S.slz[i]=z;ok=true}}}}}
+  function anchors(dt){let n=0,ok=0;for(let i=0;i<S.nS;i++){if(S.ss[i]!==S_FORM||S.sown[i]||S.shs[i]>=0)continue;const ex=S.slx[i]-S.sx[i],ez=S.slz[i]-S.sz[i];n++;if(SDA[i]||ex*ex+ez*ez<2.6)ok++}
+    const k=n?Math.max(.2,Math.min(1,(ok/n-.3)/.42)):1,stp=(S.run?2.7:(S.form==='coluna'||DFon[16])?1.55:1.25)*.94*k*dt*(1-.18*S.chuva);S.coh=n?ok/n:1;
     S._og=(S._og||0)-dt;S._ah=(S._ah||0)-dt;if(S._ah<=0){S._ah=.5;if(S.fire&&!S.run&&S._og<=0&&S.ammo>0&&S.ccx!==undefined&&Math.hypot(S.gx-S.ax,S.gz-S.az)>.5&&nearestZ(S.ccx,S.ccz,17,0,PI)>=0){S.gx=S.ax;S.gz=S.az;S.events.push([15,S.ax,S.az,0])}}
     let dx=S.gx-S.ax,dz=S.gz-S.az,d=Math.sqrt(dx*dx+dz*dz);S.amv=d>.02?1:0;if(S.navOn&&d>1){const w=ancVia(16,S.ax,S.az,S.gx,S.gz,dt);dx=w[0]-S.ax;dz=w[1]-S.az;d=Math.sqrt(dx*dx+dz*dz)}if(d>1e-3){const q=Math.min(1,stp/d);S.ax+=dx*q;S.az+=dz*q;if(q*d>stp*.3)S.ahd=Math.atan2(dx,dz)}{const dg=Math.hypot(S.gx-S.ax,S.gz-S.az);if(S.amv&&dg>1.2)S.atr=1;else if(!S.amv||dg<.5)S.atr=0}
     {if(TRR[16]){TRR[16]=0;TCC[16]=0}const cc=S.cobra&&S.form==='coluna'&&S.ctr?1:0;if(cc&&!TCC[16])trReset(16,S.ax,S.az,S.gf);TCC[16]=cc;if(cc)trAnda(16,S.ax,S.az,S.gf)}
     for(let s=0;s<S.nSec;s++){S.samv[s]=0;if(!S.secOwn[s]){TCC[s]=0;continue}dx=S.secx[s]-S.sax[s];dz=S.secz[s]-S.saz[s];d=Math.sqrt(dx*dx+dz*dz);S.samv[s]=d>.02?1:0;if(S.navOn&&d>1){const w=ancVia(s,S.sax[s],S.saz[s],S.secx[s],S.secz[s],dt);dx=w[0]-S.sax[s];dz=w[1]-S.saz[s];d=Math.sqrt(dx*dx+dz*dz)}if(S.secOwn[s]===2&&d>.005)S.samv[s]=1;if(d>1e-3){const vq=(S.secOwn[s]===2?(S.run?2.95:1.8):(S.run?2.7:1.4))*dt*(1-.18*S.chuva),q=Math.min(1,vq/d);S.sax[s]+=dx*q;S.saz[s]+=dz*q;if(q*d>vq*.3)S.shd[s]=Math.atan2(dx,dz)}{const dg=Math.hypot(S.secx[s]-S.sax[s],S.secz[s]-S.saz[s]);if(S.samv[s]&&dg>1.2)S.str[s]=1;else if(!S.samv[s]||dg<.5)S.str[s]=0}
       {if(TRR[s]){TRR[s]=0;TCC[s]=0}const sc=S.cobra&&(S.sform[s]===2||(S.sform[s]===0&&S.form==='coluna'))&&!(S.str[s]&&Math.abs(wrap(S.shd[s]-S.secf[s]))>.9)?1:0;if(sc&&!TCC[s])trReset(s,S.sax[s],S.saz[s],S.secf[s]);TCC[s]=sc;if(sc)trAnda(s,S.sax[s],S.saz[s],S.secf[s])}}
-    place()}
+    place();desfile(dt)}
   // v89d: a frente de uma formação virada para f: a ponta dela mais adiante nessa direção, no meio de lado (no quadrado, o centro).
   // sec<0: a companhia (as seções que andam com ela); senão, essa seção. Devolve [x, z da frente, x, z do centro] ou null
   // v89d: com o destino (tx, tz), a frente vai adiante o fundo da formação (o comprimento da coluna), sem passar do destino: a
@@ -833,7 +945,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       // em ponto; larga-o quando volta a ver o destino ou quando o destino muda de lugar
       if(S.navOn&&!carry&&!S.sin[i]){const sx=S.sx[i],sz=S.sz[i],e2=(tx-sx)*(tx-sx)+(tz-sz)*(tz-sz);S.spt[i]-=dt;
         if(S.spn[i]){const m2=(tx-S.spgx[i])*(tx-S.spgx[i])+(tz-S.spgz[i])*(tz-S.spgz[i]);if(m2>16||(e2<36&&m2>1.5))S.spn[i]=0}
-        if(S.spt[i]<=0){S.spt[i]=.55+rnd()*.3;const los=e2<1.2||navLos(sx,sz,tx,tz,2);if(S.spn[i]){if(los)S.spn[i]=0}
+        if(S.spt[i]<=0){S.spt[i]=.55+rnd()*.3;const los=e2<1.2||(navLos(sx,sz,tx,tz,2)&&!quina(sx,sz,tx,tz));if(S.spn[i]){if(los)S.spn[i]=0}
           else if(!los&&!navCola(i,sx,sz,tx,tz)&&navOrc>0){if(!SPa[i])SPa[i]=new Float32Array(24);navTrf=1;const n=navPath(sx,sz,tx,tz,SPa[i],12);navTrf=0;if(n)navReserva(navPTn);navOrc-=navIt+300;if(n){S.spn[i]=n;S.spi[i]=0;S.spgx[i]=tx;S.spgz[i]=tz;S.sdt[i]=0;S.sstk[i]=0}else S.spt[i]=3+rnd()*2}}
         if(S.spn[i]){const k=S.spi[i],P=SPa[i],wx=P[k*2],wz=P[k*2+1];if((wx-sx)*(wx-sx)+(wz-sz)*(wz-sz)<.5){if(++S.spi[i]>=S.spn[i])S.spn[i]=0;else{tx=P[k*2+2];tz=P[k*2+3]}}else{tx=wx;tz=wz}}}
       const fx=tx,fz=tz;let dsv=0;if(S.sdt[i]>0){S.sdt[i]-=dt;const ex=S.sdx[i]-S.sx[i],ez=S.sdz[i]-S.sz[i];if(ex*ex+ez*ez<.12)S.sdt[i]=0;else{tx=S.sdx[i];tz=S.sdz[i];dsv=1}}
@@ -847,7 +959,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
         if(S.iaOn){if(stp>=2.0*dt){S.sfo[i]-=dt/(55*S.tfo[i]);if(S.sfo[i]<=0){S.sfo[i]=0;if(!S.swd[i]){S.swd[i]=1;S.events.push([57,ox,oz,i,3])}}}else{S.sfo[i]=Math.min(1,S.sfo[i]+dt/45);if(S.swd[i]&&S.sfo[i]>.3)S.swd[i]=0}}
        S.sx[i]+=TUX*stp;S.sz[i]+=TUZ*stp;TIX[i]=TUX*stp/dt;TIZ[i]=TUZ*stp/dt;S.sph[i]+=fm&&TE>.5?Math.max(stp,sp*.94*dt*.8):stp;mv=SYL[i]?0:(d>.5||fm)?1:0;if(SYL[i])S.sf[i]+=wrap(Math.atan2(dx,dz)-S.sf[i])*Math.min(1,dt*5);S.svl[i]=v;
         if(mv){let fa=fm&&d<.5?S.slf[i]:Math.atan2(dx,dz);if(fm&&d<.5){const ks=S.sec[i],ow=ks>=0&&S.secOwn[ks];if((ow?S.str[ks]:S.atr)&&!(S.sal[i]>0)){const hd=ow?S.shd[ks]:S.ahd,of=Math.abs(wrap(hd-S.slf[i]));if(of>.8)S.sflf[i]=1;else if(of<.5)S.sflf[i]=0;if(S.sflf[i])fa=hd}else S.sflf[i]=0}S.sf[i]+=wrap(fa-S.sf[i])*Math.min(1,dt*8);if(st===S_AIM||st===S_GUARD){S.ss[i]=S_FORM}else if(st===S_LOAD){S.slt[i]=S.st[i];S.ss[i]=S_FORM;S.st[i]=0}}
-        const hin=S.sin[i]?S.H[S.sin[i]-1]:null,hb=pushOut(S.sx,S.sz,i,.3,hin?hin.ob:-2);if(hin)pushWalls(hin,S.sx,S.sz,i,.2);const hm=S.mov.length?MOVH:-1;if(hb<0&&hm>=0&&S.sdt[i]<=0&&!dsv&&!hin&&S.shs[i]<0&&!carry){const px=S.sx[i]-ox,pz=S.sz[i]-oz;if(px*dx+pz*dz<stp*d*.45){desvCarro(hm,S.sx[i],S.sz[i],fx,fz,DT);S.sdx[i]=DT[0];S.sdz[i]=DT[1];S.sdt[i]=2.5}}if(hb>=0&&S.sdt[i]<=0&&!dsv&&(S.shs[i]<0||(S.sst[i]===0&&!S.sin[i]))){const px=S.sx[i]-ox,pz=S.sz[i]-oz;if(px*dx+pz*dz<stp*d*.45){if(!carry&&!hin&&S.shs[i]<0&&st!==S_DRAG&&pula(i,hb,fx,fz)){S.smv[i]=1;continue}detour(hb,S.sx[i],S.sz[i],fx,fz,.3,DT);S.sdx[i]=DT[0];S.sdz[i]=DT[1];S.sdt[i]=S.spn[i]?1.1:7}}if(!hin&&S.shs[i]<0&&!carry){const e0=Math.hypot(fx-ox,fz-oz),e1=Math.hypot(fx-S.sx[i],fz-S.sz[i]);if(e0>.8&&e0-e1<stp*.3&&!TESP)S.sstk[i]+=dt;else S.sstk[i]=Math.max(0,S.sstk[i]-dt*2);if(S.sstk[i]>1.1&&S.sdt[i]<=0){S.sside[i]^=1;const sd=S.sside[i]?1:-1,ux=(fx-S.sx[i])/(e1||1),uz=(fz-S.sz[i])/(e1||1);S.sdx[i]=S.sx[i]+uz*sd*1.7+ux*.8;S.sdz[i]=S.sz[i]-ux*sd*1.7+uz*.8;S.sdt[i]=1.4;S.sstk[i]=0;if(S.navOn){S.spn[i]=0;S.spt[i]=Math.min(S.spt[i],1.3)}}}}
+        const hin=S.sin[i]?S.H[S.sin[i]-1]:null,hb=pushOut(S.sx,S.sz,i,.3,hin?hin.ob:-2);if(hin)pushWalls(hin,S.sx,S.sz,i,.2);const hm=S.mov.length?MOVH:-1;if(hb<0&&hm>=0&&S.sdt[i]<=0&&!dsv&&!hin&&S.shs[i]<0&&!carry){const px=S.sx[i]-ox,pz=S.sz[i]-oz;if(px*dx+pz*dz<stp*d*.45){desvCarro(hm,S.sx[i],S.sz[i],fx,fz,DT);S.sdx[i]=DT[0];S.sdz[i]=DT[1];S.sdt[i]=2.5}}if(hb>=0&&S.sdt[i]<=0&&!dsv&&(S.shs[i]<0||(S.sst[i]===0&&!S.sin[i]))){const px=S.sx[i]-ox,pz=S.sz[i]-oz;if(px*dx+pz*dz<stp*d*.45){if(!carry&&!hin&&S.shs[i]<0&&st!==S_DRAG&&pula(i,hb,fx,fz)){S.smv[i]=1;continue}detour(hb,S.sx[i],S.sz[i],fx,fz,.3,DT);S.sdx[i]=DT[0];S.sdz[i]=DT[1];S.sdt[i]=S.spn[i]||S.navOn?1.1:7;if(S.navOn&&!S.spn[i])S.spt[i]=0}}if(!hin&&S.shs[i]<0&&!carry){const e0=Math.hypot(fx-ox,fz-oz),e1=Math.hypot(fx-S.sx[i],fz-S.sz[i]);if(e0>.8&&e0-e1<stp*.3&&!TESP)S.sstk[i]+=dt;else S.sstk[i]=Math.max(0,S.sstk[i]-dt*2);if(S.sstk[i]>1.1&&S.sdt[i]<=0){S.sside[i]^=1;const sd=S.sside[i]?1:-1,ux=(fx-S.sx[i])/(e1||1),uz=(fz-S.sz[i])/(e1||1);S.sdx[i]=S.sx[i]+uz*sd*1.7+ux*.8;S.sdz[i]=S.sz[i]-ux*sd*1.7+uz*.8;S.sdt[i]=1.4;S.sstk[i]=0;if(S.navOn){S.spn[i]=0;S.spt[i]=Math.min(S.spt[i],1.3)}}}}
       if(!mv&&!SYL[i]&&st!==S_DRAG&&!busy&&st!==S_GUARD&&st!==S_AIM)S.sf[i]+=wrap(S.slf[i]-S.sf[i])*Math.min(1,dt*6);S.smv[i]=mv;if(!mv&&S.iaOn){S.sfo[i]=Math.min(1,S.sfo[i]+dt/20);if(S.swd[i]&&S.sfo[i]>.3)S.swd[i]=0}
       // obra do pioneiro: chegou ao lugar, trabalha
       if(S.sbk[i]>=0&&st===S_FORM&&((!mv&&d<.4)||((!mv||S.sstk[i]>.7)&&(S.sbx[i]-S.sx[i])*(S.sbx[i]-S.sx[i])+(S.sbz[i]-S.sz[i])*(S.sbz[i]-S.sz[i])<4.4))){S.ss[i]=S_BUILD;S.st[i]=S.slt[i];S.sf[i]=S.sbf[i];continue}
