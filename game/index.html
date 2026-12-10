@@ -7716,8 +7716,8 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   S.navPath=function(x0,z0,x1,z1){if(navSujo)navFaz();const o=new Float32Array(40),n=navPath(x0,z0,x1,z1,o,20);return {n:n,custo:navCusto,it:navIt,p:Array.prototype.slice.call(o,0,n*2)}};S.navLos=function(a,b,c,d,md){if(navSujo)navFaz();return navLos(a,b,c,d,md===undefined?2:md)};S.navEm=function(x,z){if(navSujo)navFaz();const q=navQ(x,z);return q<0?-1:nav[q]};S.navDump=function(){if(navSujo)navFaz();return {NN:NN,N0:N0,NC:NC,nav:nav,zF:zF,est:nEst}};
   // a âncora k (0 a 15, a de cada pelotão destacado; 16, a da companhia) a caminho de (gx, gz): devolve em AW o ponto para onde anda agora
   const AP=[],APn=new Uint8Array(17),APi=new Uint8Array(17),APgx=new Float32Array(17),APgz=new Float32Array(17),APt=new Float32Array(17),AW=[0,0];
-  function ancVia(k,ax,az,gx,gz,dt){AW[0]=gx;AW[1]=gz;const e2=(gx-ax)*(gx-ax)+(gz-az)*(gz-az);APt[k]-=dt;if(APn[k]&&(e2<1||(gx-APgx[k])*(gx-APgx[k])+(gz-APgz[k])*(gz-APgz[k])>2.25))APn[k]=0;
-    if(APt[k]<=0){APt[k]=.5;const los=e2<1||navLos(ax,az,gx,gz,2);if(APn[k]){if(los)APn[k]=0}else if(!los){if(!AP[k])AP[k]=new Float32Array(32);const n=navPath(ax,az,gx,gz,AP[k],16);if(n){APn[k]=n;APi[k]=0;APgx[k]=gx;APgz[k]=gz}else APt[k]=3}}
+  function ancVia(k,ax,az,gx,gz,dt){AW[0]=gx;AW[1]=gz;const e2=(gx-ax)*(gx-ax)+(gz-az)*(gz-az);APt[k]-=dt;if(APn[k]&&(e2<1||(gx-APgx[k])*(gx-APgx[k])+(gz-APgz[k])*(gz-APgz[k])>2.25))APn[k]=0;if(!APn[k])APfix[k]=0;
+    if(APt[k]<=0){APt[k]=.5;const los=e2<1||navLos(ax,az,gx,gz,2);if(APn[k]){if(los&&!APfix[k])APn[k]=0}else if(!los){if(!AP[k])AP[k]=new Float32Array(32);const n=navPath(ax,az,gx,gz,AP[k],16);if(n){APn[k]=n;APi[k]=0;APgx[k]=gx;APgz[k]=gz}else APt[k]=3}}
     if(APn[k]){let i=APi[k];const P=AP[k];if((P[i*2]-ax)*(P[i*2]-ax)+(P[i*2+1]-az)*(P[i*2+1]-az)<.3){if(++APi[k]>=APn[k]){APn[k]=0;return AW}i=APi[k]}AW[0]=P[i*2];AW[1]=P[i*2+1]}return AW}
   // o campo dos infectados: passos de célula até o soldado mais perto, pelos caminhos; atravessar uma obra da companhia custa 25 m
   const zF=new Uint16Array(NQ).fill(65535),zFn=new Uint16Array(NQ),zQ=new Int32Array(NQ+4096),zQ2=new Int32Array(NQ),zD2=new Uint16Array(NQ),ZW=Math.round(25/NC);let zJob=0,zH=0,zT=0,zH2=0,zT2=0,zEsp=0;S.zFv=0;
@@ -7985,23 +7985,25 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   // a largura útil do vão em (x, z) de través ao sentido (dx, dz): onde cabe o centro de um corpo (a 0,3 m das paredes); em DFQ[7],
   // quanto o meio dele fica para a direita do ponto. Mais de 6 m de través ao caminho: não é passagem (o canto de dois muros)
   function dfLarg(x,z,dx,dz){const px=dz,pz=-dx;let l=0,r=0;while(l<3.5&&hitAt(x-px*(l+.05),z-pz*(l+.05),.3,-2)<0)l+=.05;while(r<3.5&&hitAt(x+px*(r+.05),z+pz*(r+.05),.3,-2)<0)r+=.05;DFQ[7]=(r-l)/2;return l+r}
-  // a ordem na coluna: primeiro os que vão mais longe para o lado quando a linha se refizer do outro lado (as pontas, em faixas de
-  // 1,5 m) e, na mesma faixa, os da frente; de K em K, uma fileira, e na fileira cada um na fila do seu lado (os da esquerda à
-  // esquerda). Assim os que saem primeiro têm mais chão a andar e os últimos a passar ficam perto da vaga; numa coluna, que é toda
-  // uma faixa só, a ordem é a da própria coluna. de=1: só muda o número de filas (na ordem que tinham)
-  function dfArruma(a,ax,az,hd,de){const F=fwd(hd),Rx=F[1],Rz=-F[0],K=DFk[a];DFL.length=0;
-    for(let i=0;i<S.nS;i++){const era=SDA[i]===a+1;if(!de&&era)SDA[i]=0;if(de?!era:!dfPode(i,a))continue;if(!de&&dfG2&&Math.hypot(S.sx[i]-dfG2x,S.sz[i]-dfG2z)+2<Math.hypot(S.sx[i]-dfG1x,S.sz[i]-dfG1z))continue;
-      if(de)DFL.push([i,0,-(SDR[i]*8+SDF[i])]);else{const ex=S.slx[i]-ax,ez=S.slz[i]-az;DFL.push([i,ex*Rx+ez*Rz,ex*F[0]+ez*F[1]])}}
-    const n=DFL.length;if(n<2)return 0;
+  // a ordem na coluna (v100): primeiro os do meio (em faixas de 1,5 m para cada lado) e, na mesma faixa, os da frente (o estado-maior
+  // e os sargentos, que ficam atrás da linha, por último: esperam e vão no fim da coluna); de K em K,
+  // uma fileira, e na fileira cada um na fila do seu lado (os da esquerda à esquerda). Os do meio já estão no caminho do vão e entram
+  // logo; os dos lados esperam e vão caindo atrás, até as pontas; numa coluna, que é toda uma faixa só, a ordem é a da própria
+  // coluna. de=1: só muda o número de filas (na ordem que tinham)
+  function dfArruma(a,ax,az,hd,de){const F=fwd(hd),Rx=F[1],Rz=-F[0],K=DFk[a];DFL.length=0;let r0=0;
+    for(let i=0;i<S.nS;i++){const era=SDA[i]===a+1;if(!de&&era)SDA[i]=0;if(!de&&SG2[i]===a+1)SG2[i]=0;if(de?!era:!dfPode(i,a))continue;if(!de&&dfG2&&Math.hypot(S.sx[i]-dfG2x,S.sz[i]-dfG2z)+2<Math.hypot(S.sx[i]-dfG1x,S.sz[i]-dfG1z)){SG2[i]=a+1;continue}
+      if(de){DFL.push([i,0,-(SDR[i]*8+SDF[i])]);if(SDR[i]+1>r0)r0=SDR[i]+1}else{const ex=S.slx[i]-ax,ez=S.slz[i]-az;DFL.push([i,ex*Rx+ez*Rz,ex*F[0]+ez*F[1],S.sec[i]<0||S.kind[i]===K_SGT?1:0])}}
+    const n=DFL.length;if(n<2)return 0;if(de&&r0)DFr[a]=Math.max(DFRW,Math.min(1.2,DFr[a]*r0/Math.ceil(n/K)));
     // o espaço entre as fileiras: a coluna do desfile tem o comprimento da formação (uma coluna que estreita fica onde estava, cada
     // um só dá um passo de lado); a linha, que é rasa, vira uma coluna cerrada (0,64 m)
     // (numa formação mais funda que larga, uma coluna, as faixas de lado não contam: a ordem é só a da frente para trás)
     let fx=1.5;if(!de){let v0=1e9,v1=-1e9,u0=1e9,u1=-1e9;for(let k=0;k<n;k++){const u=DFL[k][1],v=DFL[k][2];if(v<v0)v0=v;if(v>v1)v1=v;if(u<u0)u0=u;if(u>u1)u1=u}DFr[a]=Math.max(DFRW,Math.min(1.2,(v1-v0)/Math.ceil(n/K)));if(v1-v0>u1-u0)fx=1e9}
-    DFL.sort(function(p,q){return (Math.floor(Math.abs(q[1])/fx)-Math.floor(Math.abs(p[1])/fx))||(q[2]-p[2])});
+    DFL.sort(function(p,q){return (fx<1e9?p[3]-q[3]:0)||(Math.floor(Math.abs(p[1])/fx)-Math.floor(Math.abs(q[1])/fx))||(q[2]-p[2])});
     for(let r=0;r*K<n;r++){const G=DFL.slice(r*K,Math.min(n,(r+1)*K));G.sort(function(p,q){return p[1]-q[1]});const o=(K-G.length)>>1;
       for(let f=0;f<G.length;f++){const i=G[f][0];SDA[i]=a+1;SDR[i]=r;SDF[i]=f+(de?0:o)}}
+    if(!de&&fx<1e9)dfTroca(a);
     return n}
-  function dfDesliga(a){DFon[a]=0;for(let i=0;i<S.nS;i++)if(SDA[i]===a+1)SDA[i]=0}
+  function dfDesliga(a){DFon[a]=0;for(let i=0;i<S.nS;i++){if(SDA[i]===a+1)SDA[i]=0;if(SG2[i]===a+1)SG2[i]=0}}
   // OUTRO VÃO PERTO: com as células do primeiro gargalo fechadas por um instante, a âncora acharia caminho até o destino por outro,
   // não mais de 15 m mais longo? Então quem está mais perto da entrada do outro (2 m ou mais) não entra na coluna: vai pelo outro
   // vão, pelo seu caminho (com dois portões, cada ponta da linha passa pelo seu)
@@ -8011,26 +8013,115 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     for(let k=0;k<DFB.length&&DFB.length<900;k++){const q=DFB[k],qx=q%NN,qz=(q/NN)|0;for(let d=0;d<8;d++){const x=qx+NVX[d],z=qz+NVZ[d];if(x<0||z<0||x>=NN||z>=NN)continue;const pp=z*NN+x;if(!vis.has(pp)&&garg(pp)){vis.add(pp);DFB.push(pp)}}}
     for(let k=0;k<DFB.length;k++)nav[DFB[k]]=2;const n=navPath(ax,az,gx,gz,DFP,20),L2=navCusto;for(let k=0;k<DFB.length;k++)nav[DFB[k]]=0;if(!n||L2>L1+15)return;
     let px=ax,pz=az;for(let k=0;k<n;k++){const qx=DFP[k*2],qz=DFP[k*2+1],d=Math.hypot(qx-px,qz-pz),m=Math.max(1,Math.ceil(d/.25));
-      for(let j=1;j<=m;j++){const x=px+(qx-px)*j/m,z=pz+(qz-pz)*j/m;if(garg(navQ(x,z))){dfG2=1;dfG2x=x;dfG2z=z;dfG1x=ix;dfG1z=iz;return}}px=qx;pz=qz}}
+      for(let j=1;j<=m;j++){const x=px+(qx-px)*j/m,z=pz+(qz-pz)*j/m;if(garg(navQ(x,z))){dfG2=1;dfG2x=x;dfG2z=z;dfG1x=ix;dfG1z=iz;dfG2fim(ax,az,gx,gz,n);return}}px=qx;pz=qz}}
+
+  // v100: A VELOCIDADE DE CADA ÂNCORA (AVX, AVZ; alisada em 0,25 s), para quem espera a vaga saber se ela vem e em quanto tempo
+  // chega; DFv: a coluna do desfile andando sozinha; ESP: o soldado está esperando a vaga (conta como formado, a marcha não para por ele)
+  const AVX=new Float32Array(17),AVZ=new Float32Array(17),AVP=new Float32Array(34).fill(NaN),DFv=new Float32Array(17),ESP=new Uint8Array(MAXS);S.esp=ESP;
+  function ancVel(dt){ESP.fill(0);if(!(dt>0))return;for(let a=0;a<17;a++){if(a<16&&a>=S.nSec)continue;const x=a===16?S.ax:S.sax[a],z=a===16?S.az:S.saz[a],px=AVP[a*2],pz=AVP[a*2+1];AVP[a*2]=x;AVP[a*2+1]=z;if(px!==px)continue;
+      const vx=(x-px)/dt,vz=(z-pz)/dt,f=Math.min(1,dt/.25);if(vx*vx+vz*vz>36){AVX[a]=0;AVZ[a]=0;continue}AVX[a]+=(vx-AVX[a])*f;AVZ[a]+=(vz-AVZ[a])*f}}
+  // v100: DO OUTRO LADO DO VÃO, QUEM SAI PRIMEIRO VAI MAIS LONGE. Os do meio entram primeiro na coluna (e saem primeiro); se fossem
+  // para as vagas de sempre (no meio da linha), as pontas sairiam por último e ainda teriam a linha inteira para atravessar. Então,
+  // entre os do mesmo pelotão e do mesmo lado, as vagas da linha (fileira por fileira, a da frente primeiro; na fileira, de fora
+  // para dentro) vão na ordem da coluna: quem sai primeiro abre para a ponta da frente, os seguintes ficam cada vez mais perto do
+  // meio, depois a fileira de trás se enche do mesmo jeito; ninguém atravessa quem já está no lugar e o último a passar tem o
+  // caminho mais curto. Os sargentos (atrás da linha) e o estado-maior ficam com as suas. Só na formação rasa (a linha); a coluna
+  // refaz a coluna na mesma ordem
+  function dfTroca(a){for(let k=0;k<S.nSec;k++){if(a<16?k!==a:S.secOwn[k])continue;const off=a===16?S.spu[k]:0;
+      for(let lado=-1;lado<=1;lado+=2){const M=[],V=[];for(let i=0;i<S.nS;i++){if(SDA[i]!==a+1||S.sec[i]!==k||S.kind[i]===K_SGT)continue;const u=off+SOU[i];if((u<0?-1:1)!==lado)continue;M.push(i);V.push([SOU[i],SOV[i],u])}
+        if(M.length<2)continue;M.sort(function(p,q){return SDR[p]-SDR[q]||(SDF[q]-SDF[p])*lado});V.sort(function(p,q){return (q[1]-p[1])||Math.abs(q[2])-Math.abs(p[2])});
+        for(let j=0;j<M.length;j++){SOU[M[j]]=V[j][0];SOV[M[j]]=V[j][1]}}}}
+  // v100: OS DOIS PORTÕES. SG2: o desfile (a+1) de que o soldado ficou de fora por estar mais perto do outro vão; DG2 (6 por
+  // âncora): a entrada, a saída e o sentido da passagem pelo outro vão. Enquanto não passa da saída, o alvo dele é logo depois
+  // dela (o caminho dele vai pelo outro vão)
+  const SG2=new Uint8Array(MAXS),DG2=new Float32Array(17*6);let dfG2ox=0,dfG2oz=0,dfG2dx=0,dfG2dz=0;S.sg2=SG2;
+  function dfG2fim(ax,az,gx,gz,n){let ent=0,sai=0;dfG2ox=dfG2x;dfG2oz=dfG2z;dfG2dx=0;dfG2dz=0;
+    rotaAnda(DFP,n,0,ax,az,gx,gz,200,function(x,z,dx,dz){const g=garg(navQ(x,z));if(!ent){if(g){ent=1;dfG2dx=dx;dfG2dz=dz}}else if(!g){dfG2ox=x;dfG2oz=z;dfG2dx=dx;dfG2dz=dz;sai=1;return true}return false});
+    if(!sai){dfG2ox=dfG2x+dfG2dx*2;dfG2oz=dfG2z+dfG2dz*2}}
+  function dfG2Anda(a){const b=a*6,ox=DG2[b+2],oz=DG2[b+3],dx=DG2[b+4],dz=DG2[b+5];let m=0;
+    for(let i=0;i<S.nS;i++){if(SG2[i]!==a+1)continue;if(!up(i)||S.sown[i]||S.shs[i]>=0||S.sin[i]||(dx===0&&dz===0)){SG2[i]=0;continue}
+      if((S.sx[i]-ox)*dx+(S.sz[i]-oz)*dz>.3){SG2[i]=0;continue}S.slx[i]=ox+dx*1.2;S.slz[i]=oz+dz*1.2;S.slf[i]=Math.atan2(dx,dz);SPU[i]=0;m++}
+    return m}
+  // v100: O CAMINHO MAIS LARGO (veja o rel/p100_sim.py). APfix: a âncora segue o caminho escolhido mesmo vendo o destino em linha reta
+  // (a reta passaria pelo vão apertado); APevx, APevz: o destino da última conta (uma por ordem); APQ: [x, z do meio, x, z da
+  // entrada] do vão mais estreito achado
+  const APfix=new Uint8Array(17),APevx=new Float32Array(17).fill(1e9),APevz=new Float32Array(17).fill(1e9),APP=new Float32Array(48),APQ=new Float32Array(6);
+  // anda pelo caminho (P, n pontos, do k0 em diante; sem pontos, a reta) de (x0, z0) até (gx, gz), até lim metros: chama f(x, z, dx,
+  // dz) a cada 0,25 m (f devolve true para parar); devolve os metros andados
+  function rotaAnda(P,n,k0,x0,z0,gx,gz,lim,f){let px=x0,pz=z0,L=0;for(let k=n?k0:0;k<=n;k++){const qx=k<n?P[k*2]:gx,qz=k<n?P[k*2+1]:gz,d=Math.hypot(qx-px,qz-pz);if(d<1e-3)continue;const ux=(qx-px)/d,uz=(qz-pz)/d,m=Math.ceil(d/.25);
+      for(let j=1;j<=m;j++){const t=Math.min(d,j*.25);if(L+t>lim)return L+t;if(f&&f(px+ux*t,pz+uz*t,ux,uz))return L+t}L+=d;px=qx;pz=qz}return L}
+  // o eixo do vão em (x, z): de 16 sentidos, o de parede a parede mais curto; em VE [meio x, z, sentido da passagem x, z (de través
+  // ao eixo, para o lado de (ux, uz))]
+  const VE=new Float32Array(4);
+  function vaoEixo(x,z,ux,uz){let b=1e9,bx=0,bz=1,o=0;for(let d=0;d<16;d++){const an=d*PI/16,cx=Math.sin(an),cz=Math.cos(an),r1=raio(x,z,cx,cz,6.5),r2=raio(x,z,-cx,-cz,6.5);if(r1+r2<b){b=r1+r2;bx=cx;bz=cz;o=(r1-r2)/2}}
+    VE[0]=x+bx*o;VE[1]=z+bz*o;let px=bz,pz=-bx;if(px*ux+pz*uz<0){px=-px;pz=-pz}VE[2]=px;VE[3]=pz}
+  // a largura do vão mais estreito ao longo do caminho (nos primeiros 60 m; os de mais de 6 m de través não contam, como no desfile);
+  // 99, sem vão. Em APQ [x, z do meio dele, x, z da entrada, sentido da passagem x, z]
+  function rotaVao(P,n,k0,x0,z0,gx,gz){let w=99,dentro=0,ix=0,iz=0,ux=0,uz=0,lx=x0,lz=z0;const fecha=function(x,z){dentro=0;const mx=(ix+x)/2,mz=(iz+z)/2,l=dfLarg(mx,mz,ux,uz);if(l<=6&&l<w){w=l;vaoEixo(mx,mz,ux,uz);APQ[0]=VE[0];APQ[1]=VE[1];APQ[2]=ix;APQ[3]=iz;APQ[4]=VE[2];APQ[5]=VE[3]}};
+    rotaAnda(P,n,k0,x0,z0,gx,gz,60,function(x,z,dx,dz){lx=x;lz=z;const g=garg(navQ(x,z));if(g&&!dentro){dentro=1;ix=x;iz=z;ux=dx;uz=dz}else if(!g&&dentro)fecha(x,z);return false});
+    if(dentro)fecha(lx,lz);return w}
+  // afasta das quinas os pontos do caminho P (n pontos): cada um vai para longe dos muros que tem a menos de c metros, até ficar a c
+  // deles, enquanto ainda se vê dele o ponto de antes e o de depois (o último, se é o destino, fica). Devolve a largura livre (duas
+  // vezes a folga) no ponto mais apertado
+  function rotaFolga(P,n,x0,z0,gx,gz,c){const folga=function(x,z){let m=c;for(let d=0;d<16;d++){const an=d*PI/8,r=raio(x,z,Math.sin(an),Math.cos(an),c);if(r<m)m=r}return m};let wa=99;
+    for(let k=0;k<n;k++){const ult=k===n-1;if(ult&&Math.hypot(P[k*2]-gx,P[k*2+1]-gz)<.6)break;const x=P[k*2],z=P[k*2+1];let rx=0,rz=0;
+      for(let d=0;d<16;d++){const an=d*PI/8,cx=Math.sin(an),cz=Math.cos(an),r=raio(x,z,cx,cz,c);rx-=cx*(c-r);rz-=cz*(c-r)}
+      const rl=Math.hypot(rx,rz);if(rl>=.5){rx/=rl;rz/=rl;const px=k?P[k*2-2]:x0,pz=k?P[k*2-1]:z0,nx=ult?gx:P[k*2+2],nz=ult?gz:P[k*2+3];
+        for(let t=.5;t<=c+.01;t+=.5){const qx=x+rx*t,qz=z+rz*t,q=navQ(qx,qz);if(q<0||nav[q]!==0||!navLos(px,pz,qx,qz,2)||!navLos(qx,qz,nx,nz,2))break;P[k*2]=qx;P[k*2+1]=qz;if(folga(qx,qz)>=c-.3)break}}
+      const f2=2*folga(P[k*2],P[k*2+1]);if(f2<wa)wa=f2}
+    return wa}
+  // põe no caminho P (n pontos) o vão de APQ: 2 m antes do meio, o meio e 2 m depois, no sentido da passagem, no trecho que passa
+  // mais perto dele (se de cada ponto se vê o seguinte); devolve quantos pontos ficaram
+  function rotaMeio(P,n,ax,az,gx,gz){if(n+3>24)return n;const cx=APQ[0],cz=APQ[1],ux=APQ[4],uz=APQ[5];let bk=-1,bd=1e9;
+    for(let k=0;k<=n;k++){const x0=k?P[k*2-2]:ax,z0=k?P[k*2-1]:az,x1=k<n?P[k*2]:gx,z1=k<n?P[k*2+1]:gz,vx=x1-x0,vz=z1-z0,L2=vx*vx+vz*vz,t=L2>1e-6?Math.max(0,Math.min(1,((cx-x0)*vx+(cz-z0)*vz)/L2)):0,d=Math.hypot(x0+vx*t-cx,z0+vz*t-cz);if(d<bd){bd=d;bk=k}}
+    if(bk<0||bd>4)return n;const Q=[cx-ux*2,cz-uz*2,cx,cz,cx+ux*2,cz+uz*2],x0=bk?P[bk*2-2]:ax,z0=bk?P[bk*2-1]:az,x1=bk<n?P[bk*2]:gx,z1=bk<n?P[bk*2+1]:gz;
+    if(!navLos(x0,z0,Q[0],Q[1],2)||!navLos(Q[0],Q[1],Q[2],Q[3],2)||!navLos(Q[2],Q[3],Q[4],Q[5],2)||!navLos(Q[4],Q[5],x1,z1,2))return n;
+    for(let k=n-1;k>=bk;k--){P[(k+3)*2]=P[k*2];P[(k+3)*2+1]=P[k*2+1]}for(let j=0;j<6;j++)P[bk*2+j]=Q[j];return n+3}
+  // a frente e o fundo da formação da âncora a pelo desenho dela (as vagas de cada um em relação à âncora, sem as curvas do rastro):
+  // em FR [largura, fundo, quantos]
+  const FR=new Float32Array(3);
+  function frente(a){let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9,n=0;for(let i=0;i<S.nS;i++){if(!dfPode(i,a))continue;const k=S.sec[i],so=a<16||k<0,u=SOU[i]+(so?0:S.spu[k]),v=SOV[i]+(so?0:S.spv[k]);n++;if(u<u0)u0=u;if(u>u1)u1=u;if(v<v0)v0=v;if(v>v1)v1=v}
+    FR[0]=n?u1-u0:0;FR[1]=n?v1-v0:0;FR[2]=n;return FR}
+  function ancPassagem(a,ax,az,gx,gz){const n1=APn[a]||0;if(!n1&&!navLos(ax,az,gx,gz,2))return;APevx[a]=gx;APevz[a]=gz;
+    // a frente da formação (de través à frente dela) e quantos andam com ela
+    frente(a);const n=FR[2],sp=FR[0],fu=FR[1];if(n<6||sp<1.7)return;
+    // quanto tempo leva por um caminho de L metros cujo vão mais estreito tem w metros (um vão em que a formação cabe, como no
+    // desfile, não conta) e cuja largura livre é wa: cabendo, na marcha da formação, mais o aperto das pontas, se ela for mais larga
+    // que wa; senão, em coluna pelo vão, na marcha da coluna (mais o que a coluna tiver de mais comprida que a formação) e o tempo
+    // de as pontas virem para o meio
+    const Kw=function(w){return Math.max(1,Math.min(8,Math.floor((w+.06)/DFE)+1))},cabe=function(w){return w>6||sp<=(Kw(w)-1)*DFE+.25},
+      Vl=a===16?(S.form==='coluna'?1.55:1.25)*.94:1.4,Vc=a===16?1.55*.94:1.4,
+      T=function(L,w,wa){return cabe(w)?L/Vl+2+Math.max(0,sp-wa)/2.4:(L+Math.max(0,Math.ceil(n/Kw(w))*DFRW-fu))/Vc+2+Math.max(0,sp-(Kw(w)-1)*DFE)/3};
+    const P1=n1?AP[a]:null,k1=n1?APi[a]:0,w1=rotaVao(P1,n1,k1,ax,az,gx,gz);if(cabe(w1))return;
+    const L1=rotaAnda(P1,n1,k1,ax,az,gx,gz,1e9,null),T1=T(L1,w1,99);
+    // o outro caminho: com as células do vão mais estreito fechadas por um instante; e longe das quinas
+    let q0=navQ(APQ[0],APQ[1]);if(!garg(q0))q0=navQ(APQ[2],APQ[3]);if(!garg(q0))return;DFB.length=0;DFB.push(q0);const vis=new Set([q0]);
+    for(let k=0;k<DFB.length&&DFB.length<900;k++){const q=DFB[k],qx=q%NN,qz=(q/NN)|0;for(let d=0;d<8;d++){const x=qx+NVX[d],z=qz+NVZ[d];if(x<0||z<0||x>=NN||z>=NN)continue;const pp=z*NN+x;if(!vis.has(pp)&&garg(pp)){vis.add(pp);DFB.push(pp)}}}
+    for(let k=0;k<DFB.length;k++)nav[DFB[k]]=2;const n2=navPath(ax,az,gx,gz,APP,16);for(let k=0;k<DFB.length;k++)nav[DFB[k]]=0;if(!n2)return;
+    const wa=rotaFolga(APP,n2,ax,az,gx,gz,sp/2+.6),w2=rotaVao(APP,n2,0,ax,az,gx,gz),n3=w2<99?rotaMeio(APP,n2,ax,az,gx,gz):n2,L2=rotaAnda(APP,n3,0,ax,az,gx,gz,1e9,null),T2=T(L2,w2,wa);
+    let vai=T2<T1-1||(w2>w1+.5&&T2<T1+1.5);if(S._passa!==undefined)vai=!!S._passa;
+    S._pass={a:a,w1:+w1.toFixed(2),L1:+L1.toFixed(1),T1:+T1.toFixed(1),w2:+w2.toFixed(2),wa:+wa.toFixed(1),L2:+L2.toFixed(1),T2:+T2.toFixed(1),frente:+sp.toFixed(1),fundo:+fu.toFixed(1),n:n,vai:vai,P:Array.prototype.slice.call(APP,0,n3*2).map(function(v){return +v.toFixed(1)})};
+    if(vai){if(!AP[a]||AP[a].length<n3*2)AP[a]=new Float32Array(48);AP[a].set(APP.subarray(0,n3*2));APn[a]=n3;APi[a]=0;APgx[a]=gx;APgz[a]=gz;APfix[a]=1;APt[a]=.5}}
   // liga o desfile da âncora a, se houver gargalo à frente e a formação não couber nele
   function dfLiga(a,ax,az,gx,gz,hd){if(!dfBusca(a,ax,az,gx,gz))return;const ex=DFQ[3],ez=DFQ[4];let dx=ex-DFQ[1],dz=ez-DFQ[2];const L=Math.hypot(dx,dz);if(L<.5){dx=DFQ[5];dz=DFQ[6]}else{dx/=L;dz/=L}
     const mx=(DFQ[1]+DFQ[8])/2,mz=(DFQ[2]+DFQ[9])/2,w=dfLarg(mx,mz,dx,dz),cen=DFQ[7];if(w>6)return;let K=Math.max(1,Math.min(8,Math.floor((w+.06)/DFE)+1)),sd=0;
-    {const px=dz,pz=-dx;let u0=1e9,u1=-1e9,n=0;for(let i=0;i<S.nS;i++){if(!dfPode(i,a))continue;const u=(S.slx[i]-mx)*px+(S.slz[i]-mz)*pz;if(u<u0)u0=u;if(u>u1)u1=u;n++}if(n<2||u1-u0<=(K-1)*DFE+.25)return}
+    {const px=dz,pz=-dx;let u0=1e9,u1=-1e9,n=0;for(let i=0;i<S.nS;i++){if(!dfPode(i,a))continue;const u=(S.slx[i]-mx)*px+(S.slz[i]-mz)*pz;if(u<u0)u0=u;if(u>u1)u1=u;n++}frente(a);if(n<2||(FR[1]>FR[0]?FR[0]:u1-u0)<=(K-1)*DFE+.25)return}
     // outro desfile no mesmo vão, no sentido contrário: cada um com a metade, pela sua direita
     for(let b=0;b<17;b++){if(b===a||!DFon[b]||Math.hypot(DFmx[b]-mx,DFmz[b]-mz)>4||DFdx[b]*dx+DFdz[b]*dz>-.5)continue;const kh=Math.max(1,Math.floor(K/2)),off=Math.min(w/4,DFE);K=kh;sd=off;
       if(DFk[b]!==kh||Math.abs(DFsd[b]-off)>.01){DFk[b]=kh;DFsd[b]=off;const B=dfAnc(b);dfArruma(b,B[0],B[1],B[4],1)}}
     DFon[a]=1;DFk[a]=K;DFc[a]=cen;DFsd[a]=sd;DFex[a]=ex;DFez[a]=ez;DFxx[a]=DFQ[8];DFxz[a]=DFQ[9];DFdx[a]=dx;DFdz[a]=dz;DFmx[a]=mx;DFmz[a]=mz;DFsh[a]=0;DFt[a]=0;DFgx[a]=gx;DFgz[a]=gz;DFlx[a]=ax;DFlz[a]=az;
-    trReset(DFT+a,ax,az,hd);dfOutro(ax,az,gx,gz,mx,mz,DFQ[1],DFQ[2]);if(!dfArruma(a,ax,az,hd))DFon[a]=0;dfG2=0}
+    trReset(DFT+a,ax,az,hd);dfOutro(ax,az,gx,gz,mx,mz,DFQ[1],DFQ[2]);if(dfG2){const b=a*6;DG2[b]=dfG2x;DG2[b+1]=dfG2z;DG2[b+2]=dfG2ox;DG2[b+3]=dfG2oz;DG2[b+4]=dfG2dx;DG2[b+5]=dfG2dz}if(!dfArruma(a,ax,az,hd))dfDesliga(a);dfG2=0}
   // a cada passo, depois das vagas de sempre: liga, acompanha e desliga os desfiles e põe cada um da coluna na sua vaga nela
   function desfile(dt){dfT-=dt;const busca=dfT<=0;if(busca)dfT=.3;
     for(let a=0;a<17;a++){const A=dfAnc(a),ax=A[0],az=A[1],gx=A[2],gz=A[3],hd=A[4],vai=A[5];
-      if(!DFon[a]){if(busca&&vai&&!(a===16&&S.form==='quadrado')&&!(a<16&&S.sform[a]===3))dfLiga(a,ax,az,gx,gz,hd);continue}
+      if(!DFon[a]){if(vai&&(Math.abs(gx-APevx[a])>1||Math.abs(gz-APevz[a])>1)&&!(a===16&&S.form==='quadrado')&&!(a<16&&S.sform[a]===3))ancPassagem(a,ax,az,gx,gz);
+        if(busca&&vai&&!(a===16&&S.form==='quadrado')&&!(a<16&&S.sform[a]===3))dfLiga(a,ax,az,gx,gz,hd);continue}
       // outra ordem desfaz a coluna (e procura de novo); parar onde está (o tiroteio) não: a coluna termina de passar
       DFt[a]+=dt;const g2=Math.hypot(gx-DFgx[a],gz-DFgz[a]),alto=g2>2&&Math.hypot(gx-ax,gz-az)<.6,nova=g2>2&&!alto;if(alto){DFgx[a]=gx;DFgz[a]=gz}
       if(nova||(DFt[a]>150&&vai)||(a===16&&S.form==='quadrado')||(a<16&&(S.secOwn[a]!==1||S.sform[a]===3))){dfDesliga(a);if(nova&&vai)dfLiga(a,ax,az,gx,gz,hd);continue}
       trAnda(DFT+a,ax,az,hd);
       // a âncora já passou do vão e quase não anda (chegou): a coluna segue sozinha, um passo de homem por segundo
-      const mv=Math.hypot(ax-DFlx[a],az-DFlz[a]);DFlx[a]=ax;DFlz[a]=az;if(mv<.6*dt&&(ax-DFex[a])*DFdx[a]+(az-DFez[a])*DFdz[a]>0)DFsh[a]+=1.2*dt;
+      const mv=Math.hypot(ax-DFlx[a],az-DFlz[a]);DFlx[a]=ax;DFlz[a]=az;DFv[a]=mv<.6*dt&&(ax-DFex[a])*DFdx[a]+(az-DFez[a])*DFdz[a]>0?1.2:0;DFsh[a]+=DFv[a]*dt;
       // quem passou do vão, se a vaga de sempre dele também já está do outro lado, volta a ela (quem não pode mais andar com a coluna
       // também); com a âncora parada, também quem tem a vaga de sempre no vão ou antes dele (o fim de uma coluna comprida): vai direto
       // para ela, sem atravessar e voltar; os outros, a vaga na coluna
@@ -8038,7 +8129,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       for(let i=0;i<S.nS;i++){if(SDA[i]!==a+1)continue;if(!dfPode(i,a)){SDA[i]=0;continue}const alem=(S.slx[i]-DFxx[a])*DFdx[a]+(S.slz[i]-DFxz[a])*DFdz[a]>.35;
         if((alem&&(S.sx[i]-DFex[a])*DFdx[a]+(S.sz[i]-DFez[a])*DFdz[a]>0)||(!vai&&!alem)){SDA[i]=0;continue}n++;SPU[i]=0;
         trAt(DFT+a,ax,az,Math.max(.35,(SDR[i]+1)*DFr[a]-DFsh[a]),TQ);const u=(SDF[i]-u0)*DFE+DFc[a]+DFsd[a];S.slx[i]=TQ[0]+TQ[3]*u;S.slz[i]=TQ[1]-TQ[2]*u;S.slf[i]=Math.atan2(TQ[2],TQ[3])}
-      if(!n)DFon[a]=0}
+      n+=dfG2Anda(a);if(!n)DFon[a]=0}
     vagasLivres(dt)}
   // v99: AS VAGAS QUE CAEM NO MURO. A vaga que fica dentro de um muro, de uma casa ou de uma cerca é empurrada para a beira, muitas
   // vezes por cima da de outro (o fim de uma coluna parada num portão, a linha encostada num muro): os dois nunca chegavam e ficavam
@@ -8059,14 +8150,14 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       const cx=S.sec[i]>=0&&S.secOwn[S.sec[i]]?S.sax[S.sec[i]]:S.ax,cz=S.sec[i]>=0&&S.secOwn[S.sec[i]]?S.saz[S.sec[i]]:S.az,a0=Math.atan2(cx-S.slx[i],cz-S.slz[i]);let ok=false;
       for(let r=1;r<=6&&!ok;r++){const m=6+r*4;for(let q=0;q<m&&!ok;q++){const da=(q+1>>1)*(q&1?1:-1)*TAU/m,x=S.slx[i]+Math.sin(a0+da)*r*.55,z=S.slz[i]+Math.cos(a0+da)*r*.55;
         if(vlLivre(x,z,i,n)){SRX[i]=x;SRZ[i]=z;SRK[i]=2;S.slx[i]=x;S.slz[i]=z;ok=true}}}}}
-  function anchors(dt){let n=0,ok=0;for(let i=0;i<S.nS;i++){if(S.ss[i]!==S_FORM||S.sown[i]||S.shs[i]>=0)continue;const ex=S.slx[i]-S.sx[i],ez=S.slz[i]-S.sz[i];n++;if(SDA[i]||ex*ex+ez*ez<2.6)ok++}
+  function anchors(dt){let n=0,ok=0;for(let i=0;i<S.nS;i++){if(S.ss[i]!==S_FORM||S.sown[i]||S.shs[i]>=0)continue;const ex=S.slx[i]-S.sx[i],ez=S.slz[i]-S.sz[i];n++;if(SDA[i]||ESP[i]||SG2[i]||ex*ex+ez*ez<2.6)ok++}
     const k=n?Math.max(.2,Math.min(1,(ok/n-.3)/.42)):1,stp=(S.run?2.7:(S.form==='coluna'||DFon[16])?1.55:1.25)*.94*k*dt*(1-.18*S.chuva);S.coh=n?ok/n:1;
     S._og=(S._og||0)-dt;S._ah=(S._ah||0)-dt;if(S._ah<=0){S._ah=.5;if(S.fire&&!S.run&&S._og<=0&&S.ammo>0&&S.ccx!==undefined&&Math.hypot(S.gx-S.ax,S.gz-S.az)>.5&&nearestZ(S.ccx,S.ccz,17,0,PI)>=0){S.gx=S.ax;S.gz=S.az;S.events.push([15,S.ax,S.az,0])}}
     let dx=S.gx-S.ax,dz=S.gz-S.az,d=Math.sqrt(dx*dx+dz*dz);S.amv=d>.02?1:0;if(S.navOn&&d>1){const w=ancVia(16,S.ax,S.az,S.gx,S.gz,dt);dx=w[0]-S.ax;dz=w[1]-S.az;d=Math.sqrt(dx*dx+dz*dz)}if(d>1e-3){const q=Math.min(1,stp/d);S.ax+=dx*q;S.az+=dz*q;if(q*d>stp*.3)S.ahd=Math.atan2(dx,dz)}{const dg=Math.hypot(S.gx-S.ax,S.gz-S.az);if(S.amv&&dg>1.2)S.atr=1;else if(!S.amv||dg<.5)S.atr=0}
     {if(TRR[16]){TRR[16]=0;TCC[16]=0}const cc=S.cobra&&S.form==='coluna'&&S.ctr?1:0;if(cc&&!TCC[16])trReset(16,S.ax,S.az,S.gf);TCC[16]=cc;if(cc)trAnda(16,S.ax,S.az,S.gf)}
     for(let s=0;s<S.nSec;s++){S.samv[s]=0;if(!S.secOwn[s]){TCC[s]=0;continue}dx=S.secx[s]-S.sax[s];dz=S.secz[s]-S.saz[s];d=Math.sqrt(dx*dx+dz*dz);S.samv[s]=d>.02?1:0;if(S.navOn&&d>1){const w=ancVia(s,S.sax[s],S.saz[s],S.secx[s],S.secz[s],dt);dx=w[0]-S.sax[s];dz=w[1]-S.saz[s];d=Math.sqrt(dx*dx+dz*dz)}if(S.secOwn[s]===2&&d>.005)S.samv[s]=1;if(d>1e-3){const vq=(S.secOwn[s]===2?(S.run?2.95:1.8):(S.run?2.7:1.4))*dt*(1-.18*S.chuva),q=Math.min(1,vq/d);S.sax[s]+=dx*q;S.saz[s]+=dz*q;if(q*d>vq*.3)S.shd[s]=Math.atan2(dx,dz)}{const dg=Math.hypot(S.secx[s]-S.sax[s],S.secz[s]-S.saz[s]);if(S.samv[s]&&dg>1.2)S.str[s]=1;else if(!S.samv[s]||dg<.5)S.str[s]=0}
       {if(TRR[s]){TRR[s]=0;TCC[s]=0}const sc=S.cobra&&(S.sform[s]===2||(S.sform[s]===0&&S.form==='coluna'))&&!(S.str[s]&&Math.abs(wrap(S.shd[s]-S.secf[s]))>.9)?1:0;if(sc&&!TCC[s])trReset(s,S.sax[s],S.saz[s],S.secf[s]);TCC[s]=sc;if(sc)trAnda(s,S.sax[s],S.saz[s],S.secf[s])}}
-    place();desfile(dt)}
+    place();desfile(dt);ancVel(dt)}
   // v89d: a frente de uma formação virada para f: a ponta dela mais adiante nessa direção, no meio de lado (no quadrado, o centro).
   // sec<0: a companhia (as seções que andam com ela); senão, essa seção. Devolve [x, z da frente, x, z do centro] ou null
   // v89d: com o destino (tx, tz), a frente vai adiante o fundo da formação (o comprimento da coluna), sem passar do destino: a
@@ -8501,8 +8592,18 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       // anda (os recrutas mais, os veteranos menos) e acerta a fileira quando para
       if(S.iaOn){if(fm){if(!S.sfm0[i]&&S.sfz[i]>.8)S.smt[i]=S.tre[i];S.sfz[i]=0;S.smw[i]=Math.min(1,S.smw[i]+dt*1.5)}else{S.sfz[i]+=dt;S.smw[i]=Math.max(0,S.smw[i]-dt*(.5+S.tre[i]))}S.sfm0[i]=fm?1:0;if(S.smt[i]>0)S.smt[i]-=dt;
         if(S.smw[i]>0&&!S.sown[i]&&S.shs[i]<0&&!carry&&S.sdt[i]<=0){const w=S.smw[i]*S.tdr[i],t=S.time;tx+=Math.sin(t*(.45+S.tre[i])+i*1.7)*.12*w;tz+=Math.cos(t*(.38+S.tre[i]*.8)+i*2.3)*.1*w}}
+      // v100: NINGUÉM ANDA PARA TRÁS. A vaga dele vem vindo (a formação anda; a coluna do desfile anda ou corre sozinha) e está atrás
+      // dele: não volta. Se ela demora a chegar mais do que ele levaria até o lado dela, espera parado (virado para a frente);
+      // senão, anda só de lado, até a linha dela, e a vaga chega junto. Fora do desfile, só com a vaga a menos de 8 m; em perigo
+      // (infectado perto, fugindo), corre para os colegas como antes
+      if((fm||SDA[i])&&!SG2[i]&&S.iaOn&&!S.spn[i]&&S.sdt[i]<=0&&!carry&&st!==S_DRAG&&st!==S_MELEE&&st!==S_FIRE&&st!==S_BUILD&&!S.sin[i]&&!S.sown[i]&&S.shs[i]<0&&!(S.sal[i]>0)&&!S.sfg[i]){
+        const ks=S.sec[i],a=SDA[i]?SDA[i]-1:(ks>=0&&S.secOwn[ks]?ks:16),vx=AVX[a],vz=AVZ[a],vs=Math.sqrt(vx*vx+vz*vz);let hx=0,hz=0,V=0;
+        if(SDA[i]){hx=Math.sin(S.slf[i]);hz=Math.cos(S.slf[i]);V=vs+DFv[a]}else if(vs>.2){hx=vx/vs;hz=vz/vs;V=vs}
+        if(V>.25){const ex=tx-S.sx[i],ez=tz-S.sz[i],al=ex*hx+ez*hz,la=ex*hz-ez*hx;
+          if(al<-.3&&(SDA[i]||ex*ex+ez*ez<64)){ESP[i]=1;if(-al/V>Math.abs(la)/Math.max(.6,sp*1.2)){tx=S.sx[i];tz=S.sz[i]}else{tx=S.sx[i]+hz*la;tz=S.sz[i]-hx*la}}}}
       const dx=tx-S.sx[i],dz=tz-S.sz[i],d=Math.sqrt(dx*dx+dz*dz),busy=st===S_MELEE||st===S_FIRE||st===S_BUILD;let mv=0;
-      if(d>(fm?.015:.12)&&!busy&&S.smt[i]<=0){let v=sp*(d>3&&!carry?1.25:fm&&S.iaOn?1+Math.min(.22,d*.3):1)*(1-.18*S.chuva);if(S.iaOn&&S.swd[i]&&v>1.75)v=1.75;if(!carry&&st!==S_DRAG&&!(S.sal[i]>0)&&!S.sfg[i]&&(d>=.5||(fm&&S.sflf[i]))){const ks=S.sec[i],ft=d>=.5?Math.atan2(dx,dz):(ks>=0&&S.secOwn[ks]?S.shd[ks]:S.ahd),ad=Math.abs(wrap(ft-S.sf[i]));if(ad>1.3)v*=.2;else if(ad>.78)v*=.55}let stp=Math.min(d,v*dt);const ox=S.sx[i],oz=S.sz[i];let TE=1;TUX=dx/d;TUZ=dz/d;TESP=0;SYL[i]=0;if(S.iaOn&&d>.35&&!carry&&st!==S_DRAG&&!S.sin[i]&&S.shs[i]<0){TE=trafego(i,dx/d,dz/d,stp,dt);stp*=TE}
+      if(d>(fm?.015:.12)&&!busy&&S.smt[i]<=0){let v=sp*(d>3&&!carry?1.25:fm&&S.iaOn?1+Math.min(.22,d*.3):1)*(1-.18*S.chuva);
+        if(S.iaOn&&!fm&&!carry&&st!==S_DRAG&&S.shs[i]<0&&S.satk[i]<0&&!S.sown[i]&&v<1.95&&(S.slx[i]-S.sx[i])*(S.slx[i]-S.sx[i])+(S.slz[i]-S.sz[i])*(S.slz[i]-S.sz[i])>36)v=Math.min(1.95,v*1.24);if(S.iaOn&&S.swd[i]&&v>1.75)v=1.75;if(!carry&&st!==S_DRAG&&!(S.sal[i]>0)&&!S.sfg[i]&&(d>=.5||(fm&&S.sflf[i]))){const ks=S.sec[i],ft=d>=.5?Math.atan2(dx,dz):(ks>=0&&S.secOwn[ks]?S.shd[ks]:S.ahd),ad=Math.abs(wrap(ft-S.sf[i]));if(ad>1.3)v*=.2;else if(ad>.78)v*=.55}let stp=Math.min(d,v*dt);const ox=S.sx[i],oz=S.sz[i];let TE=1;TUX=dx/d;TUZ=dz/d;TESP=0;SYL[i]=0;if(S.iaOn&&d>.35&&!carry&&st!==S_DRAG&&!S.sin[i]&&S.shs[i]<0){TE=trafego(i,dx/d,dz/d,stp,dt);stp*=TE}
         if(S.iaOn){if(stp>=2.0*dt){S.sfo[i]-=dt/(55*S.tfo[i]);if(S.sfo[i]<=0){S.sfo[i]=0;if(!S.swd[i]){S.swd[i]=1;S.events.push([57,ox,oz,i,3])}}}else{S.sfo[i]=Math.min(1,S.sfo[i]+dt/45);if(S.swd[i]&&S.sfo[i]>.3)S.swd[i]=0}}
        S.sx[i]+=TUX*stp;S.sz[i]+=TUZ*stp;TIX[i]=TUX*stp/dt;TIZ[i]=TUZ*stp/dt;S.sph[i]+=fm&&TE>.5?Math.max(stp,sp*.94*dt*.8):stp;mv=SYL[i]?0:(d>.5||fm)?1:0;if(SYL[i])S.sf[i]+=wrap(Math.atan2(dx,dz)-S.sf[i])*Math.min(1,dt*5);S.svl[i]=v;
         if(mv){let fa=fm&&d<.5?S.slf[i]:Math.atan2(dx,dz);if(fm&&d<.5){const ks=S.sec[i],ow=ks>=0&&S.secOwn[ks];if((ow?S.str[ks]:S.atr)&&!(S.sal[i]>0)){const hd=ow?S.shd[ks]:S.ahd,of=Math.abs(wrap(hd-S.slf[i]));if(of>.8)S.sflf[i]=1;else if(of<.5)S.sflf[i]=0;if(S.sflf[i])fa=hd}else S.sflf[i]=0}S.sf[i]+=wrap(fa-S.sf[i])*Math.min(1,dt*8);if(st===S_AIM||st===S_GUARD){S.ss[i]=S_FORM}else if(st===S_LOAD){S.slt[i]=S.st[i];S.ss[i]=S_FORM;S.st[i]=0}}

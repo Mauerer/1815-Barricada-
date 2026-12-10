@@ -16,6 +16,12 @@ const CEN={
   beco:{obst:[{x:-4.6,z:0,hx:3.5,hz:7,ry:0,h:5},{x:4.6,z:0,hx:3.5,hz:7,ry:0,h:5},muro(-40,-8.1,7),muro(8.1,40,7)],ini:[0,22,Math.PI],form:'coluna',sec:2,ordem:[0,-24,Math.PI]},
   contramao:{obst:[{x:-4.6,z:0,hx:3.5,hz:7,ry:0,h:5},{x:4.6,z:0,hx:3.5,hz:7,ry:0,h:5},muro(-40,-8.1,7),muro(8.1,40,7),muro(-40,-8.1,-7),muro(8.1,40,-7)],ini:[0,0,0],form:'coluna',sec:2,contramao:true},
   aberto:{obst:[],ini:[0,14,Math.PI],form:'linha',sec:2,ordem:[0,-24,Math.PI]},
+  // v100: o portão de 1,8 m no caminho direto e o muro acabando 10 m ao lado (uma passagem larga): a formação larga deve dar a volta
+  largo:{obst:[muro(-60,-.9,0),muro(.9,10,0)],ini:[0,14,Math.PI],form:'linha',sec:2,ordem:[0,-18,Math.PI],portoes:[0,14]},
+  // v100: o portão de 1,8 m 4 m à esquerda e uma abertura de 20 m 4 m à direita: a linha deve ir pela abertura
+  dois_vaos:{obst:[muro(-60,-4.9,0),muro(-3.1,4,0),muro(24,60,0)],ini:[0,14,Math.PI],form:'linha',sec:2,ordem:[0,-18,Math.PI],portoes:[-4,14]},
+  // v100: a coluna com um portão de 1,8 m 2 m à esquerda e um de 5 m 5 m à direita: deve ir pelo largo, sem estreitar
+  dois_vaos_coluna:{obst:[muro(-60,-2.9,0),muro(-1.1,2.5,0),muro(7.5,60,0)],ini:[0,16,Math.PI],form:'coluna',sec:2,ordem:[0,-22,Math.PI],portoes:[-2,5]},
   // o mesmo portão de 1,8 m num muro fino girado 28 graus (como o de Hougoumont): a grade não o vê pelas corridas retas
   portao_torto:{obst:[torto(-20.45,0,19.55,.28),torto(20.45,0,19.55,.28)],ini:[0,14,Math.PI],form:'linha',sec:2,ordem:[0,-18,Math.PI]},
   portao_torto_coluna:{obst:[torto(-20.45,0,19.55,.28),torto(20.45,0,19.55,.28)],ini:[0,16,Math.PI],form:'coluna',sec:2,ordem:[0,-22,Math.PI]},
@@ -26,9 +32,11 @@ function roda(nome,c,seed){const S=C({half:80,seed:seed||11,obst:c.obst,casas:[]
     S.ax=S.gx=24;S.az=S.gz=20;S.sel=0;S.order(0,15,Math.PI);S.sax[0]=0;S.saz[0]=15;S.sel=1;S.order(0,-15,0);S.sax[1]=0;S.saz[1]=-15;S.sel=-1;S.reslot();for(let i=0;i<S.nS;i++){S.sx[i]=S.slx[i];S.sz[i]=S.slz[i];S.sf[i]=S.slf[i]}
     for(let k=0;k<10;k++)S.step(.05);S.sel=0;S.order(0,-17,Math.PI);S.sel=1;S.order(0,17,0);S.sel=-1}
   else{for(let i=0;i<S.nS;i++){S.sx[i]=S.slx[i];S.sz[i]=S.slz[i];S.sf[i]=S.slf[i]}for(let k=0;k<10;k++)S.step(.05);S.order(c.ordem[0],c.ordem[1],c.ordem[2])}
-  const n=S.nS,dt=.05,M={todos:-1,t90:-1,encostado:0,empacou:0,paradoMax:0,porta:{}},par=new Float32Array(n),sdt0=new Float32Array(n);let t=0;
+  const n=S.nS,dt=.05,M={todos:-1,t90:-1,encostado:0,empacou:0,paradoMax:0,porta:{},tras:0},par=new Float32Array(n),sdt0=new Float32Array(n);let t=0;
   for(let k=0;k<120/dt;k++){const X=Float32Array.from(S.sx),Z=Float32Array.from(S.sz);for(let i=0;i<n;i++)sdt0[i]=S.sdt[i];S.step(dt);t+=dt;S.events.length=0;
     let ok=0;for(let i=0;i<n;i++){const d=Math.hypot(S.sx[i]-S.slx[i],S.sz[i]-S.slz[i]);if(d<1)ok++;
+      // andar para trás: a âncora dele (a do pelotão com ordem própria ou a da companhia) andando, o passo contra o rumo dela
+      {const k=S.sec[i],ow=k>=0&&S.secOwn[k],mv=ow?S.samv[k]:S.amv,hd=ow?S.shd[k]:S.ahd;if(mv&&isFinite(hd)){const a=(S.sx[i]-X[i])*Math.sin(hd)+(S.sz[i]-Z[i])*Math.cos(hd);if(a<0)M.tras-=a}}
       const v=Math.hypot(S.sx[i]-X[i],S.sz[i]-Z[i])/dt;if(d>1.5&&v<.15){par[i]+=dt;if(par[i]>M.paradoMax)M.paradoMax=par[i]}else par[i]=0;
       if(S.sdt[i]>1.35&&S.sdt[i]<=1.4&&sdt0[i]<=0)M.empacou++;
       if(c.portoes&&(Z[i]>0)!==(S.sz[i]>0)){const g=c.portoes.reduce((a,b)=>Math.abs(S.sx[i]-b)<Math.abs(S.sx[i]-a)?b:a);M.porta[g]=(M.porta[g]||0)+1}}
@@ -36,9 +44,9 @@ function roda(nome,c,seed){const S=C({half:80,seed:seed||11,obst:c.obst,casas:[]
     // a âncora (ou as dos pelotões, na contramão) chegou ao destino da ordem
     const anc=c.contramao?[0,1].every(k=>Math.hypot(S.sax[k]-S.secx[k],S.saz[k]-S.secz[k])<.5):Math.hypot(S.ax-S.gx,S.az-S.gz)<.5;
     if(anc&&M.t90<0&&ok>=Math.ceil(n*.9))M.t90=+t.toFixed(1);if(anc&&ok===n){M.todos=+t.toFixed(1);break}}
-  M.encostado=+M.encostado.toFixed(1);M.paradoMax=+M.paradoMax.toFixed(1);if(M.todos<0)M.todos='>120 ('+(()=>{let ok=0;for(let i=0;i<n;i++)if(Math.hypot(S.sx[i]-S.slx[i],S.sz[i]-S.slz[i])<1)ok++;return ok})()+'/'+n+')';
+  if(process.env.DBG&&S._pass)console.log(nome,JSON.stringify(S._pass));M.tras=+(M.tras/n).toFixed(2);M.encostado=+M.encostado.toFixed(1);M.paradoMax=+M.paradoMax.toFixed(1);if(M.todos<0)M.todos='>120 ('+(()=>{let ok=0;for(let i=0;i<n;i++)if(Math.hypot(S.sx[i]-S.slx[i],S.sz[i]-S.slz[i])<1)ok++;return ok})()+'/'+n+')';
   return M}
 const IDS=(process.argv[2]||Object.keys(CEN).join(',')).split(','),SEEDS=(process.env.SEEDS||'11').split(',').map(Number);
-for(const id of IDS){const T=[],P={};let E=0,Pm=0,Em=0,falha=0;for(const sd of SEEDS){const M=roda(id,CEN[id],sd);T.push(typeof M.todos==='number'?M.todos:120);if(typeof M.todos!=='number')falha++;E+=M.encostado;Em+=M.empacou;Pm=Math.max(Pm,M.paradoMax);for(const g in M.porta)P[g]=(P[g]||0)+M.porta[g]}
+for(const id of IDS){const T=[],P={};let E=0,Pm=0,Em=0,falha=0,Tr=0;for(const sd of SEEDS){const M=roda(id,CEN[id],sd);T.push(typeof M.todos==='number'?M.todos:120);if(typeof M.todos!=='number')falha++;E+=M.encostado;Em+=M.empacou;Tr+=M.tras;Pm=Math.max(Pm,M.paradoMax);for(const g in M.porta)P[g]=(P[g]||0)+M.porta[g]}
   const n=SEEDS.length,med=T.reduce((a,b)=>a+b,0)/n;
-  console.log(id.padEnd(14),'| todos nas vagas (s):',med.toFixed(1).padStart(5),SEEDS.length>1?'('+T.map(x=>x.toFixed(1)).join(' ')+')':'','| encostados (s·par):',(E/n).toFixed(1),'| empacou:',Em,'| parado mais tempo:',Pm.toFixed(1)+'s',Object.keys(P).length?'| portões: '+JSON.stringify(P):'',falha?'| NÃO CHEGARAM EM 120 s: '+falha:'')}
+  console.log(id.padEnd(14),'| todos nas vagas (s):',med.toFixed(1).padStart(5),SEEDS.length>1?'('+T.map(x=>x.toFixed(1)).join(' ')+')':'','| encostados (s·par):',(E/n).toFixed(1),'| para trás (m/homem):',(Tr/n).toFixed(2),'| empacou:',Em,'| parado mais tempo:',Pm.toFixed(1)+'s',Object.keys(P).length?'| portões: '+JSON.stringify(P):'',falha?'| NÃO CHEGARAM EM 120 s: '+falha:'')}
