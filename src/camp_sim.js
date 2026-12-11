@@ -211,7 +211,10 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     // v66: os postos de quem ocupa a casa: um por janela, meio metro para dentro da parede, de frente para fora (os de cima só com
     // escada); as portas aguentam 30 pancadas antes de ceder
     h.andar=c.andar&&c.esc?1:0;h.esc=c.esc||null;h.posts=[];(c.janelas||[]).forEach(function(j){if(j.alto&&!h.andar)return;const k=e+.42;h.posts.push({x:j.x-j.nx*k,z:j.z-j.nz*k,f:Math.atan2(j.nx,j.nz),alto:j.alto?1:0})});
-    h.d.forEach(function(d){d.hp=30;d.que=0});return h}
+    h.d.forEach(function(d){d.hp=30;d.que=0});
+    // v105.1: os CORREDORES (celeiros e estábulos com recheio): quem revista fica no vão da porta principal, junto das paredes
+    if(c.corr&&h.d.length){h.corr=1;const d0=h.d[0],zf=h.hz-1.1;h.slots=[[d0.lx-.9,zf],[d0.lx+.9,zf],[d0.lx-.9,-zf],[d0.lx+.9,-zf]].map(function(q){return [h.x+h.c*q[0]+h.s*q[1],h.z-h.s*q[0]+h.c*q[1]]})}
+    return h}
   const hmem=new Map();(o.casas||[]).forEach(function(c,id){S.H.push(mkHouse(c,id))});
   // v58: a janela do mundo andou (dx, dz): tudo o que tem posição recua isso, entram os obstáculos e as casas da janela nova
   // (já nas coordenadas novas). As casas já vistas guardam o estado (portas abertas, revistada); as obras da companhia ficam;
@@ -236,13 +239,16 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
       if(op<ou){const v=w.p+(dp<0?-1:1)*(e+rad);if(w.a)lx=v;else lz=v}else{const v=cu+(du<0?-1:1)*(hu+rad);if(w.a)lz=v;else lx=v}};
     for(let k=0;k<h.walls.length;k++)one(h.walls[k]);for(let k=0;k<h.d.length;k++)if(!h.d[k].open&&h.d[k].wall)one(h.d[k].wall);for(let k=0;k<h.jw.length;k++){const w=h.jw[k];if(w.wall&&(!w.open||X!==S.zx))one(w.wall)}
     if(hit){X[i]=h.x+h.c*lx+h.s*lz;Z[i]=h.z-h.s*lx+h.c*lz}}
+  function corrWp(h,x,z,px,pz,out){loc(h,px,pz);const plx=LX,plz=LZ;loc(h,x,z);const lx=LX,lz=LZ;if(Math.abs(lz-plz)<.35){out[0]=px;out[1]=pz;return}
+    let xc=lx,bd=1e9;for(let k=0;k<h.d.length;k++){const d=h.d[k];if(d.ax)continue;const e=Math.abs(d.lx-lx);if(e<bd){bd=e;xc=d.lx}}if(bd>1.3)xc=lx;
+    out[0]=h.x+h.c*xc+h.s*plz;out[1]=h.z-h.s*xc+h.c*plz}
   function doorOf(h,x,z,zw){let b=null,bd=1e9;for(let k=0;k<h.d.length;k++){const d=h.d[k];if(!d.open)continue;const e=(d.x-x)*(d.x-x)+(d.z-z)*(d.z-z);if(e<bd){bd=e;b=d}}
     if(zw)for(let k=0;k<h.jw.length;k++){const d=h.jw[k];if(!d.open)continue;const e=(d.x-x)*(d.x-x)+(d.z-z)*(d.z-z);if(e<bd){bd=e;b=d}}return b}
   // entrar: de fora, vai ao ponto diante da porta; alinhado com ela, ganha a marca e atravessa; dentro, segue para (tx, tz)
   function goIn(h,x,z,tx,tz,FL,i,out){if(inside(h,x,z)){FL[i]=h.id+1;out[0]=tx;out[1]=tz;return true}const d=doorOf(h,x,z,FL===S.zin);if(!d)return false;const ex=x-d.x,ez=z-d.z,sd=ex*d.nx+ez*d.nz,lat=Math.abs(-ex*d.nz+ez*d.nx);
     if(lat<.26&&sd<1.5){FL[i]=h.id+1;out[0]=d.x-d.nx*1.0;out[1]=d.z-d.nz*1.0}else{FL[i]=0;out[0]=d.x+d.nx*1.15;out[1]=d.z+d.nz*1.15}return true}
   // sair: vai ao ponto de dentro da porta, atravessa e, um metro fora, perde a marca (devolve falso quando já saiu)
-  function goOut(h,x,z,FL,i,out){const d=doorOf(h,x,z,FL===S.zin);if(!d)return false;const ex=x-d.x,ez=z-d.z,sd=ex*d.nx+ez*d.nz,lat=Math.abs(-ex*d.nz+ez*d.nx);if(sd>1.0&&!inside(h,x,z)){FL[i]=0;return false}
+  function goOut(h,x,z,FL,i,out){const d=doorOf(h,x,z,FL===S.zin);if(!d)return false;if(h.corr&&!d.ax&&inside(h,x,z)&&Math.abs(LX-d.lx)>.6){out[0]=h.x+h.c*d.lx+h.s*LZ;out[1]=h.z-h.s*d.lx+h.c*LZ;return true}const ex=x-d.x,ez=z-d.z,sd=ex*d.nx+ez*d.nz,lat=Math.abs(-ex*d.nz+ez*d.nx);if(sd>1.0&&!inside(h,x,z)){FL[i]=0;return false}
     if(lat<.26&&sd>-1.3){out[0]=d.x+d.nx*1.5;out[1]=d.z+d.nz*1.5}else{out[0]=d.x-d.nx*1.0;out[1]=d.z-d.nz*1.0}return true}
   // ordem de revistar a casa h: o homem escolhido, ou até quatro dos mais próximos da porta (da seção escolhida ou da companhia)
   S.search=function(hi){const h=S.H[hi];if(!h||h.looted)return 0;let n=0;const take=function(i,k){S.shs[i]=hi;S.sst[i]=0;S.sdr[i]=k;S.sown[i]=1;S.sbk[i]=-1;S.sdt[i]=0;n++};
@@ -1169,6 +1175,7 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
           // para a janela de cima: ao pé da escada, sobe (sup vai de 0 a 1 ao longo dela) e lá em cima segue para a janela
           if(P.alto&&E&&dentro&&S.sup[i]<1){if(S.sup[i]<=0){gx=E[0];gz=E[1];const ex=gx-S.sx[i],ez=gz-S.sz[i];if(ex*ex+ez*ez<.1)S.sup[i]=.002}
             if(S.sup[i]>0){gx=E[2];gz=E[3];const Le=Math.hypot(E[2]-E[0],E[3]-E[1])||1,r=Math.hypot(E[2]-S.sx[i],E[3]-S.sz[i]);S.sup[i]=r<.15?1:Math.max(.002,Math.min(.999,1-r/Le));sp=1.1*bm}}
+          if(h.corr&&dentro&&!P.alto){corrWp(h,S.sx[i],S.sz[i],P.x,P.z,DT);gx=DT[0];gz=DT[1]}
           if(goIn(h,S.sx[i],S.sz[i],gx,gz,S.sin,i,DT)){tx=DT[0];tz=DT[1];S.slf[i]=P.f;if(dentro&&(!P.alto||!E||S.sup[i]>=1)){const ex=P.x-S.sx[i],ez=P.z-S.sz[i];if(ex*ex+ez*ez<.05)S.sst[i]=2}}else{tx=S.sx[i];tz=S.sz[i]}}
         else if(S.sst[i]===1||S.sst[i]===2){const q=h.slots[i%h.slots.length];if(goIn(h,S.sx[i],S.sz[i],q[0],q[1],S.sin,i,DT)){tx=DT[0];tz=DT[1];if(S.sin[i]&&inside(h,S.sx[i],S.sz[i])){const ex=q[0]-S.sx[i],ez=q[1]-S.sz[i];if(ex*ex+ez*ez<.5)S.sst[i]=2}}else{tx=S.sx[i];tz=S.sz[i]}}
         else if(S.sst[i]===3&&S.sup[i]>0&&h.esc){const E=h.esc;if(S.sup[i]>=1){tx=E[2];tz=E[3];const ex=tx-S.sx[i],ez=tz-S.sz[i];if(ex*ex+ez*ez<.05)S.sup[i]=.998}
