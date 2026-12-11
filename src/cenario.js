@@ -560,8 +560,10 @@ function celeiroF(g,o,gr){o=o||{};gr=gr||g;const L=o.L||11.5,D=o.D||7,h=o.H||3.3
   const T=telhadoF(gr,L,D,h,yr,mat==='palha'?.65:.4,{tipo:'meia',mat,seed:12,hq,ovx:mat==='palha'?.3:.2});
   const Fr=paredeF(g,[-L/2,D/2],[L/2,D/2],h,C0,{seed:1,esp:E,cor:o.cor,capa:0,furos:[[L/2-1.5,L/2+1.5,0,2.75],[L/2+3.1-.47,L/2+3.1+.47,0,1.98]]}),Bk=paredeF(g,[L/2,-D/2],[-L/2,-D/2],h,C0,{seed:2,esp:E,cor:o.cor,capa:0});
   const top=topoEmpena(h,yr,D,0,cap),Ea=paredeF(g,[L/2,D/2],[L/2,-D/2],h,C0,{top,seed:3,cw:.55,esp:E,cor:o.cor}),Eb=paredeF(g,[-L/2,-D/2],[-L/2,D/2],h,C0,{top,seed:4,cw:.55,esp:E,cor:o.cor});
-  vao(g,Fr,L/2,0,3.0,2.75,{aberto:1,arco:.42,mold:.22,mcor:TJ[2],folha:'duas',ang:1.75,fcor:HEX(0x5a4430)});vao(g,Fr,L/2+3.1,0,.94,1.98,{aberto:1,folha:'aberta',lw:.94,ang:1.9,fcor:HEX(0x4a3626),mold:.1});
-  for(const u of [1.3,2.7,L-1.2])vao(g,Fr,u,1.7,.12,.75,{mold:.05,mcor:TJ[1]});for(const u of [1.3,3.3,5.3,L-1.3,L-3.3,L-5.3])vao(g,Bk,u,1.7,.12,.75,{mold:.05,mcor:TJ[1]});
+  vao(g,Fr,L/2,0,3.0,2.75,{aberto:1,arco:.42,mold:.22,mcor:TJ[2],folha:o.casa?null:'duas',ang:1.75,fcor:HEX(0x5a4430)});vao(g,Fr,L/2+3.1,0,.94,1.98,o.semPortinha?{folha:'porta',fcor:HEX(0x4a3626),mold:.1}:{aberto:1,folha:o.casa?null:'aberta',lw:.94,ang:1.9,fcor:HEX(0x4a3626),mold:.1});
+  const SF=[1.3,2.7,L-1.2].filter(u=>!o.casa||(Math.abs(u-L/2)>1.85&&Math.abs(u-L/2-3.1)>.8)),SB=[];
+  if(o.casa){for(let u=1.3;u<=L-1.3+1e-6;u+=3.2)if([2.2,L/2,L-2.2].every(c=>Math.abs(u-c)>.55))SB.push(u)}else SB.push(1.3,3.3,5.3,L-1.3,L-3.3,L-5.3);
+  for(const u of SF)vao(g,Fr,u,1.7,.12,.75,{mold:.05,mcor:TJ[1]});for(const u of SB)vao(g,Bk,u,1.7,.12,.75,{mold:.05,mcor:TJ[1]});
   for(const u of [3.4,L-3.4-.9])contraforte(g,Fr,u,2.1,.4,.5);for(const u of [2.2,L/2,L-2.2])contraforte(g,Bk,u,2.1,.4,.5);
   for(const W of [Fr,Bk])for(let u=1.0;u<W.L;u+=2.3)if(Math.abs(u-L/2)>2)ancora(g,W,u,h-.32,'s');
   for(const [W,feno] of [[Ea,1],[Eb,0]]){const c=D/2;for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){if(Math.abs(i)+Math.abs(j)>2)continue;const u=c+i*.28,v=(feno?h-.95:h+.45)+j*.28;g.quad(W.P(u-.05,v-.05,.012),W.P(u+.05,v-.05,.012),W.P(u+.05,v+.05,.012),W.P(u-.05,v+.05,.012),HEX(0x1d1e20),W.IN(u,v))}
@@ -570,14 +572,22 @@ function celeiroF(g,o,gr){o=o||{};gr=gr||g;const L=o.L||11.5,D=o.D||7,h=o.H||3.3
   const x0=-L/2+E,x1=L/2-E,z0=-D/2+E,z1=D/2-E;pisoG(g,x0,x1,z0,z1,[HEX(0x5e4f3c),HEX(0x66563f)],1);
   copa(g,[x0+2.2,.5,z0+1.6],[2.0,1.5,1.5],PAL2[2],5,{jit:.3,hi:PAL2[1]});copa(g,[x0+1.4,.3,z1-1.4],[1.3,.9,1.2],PAL2[0],6,{jit:.3,hi:PAL2[1]});
   for(let i=0;i<4;i++)saco(g,[x1-.5-(i%2)*.5,(i>1?.36:0),z0+.5+(i%2)*.1],i+2);caixaMosquete(g,[x1-1.2,.15,z1-.5],.1);caixaCartuchos(g,[x1-2.4,.15,z1-.45],.3);barril(g,[x1-.5,0,z1-1.4],.75,{r:.3});
-  viga(g,[x0,2.5,0],[x1,2.5,0],.16,.2,MADF[1]);for(const x of [-L/4,L/4])viga(g,[x,0,0],[x,2.5,0],.18,.18,MADF[1]);return {L,D,h,yr,portas:[[0,.5,3.0],[0,(L/2+3.1)/L,.94]]}}
+  viga(g,[x0,2.5,0],[x1,2.5,0],.16,.2,MADF[1]);for(const x of [-L/4,L/4])viga(g,[x,0,0],[x,2.5,0],.18,.18,MADF[1]);if(o.casa){const cor=HEX(0x5a4430),pl=(W,u0,u1,hh)=>{const c=W.P((u0+u1)/2,0,-E/2),hg=W.P(u0,0,.03),ot=W.P(u1,0,.03);return {x:c[0],z:c[2],nx:W.n[0],nz:W.n[2],w:Math.abs(u1-u0),h:hh,hx:hg[0],hz:hg[2],tx:ot[0]-hg[0],tz:ot[2]-hg[2],cor,sem:0}},
+      jl=(W,u)=>{const c=W.P(u,0,-E/2);return {x:c[0],z:c[2],nx:W.n[0],nz:W.n[2],alto:0,set:1}};
+    return {L,D,h,yr,E,portas:[[0,.5,3.0],[0,(L/2+3.1)/L,.94]],PL:[pl(Fr,L/2-1.5,L/2,2.75),pl(Fr,L/2+1.5,L/2,2.75)].concat(o.semPortinha?[]:[pl(Fr,L/2+3.1+.47,L/2+3.1-.47,1.98)]),JL:SB.map(u=>jl(Bk,u)).concat(SF.map(u=>jl(Fr,u)))}}
+  return {L,D,h,yr,portas:[[0,.5,3.0],[0,(L/2+3.1)/L,.94]]}}
 // ---------- CAPELA: nave de tijolo com rodapé de pedra azul, abside de três panos, telhado de ardósia, frontão com o portal
 // em arco, nicho com a imagem, óculo e cruz de pedra; campanário forrado de ardósia na cumeeira. Por dentro: lajes, bancos, altar
+let CAP_PL=null,CAP_JL=null;
 function capelaF(g,o,gr){o=o||{};gr=gr||g;const L=5.6,D=4.2,h=3.3,yr=h+D/2*1.3,C0=[0,h/2,0],cx=-L/2,r=D/2,E=.28,ov=.3,ry=-Math.PI/2;
   g.at(0,0,0,ry,()=>{const F=paredeF(g,[L/2,D/2],[L/2,-D/2],h,C0,{top:topoEmpena(h,yr,D,yr+1,99),seed:1,cw:.5,esp:E,cor:o.cor,furos:[[D/2-.55,D/2+.55,0,2.0]]});
     const S1=paredeF(g,[cx,D/2],[L/2,D/2],h,C0,{seed:2,esp:E,cor:o.cor,capa:0}),S2=paredeF(g,[L/2,-D/2],[cx,-D/2],h,C0,{seed:3,esp:E,cor:o.cor,capa:0}),AP=[];
     for(let i=0;i<=4;i++){const a=Math.PI/2+Math.PI*i/4;AP.push([cx+Math.cos(a)*r,Math.sin(a)*r])}for(let i=0;i<4;i++)paredeF(g,AP[i],AP[i+1],h,C0,{seed:4+i,esp:E,cor:o.cor,capa:0});
-    vao(g,F,D/2,0,1.1,2.0,{aberto:1,arco:.5,folha:'duas',ang:1.8,fcor:HEX(0x3e2c20),mold:.16});vao(g,F,D/2,2.95,.42,.6,{arco:.2,mold:.07,fundo:HEX(0x2c2b29)});blob(g,F.P(D/2,3.26,0),[.1,.24,.08],HEX(0xd8d2c4),71,.15);
+    vao(g,F,D/2,0,1.1,2.0,{aberto:1,arco:.5,folha:o.casa?null:'duas',ang:1.8,fcor:HEX(0x3e2c20),mold:.16});
+    if(o.casa){const ca=Math.cos(ry),sa=Math.sin(ry),R2=(x,z)=>[ca*x+sa*z,-sa*x+ca*z],cor=HEX(0x3e2c20);
+      const pl=(W,u0,u1,hh)=>{const c=W.P((u0+u1)/2,0,-E/2),hg=W.P(u0,0,.03),ot=W.P(u1,0,.03),a=R2(c[0],c[2]),n=R2(W.n[0],W.n[2]),b=R2(hg[0],hg[2]),t=R2(ot[0]-hg[0],ot[2]-hg[2]);return {x:a[0],z:a[1],nx:n[0],nz:n[1],w:Math.abs(u1-u0),h:hh,hx:b[0],hz:b[1],tx:t[0],tz:t[1],cor,sem:0}};
+      CAP_PL=[pl(F,D/2+.55,D/2-.55,2.0)];CAP_JL=[];
+      for(const W of [S1,S2])for(const f of [.33,.7]){const u=W.L*f;vao(g,W,u,1.3,.42,.72,{arco:.21,mold:.07,mcor:CALC,fundo:HEX(0x2c2b29)});const c=W.P(u,0,-E/2),a=R2(c[0],c[2]),n=R2(W.n[0],W.n[2]);CAP_JL.push({x:a[0],z:a[1],nx:n[0],nz:n[1],alto:0,set:1})}}vao(g,F,D/2,2.95,.42,.6,{arco:.2,mold:.07,fundo:HEX(0x2c2b29)});blob(g,F.P(D/2,3.26,0),[.1,.24,.08],HEX(0xd8d2c4),71,.15);
     {const c=F.P(D/2,4.35,.03),n=10;for(let i=0;i<n;i++){const a0=2*Math.PI*i/n,a1=2*Math.PI*(i+1)/n,p=(a,rr)=>F.P(D/2+Math.cos(a)*rr,4.35+Math.sin(a)*rr,.03);g.tri(c,p(a0,.26),p(a1,.26),HEX(0x26292c),F.IN(D/2,4));g.quad(p(a0,.26),p(a1,.26),p(a1,.34),p(a0,.34),AZ,F.IN(D/2,4))}}
     for(const W of [S1,S2])for(const f of [.36,.72]){const u=W.L*f;vao(g,W,u,1.35,.5,1.25,{arco:.25,mold:.09,peit:1,fundo:HEX(0x2a2f33)});g.quad(W.P(u-.25,1.35,-E-.01),W.P(u+.25,1.35,-E-.01),W.P(u+.25,2.7,-E-.01),W.P(u-.25,2.7,-E-.01),HEX(0x8f9aa0),W.P(u,2,5));ancora(g,W,W.L*.54,h-.35,'s')}
     for(const s of [1,-1])cunhal(g,[L/2,s*D/2],h,s>0?Math.PI:-Math.PI/2,.5);
@@ -593,7 +603,7 @@ function capelaF(g,o,gr){o=o||{};gr=gr||g;const L=5.6,D=4.2,h=3.3,yr=h+D/2*1.3,C
     const x=L/2-1.15,b=.4,y0=yr-.45,y1=yr+.75,y2=yr+1.4;box(gr,[x,(y0+y1)/2,0],[b,(y1-y0)/2,b],{top:ARD[0],side:ARD[1],bot:ARD[2]});
     for(const sx of [-1,1])for(const sz of [-1,1])box(gr,[x+sx*(b-.05),(y1+y2)/2,sz*(b-.05)],[.05,(y2-y1)/2,.05],HEX(0x3a3530));box(gr,[x,(y1+y2)/2,0],[b-.07,(y2-y1)/2-.02,b-.07],{top:HEX(0x1c1d1f),side:HEX(0x26282a),bot:HEX(0x1c1d1f)});
     blob(gr,[x,y1+.32,0],[.18,.21,.18],HEX(0x8a6a2e),33,.1);box(gr,[x,y2+.04,0],[b+.07,.04,b+.07],HEX(0x3a3530));prism(gr,[x,y2+.07,0],[x,y2+1.95,0],b+.04,.02,8,ARD[0],true,i=>K(ARD[i%3],.95+.08*(i%2)));
-    box(gr,[x,y2+2.15,0],[.02,.24,.02],FER);box(gr,[x,y2+2.22,0],[.02,.02,.11],FER)});return {L:D,D:L+r,h,yr}}
+    box(gr,[x,y2+2.15,0],[.02,.24,.02],FER);box(gr,[x,y2+2.22,0],[.02,.02,.11],FER)});return o.casa?{L:D,D:L,h,yr,E,PL:CAP_PL,JL:CAP_JL}:{L:D,D:L+r,h,yr}}
 // ---------- cercas e muros do campo
 // cerca de vime trançado (a dos currais): estacas e faixas passando ora por dentro ora por fora
 function cercaVime(g,len,seed){const R=rng(seed||4),n=Math.max(2,Math.round(len/.45)),C=[HEX(0x7a6846),HEX(0x6e5d3e),HEX(0x85724e)];
@@ -1323,6 +1333,11 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
     // ao sul, o bosque, a trinta passos do muro (o bosque é um polígono do mapa: as árvores e o chão de mata vêm com ele)
     {const V=WP.V,x=V.x-CX,z=V.z-CZ;if(inW(x,z,-150)){const A={x,z,ry:HG_RY},L0=(u,v)=>loc(A,u,-v),L=(u,v)=>loc(A,hgU(u),-v),
         P0=(u,v,rot,fn,ob)=>{const q=L0(u,v);if(Math.abs(q[0])>GEN-3||Math.abs(q[1])>GEN-3)return null;put(q[0],q[1],A.ry+rot,fn,Object.assign({naEstrada:1,junto:1},ob||{}));return q},P=(u,v,rot,fn,ob)=>P0(hgU(u),v,rot,fn,ob),
+        Hb=(u,v,rot,fn,C,nome,id)=>{const q=L(u,v);if(!inW(q[0],q[1],Math.max(C.L,C.D)/2+2))return;R=rng(id);const ry=A.ry+rot,gr=Geo(),H={x:q[0],z:q[1],ry,nome,ruina:false},
+            m=put(q[0],q[1],ry,(g,r)=>fn(g,r),{nome,gr,casa:H,hx:C.hx,hz:C.hz}),c=Math.cos(ry),s=Math.sin(ry),W=(lx,lz)=>[q[0]+c*lx+s*lz,q[1]-s*lx+c*lz],V=(lx,lz)=>[c*lx+s*lz,-s*lx+c*lz];
+          H.janelas=(m.JL||[]).map(j=>{const a=W(j.x,j.z),n=V(j.nx,j.nz);return {x:a[0],z:a[1],nx:n[0],nz:n[1],alto:0,set:1}});H.andar=0;H.L=m.L;H.D=m.D;H.E=m.E||.3;H.h=m.h;H.roof=gr.out();
+          H.portas=m.PL.map(p=>{const a=W(p.x,p.z),n=V(p.nx,p.nz),hg=W(p.hx,p.hz),t=V(p.tx,p.tz);return {x:a[0],z:a[1],nx:n[0],nz:n[1],w:p.w,h:p.h,hx:hg[0],hz:hg[1],tx:t[0],tz:t[1],cor:p.cor,sem:p.sem,lx:p.x,lz:p.z}});
+          const r2=R();H.zumbis=0;H.loot=C.loot===null?null:r2<.55?['racoes',3+Math.floor(R()*5)]:['cartuchos',40+10*Math.floor(R()*5)];H.wid=id;H.key='hg'+id;casas.push(H)},
         Hs=(u,v,rot,C,nome,id)=>{const q=L(u,v);if(!inW(q[0],q[1],Math.max(C.L,C.D)/2+2))return;R=rng(id);casaEm(q[0],q[1],A.ry+rot,C,nome);const H=casas[casas.length-1];H.wid=id;H.key='hg'+id;H.zumbis=0},
         // muro reto de (u0,v0) a (u1,v1): pedra alta (com seteiras se pedir) ou tijolo
         M=(u0,v0,u1,v1,o)=>{u0=hgU(u0);u1=hgU(u1);const len=Math.hypot(u1-u0,v1-v0);if(len<.3)return;const n=Math.max(1,Math.ceil(len/14)),du=(u1-u0)/n,dv=(v1-v0)/n,rot=Math.atan2(dv,du);for(let k=0;k<n;k++){const l=len/n,cu=u0+du*(k+.5),cv=v0+dv*(k+.5),sd=Math.round(cu*7+cv*3)+k;
@@ -1338,23 +1353,32 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
       P(-7.9,3.2,Math.PI,g=>celeiroF(g,{L:17.4,D:6,H:3,mat:'telha',cor:CAL3},g),{hx:8.8,hz:3.1,nome:'telheiro'});
       P(5.1,3.15,0,g=>arcoHG(g,0,CAL3),{hx:2.08,hz:.5,nome:'portão sul (fechado e escorado)'});M(.9,3.15,2.9,3.15,{H:3});
       Hs(13,3.15,Math.PI,Object.assign({},CASAS.sobradoT,{L:11.6,D:6.2,H:5.4,k:1.25,cor:CAL3,mat:'ardosia',portas:[[0,.3]],janelas:[[0,.7],[1,.2],[1,.5],[1,.8],[0,.3,2.95],[0,.7,2.95],[1,.2,2.95],[1,.5,2.95],[1,.8,2.95]]}),'casa do jardineiro',4801);
-      P(23.7,3.2,Math.PI,g=>celeiroF(g,{L:9,D:6,H:3,mat:'telha',cor:CAL3},g),{hx:5.1,hz:3.1,nome:'estrebaria e escritório'});
-      P(-13.7,17.3,Math.PI/2,g=>celeiroF(g,{L:22,D:6.6,H:3,mat:'telha',cor:CAL3},g),{hx:11,hz:3.4,nome:'estrebarias'});
+      
+      
       M(-17,28.3,-17,37.1,{H:2.8});P(-17,32.6,Math.PI/2,g=>portaTrancada(g),{});
       // a arcada entre os dois pátios (aberta) e os muros que a ligam às estrebarias e ao castelo
       P(-4.2,29.5,0,g=>arcoHG(g,1,CAL3),{});for(const k of [-1,1])P(-4.2+k*1.9,29.5,0,g=>{},{hx:.32,hz:3.1,nome:'arcada'});M(-10.4,29.5,-6.4,29.5,{H:3});M(-2,29.5,1.83,29.5,{H:3});
       Hs(9.5,25.5,0,{L:14.6,D:9.6,H:6.6,andar:1,k:1.3,mat:'ardosia',piso:'tabuas',portas:[[0,.5,1.3],[1,.4]],janelas:[[0,.15],[0,.32],[0,.8],[1,.12],[1,.65],[1,.85],[3,.5],[0,.15,3.2],[0,.5,3.2],[0,.8,3.2],[1,.12,3.2],[1,.5,3.2],[1,.85,3.2],[3,.5,3.2]],porta:HEX(0x4a3626),portadas:HEX(0x6a3a2c),seed:41},'castelo de Hougoumont',4711);
       P(18.4,25.5,0,g=>torreHG(g,12.6,CAL3,5.4),{hx:1.7,hz:1.7,nome:'torre do castelo'});
-      P(14.2,16.9,0,g=>capelaF(g,{cor:CAL3},g),{hx:2.9,hz:3.6,nome:'capela de Hougoumont'});
+      
       Hs(24.2,28.4,-Math.PI/2,Object.assign({},CASAS.casa,{L:12,D:8,H:3.4,portas:[[0,.78]],janelas:[[0,.2],[0,.5],[1,.3],[1,.7],[2,.5]]}),'casa do fazendeiro',4712);
+      // v105: os prédios de desenho próprio, agora casas (ocupáveis, com as seteiras como postos); a abside da capela, que fica fora
+      // do retângulo da casa, vira um obstáculo à parte (do lado de fora do castelo)
+      {const cel=(Lc,Dc,Hc,sp)=>(g,r)=>celeiroF(g,{L:Lc,D:Dc,H:Hc,mat:'telha',cor:CAL3,casa:1,semPortinha:sp},r);
+        Hb(23.7,3.2,Math.PI,cel(9,6,3),{L:9,D:6,hx:4.65,hz:3.15},'estrebaria e escritório',4821);
+        Hb(-13.7,17.3,Math.PI/2,cel(22,6.6,3),{L:22,D:6.6,hx:11.15,hz:3.45},'estrebarias',4822);
+        Hb(14.2,16.9,0,(g,r)=>capelaF(g,{cor:CAL3,casa:1},r),{L:4.2,D:5.6,hx:2.25,hz:2.95,loot:null},'capela de Hougoumont',4823);P(14.2,20.2,0,g=>{},{hx:2.0,hz:.5,nome:'abside da capela'});
+        Hb(-11.1,52.6,Math.PI/2,cel(31,11.6,5.2),{L:31,D:11.6,hx:15.65,hz:5.95},'celeiro grande',4824);
+        Hb(19.9,66.2,0,cel(16.8,6.8,4,1),{L:16.8,D:6.8,hx:8.55,hz:3.55},'estábulo grande das vacas',4825);
+        Hb(25.8,55.6,-Math.PI/2,cel(13.2,6.4,3.4),{L:13.2,D:6.4,hx:6.75,hz:3.35},'estábulo das vacas',4826)}
       // o muro de leste do pátio de cima, com a porta do jardim em arco (aberta), por onde se sai para o terraço
       M(28.3,6.2,28.3,19,{H:2.8});M(28.3,21.5,28.3,22.4,{H:2.8});P(28.3,20.25,Math.PI/2,g=>arcoMuro(g,2.2),{passa:1,hx:.15,hz:.15,nome:'porta do jardim'});
       // o pátio de baixo (norte), a quinta
-      P(-11.1,52.6,Math.PI/2,g=>celeiroF(g,{L:31,D:11.6,H:5.2,mat:'telha',cor:CAL3},g),{hx:15.5,hz:5.9,nome:'celeiro grande'});
+      
       P(-1.6,65.9,0,g=>alpendreHG(g,7.2,7),{});for(const q of [[-5,62.6],[1.8,62.6]])P(q[0],q[1],0,g=>{},{r:.2,nome:'esteio'});M(-5.3,69.6,2.4,69.6,{H:3});M(-5.3,68.1,-5.3,69.6,{H:3});
       P(4.6,69.6,0,g=>portao(g,{W:3.6,aberto:1.25}),{passa:1,hx:.2,hz:.2,nome:'portão norte'});M(6.8,69.6,11.5,69.6,{H:3});
-      P(19.9,66.2,0,g=>celeiroF(g,{L:16.8,D:6.8,H:4,mat:'telha',cor:CAL3},g),{hx:8.4,hz:3.5,nome:'estábulo grande das vacas'});
-      P(25.8,55.6,-Math.PI/2,g=>celeiroF(g,{L:13.2,D:6.4,H:3.4,mat:'telha',cor:CAL3},g),{hx:6.6,hz:3.3,nome:'estábulo das vacas'});
+      
+      
       // o muro de leste do pátio de baixo, com a portinha para o jardim
       M(28.2,34.4,29,34.4,{H:2.8});M(29,34.4,29,43.4,{H:2.8});P(28.6,45,Math.PI/2,g=>portao(g,{W:2.8,aberto:1.3}),{passa:1,hx:.15,hz:.15,nome:'portão do jardim'});M(29,46.6,29,49,{H:2.8});
       P(12,46,0,g=>pombalHG(g),{r:1.5,nome:'poço e pombal'});P(17.5,41,.4,g=>carrocaF(g,{carga:'feno'}),{r:1.4,nome:'carroça'});P(6.5,58,0,g=>bebedouro(g),{hx:1,hz:.4,nome:'bebedouro'});
