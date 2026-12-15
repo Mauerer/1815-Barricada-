@@ -393,7 +393,7 @@ def musica(nomecfg='musica'):
     log('créditos antes:', c0)
     man = {'gerado': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'faixas': []}
     for k, f in enumerate(cfg['faixas'], 1):
-        corpo = {'prompt': f['prompt'], 'music_length_ms': int(f.get('ms', 90000)), 'force_instrumental': True}
+        corpo = {'prompt': f['prompt'], 'music_length_ms': int(f.get('ms', 90000)), 'force_instrumental': bool(f.get('instrumental', True))}
         erro = None
         for modelo in ([cfg['modelo']] if cfg.get('modelo') else []) + [None]:
             if modelo:
