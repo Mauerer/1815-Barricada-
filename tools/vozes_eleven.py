@@ -383,8 +383,10 @@ def falas(filtro):
 
 
 # ---- música (Eleven Music): python tools/vozes_eleven.py musica  (tools/eleven/musica.json -> src/vozpag/eleven/musica/)
-def musica():
-    cfg = json.load(open(os.path.join(CFG, 'musica.json')))
+def musica(nomecfg='musica'):
+    # nomecfg: outro arquivo de faixas em tools/eleven/ (ex.: musica_ww2); os mp3 saem com o prefixo dele, sem apagar os do menu
+    cfg = json.load(open(os.path.join(CFG, nomecfg + '.json')))
+    pre = cfg.get('prefixo', 'menu')
     out = os.path.join(RAIZ, 'src', 'vozpag', 'eleven', 'musica')
     os.makedirs(out, exist_ok=True)
     c0 = creditos()
@@ -400,7 +402,7 @@ def musica():
                 corpo.pop('model_id', None)
             st, b = req('POST', '/v1/music', corpo, q={'output_format': 'mp3_44100_128'}, bruto=True)
             if st == 200 and isinstance(b, bytes) and len(b) > 20000:
-                nome = 'menu_%d.mp3' % k
+                nome = '%s_%d.mp3' % (pre, k)
                 open(os.path.join(out, nome), 'wb').write(b)
                 man['faixas'].append({'arq': nome, 'nome': f['nome'], 'prompt': f['prompt'], 'modelo': modelo, 'dur': dur(os.path.join(out, nome))})
                 log('  ok', nome, f['nome'], modelo, len(b) // 1024, 'kB')
@@ -417,7 +419,7 @@ def musica():
             log('  créditos gastos até aqui:', c['usados'] - c0['usados'], '· restam', c['limite'] - c['usados'])
     man['depois'] = creditos()
     man['log'] = LOG
-    json.dump(man, open(os.path.join(out, 'musica.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(man, open(os.path.join(out, nomecfg + '.json'), 'w'), ensure_ascii=False, indent=1)
     if not any('arq' in f for f in man['faixas']):
         sys.exit(1)
 
@@ -432,7 +434,7 @@ if __name__ == '__main__':
     elif modo == 'falas':
         falas(sys.argv[2:])
     elif modo == 'musica':
-        musica()
+        musica((sys.argv[2:] or ['musica'])[0])
     elif modo == 'confere':
         conferir(sys.argv[2:])
     else:

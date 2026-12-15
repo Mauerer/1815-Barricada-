@@ -1,0 +1,16 @@
+{
+ "modelo": "music_v2_5",
+ "prefixo": "ww2",
+ "faixas": [
+  {
+   "nome": "Avanço",
+   "ms": 100000,
+   "prompt": "Instrumental epic and tense cinematic war film score, in the style of modern World War Two movie and video game soundtracks. No vocals, no choir lyrics, no electric guitars, no synth leads. 110 BPM, D minor. Driving staccato string ostinato in cellos and basses, a military snare drum pattern and deep war drums, low brass stabs, a heroic but grim French horn theme rising over the strings. Starts low and anxious, builds to a powerful climax with full brass and cymbals, then pulls back to the tense ostinato so it can loop. Gritty, desperate, soldiers holding the line under fire."
+  },
+  {
+   "nome": "Linha de frente",
+   "ms": 100000,
+   "prompt": "Instrumental epic and tense orchestral battle music in the style of World War Two war film soundtracks. No vocals, no choir lyrics, no modern pop elements. 96 BPM, C minor. Low pulsing strings, ticking timpani and a relentless marching snare, ominous trombones and tuba, a solo trumpet calling a sorrowful heroic melody, building waves of tension with string tremolo and rising brass, a huge emotional peak with crashing percussion, then a somber quiet ending that loops. Dark, heavy, cinematic, the feeling of a last stand."
+  }
+ ]
+}
