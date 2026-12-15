@@ -1,0 +1,34 @@
+{
+ "gerado": "2026-12-15T15:44:55Z",
+ "faixas": [
+  {
+   "arq": "epico_1.mp3",
+   "nome": "Desembarque",
+   "prompt": "Massive epic orchestral war anthem in the style of blockbuster World War Two film and video game soundtracks. Instrumental, no vocals, no modern pop or rock elements. 120 BPM, D minor. Opens with a lone snare roll and a distant bugle-like trumpet, then thunderous war drums and a relentless driving string ostinato. A soaring heroic theme in eight French horns and trumpets over the full orchestra, huge trombone and tuba blasts, crashing cymbals and timpani. Two big crescendos, each bigger than the last, the final climax overwhelming and triumphant yet tragic, like soldiers charging across a beach under heavy fire. Ends on a powerful sustained chord.",
+   "modelo": "music_v2_5",
+   "dur": null
+  },
+  {
+   "arq": "epico_2.mp3",
+   "nome": "Último bastião",
+   "prompt": "Epic emotional orchestral battle score with a huge wordless choir singing only vowels (ah, oh), in the style of World War Two war film soundtracks. No lyrics, no solo singer, no modern pop elements. 100 BPM, C minor. Starts solemn with low strings and a sorrowful solo trumpet, then a marching snare and pounding war drums enter, the choir rises, brass and strings swell into a massive heroic theme. Builds to a gigantic climax with full orchestra, choir, timpani and cymbals, grief and glory together, the sound of a desperate last stand. Fades into a quiet, haunting ending.",
+   "modelo": "music_v2_5",
+   "dur": null
+  }
+ ],
+ "depois": {
+  "plano": "starter",
+  "usados": 33525,
+  "limite": 40000,
+  "vozes": 0,
+  "vozes_max": 10,
+  "renova": 1799258222
+ },
+ "log": [
+  "créditos antes: {'plano': 'starter', 'usados': 33525, 'limite': 40000, 'vozes': 0, 'vozes_max': 10, 'renova': 1799258222}",
+  "  ok epico_1.mp3 Desembarque music_v2_5 1875 kB",
+  "  créditos gastos até aqui: 0 · restam 6475",
+  "  ok epico_2.mp3 Último bastião music_v2_5 1875 kB",
+  "  créditos gastos até aqui: 0 · restam 6475"
+ ]
+}
