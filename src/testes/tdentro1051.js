@@ -15,7 +15,7 @@ await ev('kFortDica=2;1');
 const bloco=T=>ev('(function(){const S=kS,dt=.05;for(let q=0;q<'+T+'/dt;q++){S.step(dt);kGuide(dt,S);if(kCap2)kCap2Step(dt,S);S.events.length=0;kObraStep(dt,S);kDlgQ.length=0;if(S.over)break}if(kDlgC)kDlgNext(true);return 1})()');
 const cam=(u,v,h)=>ev(`(function(){const q=kHg(kCap2.V,${u},${v});kPan=null;kTx=q[0];kTz=q[1];kHalfT=kHalf=${h};return 1})()`);
 // os prédios (u de desenho, v; meia largura da câmera)
-const P=[['escritorio',23.7,3.2,6.5],['estrebarias',-13.7,17.3,10.5],['estrebarias_a',-13.7,12.5,8],['estrebarias_b',-13.7,22.5,8],['celeiro_grande',-11.1,52.6,15],['celeiro_ponta_a',-11.1,44,8.5],['celeiro_ponta_b',-11.1,61,8.5],['estabulo_grande',19.9,66.2,9],['estabulo_vacas',25.8,55.6,8]];
+const P=[['escritorio',23.7,3.2,6.5],['estrebarias',-13.7,17.3,10.5],['estrebarias_a',-13.7,12.5,8],['estrebarias_b',-13.7,22.5,8],['celeiro_grande',-11.1,52.6,15],['celeiro_ponta_a',-11.1,44,8.5],['celeiro_ponta_b',-11.1,61,8.5],['estabulo_grande',19.9,66.2,9],['estabulo_vacas',25.8,55.6,8],['pomar',125,40,11],['bosque',60,-40,13]];
 console.log('casas:',await ev('kS.H.length'),JSON.stringify(await evj('kS.H.map(function(h){return [h.nome,h.posts.length,h.d.length,h.jw.length]})')));
 await bloco(2);
 // ocupar: o pelotão mais perto de cada prédio (menos o 95º)
