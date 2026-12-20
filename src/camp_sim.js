@@ -50,7 +50,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     ptx:F32(MAXP),ptz:F32(MAXP),pth:F32(MAXP),pnat:U8(MAXP),pdk:U8(MAXP),pinfo:U8(MAXP),pcob:U8(MAXP),pgrp:I32(MAXP,-1),pnac:U8(MAXP),prk:U8(MAXP),pdin:U8(MAXP),pwin:F32(MAXP),pdx:F32(MAXP),pdz:F32(MAXP),pdt:F32(MAXP),pfir:U8(MAXP),grpN:{},
     // a companhia
     nSec:0,form:'linha',fire:true,run:false,sel:-1,man:-1,gx:0,gz:0,gf:PI,secx:F32(16),secz:F32(16),secf:F32(16),secOwn:U8(16),secSolto:U8(16),sform:U8(16),sfil:U8(16),
-    kills:0,lost:0,shots:0,chuva:0,pfalha:.2,falhas:0,zspK:o.zspK||1,zK:o.zK||1,vK:o.vK||1,lootK:o.lootK||1,ammo:o.ammo===undefined?450:o.ammo,food:0,H:[],events:[],cap:-1,alive:0,down:0,zAlive:0,won:false,over:false,goal:o.goal||null,works:[],slow:[],cover:[],barHp:0};
+    garRes:o.garRes?1:0,garMax:o.garMax||0,kills:0,lost:0,shots:0,chuva:0,pfalha:.2,falhas:0,zspK:o.zspK||1,zK:o.zK||1,vK:o.vK||1,lootK:o.lootK||1,ammo:o.ammo===undefined?450:o.ammo,food:0,H:[],events:[],cap:-1,alive:0,down:0,zAlive:0,won:false,over:false,goal:o.goal||null,works:[],slow:[],cover:[],barHp:0};
   const fwd=function(f){return [Math.sin(f),Math.cos(f)]},wrap=function(a){a%=TAU;return a>PI?a-TAU:a<-PI?a+TAU:a};
   // ---------- obstáculos: retângulos girados {x,z,hx,hz,ry} e círculos {x,z,r}, numa grade de 10 m para não testar todos
   const ON=Math.ceil(2*(HM+60)/OC),O0=-(HM+60),ogrid=[];for(let i=0;i<ON*ON;i++)ogrid.push(null);
@@ -110,7 +110,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   function navFaz(){nav.fill(0);const cel=function(v){return Math.max(0,Math.min(NN-1,Math.floor((v-N0)/NC)))};for(let k=0;k<obst.length;k++){const b=obst[k];if(Math.abs(b.x)>1e6)continue;
       if(b.r!==undefined){if(b.r<.7)continue;const r=b.r+.15,g0x=cel(b.x-r),g1x=cel(b.x+r),g0z=cel(b.z-r),g1z=cel(b.z+r);
         for(let gz=g0z;gz<=g1z;gz++)for(let gx=g0x;gx<=g1x;gx++){const cx=N0+(gx+.5)*NC-b.x,cz=N0+(gz+.5)*NC-b.z;if(cx*cx+cz*cz<r*r)nav[gz*NN+gx]=2}continue}
-      const m=Math.min(b.hx,b.hz),L=Math.max(b.hx,b.hz);if(L<.6)continue;const obra=b.hx===1.55&&(b.hz===.5||b.hz===.45),h=b.h||1.6,t=obra?3:(m>.5||L<1.2)?2:(m<=.16&&h<=1.5)?1:h<=1.45?4:h<=2.45?5:2;
+      const m=Math.min(b.hx,b.hz),L=Math.max(b.hx,b.hz);if(L<.6)continue;const obra=!!b.gate||(b.hx===1.55&&(b.hz===.5||b.hz===.45)),h=b.h||1.6,t=obra?3:(m>.5||L<1.2)?2:(m<=.16&&h<=1.5)?1:h<=1.45?4:h<=2.45?5:2;
       // a parede fina engorda até fechar a fileira de células e as quinas (nada vaza); ao comprido cresce um palmo, para o vão estreito continuar aberto
       const fino=m<.5,hx=fino&&b.hx<b.hz?Math.max(b.hx+.2,NT*NC):b.hx+(fino?NE:.2),hz=fino&&b.hz<=b.hx?Math.max(b.hz+.2,NT*NC):b.hz+(fino?NE:.2),R=Math.hypot(hx,hz),g0x=cel(b.x-R),g1x=cel(b.x+R),g0z=cel(b.z-R),g1z=cel(b.z+R);
       for(let gz=g0z;gz<=g1z;gz++)for(let gx=g0x;gx<=g1x;gx++){const cx=N0+(gx+.5)*NC-b.x,cz=N0+(gz+.5)*NC-b.z;if(Math.abs(cx*b.c-cz*b.s)<hx&&Math.abs(cx*b.s+cz*b.c)<hz){const q=gz*NN+gx;if(NRK[t]>NRK[nav[q]])nav[q]=t}}}
@@ -177,13 +177,21 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   // a célula livre mais perto de (x, z), do lado dele: para quem está encostado num muro (a célula dele é a do muro)
   function navLado(x,z,F){let q=navQ(x,z);if(q<0)return -1;if(F?F[q]<65535:nav[q]===0)return q;let b=-1,bd=1e9;const gx=q%NN,gz=(q/NN)|0;for(let k=0;k<8;k++){const xx=gx+NVX[k],zz=gz+NVZ[k];if(xx<0||zz<0||xx>=NN||zz>=NN)continue;const pp=zz*NN+xx;if(F?F[pp]>=65535:nav[pp]!==0)continue;
       const ex=ncx(pp)-x,ez=ncz(pp)-z,e=ex*ex+ez*ez;if(e<bd){bd=e;b=pp}}return b}
-  function zCampoIni(){zFn.fill(65535);zH=zT=zH2=zT2=0;const poe=function(x,z){const q=navLado(x,z,null);if(q>=0&&zFn[q]!==0&&zT<NQ+4096){zFn[q]=0;zQ[zT++]=q}};
+  const zX=new Uint16Array(NQ),zXL=[];
+  function zCampoIni(){zFn.fill(65535);zH=zT=zH2=zT2=0;const PEND=[],poe=function(x,z,off){const q=navLado(x,z,null);if(q<0)return;if(off>0){PEND.push([off,q]);return}if(zFn[q]!==0&&zT<NQ+4096){zFn[q]=0;zQ[zT++]=q}},
+      cheio=function(d){const fx=d.x+d.nx*1.15,fz=d.z+d.nz*1.15;let n=0;for(let i=0;i<S.nZ;i++){if(S.zs[i]>=Z_DYING||S.zin[i])continue;const ex=S.zx[i]-fx,ez=S.zz[i]-fz;if(ex*ex+ez*ez<25)n++}return n<5?0:Math.min(400,20*(n-4))};
     // as fontes: cada soldado de pé; os que estão dentro de uma casa contam pelas portas dela
-    for(let i=0;i<S.nS;i++){if(S.ss[i]>=S_PIN)continue;if(S.sin[i]){const h=S.H[S.sin[i]-1];if(h)for(let k=0;k<h.d.length;k++){const d=h.d[k];poe(d.x+d.nx*1.15,d.z+d.nz*1.15)}continue}poe(S.sx[i],S.sz[i])}
-    zJob=zT?1:0;if(!zJob){zF.fill(65535);S.zFv++}}
+    for(let i=0;i<S.nS;i++){if(S.ss[i]>=S_PIN||S.sup[i]>=1)continue;if(S.sin[i]){const h=S.H[S.sin[i]-1];if(h&&h._zv!==S.time){h._zv=S.time;for(let k=0;k<h.d.length;k++){const d=h.d[k];poe(d.x+d.nx*1.15,d.z+d.nz*1.15,S.zvolta?cheio(d):0)}}continue}poe(S.sx[i],S.sz[i],0)}
+    for(let k=0;k<zXL.length;k++)zX[zXL[k]]=0;zXL.length=0;
+    if(S.zvolta){const conta=function(x,z){let n=0;for(let i=0;i<S.nZ;i++){if(S.zs[i]>=Z_DYING||S.zin[i])continue;const ex=S.zx[i]-x,ez=S.zz[i]-z;if(ex*ex+ez*ez<49)n++}return n},
+        marca=function(x,z,r,n){if(n<=8)return;const ext=Math.min(600,Math.round(6*(n-8)/NC));for(let a=-r;a<=r;a+=NC*.5)for(let b=-r;b<=r;b+=NC*.5){const q=navQ(x+a,z+b);if(q>=0&&nav[q]===3&&!zX[q]){zX[q]=ext;zXL.push(q)}}};
+      for(let k=0;k<S.portoes.length;k++){const g=S.portoes[k];if(g.hp>0)marca(g.x,g.z,g.hx+1,conta(g.x,g.z))}
+      for(let k=0;k<S.works.length;k++){const w=S.works[k];if((w[3]===0||w[3]===3)&&w[4]>0)marca(w[0],w[1],2.6,conta(w[0],w[1]))}}
+    PEND.sort(function(a,b){return a[0]-b[0]});for(let k=0;k<PEND.length&&zT2<NQ;k++){zQ2[zT2]=PEND[k][1];zD2[zT2]=PEND[k][0];zT2++}
+    zJob=(zT||zT2)?1:0;if(!zJob){zF.fill(65535);S.zFv++}}
   function zCampoAnda(lim){let it=0;while(it++<lim){let q,d;if(zH<zT&&(zH2>=zT2||zFn[zQ[zH]]<=zD2[zH2])){q=zQ[zH++];d=zFn[q]}else if(zH2<zT2){q=zQ2[zH2];d=zD2[zH2];zH2++;if(zFn[q]<=d)continue;zFn[q]=d}else{zF.set(zFn);zJob=0;S.zFv++;return}
       if(d>=60000)continue;const qx=q%NN,qz=(q/NN)|0;for(let k=0;k<8;k++){const x=qx+NVX[k],z=qz+NVZ[k];if(x<0||z<0||x>=NN||z>=NN)continue;const pp=z*NN+x,v=nav[pp];if(v!==0&&v!==3)continue;if(k>=4){const a=nav[qz*NN+x],b=nav[z*NN+qx];if((a!==0&&a!==3)||(b!==0&&b!==3))continue}
-        if(v===3){const nd=d+ZW;if(zFn[pp]>nd&&zT2<NQ){zQ2[zT2]=pp;zD2[zT2]=nd;zT2++}}else if(zFn[pp]>d+1&&zT<NQ+4096){zFn[pp]=d+1;zQ[zT++]=pp}}}}
+        if(v===3){const nd=Math.min(64000,d+ZW+zX[pp]);if(zFn[pp]>nd&&zT2<NQ){zQ2[zT2]=pp;zD2[zT2]=nd;zT2++}}else if(zFn[pp]>d+1&&zT<NQ+4096){zFn[pp]=d+1;zQ[zT++]=pp}}}}
   // o infectado em q desce o campo uns três metros (para onde andar); devolve a célula, ou -1 se não há por onde
   const ZDS=Math.max(2,Math.round(3/NC));
   function zDesce(q){let c=q,cf=zF[q];for(let st=0;st<ZDS;st++){let b=-1,bf=cf;const cx=c%NN,cz=(c/NN)|0;for(let k=0;k<8;k++){const x=cx+NVX[k],z=cz+NVZ[k];if(x<0||z<0||x>=NN||z>=NN)continue;const pp=z*NN+x,v=nav[pp];if(v!==0&&v!==3)continue;
@@ -211,9 +219,10 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     // v66: os postos de quem ocupa a casa: um por janela, meio metro para dentro da parede, de frente para fora (os de cima só com
     // escada); as portas aguentam 30 pancadas antes de ceder
     h.andar=c.andar&&c.esc?1:0;h.esc=c.esc||null;h.posts=[];(c.janelas||[]).forEach(function(j){if(j.alto&&!h.andar)return;const k=e+.42;h.posts.push({x:j.x-j.nx*k,z:j.z-j.nz*k,f:Math.atan2(j.nx,j.nz),alto:j.alto?1:0})});
-    h.d.forEach(function(d){d.hp=30;d.que=0});
+    h.d.forEach(function(d){d.hp=30;d.que=0});h.nJan=h.posts.length;
     // v105.1: os CORREDORES (celeiros e estábulos com recheio): quem revista fica no vão da porta principal, junto das paredes
     if(c.corr&&h.d.length){h.corr=1;const d0=h.d[0],zf=h.hz-1.1;h.slots=[[d0.lx-.9,zf],[d0.lx+.9,zf],[d0.lx-.9,-zf],[d0.lx+.9,-zf]].map(function(q){return [h.x+h.c*q[0]+h.s*q[1],h.z-h.s*q[0]+h.c*q[1]]})}
+    if(S.garRes&&h.posts.length&&h.d.length){const d0=h.d[0],nR=Math.min(4,Math.floor(h.hx*h.hz*4/12));h.slots.forEach(function(q,k){if(k<nR)h.posts.push({x:q[0],z:q[1],f:Math.atan2(d0.x-q[0],d0.z-q[1]),alto:0,res:1})})}
     return h}
   const hmem=new Map();(o.casas||[]).forEach(function(c,id){S.H.push(mkHouse(c,id))});
   // v58: a janela do mundo andou (dx, dz): tudo o que tem posição recua isso, entram os obstáculos e as casas da janela nova
@@ -223,7 +232,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     [[S.sx,S.sz],[S.slx,S.slz],[S.trx,S.trz],[S.eox,S.eoz],[S.sbx,S.sbz],[S.zx,S.zz],[S.zix,S.ziz],[S.cx,S.cz],[S.secx,S.secz],[S.sax,S.saz],[S.px,S.pz],[S.ptx,S.ptz]].forEach(function(p){if(p[0]){sh(p[0],dx);sh(p[1],dz)}});S.sdt.fill(0);S.zdt.fill(0);S.pdt.fill(0);
     S.gx-=dx;S.gz-=dz;S.ax-=dx;S.az-=dz;if(S.ccx!==undefined){S.ccx-=dx;S.ccz-=dz}if(S.goal){S.goal[0]-=dx;S.goal[1]-=dz}S.works.forEach(function(w){w[0]-=dx;w[1]-=dz});S.band.forEach(function(b){b.x-=dx;b.z-=dz});S.slow.forEach(function(b){b.x-=dx;b.z-=dz});if(S.guns)S.guns.forEach(function(g){g.x-=dx;g.z-=dz});
     obst.length=0;for(let k=0;k<ob.length;k++)obst.push(ob[k]);for(let k=0;k<S.works.length;k++){const w=S.works[k];if(w[3]===0)obst.push({x:w[0],z:w[1],hx:1.55,hz:.5,ry:w[2]});else if(w[3]===3)obst.push({x:w[0],z:w[1],hx:1.55,hz:.45,ry:w[2]})}
-    for(let i=0;i<ogrid.length;i++)ogrid[i]=null;for(let k=0;k<obst.length;k++)oAdd(k);setFaz();S.spn.fill(0);APn.fill(0);zF.fill(65535);zJob=0;zEsp=0;
+    portoesIni(dx,dz);for(let i=0;i<ogrid.length;i++)ogrid[i]=null;for(let k=0;k<obst.length;k++)oAdd(k);setFaz();S.spn.fill(0);APn.fill(0);zF.fill(65535);zJob=0;zEsp=0;
     const old=S.H,aqui=new Map(),map=new Int16Array(old.length+1),novas=[];old.forEach(function(h,i){if(!h.key)return;aqui.set(h.key,i);hmem.set(h.key,{open:h.open,looted:h.looted,lt:h.lt,d:h.d.map(function(d){return [d.open,d.busy,d.hp,d.que]}),jw:h.jw.map(function(d){return [d.open,d.hp,d.tab]})})});S.H=[];
     casas.forEach(function(c,id){const h=mkHouse(c,id),m=c.key?hmem.get(c.key):null,fica=m&&aqui.has(c.key);if(m){h.open=m.open;h.looted=m.looted;h.lt=m.lt;h.d.forEach(function(d,k){if(m.d[k]){d.open=m.d[k][0];d.busy=fica?m.d[k][1]:-1;if(m.d[k][2]!==undefined){d.hp=m.d[k][2];d.que=m.d[k][3]}}});if(m.jw)h.jw.forEach(function(d,k){if(m.jw[k]){d.open=m.jw[k][0];d.hp=m.jw[k][1];d.tab=m.jw[k][2]}});if(fica)map[aqui.get(c.key)+1]=id+1}else novas.push(id);S.H.push(h)});
     for(let i=0;i<S.nS;i++){if(S.sin[i])S.sin[i]=map[S.sin[i]];if(S.shs[i]>=0){const k=map[S.shs[i]+1]-1;S.shs[i]=k;if(k<0){S.sown[i]=0;S.sgar[i]=0;S.sup[i]=0}}}
@@ -246,7 +255,7 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
     if(zw)for(let k=0;k<h.jw.length;k++){const d=h.jw[k];if(!d.open)continue;const e=(d.x-x)*(d.x-x)+(d.z-z)*(d.z-z);if(e<bd){bd=e;b=d}}return b}
   // entrar: de fora, vai ao ponto diante da porta; alinhado com ela, ganha a marca e atravessa; dentro, segue para (tx, tz)
   function goIn(h,x,z,tx,tz,FL,i,out){if(inside(h,x,z)){FL[i]=h.id+1;out[0]=tx;out[1]=tz;return true}const d=doorOf(h,x,z,FL===S.zin);if(!d)return false;const ex=x-d.x,ez=z-d.z,sd=ex*d.nx+ez*d.nz,lat=Math.abs(-ex*d.nz+ez*d.nx);
-    if(lat<.26&&sd<1.5){FL[i]=h.id+1;out[0]=d.x-d.nx*1.0;out[1]=d.z-d.nz*1.0}else{FL[i]=0;out[0]=d.x+d.nx*1.15;out[1]=d.z+d.nz*1.15}return true}
+    if(lat<.26&&sd<1.5&&sd>-1.6){FL[i]=h.id+1;out[0]=d.x-d.nx*1.0;out[1]=d.z-d.nz*1.0}else{FL[i]=0;out[0]=d.x+d.nx*1.15;out[1]=d.z+d.nz*1.15}return true}
   // sair: vai ao ponto de dentro da porta, atravessa e, um metro fora, perde a marca (devolve falso quando já saiu)
   function goOut(h,x,z,FL,i,out){const d=doorOf(h,x,z,FL===S.zin);if(!d)return false;if(h.corr&&!d.ax&&inside(h,x,z)&&Math.abs(LX-d.lx)>.6){out[0]=h.x+h.c*d.lx+h.s*LZ;out[1]=h.z-h.s*d.lx+h.c*LZ;return true}const ex=x-d.x,ez=z-d.z,sd=ex*d.nx+ez*d.nz,lat=Math.abs(-ex*d.nz+ez*d.nx);if(sd>1.0&&!inside(h,x,z)){FL[i]=0;return false}
     if(lat<.26&&sd>-1.3){out[0]=d.x+d.nx*1.5;out[1]=d.z+d.nz*1.5}else{out[0]=d.x-d.nx*1.0;out[1]=d.z-d.nz*1.0}return true}
@@ -263,15 +272,19 @@ function CampSim(o){o=o||{};let seed=(o.seed||7)>>>0;const rnd=function(){seed^=
   // dez; os do andar de cima primeiro. Entram pela porta (arrombando-a, se for preciso), cada um vai para a sua janela e fica
   S.garrison=function(hi){const h=S.H[hi];if(!h||!h.posts.length||h.d.length===0)return 0;const usado=new Uint8Array(h.posts.length);
     for(let i=0;i<S.nS;i++)if(S.sgar[i]&&S.shs[i]===hi&&up(i))usado[S.spost[i]]=1;
-    const livres=[];h.posts.forEach(function(p,k){if(!usado[k])livres.push(k)});livres.sort(function(a,b){return h.posts[b].alto-h.posts[a].alto||a-b});
-    const N=Math.min(10,livres.length);if(!N)return 0;let n=0;
+    const livres=[];h.posts.forEach(function(p,k){if(!usado[k])livres.push(k)});livres.sort(function(a,b){return (h.posts[a].res?1:0)-(h.posts[b].res?1:0)||h.posts[b].alto-h.posts[a].alto||a-b});
+    const N=Math.min(S.garMax||10,livres.length);if(!N)return 0;let n=0;
     const near=function(i){let b=0,bd=1e9;for(let k=0;k<h.d.length;k++){const d=h.d[k],e=Math.hypot(d.x-S.sx[i],d.z-S.sz[i]);if(e<bd){bd=e;b=k}}return b};
     const take=function(i){S.shs[i]=hi;S.sst[i]=0;S.sdr[i]=near(i);S.sown[i]=1;S.sbk[i]=-1;S.sdt[i]=0;S.satk[i]=-1;S.sgar[i]=1;S.spost[i]=livres[n];S.sup[i]=0;n++};
     if(S.man>=0&&up(S.man)&&!S.sdrv[S.man]&&!S.sbrd[S.man]&&S.shs[S.man]<0){take(S.man);S.reslot();return 1}
     const C=[];for(let i=0;i<S.nS;i++){const k=S.kind[i],st=S.ss[i];if(!up(i)||S.sown[i]||S.sdrv[i]||S.sbrd[i]||S.shs[i]>=0||(k!==K_FUZ&&k!==K_SGT)||(st!==S_FORM&&st!==S_LOAD&&st!==S_GUARD&&st!==S_AIM))continue;if(S.sel>=0&&S.sec[i]!==S.sel)continue;C.push([Math.hypot(h.x-S.sx[i],h.z-S.sz[i]),i])}
     C.sort(function(a,b){return a[0]-b[0]});for(let q=0;q<C.length&&n<N;q++)take(C[q][1]);if(n)S.reslot();return n};
   // a guarnição da casa hi (ou de todas, hi = -1) sai: quem está dentro desce, abre a porta e volta à fila
-  S.ungarrison=function(hi){let n=0;for(let i=0;i<S.nS;i++){if(!S.sgar[i]||S.shs[i]<0||(hi>=0&&S.shs[i]!==hi))continue;n++;if(S.sin[i]){S.sst[i]=3;abrePorta(S.H[S.shs[i]],i)}else leaveParty(i)}if(n)S.reslot();return n};
+  S.garrisonSec=function(hi,sec){let n=0;for(let i=0;i<S.nS;i++)if(S.sgar[i]&&S.shs[i]===hi&&up(i)&&(sec<0||S.sec[i]===sec))n++;return n};
+  S.garrisonLivres=function(hi){const h=S.H[hi];if(!h)return 0;let n=h.posts.length;for(let i=0;i<S.nS;i++)if(S.sgar[i]&&S.shs[i]===hi&&up(i))n--;return Math.max(0,n)};
+  function reservaSobe(){for(let hi=0;hi<S.H.length;hi++){const h=S.H[hi];if(!h.nJan||h.posts.length===h.nJan)continue;let usado=null,r=-1;for(let i=0;i<S.nS;i++){if(!S.sgar[i]||S.shs[i]!==hi||!up(i))continue;if(!usado)usado=new Uint8Array(h.posts.length);usado[S.spost[i]]=1;const p=h.posts[S.spost[i]];if(p&&p.res&&S.sin[i]&&r<0)r=i}
+      if(r<0)continue;for(let k=0;k<h.nJan;k++)if(!usado[k]){S.spost[r]=k;if(S.sst[r]===2)S.sst[r]=1;break}}}
+  S.ungarrison=function(hi,sec){let n=0;for(let i=0;i<S.nS;i++){if(!S.sgar[i]||S.shs[i]<0||(hi>=0&&S.shs[i]!==hi)||(sec>=0&&S.sec[i]!==sec))continue;n++;if(S.sin[i]){S.sst[i]=3;abrePorta(S.H[S.shs[i]],i)}else leaveParty(i)}if(n)S.reslot();return n};
   // quantos guardam a casa hi
   S.garrisonN=function(hi){let n=0;for(let i=0;i<S.nS;i++)if(S.sgar[i]&&S.shs[i]===hi&&up(i))n++;return n};
   // v83: TÁBUAS NAS JANELAS da casa hi: cada janela do térreo ainda sem tábuas gasta um suprimento e ganha TAB_HP pancadas (a
@@ -798,6 +811,16 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
     if(n)for(let i=0;i<S.nS;i++){if(S.stg[i]>=0&&S.zs[S.stg[i]]>=Z_DEAD)S.stg[i]=-1;if(S.sgz[i]>=0&&S.zs[S.sgz[i]]>=Z_DEAD)S.sgz[i]=-1;if(S.satk[i]>=0&&S.zs[S.satk[i]]>=Z_DEAD)S.satk[i]=-1}return n};
   // v82: as barricadas cedem (só onde S.barHp > 0: Hougoumont). Cada infectado de pé encostado nela (até seis) gasta um ponto por
   // segundo. A cada quarto perdido, o evento 48 (a madeira estala); no fim, o 47: a barricada sai das obras e dos obstáculos
+  S.portoes=[];
+  function portoesIni(dx,dz){const old=S.portoes;S.portoes=[];for(let k=0;k<obst.length;k++){const b=obst[k];if(!b.gate||Math.abs(b.x)>1e6)continue;let hp=b.gate;for(let q=0;q<old.length;q++){const p=old[q];if(Math.abs(p.x-(dx||0)-b.x)<.5&&Math.abs(p.z-(dz||0)-b.z)<.5)hp=p.hp}
+      if(hp<=0){S.portoes.push({x:b.x,z:b.z,ry:b.ry||0,hx:b.hx,hz:b.hz,hp:0,hp0:b.gate,o:b});b.x=1e7;b.z=1e7;continue}S.portoes.push({x:b.x,z:b.z,ry:b.ry||0,hx:b.hx,hz:b.hz,hp:hp,hp0:b.gate,o:b})}}
+  portoesIni(0,0);
+  // o portão k cede (ou já vem cedido de um jogo guardado)
+  S.portaoAbre=function(k,quieto){const g=S.portoes[k];if(!g||!(g.hp>0))return;g.hp=0;g.o.x=1e7;g.o.z=1e7;navSujo=1;if(!quieto){S.events.push([47,g.x,g.z,g.ry,5,k]);noise(g.x,g.z,60)}};
+  function portDano(dt){for(let k=0;k<S.portoes.length;k++){const g=S.portoes[k];if(!(g.hp>0))continue;const c=Math.cos(g.ry),sn=Math.sin(g.ry),R2=(g.hx+.7)*(g.hx+.7)+(g.hz+1.1)*(g.hz+1.1);let n=0;
+      for(let i=0;i<S.nZ&&n<8;i++){const st=S.zs[i];if(st>=Z_DYING||st===Z_EAT||st===Z_EATW||S.zin[i])continue;const ex=S.zx[i]-g.x,ez=S.zz[i]-g.z;if(ex*ex+ez*ez>R2)continue;if(Math.abs(ex*c-ez*sn)<g.hx+.5&&Math.abs(ex*sn+ez*c)<g.hz+.95)n++}
+      g.n=n;if(!n)continue;const q0=Math.ceil(g.hp/g.hp0*4);g.hp-=Math.min(n,5)*dt;S.events.push([34,g.x,g.z,-1-k]);
+      if(g.hp<=0){g.hp=1;S.portaoAbre(k)}else if(Math.ceil(g.hp/g.hp0*4)<q0)S.events.push([48,g.x,g.z,Math.ceil(g.hp/g.hp0*4),5])}}
   function barDano(dt){for(let k=S.works.length-1;k>=0;k--){const w=S.works[k],est=w[3]===3;if((w[3]!==0&&!est)||!(w[4]>0))continue;const c=Math.cos(w[2]),sn=Math.sin(w[2]);let n=0;
       for(let i=0;i<S.nZ&&n<6;i++){const st=S.zs[i];if(st>=Z_DYING||st===Z_EAT||st===Z_EATW||S.zin[i])continue;const ex=S.zx[i]-w[0],ez=S.zz[i]-w[1];if(ex*ex+ez*ez>7.3)continue;
         if(Math.abs(ex*c-ez*sn)<2.1&&Math.abs(ex*sn+ez*c)<1.35){n++;
@@ -813,8 +836,8 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
   // meio, o de cima passa para o outro lado. Com menos de cinco não há monte e ninguém passa
   const ZAS=S.zass=new Uint8Array(MAXZ),ZAX=S.zax=F32(MAXZ),ZAZ=S.zaz=F32(MAXZ),pNeed=function(h){return Math.max(3,Math.min(8,Math.round(h*1.75+.3)))},ZSB=S.zsb=F32(MAXZ);S.obstArr=obst;
   const ZMB=S.zmb=new Int32Array(MAXZ).fill(-1),ZPL=S.zpl=F32(MAXZ),PIL=new Map(),ZPN=S.zpn=new Uint8Array(MAXZ),ZRT=S.zrt=F32(MAXZ),ZPT=S.zpt=F32(MAXZ);
-  function pilha(dt){const M=new Map();for(let i=0;i<S.nZ;i++){ZPL[i]=0;ZPN[i]=0;const hb=ZMB[i];if(hb<0)continue;const st=S.zs[i];if((st!==Z_CHASE&&st!==Z_WALK)||S.zin[i])continue;const b=obst[hb];if(!b||b.r!==undefined)continue;
-      const fz=b.hz<=b.hx,m=fz?b.hz:b.hx,L=fz?b.hx:b.hz;if(m<.28||m>=.8||L<2||(b.hx===1.55&&(b.hz===.5||b.hz===.45)))continue;const ex=S.zx[i]-b.x,ez=S.zz[i]-b.z,la=fz?ex*b.c-ez*b.s:ex*b.s+ez*b.c,lt=fz?ex*b.s+ez*b.c:ex*b.c-ez*b.s;
+  function pilha(dt){const M=new Map();for(let i=0;i<S.nZ;i++){ZPL[i]=0;ZPN[i]=0;const hb=ZMB[i];if(hb<0||(S.zvolta&&!ZAS[i]))continue;const st=S.zs[i];if((st!==Z_CHASE&&st!==Z_WALK)||S.zin[i])continue;const b=obst[hb];if(!b||b.r!==undefined)continue;
+      const fz=b.hz<=b.hx,m=fz?b.hz:b.hx,L=fz?b.hx:b.hz;if(m<.28||m>=.8||L<2||b.gate||(b.hx===1.55&&(b.hz===.5||b.hz===.45)))continue;const ex=S.zx[i]-b.x,ez=S.zz[i]-b.z,la=fz?ex*b.c-ez*b.s:ex*b.s+ez*b.c,lt=fz?ex*b.s+ez*b.c:ex*b.c-ez*b.s;
       if(Math.abs(lt)>m+1.6)continue;const key=hb*64+Math.floor((la+L)/5)*2+(lt<0?0:1);let q=M.get(key);if(!q){q=[];M.set(key,q)}q.push(i,Math.abs(lt))}
     PIL.forEach(function(v,k){if(!M.has(k))PIL.delete(k)});
     {const B=new Map();M.forEach(function(q,key){const k2=Math.floor(key/64)*2+(key&1),n=q.length/2,o=B.get(k2);const bn=(key%64)>>1;if(!o||n>o[1]||(n===o[1]&&bn<o[0]))B.set(k2,[bn,n])});
@@ -835,7 +858,7 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
   // cruza; desliza o par de lado (até 6 m, de meio em meio metro) para que caia longe das divisas dos trechos de 5 m de cada um deles
   // e das pontas. Devolve [fora x, fora z, dentro x, dentro z, quantos cruza] ou null
   S.assalto=function(x,z,ix,iz){const dx=ix-x,dz=iz-z,d=Math.hypot(dx,dz)||1,px=-dz/d,pz=dx/d,C=[];
-    for(let k=0;k<obst.length;k++){const o=obst[k];if(o.r!==undefined)continue;const fz=o.hz<=o.hx,m=fz?o.hz:o.hx,L=fz?o.hx:o.hz;if(m<.28||m>=.8||L<2||(o.hx===1.55&&(o.hz===.5||o.hz===.45)))continue;const R=o.hx+o.hz+d+7;if(Math.abs(o.x-x)<R&&Math.abs(o.z-z)<R)C.push(k)}
+    for(let k=0;k<obst.length;k++){const o=obst[k];if(o.r!==undefined)continue;const fz=o.hz<=o.hx,m=fz?o.hz:o.hx,L=fz?o.hx:o.hz;if(m<.28||m>=.8||L<2||o.gate||(o.hx===1.55&&(o.hz===.5||o.hz===.45)))continue;const R=o.hx+o.hz+d+7;if(Math.abs(o.x-x)<R&&Math.abs(o.z-z)<R)C.push(k)}
     let best=null,bs=-1e9;for(let s=0;s<=24;s++){const sh=(s&1?1:-1)*Math.ceil(s/2)*.5,ax=x+px*sh,az=z+pz*sh,vis=new Set();let mg=1e9;
       for(let t=0;t<=1.0001;t+=.1/d){const qx=ax+dx*t,qz=az+dz*t;for(const k of C){if(vis.has(k))continue;const o=obst[k],ex=qx-o.x,ez=qz-o.z,lx=ex*o.c-ez*o.s,lz=ex*o.s+ez*o.c;
           if(Math.abs(lx)<o.hx&&Math.abs(lz)<o.hz){vis.add(k);const fz=o.hz<=o.hx,L=fz?o.hx:o.hz,la=fz?lx:lz,f=((la+L)/5)%1;mg=Math.min(mg,Math.min(f,1-f)*5,L-Math.abs(la))}}}
@@ -890,6 +913,10 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
       for(let q=0;q<L.length;q++){const b=obst[L[q]];if(b.r!==undefined||L[q]===FB_IGN)continue;const M=b.hx<b.hz?b.hz:b.hx;if(M<.6||(b.hx===1.55&&(b.hz===.5||b.hz===.45))||(b.h>0?b.h:1.6)<1.2)continue;
         const ex=x-b.x,ez=z-b.z;if(Math.abs(ex)>b.R||Math.abs(ez)>b.R)continue;if(Math.abs(ex*b.c-ez*b.s)<b.hx&&Math.abs(ex*b.s+ez*b.c)<b.hz)return true}}return false}
   S.muroPerto=muroPerto;
+  function muroPerto0(x0,z0,x1,z1){const o=FB_IGN;FB_IGN=-1;const r=muroPerto(x0,z0,x1,z1);FB_IGN=o;return r}
+  function vaoEntre(i,zi){const a=S.sin[i],b=S.zin[zi];if(a&&b)return false;if(S.sup[i]>=.5)return false;const h=S.H[(a||b)-1];if(!h)return false;
+    const sx=S.sx[i],sz=S.sz[i],zx=S.zx[zi],zz=S.zz[zi],um=function(d){if(!d.open)return false;const ax=d.x-sx,az=d.z-sz,bx=d.x-zx,bz=d.z-zz;return ax*ax+az*az<2.25&&bx*bx+bz*bz<2.25};
+    for(let k=0;k<h.d.length;k++)if(um(h.d[k]))return true;for(let k=0;k<h.jw.length;k++)if(um(h.jw[k]))return true;return false}
   function naSeteira(b,x0,z0,ux,uz){const ex=x0-b.x,ez=z0-b.z,lz=ex*b.s+ez*b.c;if(Math.abs(lz)>b.hz+.85||Math.abs(lz)<b.hz)return false;const dn=ux*b.s+uz*b.c;if(dn*lz>=0||Math.abs(dn)<.64)return false;
     const lx=ex*b.c-ez*b.s;for(let j=0;j<b.set.length;j++)if(Math.abs(lx-b.set[j][0])<.5)return true;return false}
   const SPX=[],SPZ=[],SPF=[],SPB=[],SPL=[];S.sspt=new Int16Array(MAXS).fill(-1);
@@ -933,7 +960,7 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
       S.zix[i]=x+(rnd()-.5)*12;S.ziz[i]=z+(rnd()-.5)*12;S.zit[i]=32+rnd()*14;S.zs[i]=Z_WALK;S.zc[i]=-1;S.zsur[i]=0;S.zdt[i]=0;n++}return n};
   // o soldado i leva um golpe: defende-se se estiver em guarda; sem vida, cai e fica agonizando
   function covered(i){for(let q=0;q<S.cover.length;q++){const b=S.cover[q],ex=S.sx[i]-b.x,ez=S.sz[i]-b.z;if(Math.abs(ex*b.c-ez*b.s)<b.hx&&Math.abs(ex*b.s+ez*b.c)<b.hz)return true}return false}
-  function hurt(i,zi){const C=CLS[S.kind[i]],st=S.ss[i],ready=st===S_GUARD||st===S_MELEE||(st===S_FORM&&!S.smv[i]);if(rnd()<(ready?C.blk:.12)+(S.cover.length&&covered(i)?.3:0)){S.events.push([8,S.sx[i],S.sz[i],0]);return false}
+  function hurt(i,zi){if(S.dbgM)S.dbgM.push([1,S.zx[zi],S.zz[zi],S.sx[i],S.sz[i],S.zin[zi],S.sin[i],S.sup[i]]);const C=CLS[S.kind[i]],st=S.ss[i],ready=st===S_GUARD||st===S_MELEE||(st===S_FORM&&!S.smv[i]);if(rnd()<(ready?C.blk:.12)+(S.cover.length&&covered(i)?.3:0)){S.events.push([8,S.sx[i],S.sz[i],0]);return false}
     S.shp[i]--;S.shu[i]=.35;S.events.push([5,S.sx[i],S.sz[i],0,i]);if(!S.sinf[i]&&rnd()<S.pmord)morde(i);if(S.shp[i]<=0){fall(i);return true}
     if(st===S_LOAD||st===S_AIM||st===S_FORM||st===S_HEAL||st===S_BUILD||st===S_DRAG){if(st===S_LOAD||st===S_BUILD)S.slt[i]=S.st[i];if(st===S_HEAL){const w=S.srs[i];S.srs[i]=-1;if(w>=0&&S.sby[w]===i)S.sby[w]=-1}if(st===S_DRAG){dropCarry(i);S.sth[i]=0}S.ss[i]=S_GUARD;S.st[i]=0;if(zi>=0)S.stg[i]=zi}return true}
   function dropCarry(i){const w=S.srs[i];if(w>=0){S.srs[i]=-1;if(S.sby[w]===i)S.sby[w]=-1}}
@@ -1120,7 +1147,7 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
         const si=S.ss[i],sj=S.ss[j],fi=(si===S_FIRE||si===S_MELEE||si===S_GRAB||si===S_HEAL||si===S_DRAG||si===S_BUILD||si===S_OPEN)?0:1,fj=(sj===S_FIRE||sj===S_MELEE||sj===S_GRAB||sj===S_HEAL||sj===S_DRAG||sj===S_BUILD||sj===S_OPEN)?0:1;if(!fi&&!fj)continue;
         let d=Math.sqrt(d2),nx,nz;if(d<1e-4){const a2=(i*2.399)%TAU;nx=Math.sin(a2);nz=Math.cos(a2);d=0}else{nx=dx/d;nz=dz/d}const push=(D-d)*.5,wi=fi/(fi+fj),wj=fj/(fi+fj);
         S.sx[i]-=nx*push*2*wi;S.sz[i]-=nz*push*2*wi;S.sx[j]+=nx*push*2*wj;S.sz[j]+=nz*push*2*wj}}}
-  S.step=function(dt){if(S.over)return;S.time+=dt;trafIni();if(S.navOn){if(navSujo)navFaz();if(nEJ>=0)navGargAnda(30000);navOrc=12000;navTrafego(dt);zEsp-=dt;if(!zJob&&zEsp<=0&&S.zAlive>0){zEsp=1.5;zCampoIni()}if(zJob)zCampoAnda(Math.round(6000/(NC*NC)))}S._bt=(S._bt||0)+dt;if(S._bt>=.5){if(S.works.length)barDano(S._bt);pilha(S._bt);S._bt=0}gridBuild();zAimCount();if(S.guns.length)gunsStep(dt);let cx=0,cz=0,al=0;S._rt=(S._rt||0)-dt;if(S._rt<=0||S._re){S._rt=4;if(S._re||S.lost!==S._l){S._l=S.lost;S._re=0;S.reslot()}}anchors(dt);
+  S.step=function(dt){if(S.over)return;S.time+=dt;trafIni();if(S.navOn){if(navSujo)navFaz();if(nEJ>=0)navGargAnda(30000);navOrc=12000;navTrafego(dt);zEsp-=dt;if(!zJob&&zEsp<=0&&S.zAlive>0){zEsp=1.5;zCampoIni()}if(zJob)zCampoAnda(Math.round(6000/(NC*NC)))}S._bt=(S._bt||0)+dt;if(S._bt>=.5){if(S.works.length)barDano(S._bt);if(S.portoes.length)portDano(S._bt);pilha(S._bt);if(S.garRes)reservaSobe();S._bt=0}gridBuild();zAimCount();if(S.guns.length)gunsStep(dt);let cx=0,cz=0,al=0;S._rt=(S._rt||0)-dt;if(S._rt<=0||S._re){S._rt=4;if(S._re||S.lost!==S._l){S._l=S.lost;S._re=0;S.reslot()}}anchors(dt);
     // o tambor: quem está a menos de 32 m de um tamborista de pé ouve o ritmo
     let dx0=1e9,dz0=1e9,cir=-1,drv=0;for(let i=0;i<S.nS;i++){if(!up(i))continue;if(S.kind[i]===K_TAM){dx0=S.sx[i];dz0=S.sz[i]}else if(S.kind[i]===K_CIR)cir=i}
     const GF=fwd(S.gf);S.snat.fill(0);S.snea.fill(0);S.pnat.fill(0);for(let i=0;i<S.nZ;i++){const zs=S.zs[i],j=S.ztg[i];if(j<=-100){if(zs===Z_ATK&&-100-j<MAXP)S.pnat[-100-j]++;continue}if(j<0)continue;if(zs===Z_ATK)S.snat[j]++;else if(zs===Z_EATW)S.snea[j]++}
@@ -1213,7 +1240,7 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
         if(S.iaOn){if(stp>=2.0*dt){S.sfo[i]-=dt/(55*S.tfo[i]);if(S.sfo[i]<=0){S.sfo[i]=0;if(!S.swd[i]){S.swd[i]=1;S.events.push([57,ox,oz,i,3])}}}else{S.sfo[i]=Math.min(1,S.sfo[i]+dt/45);if(S.swd[i]&&S.sfo[i]>.3)S.swd[i]=0}}
        S.sx[i]+=TUX*stp;S.sz[i]+=TUZ*stp;TIX[i]=TUX*stp/dt;TIZ[i]=TUZ*stp/dt;S.sph[i]+=fm&&TE>.5?Math.max(stp,sp*.94*dt*.8):stp;mv=SYL[i]?0:(d>.5||fm)?1:0;if(SYL[i])S.sf[i]+=wrap(Math.atan2(dx,dz)-S.sf[i])*Math.min(1,dt*5);S.svl[i]=v;
         if(mv){let fa=fm&&d<.5?S.slf[i]:Math.atan2(dx,dz);if(fm&&d<.5){const ks=S.sec[i],ow=ks>=0&&S.secOwn[ks];if((ow?S.str[ks]:S.atr)&&!(S.sal[i]>0)&&!SDA[i]&&!rastroDe(i)){const hd=ow?S.shd[ks]:S.ahd,of=Math.abs(wrap(hd-S.slf[i]));if(of>.8)S.sflf[i]=1;else if(of<.5)S.sflf[i]=0;if(S.sflf[i])fa=hd}else S.sflf[i]=0}S.sf[i]+=wrap(fa-S.sf[i])*Math.min(1,dt*8);if(st===S_AIM||st===S_GUARD){S.ss[i]=S_FORM}else if(st===S_LOAD){S.slt[i]=S.st[i];S.ss[i]=S_FORM;S.st[i]=0}}
-        const hin=S.sin[i]?S.H[S.sin[i]-1]:null,hb=pushOut(S.sx,S.sz,i,.3,hin?hin.ob:-2);if(hin)pushWalls(hin,S.sx,S.sz,i,.2);const hm=S.mov.length?MOVH:-1;if(hb<0&&hm>=0&&S.sdt[i]<=0&&!dsv&&!hin&&S.shs[i]<0&&!carry){const px=S.sx[i]-ox,pz=S.sz[i]-oz;if(px*dx+pz*dz<stp*d*.45){desvCarro(hm,S.sx[i],S.sz[i],fx,fz,DT);S.sdx[i]=DT[0];S.sdz[i]=DT[1];S.sdt[i]=2.5}}if(hb>=0&&S.sdt[i]<=0&&!dsv&&(S.shs[i]<0||(S.sst[i]===0&&!S.sin[i]))){const px=S.sx[i]-ox,pz=S.sz[i]-oz;if(px*dx+pz*dz<stp*d*.45){if(!carry&&!hin&&S.shs[i]<0&&st!==S_DRAG&&pula(i,hb,fx,fz)){S.smv[i]=1;continue}detour(hb,S.sx[i],S.sz[i],fx,fz,.3,DT);S.sdx[i]=DT[0];S.sdz[i]=DT[1];S.sdt[i]=S.spn[i]||S.navOn?1.1:7;if(S.navOn&&!S.spn[i])S.spt[i]=0}}if(!hin&&S.shs[i]<0&&!carry){const e0=Math.hypot(fx-ox,fz-oz),e1=Math.hypot(fx-S.sx[i],fz-S.sz[i]);if(e0>.8&&e0-e1<stp*.3&&!TESP)S.sstk[i]+=dt;else S.sstk[i]=Math.max(0,S.sstk[i]-dt*2);if(S.sstk[i]>1.1&&S.sdt[i]<=0){S.sside[i]^=1;const sd=S.sside[i]?1:-1,ux=(fx-S.sx[i])/(e1||1),uz=(fz-S.sz[i])/(e1||1);S.sdx[i]=S.sx[i]+uz*sd*1.7+ux*.8;S.sdz[i]=S.sz[i]-ux*sd*1.7+uz*.8;S.sdt[i]=1.4;S.sstk[i]=0;if(S.navOn){S.spn[i]=0;S.spt[i]=Math.min(S.spt[i],1.3)}}}}
+        const hin=S.sin[i]?S.H[S.sin[i]-1]:null,hb=pushOut(S.sx,S.sz,i,.3,hin?hin.ob:-2);if(hin)pushWalls(hin,S.sx,S.sz,i,.2);const hm=S.mov.length?MOVH:-1;if(hb<0&&hm>=0&&S.sdt[i]<=0&&!dsv&&!hin&&!carry){const px=S.sx[i]-ox,pz=S.sz[i]-oz;if(px*dx+pz*dz<stp*d*.45){desvCarro(hm,S.sx[i],S.sz[i],fx,fz,DT);S.sdx[i]=DT[0];S.sdz[i]=DT[1];S.sdt[i]=2.5}}if(hb>=0&&S.sdt[i]<=0&&!dsv&&(S.shs[i]<0||(S.sst[i]===0&&!S.sin[i]))){const px=S.sx[i]-ox,pz=S.sz[i]-oz;if(px*dx+pz*dz<stp*d*.45){if(!carry&&!hin&&S.shs[i]<0&&st!==S_DRAG&&pula(i,hb,fx,fz)){S.smv[i]=1;continue}detour(hb,S.sx[i],S.sz[i],fx,fz,.3,DT);S.sdx[i]=DT[0];S.sdz[i]=DT[1];S.sdt[i]=S.spn[i]||S.navOn?1.1:7;if(S.navOn&&!S.spn[i])S.spt[i]=0}}if(!hin&&S.shs[i]<0&&!carry){const e0=Math.hypot(fx-ox,fz-oz),e1=Math.hypot(fx-S.sx[i],fz-S.sz[i]);if(e0>.8&&e0-e1<stp*.3&&!TESP)S.sstk[i]+=dt;else S.sstk[i]=Math.max(0,S.sstk[i]-dt*2);if(S.sstk[i]>1.1&&S.sdt[i]<=0){S.sside[i]^=1;const sd=S.sside[i]?1:-1,ux=(fx-S.sx[i])/(e1||1),uz=(fz-S.sz[i])/(e1||1);S.sdx[i]=S.sx[i]+uz*sd*1.7+ux*.8;S.sdz[i]=S.sz[i]-ux*sd*1.7+uz*.8;S.sdt[i]=1.4;S.sstk[i]=0;if(S.navOn){S.spn[i]=0;S.spt[i]=Math.min(S.spt[i],1.3)}}}}
       if(!mv&&!SYL[i]&&st!==S_DRAG&&!busy&&st!==S_GUARD&&st!==S_AIM)S.sf[i]+=wrap(S.slf[i]-S.sf[i])*Math.min(1,dt*6);S.smv[i]=mv;if(!mv&&S.iaOn){S.sfo[i]=Math.min(1,S.sfo[i]+dt/20);if(S.swd[i]&&S.sfo[i]>.3)S.swd[i]=0}
       // obra do pioneiro: chegou ao lugar, trabalha
       if(S.sbk[i]>=0&&st===S_FORM&&((!mv&&d<.4)||((!mv||S.sstk[i]>.7)&&(S.sbx[i]-S.sx[i])*(S.sbx[i]-S.sx[i])+(S.sbz[i]-S.sz[i])*(S.sbz[i]-S.sz[i])<4.4))){S.ss[i]=S_BUILD;S.st[i]=S.slt[i];S.sf[i]=S.sbf[i];continue}
@@ -1229,13 +1256,14 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
       if(st===S_DRAG)continue;
       // pensar (de vez em quando): golpe em quem está em cima; senão tiro; senão recarregar ou ficar em guarda
       S.sth[i]-=dt;{const hq=S.sin[i]?S.H[S.sin[i]-1]:null;FB_IGN=hq&&hq.ob>=0?hq.ob:-1;FB_H=hq&&S.sup[i]>=1?3.7:1.45}
-      if(S.sth[i]<=0){S.sth[i]=.28+rnd()*.22;let zi=nearestZ(S.sx[i],S.sz[i],C.reach,S.sf[i],PI);if(zi>=0&&S.fogoLos&&muroPerto(S.sx[i],S.sz[i],S.zx[zi],S.zz[zi]))zi=-1;
-        if(zi>=0){if(st===S_LOAD)S.slt[i]=S.st[i];S.ss[i]=S_MELEE;S.st[i]=0;S.stg[i]=zi;S.sf[i]=Math.atan2(S.zx[zi]-S.sx[i],S.zz[zi]-S.sz[i]);S.sfin[i]=0;
+      if(S.sth[i]<=0){S.sth[i]=.28+rnd()*.22;let zi=nearestZ(S.sx[i],S.sz[i],C.reach,S.sf[i],PI);if(zi>=0&&S.fogoLos&&muroPerto(S.sx[i],S.sz[i],S.zx[zi],S.zz[zi]))zi=-1;if(zi>=0&&S.sin[i]!==S.zin[zi]&&!vaoEntre(i,zi))zi=-1;
+        if(zi>=0){if(S.dbgM)S.dbgM.push([2,S.zx[zi],S.zz[zi],S.sx[i],S.sz[i],S.zin[zi],S.sin[i],S.sup[i]]);if(st===S_LOAD)S.slt[i]=S.st[i];S.ss[i]=S_MELEE;S.st[i]=0;S.stg[i]=zi;S.sf[i]=Math.atan2(S.zx[zi]-S.sx[i],S.zz[zi]-S.sz[i]);S.sfin[i]=0;
           const FL=CampSim.FIN&&CampSim.FIN[S.sfc[i]],zs0=S.zs[zi];if(FL&&FL.length&&(zs0===Z_CHASE||zs0===Z_ATK||zs0===Z_HIT||zs0===Z_IDLE||zs0===Z_WALK)&&crowd(zi)<=2&&rnd()<C.kill){let near=0;
             for(let q=0;q<S.nZ&&near<2;q++){if(S.zs[q]>=Z_DYING)continue;const ex=S.zx[q]-S.sx[i],ez=S.zz[q]-S.sz[i];if(ex*ex+ez*ez<2.8*2.8)near++}
             if(near<=1){const f=Math.floor(rnd()*FL.length),F=fwd(S.sf[i]),D=FL[f][4],X=FL[f][5]||0;S.sfin[i]=f+1;unAtk(zi);S.zs[zi]=Z_FIN;S.zt[zi]=0;S.ztg[zi]=i;S.zx[zi]=S.sx[i]+F[0]*D+F[1]*X;S.zz[zi]=S.sz[i]+F[1]*D-F[0]*X;S.zf[zi]=S.sf[i]+PI}}
           continue}
-        if(C.gun&&!mv){const range=(C.gun===1?(S.ammo>250?21:S.ammo>100?16:11)*(S.srif[i]?1.6:1):11)*(S.iaOn?1+.1*S.tmi[i]:1);   /* com pouca munição só se atira de perto, onde o tiro é certo */
+        const hq2=S.sgar[i]&&S.shs[i]>=0?S.H[S.shs[i]]:null,pq2=hq2?hq2.posts[S.spost[i]]:null;
+        if(C.gun&&!mv&&!(pq2&&pq2.res)){const range=(C.gun===1?(S.ammo>250?21:S.ammo>100?16:11)*(S.srif[i]?1.6:1):11)*(S.iaOn?1+.1*S.tmi[i]:1);   /* com pouca munição só se atira de perto, onde o tiro é certo */
           if(S.sld[i]){if((st===S_FORM||st===S_GUARD||st===S_LOAD)&&(S.fire||S.satk[i]>=0)){let t=-1;const fr=S.fire&&!ffSegura(i,K);
               // proteger a retirada dos feridos: primeiro o infectado que vai em cima de quem arrasta um companheiro
               for(let j=0;j<S.nS&&t<0&&fr;j++)if(S.ss[j]===S_PIN&&S.sgz[j]>=0){const q=S.sgz[j],ex=S.zx[q]-S.sx[i],ez=S.zz[q]-S.sz[i];if(ex*ex+ez*ez<Math.min(range,10)*Math.min(range,10))t=q}
@@ -1310,8 +1338,9 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
       // parado ou comendo, longe da companhia: só pensa de oito em oito quadros
       if(far&&(st===Z_IDLE||st===Z_EAT)&&((i+frame)&7))continue;const k=far&&(st===Z_IDLE||st===Z_EAT)?8:1,h=dt*k;
       // pensar: um homem à vista (de pé, ou caído com lugar à mesa); senão, um corpo para comer. Prefere quem tem menos em cima
-      S.zth[i]-=h;if(S.zth[i]<=0&&st!==Z_ATK&&st!==Z_EATW&&st!==Z_LEAP&&st!==Z_MOUNT){S.zth[i]=.6+rnd()*.5;let sight=st===Z_EAT?11:st===Z_CHASE?(S.fogoLos&&(ZRT[i]>0||ZAS[i])?90:34):(S.fogoLos&&ZAS[i]?80:24);if(ZAS[i]===2&&!S.zin[i]){const ex=S.zx[i]-ZAX[i],ez=S.zz[i]-ZAZ[i];if(ex*ex+ez*ez>196)sight=Math.min(sight,7)}let best=-1,bd=sight*sight;
-        if(!far||st===Z_CHASE)for(let j=0;j<S.nS;j++){const sj=S.ss[j];if(sj>=S_DYING||sj===S_PIN||S.sup[j]>=1)continue;if(sj===S_DOWN&&S.snea[j]>=4)continue;const dx=S.sx[j]-S.zx[i],dz=S.sz[j]-S.zz[i],d2=(dx*dx+dz*dz)*(sj===S_DOWN?.8:1+S.snat[j]*.9)*(S.sin[j]!==S.zin[i]?2.2:1);if(d2<bd){bd=d2;best=j}}
+      S.zth[i]-=h;if(S.zth[i]<=0&&S.zin[i]){const hz0=S.H[S.zin[i]-1];if(hz0){loc(hz0,S.zx[i],S.zz[i]);if(Math.abs(LX)>hz0.hx+1.8||Math.abs(LZ)>hz0.hz+1.8)S.zin[i]=0}}
+      if(S.zth[i]<=0&&st!==Z_ATK&&st!==Z_EATW&&st!==Z_LEAP&&st!==Z_MOUNT){S.zth[i]=.6+rnd()*.5;let sight=st===Z_EAT?11:st===Z_CHASE?(S.fogoLos&&(ZRT[i]>0||ZAS[i])?90:34):(S.fogoLos&&(ZAS[i]||S.zvolta)?80:24);if(ZAS[i]===2&&!S.zin[i]){const ex=S.zx[i]-ZAX[i],ez=S.zz[i]-ZAZ[i];if(ex*ex+ez*ez>196)sight=Math.min(sight,7)}let best=-1,bd=sight*sight;const cw7=S.zvolta&&!S.zin[i]&&crowd(i)>=5?400:2.2;
+        if(!far||st===Z_CHASE)for(let j=0;j<S.nS;j++){const sj=S.ss[j];if(sj>=S_DYING||sj===S_PIN||S.sup[j]>=1)continue;if(sj===S_DOWN&&S.snea[j]>=4)continue;const dx=S.sx[j]-S.zx[i],dz=S.sz[j]-S.zz[i],d2=(dx*dx+dz*dz)*(sj===S_DOWN?.8:1+S.snat[j]*.9)*(S.sin[j]!==S.zin[i]?cw7:1);if(d2<bd){bd=d2;best=j}}
         if(!S.zin[i]&&(!far||st===Z_CHASE))for(let p=0;p<S.nP;p++){const ps=S.ps[p];if(ps>=P_DYING)continue;const dx=S.px[p]-S.zx[i],dz=S.pz[p]-S.zz[i],d2=(dx*dx+dz*dz)*(ps===P_DOWN?.8:1+S.pnat[p]*.9);if(d2<bd){bd=d2;best=-100-p}}
         if(!S.zin[i]&&(!far||st===Z_CHASE))for(let w=0;w<S.W.length;w++){const W=S.W[w];if(!W.alive)continue;const dx=W.x-S.zx[i],dz=W.z-S.zz[i],d2=(dx*dx+dz*dz)*1.25;if(d2<bd){bd=d2;best=-10-w}}
         if(best>=0||best<=-10){S.ztg[i]=best;S.zs[i]=Z_CHASE;S.zc[i]=-1}
@@ -1359,7 +1388,7 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
         if(d2<2.8){S.zf[i]=Math.atan2(dx,dz);S.zs[i]=Z_ATK;S.zt[i]=rnd()*.3;S.zq[i]=crowd(i)>=3?1:0;continue}const d=Math.sqrt(d2),off=((i*0.6180339)%1-.5)*2*Math.min(3,d*.4);sp*=1.25;tx+=-dz/d*off;tz+=dx/d*off;tgt=true}
       else if(s2===Z_CHASE){const j=S.ztg[i];if(j<0||S.ss[j]>=S_DYING||S.sup[j]>=1){S.zs[i]=Z_IDLE;S.zth[i]=0;S.ztg[i]=-1;continue}tx=S.sx[j];tz=S.sz[j];const dx=tx-S.zx[i],dz=tz-S.zz[i],d2=dx*dx+dz*dz;
         if(S.zv[i]&&d2>2.4*2.4&&d2<(3.3+((i*.6180339)%1)*2.3)**2&&up(j)&&S.ss[j]!==S_RISE&&!S.sin[j]&&!S.zin[i]&&!S.sdrv[j]&&!muroEntre(S.zx[i],S.zz[i],S.sx[j],S.sz[j])){S.zs[i]=Z_LEAP;S.zt[i]=0;S.zix[i]=S.zx[i];S.ziz[i]=S.zz[i];S.zf[i]=Math.atan2(dx,dz);S.events.push([23,S.zx[i],S.zz[i],i]);continue}
-        if(d2<1.0&&S.sin[j]===S.zin[i]){S.zf[i]=Math.atan2(dx,dz);if(S.ss[j]===S_DOWN){if(S.snea[j]<4&&(S.sby[j]<0||S.ss[S.sby[j]]!==S_DRAG||S.sth[S.sby[j]]<50)){S.snea[j]++;S.zs[i]=Z_EATW;S.zt[i]=0;const r=S.sby[j];if(r>=0&&S.ss[r]===S_HEAL){S.ss[r]=S_GUARD;S.st[r]=0;S.srs[r]=-1;S.sby[j]=-1}}else S.zth[i]=0;continue}
+        if(d2<1.0&&S.sin[j]===S.zin[i]&&!(S.fogoLos&&!S.zin[i]&&muroPerto0(S.zx[i],S.zz[i],tx,tz))){S.zf[i]=Math.atan2(dx,dz);if(S.ss[j]===S_DOWN){if(S.snea[j]<4&&(S.sby[j]<0||S.ss[S.sby[j]]!==S_DRAG||S.sth[S.sby[j]]<50)){S.snea[j]++;S.zs[i]=Z_EATW;S.zt[i]=0;const r=S.sby[j];if(r>=0&&S.ss[r]===S_HEAL){S.ss[r]=S_GUARD;S.st[r]=0;S.srs[r]=-1;S.sby[j]=-1}}else S.zth[i]=0;continue}
           if(S.snat[j]<3){S.snat[j]++;S.zs[i]=Z_ATK;S.zt[i]=rnd()*.3;S.zq[i]=crowd(i)>=3?1:0}else S.zth[i]=0;continue}
         // em leque: cada um aponta um pouco para o lado (a sua vez), cada vez menos conforme chega perto
         const d=Math.sqrt(d2),off=((i*0.6180339)%1-.5)*2*Math.min(4.5,d*.4);sp*=1.25;const a=S.zin[i],b=S.sin[j];
@@ -1374,7 +1403,7 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
       else continue;
       // trincheiras: atravessa devagar
       for(let q=0;q<S.slow.length;q++){const b=S.slow[q],ex=S.zx[i]-b.x,ez=S.zz[i]-b.z;if(Math.abs(ex)>2.5||Math.abs(ez)>2.5)continue;if(Math.abs(ex*b.c-ez*b.s)<b.hx&&Math.abs(ex*b.s+ez*b.c)<b.hz){sp*=b.k||.22;break}}
-      S.zpr[i]=0;
+      S.zpr[i]=0;if(S.zvolta&&!ZAS[i]&&!S.zin[i]&&ZRT[i]<20)ZRT[i]=20;
       if(S.navOn&&!S.zin[i]&&((s2===Z_CHASE&&(S.ztg[i]>=0||S.fogoLos))||(s2===Z_WALK&&S.zsur[i]))){S.znt[i]-=dt;if(S.znt[i]<=0){S.znt[i]=.3+rnd()*.15;const zx=S.zx[i],zz=S.zz[i],e2=(tx-zx)*(tx-zx)+(tz-zz)*(tz-zz);
           const volta=S.fogoLos&&ZRT[i]>0,vl=(e2>16||volta)&&!navLos(zx,zz,tx,tz,0);if(volta&&!vl&&e2<400)ZRT[i]=0;
           if(vl){const q=navLado(zx,zz,zF),f0=q>=0?zF[q]:65535;
@@ -1395,7 +1424,7 @@ function files(col,s){const mx=secN(),rk=(s!==undefined&&s>=0&&S.sfil[s])||(col?
       const ox=S.zx[i],oz=S.zz[i];let vx=(dx*sp+px*3)*dt,vz=(dz*sp+pz*3)*dt;{const vm=vx*vx+vz*vz;if(vm>.2025){const kk=.45/Math.sqrt(vm);vx*=kk;vz*=kk}}S.zx[i]+=vx;S.zz[i]+=vz;S.zf[i]+=wrap(Math.atan2(dx,dz)-S.zf[i])*Math.min(1,dt*5);S.zph[i]+=sp*dt*3.2;
       const zh2=S.zin[i]?S.H[S.zin[i]-1]:null,hb=pushOut(S.zx,S.zz,i,.3,zh2?zh2.ob:-2);ZMB[i]=zh2?-1:hb;
       if(S.fogoLos&&!zh2){if(ZRT[i]>0)ZRT[i]-=dt;if(hb>=0&&(s2===Z_CHASE||s2===Z_WALK)&&ZRT[i]<=0){const Bh=obst[hb],nh=ZPN[i],hh=(Bh&&Bh.h)||1.9,need=pNeed(hh);
-          ZPT[i]+=dt*(nh>=need?0:ZAS[i]===2?.3:nh>=3?(ZAS[i]?.05:.15):nh>=2?(ZAS[i]?.2:.5):(ZAS[i]?.35:1));if(ZAS[i]===2){if(ZPT[i]>7){ZAS[i]=1;ZPT[i]=0}}else if(ZPT[i]>8+((i*.618)%1)*4){ZPT[i]=0;ZRT[i]=70+rnd()*20;S.znt[i]=0;S.zdt[i]=0}}else if(ZPT[i]>0)ZPT[i]=Math.max(0,ZPT[i]-dt*.5)}if(zh2)pushWalls(zh2,S.zx,S.zz,i,.2);if(hb>=0&&!zh2){const B=obst[hb];if(B&&B.r===undefined){const fz=B.hz<=B.hx,a0=fz?(ox-B.x)*B.s+(oz-B.z)*B.c:(ox-B.x)*B.c-(oz-B.z)*B.s,a1=fz?(S.zx[i]-B.x)*B.s+(S.zz[i]-B.z)*B.c:(S.zx[i]-B.x)*B.c-(S.zz[i]-B.z)*B.s;if(a0*a1<0&&Math.abs(a0)>.05){S.zx[i]=ox;S.zz[i]=oz}}}if(hb>=0&&!zh2&&(s2===Z_CHASE||apt)){const Bq=obst[hb];if(Bq.r===undefined){const mq=Math.min(Bq.hx,Bq.hz);if(((Bq.hx===1.55&&(Bq.hz===.5||Bq.hz===.45))||(mq>=.28&&mq<.8&&Math.max(Bq.hx,Bq.hz)>=2))&&(S.zx[i]-ox)*dx+(S.zz[i]-oz)*dz<sp*dt*.5)S.zpr[i]=1}}
+          ZPT[i]+=dt*(nh>=need?0:ZAS[i]===2?.3:nh>=3?(ZAS[i]?.05:.15):nh>=2?(ZAS[i]?.2:.5):(ZAS[i]?.35:1));if(ZAS[i]===2){if(ZPT[i]>7){ZAS[i]=1;ZPT[i]=0}}else if(ZPT[i]>8+((i*.618)%1)*4){ZPT[i]=0;ZRT[i]=70+rnd()*20;S.znt[i]=0;S.zdt[i]=0}}else if(ZPT[i]>0)ZPT[i]=Math.max(0,ZPT[i]-dt*.5)}if(zh2)pushWalls(zh2,S.zx,S.zz,i,.2);if(hb>=0&&!zh2){const B=obst[hb];if(B&&B.r===undefined){const fz=B.hz<=B.hx,a0=fz?(ox-B.x)*B.s+(oz-B.z)*B.c:(ox-B.x)*B.c-(oz-B.z)*B.s,a1=fz?(S.zx[i]-B.x)*B.s+(S.zz[i]-B.z)*B.c:(S.zx[i]-B.x)*B.c-(S.zz[i]-B.z)*B.s;if(a0*a1<0&&Math.abs(a0)>.05){S.zx[i]=ox;S.zz[i]=oz}}}if(hb>=0&&!zh2){const Bq=obst[hb];if(Bq.r===undefined){const mq=Math.min(Bq.hx,Bq.hz),ob2=Bq.gate||(Bq.hx===1.55&&(Bq.hz===.5||Bq.hz===.45));if((ob2||((s2===Z_CHASE||apt)&&mq>=.28&&mq<.8&&Math.max(Bq.hx,Bq.hz)>=2))&&(S.zx[i]-ox)*dx+(S.zz[i]-oz)*dz<sp*dt*.5)S.zpr[i]=ob2?2:1}}
       if(hb>=0&&S.zdt[i]<=0&&!zh2&&!(S.fogoLos&&ZRT[i]>0)){const Bp=obst[hb],mp=Bp.r===undefined?Math.min(Bp.hx,Bp.hz):9,pr=apt||s2===Z_CHASE&&!(S.fogoLos&&ZRT[i]>0)&&mp>=.28&&mp<.8&&Math.max(Bp.hx,Bp.hz)>=2&&!(Bp.hx===1.55&&(Bp.hz===.5||Bp.hz===.45))&&(tx-S.zx[i])*(tx-S.zx[i])+(tz-S.zz[i])*(tz-S.zz[i])<(S.fogoLos?(ZAS[i]?8100:484):196);const qx=S.zx[i]-ox,qz=S.zz[i]-oz;if(!pr&&qx*dx+qz*dz<sp*dt*.45){detour(hb,S.zx[i],S.zz[i],tx,tz,.3,DT);S.zdx[i]=DT[0];S.zdz[i]=DT[1];S.zdt[i]=6}}}
     S.zAlive=za;
     if(S.goal&&S.cap>=0&&up(S.cap)&&S.wagOk&&S.cap2Hook!==2){const dx=S.sx[S.cap]-S.goal[0],dz=S.sz[S.cap]-S.goal[1];if(dx*dx+dz*dz<S.goal[2]*S.goal[2]){if(S.cap2Hook===1){S.cap2Hook=2;S.events.push([46,S.goal[0],S.goal[1]])}else{S.won=true;S.over=true}}}   // v79: com o capítulo II, chegar ao portão norte começa a defesa

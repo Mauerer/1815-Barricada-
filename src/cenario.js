@@ -1412,7 +1412,7 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
       if(ob.gr){const P=ob.gr.P;for(let i=0;i<P.length;i+=3)P[i+1]+=big?HG(P[i],P[i+2]):h0}if(ob.gp){const P=ob.gp.P;for(let i=0;i<P.length;i+=3)P[i+1]+=big?HG(P[i],P[i+2]):h0}}
     if(hx!==undefined){const f=frame(x,z,ry,hx,hz);f.nome=ob.nome||'?';if(!ob.naEstrada&&roadGap(f)<3.7)erros.push('na estrada: '+f.nome+' '+x.toFixed(0)+','+z.toFixed(0));
       const q=occHit(f,-.15);if(q&&!ob.junto)erros.push('sobreposto: '+f.nome+' '+x.toFixed(0)+','+z.toFixed(0)+' x '+q.nome);occ.push(f);
-      if(!ob.passa){if(ob.r)obst.push({x,z,r:ob.r});else{const o2={x,z,hx,hz,ry,h:+(ob.H||alt).toFixed(2)};if(m&&m.set)o2.set=m.set;if(ob.sebe)o2.sebe=1;obst.push(o2)}}if(ob.casa)ob.casa.ob=obst.length-1}return m};
+      if(!ob.passa){if(ob.r)obst.push({x,z,r:ob.r});else{const o2={x,z,hx,hz,ry,h:+(ob.H||alt).toFixed(2)};if(m&&m.set)o2.set=m.set;if(ob.sebe)o2.sebe=1;if(ob.gate)o2.gate=ob.gate;obst.push(o2)}}if(ob.casa)ob.casa.ob=obst.length-1}return m};
   // ao lado da estrada: o ponto a d metros do eixo (s = -1 oeste, +1 leste) na altura zc, e o giro de quem olha para a estrada
   const lado=(zc,s,d)=>{const t=th(zc),c=Math.cos(t),sn=Math.sin(t);return {x:rx(zc)+s*d*c,z:zc-s*d*sn,ry:Math.atan2(-s*c,s*sn)}};
   const loc=(P,lx,lz)=>{const c=Math.cos(P.ry),s=Math.sin(P.ry);return [P.x+c*lx+s*lz,P.z-s*lx+c*lz]};     // ponto no quadro de uma peça
@@ -1518,7 +1518,7 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
       // castelo com (16) a torre da escada e (10) a capela; pegada a ele, a leste, (11) a casa do fazendeiro. Ao norte, (1) o
       // estábulo grande das vacas e, no canto, (5) o outro. Do pátio de cima sai-se para o terraço pela porta do jardim, em arco
       P(-7.9,3.2,Math.PI,g=>celeiroF(g,{L:17.4,D:6,H:3,mat:'telha',cor:CAL3},g),{hx:8.8,hz:3.1,nome:'telheiro'});
-      P(5.1,3.15,0,g=>arcoHG(g,0,CAL3),{hx:2.08,hz:.5,nome:'portão sul (fechado e escorado)'});M(.9,3.15,2.9,3.15,{H:3});
+      P(5.1,3.15,0,g=>arcoHG(g,1,CAL3),{});P(5.1,.6,0,g=>{},{hx:2.08,hz:.5,H:3,gate:1500,nome:'portão sul'});for(const k of [-1,1])P(5.1+k*1.9,3.15,0,g=>{},{hx:.32,hz:3.1,H:3,nome:'pilar do portão sul'});M(.9,3.15,2.9,3.15,{H:3});
       Hs(13,3.15,Math.PI,Object.assign({},CASAS.sobradoT,{L:11.6,D:6.2,H:5.4,k:1.25,cor:CAL3,mat:'ardosia',portas:[[0,.3]],janelas:[[0,.7],[1,.2],[1,.5],[1,.8],[0,.3,2.95],[0,.7,2.95],[1,.2,2.95],[1,.5,2.95],[1,.8,2.95]]}),'casa do jardineiro',4801);
       
       
@@ -1528,7 +1528,7 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
       Hs(9.5,25.5,0,{L:14.6,D:9.6,H:6.6,andar:1,k:1.3,mat:'ardosia',piso:'tabuas',portas:[[0,.5,1.3],[1,.4]],janelas:[[0,.15],[0,.32],[0,.8],[1,.12],[1,.65],[1,.85],[3,.5],[0,.15,3.2],[0,.5,3.2],[0,.8,3.2],[1,.12,3.2],[1,.5,3.2],[1,.85,3.2],[3,.5,3.2]],porta:HEX(0x4a3626),portadas:HEX(0x6a3a2c),seed:41},'castelo de Hougoumont',4711);
       P(18.4,25.5,0,g=>torreHG(g,12.6,CAL3,5.4),{hx:1.7,hz:1.7,nome:'torre do castelo'});
       
-      Hs(24.2,28.4,-Math.PI/2,Object.assign({},CASAS.casa,{L:12,D:8,H:3.4,portas:[[0,.78]],janelas:[[0,.2],[0,.5],[1,.3],[1,.7],[2,.5]]}),'casa do fazendeiro',4712);
+      Hs(24.2,28.4,-Math.PI/2,Object.assign({},CASAS.casa,{L:12,D:8,H:3.4,portas:[[0,.3]],janelas:[[0,.1],[0,.55],[1,.3],[1,.7],[2,.5]]}),'casa do fazendeiro',4712);
       // v105: os prédios de desenho próprio, agora casas (ocupáveis, com as seteiras como postos); a abside da capela, que fica fora
       // do retângulo da casa, vira um obstáculo à parte (do lado de fora do castelo)
       {const cel=(Lc,Dc,Hc,sp,tp)=>(g,r)=>celeiroF(g,{L:Lc,D:Dc,H:Hc,mat:'telha',cor:CAL3,casa:1,semPortinha:sp,tipo:tp},r);
@@ -1565,7 +1565,7 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
       // pelos Coldstream em alturas desiguais), escondido por fora por uma sebe alta; no fundo, o muro de pedra a leste; à esquerda, a
       // sebe ao norte. Do castelo se entra no jardim baixo, das groselheiras, que termina no terraço de pedra com a balaustrada
       // (43 balaústres, pilastras com bolas de pedra); sobem-se uns degraus para os canteiros
-      M(28.3,-1,30.1,-1,{tijolo:1,H:2,nome:'muro do jardim'});M(31.7,-1,110,-1,{tijolo:1,seteira:1,H:2,nome:'muro do jardim'});M(28.3,-1.2,28.3,.6,{tijolo:1,H:2,nome:'muro do jardim'});
+      M(28.3,-1,29.7,-1,{tijolo:1,H:2,nome:'muro do jardim'});M(32.1,-1,110,-1,{tijolo:1,seteira:1,H:2,nome:'muro do jardim'});M(28.3,-1.2,28.3,.6,{tijolo:1,H:2,nome:'muro do jardim'});
       {const Lh=hgU(110)-34.7,nh=Math.ceil(Lh/11.7),l=Lh/nh;for(let k=0;k<nh;k++)P0(34.7+l*(k+.5),-3.5,0,g=>g.at(0,0,0,0,()=>sebe(g,l/1.8,150+k),1.8),{hx:l/2+.4,hz:.75,nome:'sebe alta',sebe:1})}
       M(110,-1,110,68,{H:2.1,nome:'muro do jardim'});S(29,68,58,68,70);S(62,68,110,68,80);
       // v89: o JARDIM PEQUENO (a horta murada ao sul da casa do jardineiro e da estrebaria, de canteiros direitos), o TERRAÇO ao longo
@@ -1925,7 +1925,18 @@ function alpendreHG(g,L,D){for(const sx of [-1,0,1])for(const sz of [-1,1])box(g
 // a balaustrada do terraço do jardim: base de pedra, balaústres e o corrimão; nas pontas, pilastras com bolas de pedra
 function balaustradaHG(g,len){box(g,[0,.12,0],[len/2,.12,.22],PEDRA[0]);const n=Math.round(len/.32);for(let i=0;i<n;i++){const x=-len/2+(i+.5)*len/n;box(g,[x,.5,0],[.06,.26,.06],PEDRA[(i%2)+1])}
   box(g,[0,.82,0],[len/2,.06,.18],PEDRA[2]);for(const k of [-1,1]){box(g,[k*(len/2-.15),.55,0],[.2,.55,.2],PEDRA[0]);blob(g,[k*(len/2-.15),1.28,0],[.17,.17,.17],PEDRA[2],3,.1)}}
-const api={vacaM,janelaTabuas,loft,cavaloPecas,carroPecas,cavalo,mundoPrep,igreja,parapeito,estacas,igrejaF,lapide,tendaRedonda,tendaOficiais,fogueiraCozinha,cercaVaras,palicada,muroTijolo,muroCaiado,gradeFerro,muroRuina,tina,carrinhoMao,escada,varal,colmeias,espantalho,caixotes,cesto,marco,oratorio,latrina,ferramentas,galinheiro,bau,relogio,berco,roca,comoda,mapaCampanha,pintaChao,sombraChao,calcada:calcada,moinho,capelaF,celeiroF2:celeiroF,folhaPorta,caldeirao,banquinho,tronco,cadeira,tapete,prateleira,mesaPosta,ensarilhadas,miudezas,barricadaP,trincheira,barraca,fogueira,cruz,poste,arvoreLeve,Geo,Mapa,terreno,calcada,sulcos,pocas,barricada,capim,carvalho,choupo,arvoreMorta,arbusto,sebe,casa,celeiro,capela,muro,portao,poco,cerca,meda,carroca,pedra,campo,vitrine,HEX,noise,fbm,
+function portaoHG(g,quebrado){const W=3.2,M0=MADF[1],M1=MADF[0],M2=K(MADF[1],.78);
+  const folha=()=>{box(g,[0,1.45,0],[W/4-.06,1.4,.05],M0);for(const y of [.5,1.45,2.4])box(g,[0,y,.06],[W/4-.06,.07,.02],M2);for(const x of [-.5,0,.5])box(g,[x*(W/4-.1),1.45,-.055],[.012,1.4,.006],M2);for(const y of [.6,2.3])box(g,[W/4-.2,y,.07],[.12,.03,.012],FER)};
+  if(!quebrado){for(const k of [-1,1])g.at(k*W/2*.55,0,0,0,folha);
+    // a tranca e as escoras
+    box(g,[0,1.25,-.13],[W/2-.1,.08,.05],M1);
+    for(const k of [-1,1]){const n=7;for(let i=0;i<n;i++){const t=i/(n-1);box(g,[k*.75,.12+t*1.25,-1.35+t*1.2],[.06,.09,.11],M1)}}
+    return}
+  // arrombado: uma folha caída para dentro, a outra torta na dobradiça, lascas pelo chão
+  box(g,[-W/4+.1,.06,-1.55],[W/4-.06,.05,1.4],M0);for(const z of [.6,1.55,2.5])box(g,[-W/4+.1,.12,-z],[W/4-.06,.02,.07],M2);
+  g.at(W/2-.08,0,0,1.25,()=>{box(g,[-(W/4-.06),1.4,0],[W/4-.06,1.35,.05],M0);for(const y of [.5,1.45,2.4])box(g,[-(W/4-.06),y,.06],[W/4-.06,.07,.02],M2)});
+  for(let i=0;i<9;i++){const a=i*2.4,r=.5+((i*37)%10)*.13;box(g,[Math.cos(a)*r*1.2,.04,-.4-Math.sin(a)*r-(i%3)*.5],[.05+(i%3)*.06,.03,.3+(i%2)*.2],i%2?M1:M2)}}
+const api={portaoHG,vacaM,janelaTabuas,loft,cavaloPecas,carroPecas,cavalo,mundoPrep,igreja,parapeito,estacas,igrejaF,lapide,tendaRedonda,tendaOficiais,fogueiraCozinha,cercaVaras,palicada,muroTijolo,muroCaiado,gradeFerro,muroRuina,tina,carrinhoMao,escada,varal,colmeias,espantalho,caixotes,cesto,marco,oratorio,latrina,ferramentas,galinheiro,bau,relogio,berco,roca,comoda,mapaCampanha,pintaChao,sombraChao,calcada:calcada,moinho,capelaF,celeiroF2:celeiroF,folhaPorta,caldeirao,banquinho,tronco,cadeira,tapete,prateleira,mesaPosta,ensarilhadas,miudezas,barricadaP,trincheira,barraca,fogueira,cruz,poste,arvoreLeve,Geo,Mapa,terreno,calcada,sulcos,pocas,barricada,capim,carvalho,choupo,arvoreMorta,arbusto,sebe,casa,celeiro,capela,muro,portao,poco,cerca,meda,carroca,pedra,campo,vitrine,HEX,noise,fbm,
   casaF,casaV,CASAS,celeiroF,capelaF,cercaVime,cercaTabuas,muroPedra,cancela,lenha,bebedouro,olmo,copa,carrocaF,carrocao,carroMunicao,canhao,pilhaMunicao,destrocos,salgueiro,macieira,centeio,rodaF,telhadoF,paredeF,VITRINES:VIT};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Cenario=api;
 })(typeof window!=='undefined'?window:this);
