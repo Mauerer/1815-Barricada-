@@ -1,0 +1,34 @@
+// v108 (navegador, Hougoumont sozinho): OS INFECTADOS SOBEM A ESCADA? O pelotão I guarnece o castelo (janelas de baixo e de cima);
+// 30 infectados nascem no pátio diante da porta. Mede, de 10 em 10 s: quantos entraram, quantos estão na escada e em cima, os golpes
+// em homens de cima e os golpes dos homens de cima. Uso: OUT=exp108 node rel/tescada108.js
+const {chromium}=require('playwright'),fs=require('fs');const OUT=process.env.OUT||'exp108',N=+(process.env.N||30),CASA=process.env.CASA||'castelo de Hougoumont';
+(async()=>{fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']});
+const ctx=await b.newContext({viewport:{width:915,height:412},hasTouch:true,isMobile:true,deviceScaleFactor:2});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push('ERR '+e.message+' '+(e.stack||'').split('\n').slice(1,3).join(' ')));
+await p.addInitScript(()=>{window.FSQ_HG=1});
+const ev=x=>p.evaluate(x=>{try{return __ev(x)}catch(e){return 'EXC '+e.message}},x);
+await p.goto('file://'+process.cwd()+'/'+(process.env.PAGE||'real.html')+'?intro#campanha');await p.waitForTimeout(1500);await p.evaluate(()=>{document.body.classList.add('kfull');window.dispatchEvent(new Event('resize'))});
+await p.waitForFunction(()=>__ev('kReady&&!kBakeQ&&!kLoading&&!!kCap2&&kCap2.fase>=1'),null,{timeout:300000});
+for(let k=0;k<8;k++){await ev('kDlgNext(false);kDlgNext(false);1');await p.waitForTimeout(500)}
+await ev('kDlgQ.length=0;if(kDlgC)kDlgNext(true);kFortDica=2;1');
+const bloco=T=>ev('(function(){const S=kS,dt=.05;for(let q=0;q<'+T+'/dt;q++){S.step(dt);kGuide(dt,S);S.events.length=0;kDlgQ.length=0;if(S.over)break}if(kDlgC)kDlgNext(true);return 1})()');
+await bloco(5);await ev('kCap2.t=99999;1');
+console.log(await ev(`(function(){const S=kS;let hi=-1;for(let k=0;k<S.H.length;k++)if(S.H[k].nome==='${CASA}')hi=k;window.__hi=hi;const h=S.H[hi];S.man=-1;S.sel=0;const n=S.garrison(hi);S.sel=-1;return 'casa '+h.nome+': postos '+h.posts.length+' (em cima '+h.posts.filter(function(p){return p.alto}).length+'), escada '+(h.esc?'sim':'NÃO')+', mandados '+n})()`));
+await bloco(60);await ev('kCap2.fim=true;1');
+console.log(await ev(`(function(){const process_SO=${+(process.env.SO_CIMA||0)};const S=kS,hi=window.__hi,h=S.H[hi];let c=0,bx=0;for(let i=0;i<S.nS;i++)if(S.sgar[i]&&S.shs[i]===hi){if(S.sup[i]>=1)c++;else bx++}
+  if(process_SO){for(let i=0;i<S.nS;i++){if(S.sgar[i]&&S.shs[i]===hi&&S.sup[i]>=1)continue;if(i===S.cap){S.sx[i]+=400;S.slx[i]+=400;continue}S.ss[i]=CampSim.ST.S_DEAD;S.sin[i]=0;S.sgar[i]=0;S.shs[i]=-1}bx=0;if(process_SO>1)S.ammo=0}const d=h.d[0];let n=0;for(let k=0;k<${N};k++){const a=k*2.4,r=2.5+(k%6)*.9,zi=S.addZombie(d.x+d.nx*(4+r)+Math.cos(a)*r*.5,d.z+d.nz*(4+r)+Math.sin(a)*r*.5,k%K_ZT.length,CampSim.ST.Z_IDLE,k%3===0,0);if(zi>=0)n++}S.dbgM=[];return 'homens em cima '+c+', em baixo '+bx+'; infectados postos '+n})()`));
+let foto=0;
+if(process.env.DBG){await bloco(14);for(let q=0;q<16;q++){await bloco(1);console.log(await ev(`(function(){const S=kS,hi=window.__hi,ST=CampSim.ST,NZ=Object.keys(ST).filter(function(k){return k.slice(0,2)==='Z_'}).reduce(function(o,k){o[ST[k]]=k.slice(2);return o},{}),h={};let up=[];for(let i=0;i<S.nZ;i++){const k=NZ[S.zs[i]]+(S.zs[i]<ST.Z_DYING?(S.zin[i]?' in':' fora'):'');h[k]=(h[k]||0)+1;if(S.zs[i]<ST.Z_DYING&&S.zup[i]>0)up.push(+S.zup[i].toFixed(2))}return JSON.stringify(h)+' up '+JSON.stringify(up)+' mortosZ '+S.kills+' ev '+JSON.stringify((S.dbgM||[]).length)})()`))}}
+for(let t=10;t<=+(process.env.T||240);t+=10){await bloco(10);
+  const r=JSON.parse(await ev(`(function(){const S=kS,hi=window.__hi,ST=CampSim.ST;let den=0,esc=0,cima=0,viv=0,hc=0,hb=0;for(let i=0;i<S.nZ;i++){if(S.zs[i]>=ST.Z_DYING)continue;viv++;if(S.zin[i]===hi+1){den++;if(S.zup[i]>=1)cima++;else if(S.zup[i]>0)esc++}}
+    for(let i=0;i<S.nS;i++)if(S.sgar[i]&&S.shs[i]===hi&&S.ss[i]<ST.S_DOWN){if(S.sup[i]>=1)hc++;else hb++}
+    const m=window.__m=window.__m||{zc:0,zb:0,sc:0,sb:0};(S.dbgM||[]).forEach(function(e){if(e[0]===1){if(e[7]>=.5)m.zc++;else m.zb++}else{if(e[7]>=.5)m.sc++;else m.sb++}});S.dbgM=[];
+    return JSON.stringify({viv:viv,den:den,esc:esc,cima:cima,hc:hc,hb:hb,m:m})})()`));
+  console.log('t',t,'infectados',r.viv,'| dentro da casa',r.den,'| na escada',r.esc,'| em cima',r.cima,'| homens em cima',r.hc,'em baixo',r.hb,'| golpes de infectado em cima/baixo',r.m.zc+'/'+r.m.zb,'| golpes de homem em cima/baixo',r.m.sc+'/'+r.m.sb);
+  if((r.cima+r.esc>0)&&foto<3){foto++;await ev(`(function(){const S=kS,h=S.H[window.__hi];kPan=null;kTx=h.x;kTz=h.z;kHalfT=kHalf=7;return 1})()`);await p.waitForTimeout(2600);await ev('kDlgQ.length=0;if(kDlgC)kDlgNext(true);phaseEl.hidden=true;kToastT=0;kMaoDS=null;kMaoDT=0;1');await p.evaluate(()=>{const d=document.getElementById('kdlg');if(d)d.hidden=true});await p.waitForTimeout(300);await p.screenshot({path:OUT+'/escada_'+foto+'.jpg',type:'jpeg',quality:90})}
+  if(!r.viv||(!r.hc&&!r.hb))break}
+console.log(await ev(`(function(){const uvq=function(x,z){const V=kCap2.V,dx=x-V[0],dz=z-V[1];return [+(dx*HG_C-dz*HG_S).toFixed(1),+(-dx*HG_S-dz*HG_C).toFixed(1)]};const S=kS,hi=window.__hi,h=S.H[hi],ST=CampSim.ST,NZ=Object.keys(ST).filter(function(k){return k.slice(0,2)==='Z_'}).reduce(function(o,k){o[ST[k]]=k.slice(2);return o},{}),R=[];const L=function(x,z){const dx=x-h.x,dz=z-h.z,c=Math.cos(h.ry||0),s=Math.sin(h.ry||0);return [+(dx*c-dz*s).toFixed(1),+(dx*s+dz*c).toFixed(1)]};
+  for(let i=0;i<S.nZ;i++){if(S.zs[i]>=ST.Z_DYING)continue;const j=S.ztg[i];let ob='';const O=S.obstArr;for(let k=0;k<O.length;k++){const o=O[k];if(k===h.ob||Math.abs(o.x)>1e6)continue;let d;if(o.r!==undefined)d=Math.hypot(S.zx[i]-o.x,S.zz[i]-o.z)-o.r;else{const ex=S.zx[i]-o.x,ez=S.zz[i]-o.z,c=Math.cos(o.ry||0),s=Math.sin(o.ry||0);d=Math.max(Math.abs(ex*c-ez*s)-o.hx,Math.abs(ex*s+ez*c)-o.hz)}if(d<.45)ob+=(o.nome||'?')+'('+(o.hx||o.r).toFixed(1)+'x'+(o.hz||0).toFixed(1)+') '}
+  R.push({uv:uvq(S.zx[i],S.zz[i]),campo:S.zCampo(S.zx[i],S.zz[i]),zrt:S.zrt?+S.zrt[i].toFixed(0):0,ass:S.zass[i],st:NZ[S.zs[i]],zin:S.zin[i],dEsc:h.esc?+Math.hypot(S.zx[i]-h.esc[0],S.zz[i]-h.esc[1]).toFixed(1):null,ob:ob,up:+S.zup[i].toFixed(2),tg:j,tgUp:j>=0?S.sup[j]:null,tgIn:j>=0?S.sin[j]:null,zdt:+S.zdt[i].toFixed(1)})}
+  const M=[];for(let i=0;i<S.nS;i++)if(S.sgar[i]&&S.shs[i]===hi&&S.ss[i]<ST.S_DYING)M.push({i:i,ss:S.ss[i],up:S.sup[i],p:L(S.sx[i],S.sz[i]),hp:S.shp[i]});
+  return JSON.stringify({portas:h.d.map(function(d){return uvq(d.x,d.z).concat([d.open?1:0,d.hp])}),jan:h.jw.filter(function(d){return d.open}).map(function(d){return uvq(d.x,d.z)}),casa:{c:uvq(h.x,h.z),hx:h.hx,hz:h.hz,esc:h.esc?uvq(h.esc[0],h.esc[1]).concat(uvq(h.esc[2],h.esc[3])):null,hi1:hi+1},z:R,homens:M})})()`));
+console.log(errs.slice(0,5).join('\n')||'sem erros');await b.close()})();

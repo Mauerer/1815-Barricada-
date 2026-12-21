@@ -451,9 +451,12 @@ function kFogStep(dt,S){const F=kFog;if(!F)return;const N=F.N,FC=F.FC,FE=F.FE,in
     // v78: a fogueira do acampamento dos franceses (depois do pedido de ajuda) e a casa sitiada aparecem através da névoa
     kEvs.forEach(function(e){if(e.fim||!e.on)return;if(e.t==='resgate'&&e.pediu)stamp(e.cx,e.cz,13);else if(e.t==='paiol'&&e.fase===1)stamp(e.cx,e.cz,11);else if(e.t==='casa'&&e.fase>=1&&e.h!==undefined&&S.H[e.h]){const d=S.H[e.h].d[e.di];stamp(d.x+d.nx*3,d.z+d.nz*3,9)}});
     for(let k=0;k<N*N;k++){const v=T[k]*255;if(v>X[k])X[k]=v}
-    for(let q=0;q<kChunks.length;q++){const c=kChunks[q],b=c.userData.bb;let on=false;for(let j=b[2];j<=b[3]&&!on;j+=2){const r=j*N;for(let i=b[0];i<=b[1];i+=2)if(X[r+i]>0){on=true;break}}c.visible=on}}
+    for(let q=0;q<kChunks.length;q++){const c=kChunks[q],b=c.userData.bb;let on=false;for(let j=b[2];j<=b[3]&&!on;j+=2){const r=j*N;for(let i=b[0];i<=b[1];i+=2)if(X[r+i]>0){on=true;break}}c.userData.on=on}}
   const k=Math.min(1,dt*6);for(let q=0;q<N*N;q++){V[q]+=(T[q]-V[q])*k;D[q*4]=V[q]*255;D[q*4+1]=X[q]}F.tex.needsUpdate=true}
-function kRender(){const W=kPixW,H=kPixH;if(!kFog||!(renderer.capabilities.isWebGL2||renderer.extensions.has('WEBGL_depth_texture'))){renderPost(kScene,camK,.46,.22,.3,.3,1,.8,.9,W,H);return}
+const kCullF=new THREE.Frustum(),kCullM=new THREE.Matrix4(),kCullI=new THREE.Matrix4(),kCullB=new THREE.Box3();
+function kChunkCull(){if(!kChunks.length)return;camK.updateMatrixWorld();kCullM.multiplyMatrices(camK.projectionMatrix,kCullI.copy(camK.matrixWorld).invert());kCullF.setFromProjectionMatrix(kCullM);
+  for(let q=0;q<kChunks.length;q++){const c=kChunks[q];if(c.userData.on===false){c.visible=false;continue}const bb=c.geometry.boundingBox;if(!bb){c.visible=true;continue}c.frustumCulled=false;kCullB.copy(bb);const p=c.parent&&c.parent.position;if(p&&(p.x||p.y||p.z))kCullB.translate(p);c.visible=kCullF.intersectsBox(kCullB)}}
+function kRender(){kChunkCull();const W=kPixW,H=kPixH;if(!kFog||!(renderer.capabilities.isWebGL2||renderer.extensions.has('WEBGL_depth_texture'))){renderPost(kScene,camK,.46,.22,.3,.3,1,.8,.9,W,H);return}
   if(!kPMat){kPMat=kPostMat();kPScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),kPMat))}
   if(!kPRT||kPRT.width!==W||kPRT.height!==H){if(kPRT){kPRT.depthTexture.dispose();kPRT.dispose()}const dt=new THREE.DepthTexture(W,H);dt.type=THREE.UnsignedIntType;dt.minFilter=dt.magFilter=THREE.NearestFilter;
     kPRT=new THREE.WebGLRenderTarget(W,H,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,format:THREE.RGBAFormat,depthBuffer:true,stencilBuffer:false});kPRT.depthTexture=dt}
@@ -1951,7 +1954,7 @@ function kPoca(x,z,r,T,at){const G=kG;if(!G)return;if(G.pool.length>=48)G.pool.s
 // sentido do osso (do pai para ele: o coto aponta para lá)
 function kGoreOsso(S,z,k,d,b,out,dir){const G=kG;if(!G.rig)G.rig=cqRig();const R=G.rig,pu=FC.u;zdPoseZ(R,ZDEATH[k],d);if(pu)fBegin(pu);R.root.updateMatrixWorld(true);
   const B=R.bones[b];B.getWorldPosition(out);if(dir){B.parent.getWorldPosition(G.w);dir.subVectors(out,G.w);const l=dir.length()||1;dir.multiplyScalar(1/l)}
-  const f=S.zf[z],c=Math.cos(f),s=Math.sin(f),x=out.x,zz=out.z,zin=S.zin[z]?kHin(S.zin[z]):undefined;out.x=S.zx[z]+x*c+zz*s;out.z=S.zz[z]-x*s+zz*c;out.y+=zin===undefined?kHgt(S.zx[z],S.zz[z]):zin;
+  const f=S.zf[z],c=Math.cos(f),s=Math.sin(f),x=out.x,zz=out.z,zin=S.zin[z]?kHin(S.zin[z])+(S.zup?S.zup[z]*K_ANDAR:0):undefined;out.x=S.zx[z]+x*c+zz*s;out.z=S.zz[z]-x*s+zz*c;out.y+=zin===undefined?kHgt(S.zx[z],S.zz[z]):zin;
   if(dir){const a=dir.x,e=dir.z;dir.x=a*c+e*s;dir.z=-a*s+e*c}return out}
 function kGoreVe(x,y,z){return kInView(x,y,z)&&kFogVis(x,z)>.05}
 // a tabela dos eventos de sangue e pó de cada finalização (classe K, golpe f da tabela CampSim.FIN), com o ponto do corpo no espaço
@@ -2310,9 +2313,20 @@ function kLoadStep(dt){if(!kLoadOn)return;const el=kEl('kload');
   if(kWP&&kPtS&&!kEl('kl-cb').textContent){const s0=kS0>0?kS0:kWP.camp.s+30;let c=0;for(let k=0;k<kPtS.length;k++)if(kPtS[k]<=s0+170)c=k;const C=K_CAPIT[c]||['',''];kEl('kl-ca').textContent='Capítulo '+C[0];kEl('kl-cb').textContent=kWP.PT[c].n;kEl('kl-cc').textContent=C[1]}
   if(done&&kLoadP>.985){kLoadHold+=dt;if(window.K_TESTE&&kAvOff){kLoadOn=false;el.hidden=true;document.body.classList.remove('kload');return}if(kLoadHold>.35){el.classList.add('sai');kLoadEnd=1.25}}}
 // ---------- um quadro
+let kAutoK=1,kAutoLo=0,kAutoHi=0,kAutoDn=0,kAutoG=0,kFpsEl=null;
+function kAutoPasso(stall){if(stall||kBakeQ||kLoading)kAutoG=0;else kAutoG++;
+  if(CFG.auto&&kAutoG>=16&&!stall&&kReady&&!kPause&&!kBakeQ&&!kBuildQ&&!kLoading&&!kCtxLost&&!document.hidden&&kFps>0&&(!window.K_TESTE||window.K_AUTO_T)){
+    if(kFps<26){kAutoLo++;kAutoHi=0}else if(kFps>=36){kAutoHi++;kAutoLo=0}else{kAutoLo=Math.max(0,kAutoLo-1);kAutoHi=0}
+    if(kAutoLo>=6&&kAutoK>.53){kAutoK=Math.max(.52,+(kAutoK-.12).toFixed(2));kAutoLo=0;kAutoDn++}
+    else if(kAutoHi>=40&&kAutoK<1&&kAutoDn<=3){kAutoK=Math.min(1,+(kAutoK+.12).toFixed(2));kAutoHi=0}}
+  else if(!CFG.auto&&kAutoK!==1){kAutoK=1;kAutoLo=kAutoHi=kAutoDn=0}
+  if(CFG.fps){if(!kFpsEl){kFpsEl=document.createElement('div');kFpsEl.id='kfps';kFpsEl.style.cssText='position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:7;pointer-events:none;font:600 11px monospace;color:#efe3c8;text-shadow:0 1px 2px #000,0 0 3px #000;white-space:nowrap';stage.appendChild(kFpsEl)}
+    kFpsEl.hidden=false;kFpsEl.textContent=kFps+trL(' qps',' fps')+(kAutoK<1?' · '+Math.round(kAutoK*100)+'%':'')+' · '+kPixW+'×'+kPixH}
+  else if(kFpsEl)kFpsEl.hidden=true}
+window.kAutoDbg=function(){return {k:kAutoK,lo:kAutoLo,hi:kAutoHi,dn:kAutoDn,fps:kFps}};
 function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtxLost)return;if(kCap2Res&&kS&&!kCap2&&!kBakeQ){kHgEsp={res:kCap2Res,t:0};kCap2Res=null}else if(window.FSQ_HG&&kS&&!kCap2&&!kBakeQ&&kMap&&kMap.real&&!kS.over&&kIntroDone)kCap2Start(kS);
   if(kHgEsp&&kS&&!kCap2&&!kBakeQ&&kMap&&kMap.real){kHgEsp.t+=kRdt;if((kMap.half===K_RH_HG&&!kGenBusy&&!kBuildQ)||kHgEsp.t>60){const r=kHgEsp.res;kHgEsp=null;kCap2Start(kS,r)}}if(kBakeQ){kBakeStep();return}
-  {const nw=performance.now();if(!kFpsT)kFpsT=nw;kFpsN++;if(nw-kFpsT>500){kFps=Math.round(kFpsN*1000/(nw-kFpsT));kFpsT=nw;kFpsN=0}}   // qps de verdade (o dt do laço vem limitado)
+  {const nw=performance.now();if(!kFpsT)kFpsT=nw;kFpsN++;if(nw-kFpsT>500){const stall=nw-kFpsT>1500;kFps=Math.round(kFpsN*1000/(nw-kFpsT));kFpsT=nw;kFpsN=0;kAutoPasso(stall)}}   // qps de verdade (o dt do laço vem limitado)
   const S=kS,ST=CampSim.ST,sim=(kPause||(kGira&&!window.K_SEMGIRA))?0:Math.min(dt,.05)*(kSlow?.15:1)*kVel;if(sim>0){const n=Math.max(1,Math.ceil(sim/.05-1e-6));for(let q=0;q<n;q++)S.step(sim/n)}
   if(kMap.real&&!kGenBusy&&!S.over){const Hc=kHgFixo()?kHgCentro():null;if(Hc?Math.abs(kMap.real.cx-Hc[0])+Math.abs(kMap.real.cz-Hc[1])>1:Math.max(Math.abs(S.ax),Math.abs(S.az))>40){kGenBusy=true;kGenT=performance.now();const tok=kTok;kGen(Hc?Hc[0]:kSnap(S.ax+kOx),Hc?Hc[1]:kSnap(S.az+kOz),function(m){if(tok!==kTok)return;kGenMs=Math.max(kGenMs,performance.now()-kGenT);kBuildQ={m:m,i:0,g:null}})}}
   if(kBuildQ)kBuildStep();kGuide(sim,S);kFogStep(dt,S);kMarchaStep(sim,S);if(kCap2)kCap2Step(sim,S);if(kWag)kWagStep(sim,S);kChuvaStep(sim,S);kHoraStep(sim);kMiniStep(dt,S);
@@ -2349,7 +2363,7 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtx
   // Assim um boneco e uma casa são desenhados na mesma grade, com o mesmo grão: de perto, pixels grandes e nítidos em tudo;
   // de longe, a imagem inteira é reduzida de uma vez. A câmera anda de pixel em pixel, para o chão não tremer sob os homens.
   {const PPM=K_CW/(2*K_HALF),asp=Math.max(.2,cv.width/Math.max(1,cv.height)),DR=260,rmax=Math.sqrt((CFG.res>=1080?4.6e6:CFG.res>=720?3.2e6:1.8e6)/asp);let H,hh;
-    if(CFG.pix){const rows=2*kHalf*PPM;H=Math.max(64,Math.round(Math.min(rows,rmax)/2)*2);hh=rows<=rmax?H/(2*PPM):kHalf}else{H=cv.height&~1;hh=kHalf}
+    if(CFG.pix){const rows=2*kHalf*PPM;H=Math.max(64,Math.round(Math.min(rows,rmax)*kAutoK/2)*2);hh=rows<=rmax&&kAutoK>=1?H/(2*PPM):kHalf}else{H=Math.max(64,Math.round(cv.height*kAutoK)&~1);hh=kHalf}
     const W=Math.max(64,Math.round(H*asp/2)*2),hw=hh*W/H,ppm=H/(2*hh);kPixW=W;kPixH=H;kPix1=Math.abs(ppm-PPM)<PPM*.01;camK.left=-hw;camK.right=hw;camK.top=hh;camK.bottom=-hh;camK.updateProjectionMatrix();
     kTy=kHgt(kTx,kTz);let px=kTx+DR*sa*ce,py=kTy+DR*se,pz=kTz+DR*ca*ce;const ux=-sa*se,uy=ce,uz=-ca*se,s1=1/ppm,a=px*ca-pz*sa,b=px*ux+py*uy+pz*uz,da=a-Math.round(a/s1)*s1,db=b-Math.round(b/s1)*s1;px-=ca*da+ux*db;py-=uy*db;pz-=-sa*da+uz*db;
     camK.position.set(px,py,pz);camK.lookAt(px-sa*ce,py-se,pz-ca*ce);camK.updateMatrixWorld();kCamPix[0]=Math.round((a-da)*ppm);kCamPix[1]=Math.round((b-db)*ppm);kVw.px=px;kVw.py=py;kVw.pz=pz;kVw.rx=ca;kVw.rz=-sa;kVw.ux=ux;kVw.uy=uy;kVw.uz=uz;kVw.hw=hw;kVw.hh=hh;kScene.fog.near=DR+70;kScene.fog.far=DR+260;
@@ -2388,7 +2402,7 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtx
     else if(st!==ST.Z_IDLE){if(S.zv[i]||S.zsp[i]>2.1){nm='run';k=Math.floor(S.zph[i]/8.3*12)%12}else{nm='walk';k=Math.floor(S.zph[i]/(Math.PI/6))%12}}
     if(S.zpl[i]>0&&st<ST.Z_DYING&&st!==ST.Z_LEAP)zy=S.zpl[i];let zx=S.zx[i],zz=S.zz[i];
     if(kZPulo.size){const pu=kZPulo.get(i);if(pu){const u=(S.time-pu[0])/(pu.length>7?pu[7]:.62);if(u>=1||u<0||st>=ST.Z_DYING)kZPulo.delete(i);else if(pu.length>7){const q=kSobe(u,pu[3],pu[6]);zx=pu[1]+(pu[4]-pu[1])*q[0];zz=pu[2]+(pu[5]-pu[2])*q[0];zy=q[1];nm='climb';k=q[2]}else{const e=u*u*(3-2*u);zx=pu[1]+(pu[4]-pu[1])*e;zz=pu[2]+(pu[5]-pu[2])*e;zy=pu[3]*(1-e)+Math.sin(Math.PI*u)*.85;nm='leap';k=u<.12?0:u<.24?1:u<.52?2:u<.8?3:u<.92?4:5}}}
-    const zin=S.zin[i]?kHin(S.zin[i]):undefined,gy=zy+(zin===undefined?kHgt(zx,zz):zin);if(!kInView(zx,gy,zz))continue;let tz=1;if(S.zgr[i]&&!S.zgD[i]&&st<ST.Z_DYING){tz=1.45;if(S.zgT[i]>0){tz=1.55+.5*Math.abs(Math.sin(S.time*9));nm='hit';k=Math.min(5,S.zgT[i]/2.2*6)}}kCell(L,n,zx,zz,7+S.ztype[i],nm,k,S.zf[i],tz,gy,zb,S.zv[i]);kOnGnd(SA,n*16,zx,zz,.03,zin);n++}
+    const zin=S.zin[i]?kHin(S.zin[i])+(S.zup?S.zup[i]*K_ANDAR:0):undefined,gy=zy+(zin===undefined?kHgt(zx,zz):zin);if(!kInView(zx,gy,zz))continue;let tz=1;if(S.zgr[i]&&!S.zgD[i]&&st<ST.Z_DYING){tz=1.45;if(S.zgT[i]>0){tz=1.55+.5*Math.abs(Math.sin(S.time*9));nm='hit';k=Math.min(5,S.zgT[i]/2.2*6)}}kCell(L,n,zx,zz,7+S.ztype[i],nm,k,S.zf[i],tz,gy,zb,S.zv[i]);kOnGnd(SA,n*16,zx,zz,.03,zin);n++}
   // v65: a gente da estrada (os de tocaia só aparecem quando se mostram, ou quando o francês avisou deles)
   for(let p=0;p<S.nP;p++){const st=S.ps[p];if(st===ST.P_DEAD||(st===ST.P_HIDE&&!S.pinfo[p])||(st===ST.P_LOAD&&S.pcob[p]&&S.pk[p]===ST.P_MIL))continue;if(kFogVis(S.px[p],S.pz[p])<.05)continue;const gp=kHgt(S.px[p],S.pz[p]);if(!kInView(S.px[p],gp,S.pz[p]))continue;const t=S.pt[p],w=S.pdk[p]||1;let nm='stand',k=0;
     if(st===ST.P_DYING){if(S.pk[p]===ST.P_FRA)nm='ae'+w;else{const FT=K_FT[w];if(t<FT){nm='f'+w;k=t/FT*10}else nm='c'+w}}
@@ -2407,7 +2421,7 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtx
         kDeadOn[i]=1;mud=true;const cp=S.cpose[i];kCell(kDead,i,S.cx[i],S.cz[i],S.cset[i],cp>=50&&cp<66?'zc'+(cp-50):cp===16&&S.cset[i]>=7?'corpse2':cp>20&&cp<24?'c'+(cp-20):cp>30&&cp<34?'ae'+(cp-30):cp===40?'pc':'corpse',0,S.cf[i],S.ckind[i]===0?.92:1,kHgt(S.cx[i],S.cz[i]),0,0,S.ckind[i]===0?null:kAppCorpo(i))}
       kDeadN=S.nC;kDead.g.instanceCount=S.nC;if(mud){kDead.aP.needsUpdate=true;kDead.aC.needsUpdate=true;kDead.aV.needsUpdate=true}}}
   // fotografa as figuras encomendadas neste quadro (até 5 ms; mais folgado se o jogo está parado)
-  {const muita=kWant.length+kWantP.length>40&&kFps>45;kBakeSome(kPause?12:muita?9:5,kPause?40:muita?26:14)}
+  {const muita=kWant.length+kWantP.length>40&&kFps>45;kBakeSome(kPause?12:muita?9:kFps<28?3:5,kPause?40:muita?26:kFps<28?6:14)}
   // v68: o telhado some devagar (e volta devagar) quando há homens dentro, e só se a câmera está perto o bastante para ver o
   // interior; de longe fica no lugar. Antes sumia e voltava de uma vez a cada homem que entrava ou saía para revistar a casa
   kVisStep(dt,S);let kCutK=0;const cSa=Math.sin(kAz),cCa=Math.cos(kAz);
@@ -2416,7 +2430,7 @@ function stepCamp(dt){kRdt=kRealDt();kLoadStep(kRdt);kPausaUi();if(!kReady||kCtx
     if(tira)ud.hold=1.4;else if(ud.hold>0){ud.hold-=dt;tira=true}
     const a0=ud.a===undefined?1:ud.a,alvo=tira?0:1;let a=a0+(alvo-a0)*Math.min(1,dt*6);if(Math.abs(a-alvo)<.03)a=alvo;ud.a=a;
     if(a>=1){if(R.material!==CEN_MAT)R.material=CEN_MAT;R.visible=true}else if(a<=0){R.visible=false}else{if(!ud.mt){ud.mt=CEN_MAT.clone();ud.mt.transparent=true;ud.mt.depthWrite=false}ud.mt.opacity=a;R.material=ud.mt;R.visible=true}
-    const pz=ud.piso;let doisA=false;if(pz){let cima=false,baixo=false;if(a<.5)for(let i=0;i<S.nS&&!(cima&&baixo);i++)if(S.sin[i]===k+1&&S.ss[i]<ST.S_DYING){if(S.sup[i]>.5)cima=true;else baixo=true}pz.visible=cima;doisA=cima&&baixo;
+    const pz=ud.piso;let doisA=false;if(pz){let cima=false,baixo=false;if(a<.5)for(let i=0;i<S.nS&&!(cima&&baixo);i++)if(S.sin[i]===k+1&&S.ss[i]<ST.S_DYING){if(S.sup[i]>.5)cima=true;else baixo=true}if(a<.5&&!cima&&S.zup)for(let i=0;i<S.nZ;i++)if(S.zin[i]===k+1&&S.zup[i]>.5&&S.zs[i]<ST.Z_DYING){cima=true;break}pz.visible=cima;doisA=cima&&baixo;
       // v84: gente nos dois andares: o soalho de cima fica translúcido (vê-se o térreo por baixo) e o corte desce ao térreo
       if(doisA){if(!ud.pmt){ud.pmt=CEN_MAT.clone();ud.pmt.onBeforeCompile=function(){};ud.pmt.transparent=true;ud.pmt.opacity=.4;ud.pmt.depthWrite=false}if(pz.material!==ud.pmt)pz.material=ud.pmt}else{if(!K_PISO_MAT){K_PISO_MAT=CEN_MAT.clone();K_PISO_MAT.onBeforeCompile=function(){}}if(pz.material!==K_PISO_MAT)pz.material=K_PISO_MAT}}
     // v83: o corte das paredes viradas para a câmera (a normal de cada uma contra a direção de onde se olha)

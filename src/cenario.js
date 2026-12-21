@@ -1379,10 +1379,10 @@ function mundoPrep(W){const B=250,key=(i,j)=>(i+512)*4096+(j+512),
 // Nada fica em cima da estrada: cada construção é posta ao lado dela, de frente para ela, e conferida (as falhas vêm em 'erros').
 // A estrada conta o que aconteceu: o acampamento abandonado, a quinta, o campo da batalha com a bateria perdida, a vila com a
 // barricada rompida e o cemitério, o bosque, a fazenda queimada e, no fim, o pomar e o muro de Hougoumont cercado de infectados.
-function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,CX=REAL?REAL.cx:0,CZ=REAL?REAL.cz:0,HALF=o.half||150,EXT=HALF+50,TEXT=REAL?EXT:HALF+22,CH=50,NC=Math.ceil(2*EXT/CH),E=Math.PI/2,
+function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,CX=REAL?REAL.cx:0,CZ=REAL?REAL.cz:0,HALF=o.half||150,EXT=HALF+50,TEXT=REAL?EXT:HALF+22,CH=50,NC=Math.ceil(2*EXT/CH),CG=25,NG=Math.ceil(2*EXT/CG),E=Math.PI/2,
     roadX=z=>14*Math.sin(z*.017+.4)+4*Math.sin(z*.041+1),rx=roadX,th=z=>Math.atan(roadX(z+.5)-roadX(z-.5)),
     obst=[],G=[],hordes=[],feasts=[],occ=[],fields=[],yards=[],paths=[],stains=[],erros=[],lugares=[],depois=[],casas=[],aguas=[],sinos=[],wagons=[];
-  for(let i=0;i<NC*NC;i++)G.push(Geo());const gc=(x,z)=>G[Math.min(NC-1,Math.max(0,Math.floor((z+EXT)/CH)))*NC+Math.min(NC-1,Math.max(0,Math.floor((x+EXT)/CH)))];
+  for(let i=0;i<NG*NG;i++)G.push(Geo());const gc=(x,z)=>G[Math.min(NG-1,Math.max(0,Math.floor((z+EXT)/CG)))*NG+Math.min(NG-1,Math.max(0,Math.floor((x+EXT)/CG)))];
   // v65: o relevo da janela, numa grade de 4 m presa às coordenadas do mundo (duas janelas vizinhas dão a mesma altura no
   // mesmo lugar). HG(x, z) lê a grade; a página recebe a grade e monta o chão e põe os bonecos com ela
   let HG=null,HGR=null;
@@ -1759,7 +1759,7 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
   const chao=REAL?(x,z)=>RL.rd(x,z)<2.4?'road':inField(x,z,.5)?'field':yards.some(y=>Math.hypot(x-y.x,z-y.z)<y.r*.8)?'yard':RL.inWood(x,z)?'wood':RL.inPond(x,z)?'water':'grass':(x,z)=>Math.abs(x-rx(z))<4.2?'road':inField(x,z,.5)?'field':yards.some(y=>Math.hypot(x-y.x,z-y.z)<y.r*.8)?'yard':'grass';
   // v83: nem capim nem flores dentro das casas (apareciam no chão de quem olha o interior)
   const naCasa=(x,z)=>{for(const H of casas){const c=Math.cos(H.ry),sn=Math.sin(H.ry),dx=x-H.x,dz=z-H.z;if(Math.abs(dx*c-dz*sn)<H.L/2+.15&&Math.abs(dx*sn+dz*c)<H.D/2+.15)return true}return false};
-  for(let cz=0;cz<NC;cz++)for(let cx=0;cx<NC;cx++){const x0=-EXT+cx*CH,z0=-EXT+cz*CH;if(Math.abs(x0+CH/2)>HALF+20||Math.abs(z0+CH/2)>HALF+20)continue;capim(G[cz*NC+cx],{mat:()=>'grass',h:()=>0},[x0,x0+CH,z0,z0+CH],o.capim||330,REAL?Math.floor(hash2(Math.round((CX+x0)/CH)+31,Math.round((CZ+z0)/CH)+57)*1e5):cz*7+cx,{avoid:(x,z)=>chao(x,z)!=='grass'||naCasa(x,z)});miudezas(G[cz*NC+cx],[x0,x0+CH,z0,z0+CH],o.flores||190,REAL?Math.floor(hash2(Math.round((CX+x0)/CH)+71,Math.round((CZ+z0)/CH)+13)*1e5):cz*11+cx+3,(x,z)=>chao(x,z)!=='grass'||naCasa(x,z))}
+  for(let cz=0;cz<NC;cz++)for(let cx=0;cx<NC;cx++){const x0=-EXT+cx*CH,z0=-EXT+cz*CH;if(Math.abs(x0+CH/2)>HALF+20||Math.abs(z0+CH/2)>HALF+20)continue;for(let q=0;q<4;q++){const xa=x0+(q&1)*CG,za=z0+(q>>1)*CG,gq=gc(xa+CG/2,za+CG/2);capim(gq,{mat:()=>'grass',h:()=>0},[xa,xa+CG,za,za+CG],Math.round((o.capim||330)/4),(REAL?Math.floor(hash2(Math.round((CX+x0)/CH)+31,Math.round((CZ+z0)/CH)+57)*1e5):cz*7+cx)+q*7919,{avoid:(x,z)=>chao(x,z)!=='grass'||naCasa(x,z)});miudezas(gq,[xa,xa+CG,za,za+CG],Math.round((o.flores||190)/4),(REAL?Math.floor(hash2(Math.round((CX+x0)/CH)+71,Math.round((CZ+z0)/CH)+13)*1e5):cz*11+cx+3)+q*7919,(x,z)=>chao(x,z)!=='grass'||naCasa(x,z))}}
   // bandos soltos nos pastos
   if(!REAL)for(let i=0;i<34;i++){const x=(R()-.5)*270,z=-130+R()*225;if(Math.abs(x-rx(z))<10&&z>100)continue;hordes.push([x,z,6+Math.floor(R()*16),4+R()*7,R()<.25?1:0])}
   const MP={text:TEXT,roadX:REAL?null:roadX,fields,yards,paths,stains,real:RL,aguas};

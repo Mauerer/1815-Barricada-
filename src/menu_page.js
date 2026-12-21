@@ -2,7 +2,7 @@
 // As configurações ficam guardadas no aparelho: volume da música e dos efeitos, resolução do desenho (altura em pontos; o
 // palco estica isso em pixel art), tamanho das figuras da campanha (lado de cada figura na folha, em pontos) e, v69, o idioma
 // (0 português, 1 inglês; sem escolha guardada, o do aparelho).
-const MN_RES=360,CFG=(function(){const big=(navigator.deviceMemory||4)>=4,d={musica:.6,efeitos:.7,res:big?720:540,figs:big?80:64,pos:1,pix:1,lang:/^pt/i.test(navigator.language||'pt')?0:1,dif:1,tut:1,voz:1};try{const s=JSON.parse(localStorage.getItem('barricada-cfg2')||'{}');for(const k in d)if(typeof s[k]==='number'&&isFinite(s[k]))d[k]=s[k]}catch(e){}
+const MN_RES=360,CFG=(function(){const big=(navigator.deviceMemory||4)>=4,d={musica:.6,efeitos:.7,res:big?720:540,figs:big?80:64,pos:1,pix:1,lang:/^pt/i.test(navigator.language||'pt')?0:1,dif:1,tut:1,voz:1,fps:0,auto:1};try{const s=JSON.parse(localStorage.getItem('barricada-cfg2')||'{}');for(const k in d)if(typeof s[k]==='number'&&isFinite(s[k]))d[k]=s[k]}catch(e){}
   d.figs=Math.min(96,d.figs);if(renderer.capabilities.maxTextureSize<4096)d.figs=64;return d})();
 function cfgSave(){try{localStorage.setItem('barricada-cfg2',JSON.stringify(CFG))}catch(e){}}
 // ---------- som. Os efeitos e os ambientes são gravações (BigSoundBank.com, de Joseph Sardin, em CC0), carregadas da pasta
@@ -334,6 +334,8 @@ function stepMenu(dt){if(!mnReady)return;mnT+=dt;const t=mnT,wind=.55+.45*Math.s
   // v70: Campanha abre a escolha da dificuldade de uma marcha nova; com uma marcha em andamento, o primeiro botão volta a ela
   function irCampanha(nova){location.hash='#campanha';setTimeout(function(){if(!document.body.classList.contains('kfull'))document.getElementById('k-full').click()},60);if(nova&&kS)setTimeout(function(){kStart()},120)}
   dif.addEventListener('click',function(e){const b=e.target.closest('button');if(!b)return;dif.hidden=true;main.hidden=false;el.classList.remove('cfg');if(b.dataset.a==='voltar')return;if(b.dataset.a==='continuar'){if(kS&&!kS.over){irCampanha(false);return}const G=window.kSalvoLe&&kSalvoLe();if(G){CFG.dif=G.dif;cfgSave();kCarga=G;irCampanha(true)}return}CFG.dif=+b.dataset.d;cfgSave();kCarga=null;kS0=0;irCampanha(true)});
+  {const fg=cfg.querySelector('.grp[data-k="figs"]'),mk=function(k,nome,ops){const d=document.createElement('div');d.className='grp';d.dataset.k=k;const sp=document.createElement('span');sp.textContent=nome;d.appendChild(sp);ops.forEach(function(o){const b=document.createElement('button');b.dataset.v=o[0];b.textContent=o[1];d.appendChild(b)});return d};
+    if(fg&&!cfg.querySelector('.grp[data-k="auto"]')){const L=function(pt,en){return CFG.lang===1?en:pt},a=mk('auto',L('Desempenho','Performance'),[[1,L('Automático','Automatic')],[0,L('Fixo','Fixed')]]),f=mk('fps',L('Quadros/s','Frame rate'),[[0,L('Ocultos','Hidden')],[1,L('Na tela','On screen')]]);fg.parentNode.insertBefore(a,fg.nextSibling);a.parentNode.insertBefore(f,a.nextSibling)}}
   const sync=function(){cfg.querySelectorAll('.grp').forEach(function(gp){const k=gp.dataset.k;gp.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',Math.abs(+b.dataset.v-CFG[k])<1e-6?'true':'false')})})};
   window.menuMusic=function(){const want=tab==='menu'&&CFG.musica>0&&!window.kBootOn;SND.music(want);SND.amb(tab==='menu'?{amb_chuva:.5,amb_vento:.22,bandeira:.08,corvos:.1}:{});foot.textContent='';foot.hidden=true;mnSync()};
   // v77: "Continuar campanha" no menu principal, com a marcha em andamento ou o último ponto salvo
