@@ -853,6 +853,81 @@ html body.kfull #kros button.pru::before{filter:grayscale(1) brightness(.55) con
 html body.camp .phase{pointer-events:none}
 /* v96: as piscadas novas do tutorial (a formação e o Fogo) */
 body[data-tut="forma"] #kform button[data-f="quadrado"],body[data-tut="forma"] #kform button[data-f="coluna"],body[data-tut="fogo"] #k-fogo{animation:ktut 1s steps(1,end) infinite}
+/* ===== v110-ini: HUD menor ===== */
+:root{--pm:calc(var(--dp)*max(1,var(--ns) - 1))}
+#k-form{display:none}
+@media (orientation:landscape){
+html body.kfull.kfull.kfull.kfull{--mm:min(calc(var(--px)*46),26vh);--bw:calc(var(--px)*26);--bt:calc(var(--px)*26)}
+/* o alto, à direita: uma fila de botões ao lado do mapa */
+html body.kfull.kfull.kfull.kfull #kfs{top:calc(var(--px)*2 + var(--sa-top,env(safe-area-inset-top,0px)));right:calc(var(--mm) + var(--px)*6 + var(--sa-right,env(safe-area-inset-right,0px)));flex-direction:row;align-items:flex-start;gap:calc(var(--px)*2)}
+html body.kfull.kfull.kfull.kfull #kfs button,html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord #k-velc,html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord #k-velc[aria-pressed="true"]{width:var(--bt);min-width:0;height:calc(var(--px)*20);min-height:0;margin:0;padding:calc(var(--px)*1) 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;
+  border:0;border-image:none;border-radius:0;background:#0c0906b0;box-shadow:inset 0 0 0 var(--px) #c9a45c88;color:var(--gd);overflow:hidden}
+html body.kfull.kfull.kfull.kfull #kfs button[hidden]{display:none}
+html body.kfull.kfull.kfull.kfull #kfs button .lb,html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord #k-velc .lb,html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord #k-velc[aria-pressed="true"] .lb{display:block;position:static;transform:none;margin:0;font-size:calc(var(--pm)*10);line-height:calc(var(--pm)*10);white-space:nowrap;color:var(--gd);
+  text-shadow:var(--pm) 0 0 var(--gk),calc(var(--pm)*-1) 0 0 var(--gk),0 var(--pm) 0 var(--gk),0 calc(var(--pm)*-1) 0 var(--gk)}
+html body.kfull.kfull.kfull.kfull #kfs button[aria-pressed="true"],html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord #k-velc[aria-pressed="true"]{background:#3a2a10e8;box-shadow:inset 0 0 0 var(--px) var(--gl)}
+/* a velocidade sai da fila das ordens e vai para o lado da Pausa */
+html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord #k-velc{position:fixed;top:calc(var(--px)*2 + var(--sa-top,env(safe-area-inset-top,0px)));right:calc(var(--mm) + var(--px)*6 + (var(--bt) + var(--px)*2)*3 + var(--sa-right,env(safe-area-inset-right,0px)));left:auto;bottom:auto;order:0}
+html body.kfull.kfull.kfull.kfull.kmais #kfs{flex-wrap:wrap;justify-content:flex-end;max-width:calc((var(--bt) + var(--px)*2)*5)}
+html body.kfull.kfull.kfull.kfull #kfs #k-pz{order:-2}html body.kfull.kfull.kfull.kfull:not(.kmais) #kfs #k-pz{margin-right:calc(var(--bt) + var(--px)*2)}
+/* o alto, à esquerda: o lugar e os números que importam */
+html body.kfull.kfull.kfull.kfull #khud{width:auto;max-width:calc(100vw - var(--mm) - (var(--bt) + var(--px)*2)*5 - var(--px)*12 - var(--sa-left,env(safe-area-inset-left,0px)) - var(--sa-right,env(safe-area-inset-right,0px)));padding-right:calc(var(--px)*10)}
+html body.kfull.kfull.kfull.kfull #kh-c-z,html body.kfull.kfull.kfull.kfull #kh-c-wag{display:none}
+/* as ordens: uma fila; a formação abre num leque por cima */
+html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more){grid-template-columns:repeat(6,var(--bw));grid-template-areas:none;grid-auto-rows:calc(var(--px)*21);gap:calc(var(--px)*2);padding:calc(var(--px)*2)}
+html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kform,html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kfil{display:none}
+html body.kfull.kfull.kfull.kfull.kleq #bar-campanha:not(.more)>#kform,html body.kfull.kfull.kfull.kfull.kleq #bar-campanha:not(.more)>#kfil{display:flex;position:absolute;bottom:calc(100% + var(--px)*1);right:0;left:auto;top:auto;gap:calc(var(--px)*2);padding:calc(var(--px)*2);margin:0;
+  background:#0c0906e0;box-shadow:inset 0 var(--px) 0 #c9a45ca8;grid-area:auto}
+html body.kfull.kfull.kfull.kfull.kleq #bar-campanha:not(.more)>#kfil{right:calc((var(--bw) + var(--px)*2)*5 + var(--px)*4)}
+html body.kfull.kfull.kfull.kfull.kleq #bar-campanha:not(.more)>#kform.pel~#kfil{right:calc((var(--bw) + var(--px)*2)*3 + var(--px)*4)}
+html body.kfull.kfull.kfull.kfull.kleq #bar-campanha:not(.more)>#kfil>span,html body.kfull.kfull.kfull.kfull.kleq #bar-campanha:not(.more)>#kform>span{display:none}
+html body.kfull.kfull.kfull.kfull.kleq #bar-campanha:not(.more)>#kform button[data-f="marcha"],html body.kfull.kfull.kfull.kfull.kleq #bar-campanha:not(.more)>#kform button[data-f="salvar"]{display:flex}
+html body.kfull.kfull.kfull.kfull.kleq #bar-campanha:not(.more)>#kform.pel button[data-f="marcha"],html body.kfull.kfull.kfull.kfull.kleq #bar-campanha:not(.more)>#kform.pel button[data-f="salvar"]{display:none}
+html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord #k-filc,html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord button[data-o="ve"],html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord button[data-o="vd"]{display:none}
+html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord #k-form{display:flex;grid-area:1/1}html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord #k-fogo{grid-area:1/2}html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord #k-correr{grid-area:1/3}html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord button[data-o="parar"]{grid-area:1/4}html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord button[data-o="reunir"]{grid-area:1/5}html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord #k-ocup{grid-area:1/6}
+html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord button,html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord button[aria-pressed="true"],html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kform button,html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kfil button{width:var(--bw);height:calc(var(--px)*21);min-width:0;min-height:0;margin:0;padding:calc(var(--px)*1) 0 0;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;position:relative;overflow:hidden}
+html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord button .lb,html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord button[aria-pressed="true"] .lb,html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kform button .lb,html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kfil button .lb{display:block;position:static;transform:none;margin-top:var(--px);font-size:calc(var(--pm)*10);line-height:calc(var(--pm)*10);white-space:nowrap;letter-spacing:0}
+html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord button[aria-pressed="true"] .lb{color:var(--gk);text-shadow:none}
+/* o botão da formação: a formação atual, com a marca de que abre */
+html body.kfull.kfull.kfull.kfull #bar-campanha:not(.more)>#kord #k-form::after{content:"";position:absolute;right:calc(var(--px)*2);top:calc(var(--px)*2);width:0;height:0;border-left:calc(var(--px)*2) solid transparent;border-right:calc(var(--px)*2) solid transparent;border-bottom:calc(var(--px)*2) solid var(--gd)}
+html body.kfull.kfull.kfull.kfull.kleq #bar-campanha:not(.more)>#kord #k-form{background:#3a2a10e8;box-shadow:inset 0 0 0 var(--px) var(--gl)}
+html body.kfull.kfull.kfull.kfull.kleq #bar-campanha:not(.more)>#kord #k-form::after{border-bottom:0;border-top:calc(var(--px)*2) solid var(--gl)}
+/* os cartões dos pelotões: menores; o pelotão sem ninguém de pé some */
+html body.kfull.kfull.kfull.kfull #kros{gap:calc(var(--px)*1);max-width:46vw}
+html body.kfull.kfull.kfull.kfull #kros button,html body.kfull.kfull.kfull.kfull #kros button.cia,html body.kfull.kfull.kfull.kfull #kros button.com{width:calc(var(--px)*19);height:calc(var(--px)*27)}
+html body.kfull.kfull.kfull.kfull #kros button::before{top:calc(var(--px)*1)}
+html body.kfull.kfull.kfull.kfull #kros button.cia::before{width:calc(var(--px)*15);height:calc(var(--px)*13);margin-left:calc(var(--px)*-7.5);top:calc(var(--px)*2)}
+html body.kfull.kfull.kfull.kfull #kros button>span:first-child{top:calc(var(--px)*3)}
+html body.kfull.kfull.kfull.kfull #kros button.com>.pc{top:calc(var(--px)*3)}
+html body.kfull.kfull.kfull.kfull #kros button .ct{bottom:calc(var(--px)*2)}
+html body.kfull.kfull.kfull.kfull #kros button.pel.fora{display:none}
+html body.kfull.kfull.kfull.kfull #kgrp.kfs{bottom:calc(var(--px)*32 + var(--sa-bottom,env(safe-area-inset-bottom,0px)))}
+/* a ficha do homem escolhido */
+html body.kfull.kfull.kfull.kfull #kcard{bottom:calc(var(--px)*31 + var(--sa-bottom,env(safe-area-inset-bottom,0px)));width:min(calc(var(--px)*138),44vw);border-width:calc(var(--px)*5);padding:0 0 calc(var(--px)*2);gap:calc(var(--px)*1) calc(var(--px)*3)}
+html body.kfull.kfull.kfull.kfull #kcard:not(.mais) .kc-ia,html body.kfull.kfull.kfull.kfull #kcard:not(.mais)::after{display:none}
+html body.kfull.kfull.kfull.kfull #kcard #kc-face{width:calc(var(--px)*18);height:calc(var(--px)*18)}
+html body.kfull.kfull.kfull.kfull #kcard .kc-name{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*11)}
+html body.kfull.kfull.kfull.kfull #kcard .kc-rank,html body.kfull.kfull.kfull.kfull #kcard .kc-role,html body.kfull.kfull.kfull.kfull #kcard .kc-line{font-size:calc(var(--pm)*10);line-height:calc(var(--pm)*11)}
+html body.kfull.kfull.kfull.kfull #kcard #kc-more,html body.kfull.kfull.kfull.kfull #kcard #kman button{font-size:calc(var(--pm)*10);line-height:calc(var(--pm)*10);border-width:calc(var(--px)*3);padding:0 calc(var(--px)*1)}
+html body.kfull.kfull.kfull.kfull #kcard #kman{gap:calc(var(--px)*1)}
+/* o aviso do meio da tela: a letra do resto do HUD */
+html body.kfull.kfull.kfull.kfull.camp .phase{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*12);--fp:var(--ps);top:calc(var(--px)*52 + var(--sa-top,env(safe-area-inset-top,0px)));max-width:44vw;white-space:normal;text-align:center}
+html body.kfull.kfull.kfull.kfull.camp.kfala .phase{top:calc(var(--px)*72)}
+html body.kfull.kfull.kfull.kfull.camp:has(#kcard:not([hidden])) .phase{left:50%;top:calc(var(--px)*52 + var(--sa-top,env(safe-area-inset-top,0px)));max-width:44vw}
+/* os botões soltos (chamar a horda, tocar o sino, voltar à fila): a letra do resto do HUD */
+html body.kfull.kfull.kfull.kfull #kprep.kfs button,html body.kfull.kfull.kfull.kfull #kgrp.kfs button,html body.kfull.kfull.kfull.kfull #ksino.kfs button{font-size:calc(var(--ps)*10);line-height:calc(var(--ps)*11);min-height:calc(var(--px)*15);padding:0 calc(var(--px)*4) 0 calc(var(--px)*2)}
+/* a seta do caminho (o próximo lugar e a distância): a letra do resto do HUD */
+html body.kfull.kfull.kfull.kfull #kdir span{font-size:calc(var(--ps)*10)!important;text-shadow:var(--ps) var(--ps) 0 #000,calc(var(--ps)*-1) 0 0 #000a!important}
+/* a preparação de Hougoumont: o relógio e o botão na mesma linha */
+html body.kfull.kfull.kfull.kfull #kprep.kfs{flex-direction:row;flex-wrap:wrap;align-items:center;gap:calc(var(--px)*2) calc(var(--px)*4);top:calc(var(--px)*27 + var(--sa-top,env(safe-area-inset-top,0px)));max-width:46vw}
+html body.kfull.kfull.kfull.kfull #kprep.kfs #kprep-go{margin-top:0}
+html body.kfull.kfull.kfull.kfull #ksino.kfs{top:calc(var(--px)*27 + var(--sa-top,env(safe-area-inset-top,0px)))}
+}
+/* telas estreitas: os botões do alto ficam só com o ícone */
+@media (orientation:landscape) and (max-width:700px){html body.kfull.kfull.kfull.kfull{--bt:calc(var(--px)*19)}html body.kfull.kfull.kfull.kfull #kfs button .lb{display:none}html body.kfull.kfull.kfull.kfull #kfs button{padding-top:calc(var(--px)*3)}}
+/* as piscadas do tutorial acompanham os botões novos */
+body[data-tut="forma"]:not(.kleq) #k-form,body[data-tut="mapa"] #k-velc{animation:ktut 1s steps(1,end) infinite}
+/* ===== v110-fim ===== */
 /* ===== fim v62 HUD ===== */
 </style>
 
@@ -10989,7 +11064,7 @@ function kBegin(q){if(!kCrows){
 function kKsel(S){const g=document.getElementById('ksel'),key=S.nSec+'/'+S.mixSec+'/'+S.rifSec+'/'+S.fraSec+'/'+S.pruSec+'/'+(kWag?1:0);if(g.dataset.k===key)return;g.dataset.k=key;g.querySelectorAll('button:not([data-s="-1"])').forEach(function(b){b.remove()});
   for(let k=0;k<S.nSec;k++){const b=document.createElement('button');b.dataset.s=k;b.textContent=kRom(k);b.setAttribute('aria-label',kPelNome(k));g.appendChild(b)}
   if(kWag){const b=document.createElement('button');b.dataset.s=-9;b.dataset.w=1;b.innerHTML='<span class="pc" style="--i:'+K_PC.wagon+'"></span><span class="lb">Comboio</span>';b.setAttribute('aria-label','Comboio');g.appendChild(b)}}
-function kUi(){if(!kS)return;const S=kS,man=S.man,cia=man<0&&S.sel<0&&!kWagSel&&!kGrp.length;kCardT=0;kKsel(S);{const pel=S.sel>=0&&man<0&&!kWagSel,fm=pel?S.secForm(S.sel):(kMarcha.on?'marcha':S.form);press(document.getElementById('kform'),document.querySelector('#kform button[data-f="'+fm+'"]'));document.getElementById('kform').classList.toggle('pel',pel)}press(document.getElementById('kpel'),document.querySelector('#kpel button[data-p="'+S.div+'"]'));press(document.getElementById('kvel'),document.querySelector('#kvel button[data-v="'+kVel+'"]'));
+function kUi(){if(!kS)return;const S=kS,man=S.man,cia=man<0&&S.sel<0&&!kWagSel&&!kGrp.length;kCardT=0;kKsel(S);{const pel=S.sel>=0&&man<0&&!kWagSel,fm=pel?S.secForm(S.sel):(kMarcha.on?'marcha':S.form);press(document.getElementById('kform'),document.querySelector('#kform button[data-f="'+fm+'"]'));document.getElementById('kform').classList.toggle('pel',pel);{const bq=document.getElementById('k-form');if(bq){const ic=bq.querySelector('.pi');if(ic)ic.style.setProperty('--i',K_PI[fm]===undefined?0:K_PI[fm]);kLabel(bq,tr(fm==='coluna'?'Coluna':fm==='quadrado'?'Quadrado':fm==='marcha'?'Marcha':'Linha'))}}}press(document.getElementById('kpel'),document.querySelector('#kpel button[data-p="'+S.div+'"]'));press(document.getElementById('kvel'),document.querySelector('#kvel button[data-v="'+kVel+'"]'));
   document.querySelectorAll('#ksel button').forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.w?kWagSel:(man<0&&!kWagSel&&+b.dataset.s===S.sel))?'true':'false')});kBad.forEach(function(q){q.b.setAttribute('aria-pressed',(man<0&&!kWagSel&&+q.b.dataset.s===S.sel)?'true':'false')});
   kRos.forEach(function(q){q.b.setAttribute('aria-pressed',(man<0&&!kWagSel&&+q.b.dataset.s===S.sel)?'true':'false')});if(kRos.cia)kRos.cia.setAttribute('aria-pressed',cia?'true':'false');if(kRos.est)kRos.est.setAttribute('aria-pressed',kGrpEst&&kGrp.length?'true':'false');if(kRos.wag){kRos.wag.setAttribute('aria-pressed',kWagSel?'true':'false');kRos.wag.classList.toggle('so',kWagSel);kRos.wag.classList.toggle('para',kWagHold!==null)}{const rk=(S.sel>=0&&man<0&&!kWagSel&&S.sfil[S.sel])||S.ranks;document.querySelectorAll('#kfil button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.n===rk?'true':'false')})}
   {const bf=document.getElementById('k-filc'),bv=document.getElementById('k-velc');if(bf){const rk=(S.sel>=0&&man<0&&!kWagSel&&S.sfil[S.sel])||S.ranks,ic=bf.querySelector('.pi');if(ic)ic.style.setProperty('--i',K_PI['f'+rk]===undefined?K_PI.f2:K_PI['f'+rk])}if(bv){const t=kVel===2?'2×':kVel===.5?'0,5×':'1×',lb=bv.querySelector('.lb');if(lb&&lb.textContent!==t)lb.textContent=t;bv.setAttribute('aria-pressed',kVel!==1)}}
@@ -11055,7 +11130,7 @@ function kCard(){const S=kS,i=S?S.man:-1,el=document.getElementById('kcard');if(
     kHudSet('kc-ia',trL('Fôlego ','Wind ')+kTraco(T[0],.98,1.14)+trL(' Mira ',' Aim ')+kTraco(T[1],-.3,.3)+trL(' Nervo ',' Nerve ')+kTraco(T[2],.42,.66)+' · '+an)}
   kHudSet('kc-rank',tr(kPat(i))+(S.svet[i]===2?trL(' · calejado',' · hardened'):S.svet[i]===1?trL(' · veterano',' · veteran'):''));kHudSet('kc-name',kNomeV(i));kHudSet('kc-role',(S.snac[i]===1?'Francês':S.snac[i]===2?'Prussiano':kPapel(i))+(S.sdrv[i]?' · condutor':sec>=0?' · '+kPelNome(sec):' · estado-maior'));
   const hp=Math.max(0,S.shp[i]),mx=CampSim.CLS[K].hp;let pips='';for(let q=0;q<mx;q++)pips+=q<hp?'◆':'◇';kHudSet('kc-hp',pips);kHudSet('kc-kills',S.skl[i]===1?'1 abate':S.skl[i]+' abates');kHudSet('kc-state',kInfTxt(S,i)+tr(S.sgar[i]&&S.shs[i]>=0&&st<CampSim.ST.S_PIN&&(st===0||st===6)?(S.sst[i]===2?(S.sup[i]>=1?'janela de cima':'na janela'):S.sst[i]===3?'saindo da casa':'indo para a casa'):st===0&&S.smv[i]?'marchando':st===4&&K===3?'a machado':K_EST[st]||''));
-  document.getElementById('kc-det').hidden=!kMore;kLabel(document.getElementById('kc-more'),kMore?'Ver menos':'Ver mais');
+  document.getElementById('kc-det').hidden=!kMore;{const kq=document.getElementById('kcard');if(kq)kq.classList.toggle('mais',kMore)}kLabel(document.getElementById('kc-more'),kMore?'Ver menos':'Ver mais');
   if(kMore){kHudSet('kc-d-nome',kNomeV(i));kHudSet('kc-d-idade',S.sage[i]+' anos');kHudSet('kc-d-pat',kPat(i)+' · '+(S.syr[i]?S.syr[i]+(S.syr[i]===1?' ano':' anos')+' de serviço':'recém-alistado'));kHudSet('kc-d-func',S.snac[i]?'Achado no caminho, entrou na companhia. Atira e marcha como os outros':S.srk[i]===1?'Cabo da seção: segura a fileira e substitui o sargento':K_FUNC[K]);kHudSet('kc-d-terra',kTerra(i))}
   const full=document.body.classList.contains('kfull'),bar=document.getElementById('bar-campanha'),bt=full?(bar.classList.contains('more')?bar.offsetHeight+8+'px':''):'8px';if(el.style.bottom!==bt)el.style.bottom=bt}
 // o ponto do plano de altura h (o chão, se não vier) debaixo de um ponto da tela
@@ -12036,7 +12111,7 @@ function kTutQueue(){kTutOn=true;K_TUT.forEach(function(q){const wg=q[2]==='com'
 function kTutCarro(){if(!kWag)return null;for(let i=0;i<kWag.length;i++){const w=kWag[i];if(w.alive)return [w.bx,w.bz2]}return null}
 function kTutEv(ev){if(kDlgC&&kDlgC.tut&&(kDlgC.w===ev||(kDlgC.w==='marcha'&&ev==='frente'))){kDlgC.w=null;kDlgN=1e9;kDlgNext(false)}}
 // o que piscar vai como marca no corpo da página (as flâmulas e botões são refeitos o tempo todo; a regra de estilo os acha sempre)
-function kTutAlvo(sel){if(kTutSel===sel)return;kTutSel=sel;if(sel)document.body.dataset.tut=sel;else delete document.body.dataset.tut}
+function kTutAlvo(sel){if(kTutSel===sel)return;kTutSel=sel;if(sel==='forma')kLeq(true,true);else if(document.body.dataset.tut==='forma')kLeq(false,true);if(sel)document.body.dataset.tut=sel;else delete document.body.dataset.tut}
 function kTutFim(){if(!kTutOn)return;kTutOn=false;kTutAlvo(null);if(CFG.tut){CFG.tut=0;cfgSave()}}
 function kTutPula(){for(let i=kDlgQ.length-1;i>=0;i--)if(kDlgQ[i].tut)kDlgQ.splice(i,1);if(kDlgC&&kDlgC.tut){kDlgC=null;kVozPara();kDlgEnd(!kDlgQ.length)}kTutFim()}
 // v69: o fim da marcha. Quando a companhia chega a Hougoumont (depois da fala do capitão) ou cai, um quadro com o que
@@ -12049,7 +12124,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden&&tab=
 // v77: a PAUSA. O botão Pausa (e o aplicativo ir para o segundo plano) para o jogo e abre o quadro: Continuar, Salvar e Menu
 // principal. Antes, ao voltar ao aplicativo, o jogo ficava parado sem nada que dissesse que estava em pausa
 function kPausaUi(){const el=kEl('kpausa');if(!el)return;const on=tab==='campanha'&&!!kS&&!kS.over&&kPause&&!kDlgPause&&!kRotaOn&&kReady&&!kLoadOn;if(el.hidden===!on)return;el.hidden=!on;
-  if(on){const S=kS;kEl('kp-t').textContent=kCap2?'Hougoumont · '+(kCap2.onda?trL('onda ','wave ')+Math.min(kCap2.onda,kOndas().length)+trL(' de ',' of ')+kOndas().length:trL('antes da primeira onda','before the first wave')):kNext?trL('A caminho de ','On the way to ')+kNext:'Form Square!';{const bs=kEl('kpausa').querySelector('[data-o="salvar"]');if(bs)bs.hidden=!!window.FSQ_HG}kEl('kp-s').textContent=S.alive+' '+trL('homens','men')+' · '+S.ammo+' '+trL('cartuchos','cartridges')+(kWag?' · '+kWag.filter(function(w){return w.alive}).length+'/'+kWag.length+' '+trL('carroças','wagons'):'');{const q=kEl('kp-ok');q.hidden=!!window.FSQ_HG;q.textContent=trL('Pode salvar a qualquer momento: a campanha continua exatamente daqui.','You can save at any moment: the campaign carries on from exactly here.')}}}
+  if(on){const S=kS;kEl('kp-t').textContent=kCap2?'Hougoumont · '+(kCap2.onda?trL('onda ','wave ')+Math.min(kCap2.onda,kOndas().length)+trL(' de ',' of ')+kOndas().length:trL('antes da primeira onda','before the first wave')):kNext?trL('A caminho de ','On the way to ')+kNext:'Form Square!';{const bs=kEl('kpausa').querySelector('[data-o="salvar"]');if(bs)bs.hidden=!!window.FSQ_HG}kEl('kp-s').textContent=S.alive+' '+trL('homens','men')+' · '+S.ammo+' '+trL('cartuchos','cartridges')+' · '+S.kills+' '+trL('abates','kills')+(kWag?' · '+kWag.filter(function(w){return w.alive}).length+'/'+kWag.length+' '+trL('carroças','wagons'):'');{const q=kEl('kp-ok');q.hidden=!!window.FSQ_HG;q.textContent=trL('Pode salvar a qualquer momento: a campanha continua exatamente daqui.','You can save at any moment: the campaign carries on from exactly here.')}}}
 // os gráficos não voltaram do segundo plano: salva e recarrega a página, que retoma o ponto salvo sozinha
 function kCtxConfere(){if(!kCtxLost||document.hidden)return;try{if(kS&&!kS.over)kSalva(kS,kNext?trL('a caminho de ','toward ')+kNext:'');sessionStorage.setItem('fsq-retoma','1')}catch(e){}location.reload()}
 // v77: o PERCURSO. Tocar no minimapa abre a carta da marcha inteira (a de Ferraris, de 1777) com a rota, os cinco pontos, o que
@@ -12354,10 +12429,17 @@ const K_IC={linha:K_DOT([[4,9],[8,9],[12,9],[16,9],[20,9],[4,15],[8,15],[12,15],
   food:'<path d="M3.5 15c0-4.2 3.8-6.5 8.5-6.5s8.500 2.3 8.500 6.500v2h-17z"/><path d="M9 9.500l1 3M13 9l1 3"/>',z:'<path d="M6 11a6 6 0 1112 0v3.200l-2 1v2.800H8v-2.800l-2-1z"/><circle cx="9.600" cy="11.500" r="1.300" fill="currentColor"/><circle cx="14.400" cy="11.500" r="1.300" fill="currentColor"/><path d="M11 18v-1.500M13 18v-1.500"/>'};
 const K_ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 function kLabel(b,t){const l=b.querySelector('.lb');if(l)l.textContent=t;else b.textContent=t}
+// v110: o leque da formação (abre por cima da fila das ordens). No passo do tutorial da formação fica aberto até o passo acabar
+function kLeq(on,forca){if(!on&&!forca&&document.body.dataset.tut==='forma')return;document.body.classList.toggle('kleq',!!on);const b=document.getElementById('k-form');if(b)b.setAttribute('aria-expanded',on?'true':'false')}
 // v62: os ícones são desenhos de pixel (uma folha só; --i é o lugar do desenho nela)
 const K_PI={"marcha":23,"salvar":30,"linha":0,"coluna":1,"quadrado":2,"f1":3,"f2":4,"f3":5,"fogo":6,"correr":7,"parar":8,"reunir":9,"vd":10,"ve":11,"cia":12,"lento":13,"pausa":14,"ce":15,"cd":16,"cap":17,"k1":18,"novo":19,"menu":20,"ordens":21,"ver":22,"fila":23,"barricada":24,"estacas":24,"tabuas":38,"filc":4,"velc":13,"trincheira":25,"k3":26,"k5":27,"k4":28,"k2":29,"k6":30,"cheia":31,"sair":32,"mais":33,"placa":34,"p1":35,"p2":36,"p3":37,"ocupar":38,"comboio":39,"marcha":39,"salvar":40},K_PC={"men":0,"wound":1,"ammo":2,"food":3,"z":4,"wagon":5,"sign":6};
 function kDeco(b,key){const t=b.textContent;b.setAttribute('aria-label',b.getAttribute('aria-label')||t);b.innerHTML=(K_PI[key]!==undefined?'<i class="pi" style="--i:'+K_PI[key]+'"></i>':'')+'<span class="lb">'+t+'</span>'}
 // ---------- botões
+K_PI.form=0;
+(function(){const o=document.getElementById('kord'),b=document.createElement('button');b.id='k-form';b.dataset.o='form';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Formação: linha, coluna, quadrado, marcha e fileiras');b.textContent='Formação';o.insertBefore(b,document.getElementById('k-fogo'));
+  b.addEventListener('click',function(){kLeq(!document.body.classList.contains('kleq'),true)});
+  document.getElementById('kform').addEventListener('click',function(e){const q=e.target.closest('button');if(q&&q.dataset.f!=='salvar')kLeq(false)});
+  document.addEventListener('pointerdown',function(e){if(document.body.classList.contains('kleq')&&!(e.target&&e.target.closest&&e.target.closest('#bar-campanha')))kLeq(false)},true)})();
 (function(){document.querySelectorAll('#kform button').forEach(function(b){kDeco(b,b.dataset.f)});document.querySelectorAll('#kord button,#ktempo button,#kman button').forEach(function(b){kDeco(b,b.dataset.o)});document.querySelectorAll('#kfil button').forEach(function(b){kDeco(b,'f'+b.dataset.n)});document.querySelectorAll('#kpel button').forEach(function(b){kDeco(b,'p'+b.dataset.p)});document.querySelectorAll('#kesp button').forEach(function(b){kDeco(b,'k'+b.dataset.k)});
   kDeco(document.querySelector('#ksel button[data-s="-1"]'),'cia');kDeco(document.getElementById('k-full'),'cheia');kDeco(document.getElementById('k-pz'),'pausa');kDeco(document.getElementById('k-menu'),'ordens');
   ['men','wound','ammo','food','z','wag'].forEach(function(k){document.getElementById('kh-c-'+k).insertAdjacentHTML('afterbegin','<i class="pc" style="--i:'+K_PC[k==='wag'?'wagon':k]+'"></i>')})})();
