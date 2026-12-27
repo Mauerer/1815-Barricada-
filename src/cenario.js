@@ -17,11 +17,17 @@ function noise(x,z){const i=Math.floor(x),j=Math.floor(z),fx=x-i,fz=z-j,u=fx*fx*
 function fbm(x,z){return noise(x,z)*.55+noise(x*2.1+7.3,z*2.1-3.1)*.3+noise(x*4.3-11,z*4.3+5)*.15}
 
 // ---------- o acumulador de faces, com uma pilha de posicionamento (giro em y + translação + escala uniforme)
-function Geo(){const P=[],C=[],W=[],WC=[];let T={o:[0,0,0],m:[1,0,0,0,1,0,0,0,1],k:1};const st=[];
+function Geo(){const P=[],C=[],W=[],WC=[],F=[],FU=[],FC=[];let T={o:[0,0,0],m:[1,0,0,0,1,0,0,0,1],k:1};const st=[];
   const rot=(m,p)=>[m[0]*p[0]+m[1]*p[1]+m[2]*p[2],m[3]*p[0]+m[4]*p[1]+m[5]*p[2],m[6]*p[0]+m[7]*p[1]+m[8]*p[2]];
   const mm=(a,b)=>{const r=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)r.push(a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j]);return r};
   const xf=p=>{const q=rot(T.m,p);return [T.o[0]+q[0]*T.k,T.o[1]+q[1]*T.k,T.o[2]+q[2]*T.k]};
-  const g={P,C,W,WC,
+  const g={P,C,W,WC,F,FU,FC,
+    // um vetor do mundo visto do quadro atual (o giro ao contrário)
+    inv(v){const m=T.m;return [m[0]*v[0]+m[3]*v[1]+m[6]*v[2],m[1]*v[0]+m[4]*v[1]+m[7]*v[2],m[2]*v[0]+m[5]*v[1]+m[8]*v[2]]},
+    // cartão de folhas: p = o pé (onde o galho nasce), U = meia largura, V = a altura (para onde cresce), q = o quadro do atlas (4x2)
+    cartao(p,U,V,q,col,vira){const a=xf([p[0]-U[0],p[1]-U[1],p[2]-U[2]]),b=xf([p[0]+U[0],p[1]+U[1],p[2]+U[2]]),c=xf([p[0]+U[0]+V[0],p[1]+U[1]+V[1],p[2]+U[2]+V[2]]),d=xf([p[0]-U[0]+V[0],p[1]-U[1]+V[1],p[2]-U[2]+V[2]]),
+        tx=q%4,ty=q>>2;let u0=(tx*64+.5)/256,u1=(tx*64+63.5)/256;const v0=1-(ty*64+63.5)/128,v1=1-(ty*64+.5)/128;if(vira){const t=u0;u0=u1;u1=t}
+      F.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2],a[0],a[1],a[2],c[0],c[1],c[2],d[0],d[1],d[2]);FU.push(u0,v0,u1,v0,u1,v1,u0,v0,u1,v1,u0,v1);for(let i=0;i<6;i++)FC.push(col[0],col[1],col[2])},
     // posiciona: (x, y, z) no quadro atual, giro ry (em y) e, se vierem, rx (em x) e rz (em z), escala k
     at(x,y,z,ry,fn,k,rx,rz){st.push(T);const c=Math.cos(ry||0),s=Math.sin(ry||0);let R=[c,0,s,0,1,0,-s,0,c];
       if(rx){const a=Math.cos(rx),b=Math.sin(rx);R=mm(R,[1,0,0,0,a,-b,0,b,a])}if(rz){const a=Math.cos(rz),b=Math.sin(rz);R=mm(R,[a,-b,0,b,a,0,0,0,1])}
@@ -32,7 +38,7 @@ function Geo(){const P=[],C=[],W=[],WC=[];let T={o:[0,0,0],m:[1,0,0,0,1,0,0,0,1]
       const L=water?W:P,LC=water?WC:C;if(flip)L.push(a[0],a[1],a[2],c[0],c[1],c[2],b[0],b[1],b[2]);else L.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]);
       for(let i=0;i<3;i++)LC.push(col[0],col[1],col[2])},
     quad(a,b,c,d,col,ref,water){g.tri(a,b,c,col,ref,water);g.tri(a,c,d,col,ref,water)},
-    out(){return {P:new Float32Array(P),C:new Float32Array(C),W:new Float32Array(W),WC:new Float32Array(WC),n:P.length/9}}};
+    out(){return {P:new Float32Array(P),C:new Float32Array(C),W:new Float32Array(W),WC:new Float32Array(WC),F:new Float32Array(F),FU:new Float32Array(FU),FC:new Float32Array(FC),n:P.length/9+F.length/9}}};
   return g}
 
 // ---------- primitivas
@@ -124,7 +130,23 @@ const SOLD=nrm([-7,11,3]),HI_FOL=HEX(0x93a65c),
 // v106: mais detalhe na folhagem (mais tufos, menores) e nos troncos
 const DET_F=1.6,DET_L=1.3;
 const OCT=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],OCTF=[[0,2,4],[4,2,1],[1,2,5],[5,2,0],[4,3,0],[1,3,4],[5,3,1],[0,3,5]];
-function folhas(g,c,r,cols,seed,o){o=o||{};const R=rng(seed||1),dens=o.d||9,ss=o.s||.3,hi=o.hi===undefined?HI_FOL:o.hi,ar=(r[0]+r[1]+r[2])/3,area=4*Math.PI*ar*ar*(o.k||1),NT=Math.max(6,Math.round(dens*.26*area)),NC=Math.max(4,Math.round(dens*.2*area)),cs=Math.sqrt(Math.max(.25,ar)/1.1)*Math.min(1.65,Math.sqrt(9/dens));
+const FOLHA_Q=[[0,1,2,0,1,2,3],[4,5],[7],[6,6,4,5]],CAM_D=nrm([0,.62,.78]);
+function folhasC(g,c,r,cols,seed,o){const R=rng(seed||1),dens=o.d||9,hi=o.hi===undefined?HI_FOL:o.hi,ar=(r[0]+r[1]+r[2])/3,TL=FOLHA_Q[o.tp||0],cam=g.inv(CAM_D),UPB=o.up===undefined?.3:o.up;
+  const tom=(d,deep)=>{const up=d[1]*.5+.5,sun=Math.max(0,dot(d,SOLD));let col=K(cols[Math.floor(R()*cols.length)],(deep?.6:.7+up*.36+sun*.24)+(R()-.5)*.12);if(hi&&!deep&&up>.55&&R()<.4)col=mix(col,hi,.2+R()*.28);return K(col,1.25)};
+  if(o.vara){const n=2+(R()<.5?1:0),a0=R()*3.14,Hh=r[1]*2.35,Wv=Math.max(r[0]*2.8,Hh*.45);for(let i=0;i<n;i++){const a=a0+i*3.1416/n+(R()-.5)*.3;
+      g.cartao([c[0],c[1]-r[1]*1.05,c[2]],[Math.cos(a)*Wv*.5,0,Math.sin(a)*Wv*.5],[(R()-.5)*.16*Hh,Hh,(R()-.5)*.16*Hh],TL[Math.floor(R()*TL.length)],tom([Math.cos(a),.4,Math.sin(a)],false),R()<.5)}return}
+  if(o.core!==0){const V=ICO.V.map(p=>[c[0]+p[0]*r[0]*.5,c[1]+p[1]*r[1]*.5,c[2]+p[2]*r[2]*.5]),cc=K(cols[0],.6);for(const f of ICO.F)g.tri(V[f[0]],V[f[1]],V[f[2]],K(cc,.9+R()*.16),c)}
+  const L=[];for(let i=0;i<7;i++)L.push([nrm([R()-.5,(R()-.35)*.9,R()-.5]),(R()-.25)*.3]);
+  const F0=R()*6.283,dir=(i,n)=>{const y=1-(i+.5)/n*1.42,rr=Math.sqrt(Math.max(0,1-y*y)),a=F0+i*2.39996;let d=nrm([rr*Math.cos(a)+(R()-.5)*.3,y+(R()-.5)*.2,rr*Math.sin(a)+(R()-.5)*.3]);let lob=0;for(const q of L){const t=dot(d,q[0]);if(t>0)lob+=t*t*t*q[1]}return [d,lob]};
+  // os cartões cobrem a massa como telhas: o meio de cada um fica perto da casca, o galho sobe pela casca e abre para fora, e a
+  // face olha para fora (e um pouco para a câmera e para o céu)
+  const sz=Math.max(.6,Math.min(2.4,ar*1.15))*(o.t||1),N=Math.max(6,Math.min(26,Math.round(9.4*ar*ar/(sz*sz*.5)*Math.min(1.3,.6+dens/18)*(o.k||1))));
+  for(let i=0;i<N;i++){const q=dir(i,N),d=q[0],deep=i%7===5;let t=sub([0,1,0],mul(d,d[1]));if(dot(t,t)<.1){const a=R()*6.283;t=[Math.cos(a),0,Math.sin(a)]}else t=nrm(t);
+    const tw=crs(d,t),G=nrm(add(add(mul(t,.6+UPB*.6),mul(d,.3+R()*.4)),mul(tw,(R()-.5)*1.1))),H=sz*(.85+R()*.35)*(1+q[1])*(deep?.85:1),kr=deep?.32+R()*.15:.6+R()*.22+q[1],
+      pc=[c[0]+d[0]*r[0]*kr,c[1]+d[1]*r[1]*kr,c[2]+d[2]*r[2]*kr];
+    let n0=[d[0]*.8+cam[0]*.5+(R()-.5)*.3,d[1]*.8+cam[1]*.5+.25,d[2]*.8+cam[2]*.5+(R()-.5)*.3];n0=sub(n0,mul(G,dot(n0,G)));if(dot(n0,n0)<.04)n0=crs(G,tw);
+    g.cartao(sub(pc,mul(G,H*.45)),mul(nrm(crs(G,nrm(n0))),H*.5*(.92+R()*.22)),mul(G,H),TL[Math.floor(R()*TL.length)],tom(d,deep),R()<.5)}}
+function folhas(g,c,r,cols,seed,o){o=o||{};if(g.cart)return folhasC(g,c,r,cols,seed,o);const R=rng(seed||1),dens=o.d||9,ss=o.s||.3,hi=o.hi===undefined?HI_FOL:o.hi,ar=(r[0]+r[1]+r[2])/3,area=4*Math.PI*ar*ar*(o.k||1),NT=Math.max(6,Math.round(dens*.26*area)),NC=Math.max(4,Math.round(dens*.2*area)),cs=Math.sqrt(Math.max(.25,ar)/1.1)*Math.min(1.65,Math.sqrt(9/dens));
   if(o.core!==0){const V=ICO.V.map(p=>[c[0]+p[0]*r[0]*.68,c[1]+p[1]*r[1]*.68,c[2]+p[2]*r[2]*.68]),cc=K(cols[0],.48);for(const f of ICO.F)g.tri(V[f[0]],V[f[1]],V[f[2]],K(cc,.9+R()*.16),c)}
   const L=[];for(let i=0;i<7;i++)L.push([nrm([R()-.5,(R()-.35)*.9,R()-.5]),(R()-.25)*.32]);
   const dir=()=>{let d=nrm([R()*2-1,R()*2-1.05,R()*2-1]);if(d[1]<-.55&&R()<.5)d=nrm([d[0],-d[1]*.4,d[2]]);let lob=0;for(const q of L){const t=dot(d,q[0]);if(t>0)lob+=t*t*t*q[1]}return [d,lob]};
@@ -171,24 +193,24 @@ function olmo(g,seed,o){return arvoreG(g,seed,{h:(o&&o.h)||1,th:3.4,tr:.3,nl:5,u
 // empilhadas e tufos de lado, com a ponta fina
 function choupo(g,seed,o){o=o||{};seed=Math.abs(seed)+1;const R=rng(seed),H=(o.h||1)*(.9+R()*.25),T=11.5*H,LF=FOL.choupo;ramo(g,[0,-.2,0],[0,1,0],T*.92,.25*H,.05*H,9,R,BARK2,6,.03);
   const n=10;for(let i=0;i<n;i++){const t=(i+.5)/n,y=1.1*H+t*(T-1.1*H),w=(.35+.95*Math.pow(Math.sin(Math.PI*Math.min(1,t*1.1+.06)),.75))*H*(.9+R()*.2);
-    folhas(g,[(R()-.5)*.22*H,y,(R()-.5)*.22*H],[w,T/n*.85,w],LF,seed*17+i,{d:(o.d||8)*DET_F,s:.27});
-    if(i>0&&i<n-1&&R()<.7){const a=R()*6.28;folhas(g,[Math.cos(a)*w*.7,y+(R()-.3)*.6*H,Math.sin(a)*w*.7],[w*.45,T/n*.6,w*.45],LF,seed*23+i,{d:(o.d||8.5)*DET_F,s:.25,core:0})}}
-  folhas(g,[0,T+.2*H,0],[.3*H,.75*H,.3*H],LF,seed*29,{d:9*DET_F,s:.22})}
+    folhas(g,[(R()-.5)*.22*H,y,(R()-.5)*.22*H],[w,T/n*.85,w],LF,seed*17+i,{d:(o.d||8)*DET_F,s:.27,tp:1,up:.9});
+    if(i>0&&i<n-1&&R()<.7){const a=R()*6.28;folhas(g,[Math.cos(a)*w*.7,y+(R()-.3)*.6*H,Math.sin(a)*w*.7],[w*.45,T/n*.6,w*.45],LF,seed*23+i,{d:(o.d||8.5)*DET_F,s:.25,core:0,tp:1,up:.9})}}
+  folhas(g,[0,T+.2*H,0],[.3*H,.75*H,.3*H],LF,seed*29,{d:9*DET_F,s:.22,tp:1,up:1.2})}
 // salgueiro podado (o das valas): tronco curto e grosso de cabeça nodosa, de onde saem varas retas e finas com folhas
 // estreitas e prateadas
 function salgueiro(g,seed){const R=rng(seed),H=1.7+R()*.4,B=[HEX(0x58503f),HEX(0x625a47)];for(let i=0;i<4;i++){const a=i*1.57+R();prism(g,[Math.cos(a)*.44,-.15,Math.sin(a)*.44],[Math.cos(a)*.1,H*.5,Math.sin(a)*.1],.14,.17,6,B[0],false)}
   const t=ramo(g,[0,-.2,0],[(R()-.5)*.25,1,(R()-.5)*.25],H+.2,.28,.38,10,R,B[0],4,.14);for(let i=0;i<5;i++)blob(g,add(t.p,[(R()-.5)*.5,(R()-.2)*.3,(R()-.5)*.5]),[.2,.16,.2],B[1],seed+i,.4);
   for(let i=0;i<15;i++){const a=i*.449*Math.PI+R()*.4,sp=.22+R()*.55,L=1.4+R()*1.2,p0=add(t.p,[Math.cos(a)*.3,.2,Math.sin(a)*.3]),e=ramo(g,p0,[Math.cos(a)*sp,1,Math.sin(a)*sp],L,.04,.014,4,R,HEX(0x6a5a3e),3,.22);
-    folhas(g,add(p0,mul(sub(e.p,p0),.62)),[.34+R()*.12,L*.42,.34+R()*.12],FOL.salgueiro,seed*5+i,{d:9*DET_F,s:.2,hi:HEX(0xa3ae84),core:0})}
-  folhas(g,add(t.p,[0,.5,0]),[.75,.5,.75],FOL.salgueiro,seed*7,{d:5*DET_F,s:.22,hi:HEX(0xa3ae84)})}
+    folhas(g,add(p0,mul(sub(e.p,p0),.62)),[.34+R()*.12,L*.42,.34+R()*.12],FOL.salgueiro,seed*5+i,{d:9*DET_F,s:.2,hi:HEX(0xa3ae84),core:0,tp:2,vara:1})}
+  folhas(g,add(t.p,[0,.5,0]),[.75,.5,.75],FOL.salgueiro,seed*7,{d:5*DET_F,s:.22,hi:HEX(0xa3ae84),tp:2,up:.8})}
 // macieira: tronco curto e torto, copa redonda e baixa, as maçãs ainda verdes (junho) e uma ou outra vermelha
 function macieira(g,seed,o){const T=arvoreG(g,seed,{th:1.0,tr:.15,nl:3,up:[.45,.8],ll:.95,sub:2,sl:.55,cr:.68,cy:.72,core:[1.1,.7],leaf:FOL.macieira,d:(o&&o.d)||8,s:.27});
   T.tips.forEach((p,i)=>{for(let j=0;j<2;j++){const a=T.R()*6.28;blob(g,add(p,[Math.cos(a)*.55,-.1+T.R()*.4,Math.sin(a)*.55]),[.05,.05,.05],j?HEX(0x9a4a3a):HEX(0x8a9a4a),i*2+j,.1,.05)}})}
 // árvore leve (das linhas de árvores das divisas e das matas): tipo 1 = choupo novo, 2 = árvore de mata (faia ou carvalho:
 // tronco alto, copa larga em cima), 0 = árvore de sebe (espinheiro, salgueiro novo), baixa e redonda
 function arvoreLeve(g,seed,tipo,o){o=o||{};const R=rng(seed+3),bk=R()<.5?BARK:BARK2,DM=(o.d?o.d/6:1)*DET_L;
-  if(tipo===1){const H=9+R()*4,LF=FOL.choupo;ramo(g,[0,-.1,0],[0,1,0],H*.75,.2,.06,7,R,bk,4,.04);for(let i=0;i<4;i++){const y=H*(.26+.2*i),r=1.2-.22*i+R()*.2;folhas(g,[(R()-.5)*.3,y,(R()-.5)*.3],[r,H*.16,r],LF,seed*7+i,{d:6.5*DM,s:.28})}
-    folhas(g,[0,H*.97,0],[.42,H*.1,.42],LF,seed*9,{d:7*DM,s:.24});return}
+  if(tipo===1){const H=9+R()*4,LF=FOL.choupo;ramo(g,[0,-.1,0],[0,1,0],H*.75,.2,.06,7,R,bk,4,.04);for(let i=0;i<4;i++){const y=H*(.26+.2*i),r=1.2-.22*i+R()*.2;folhas(g,[(R()-.5)*.3,y,(R()-.5)*.3],[r,H*.16,r],LF,seed*7+i,{d:6.5*DM,s:.28,tp:1,up:.9})}
+    folhas(g,[0,H*.97,0],[.42,H*.1,.42],LF,seed*9,{d:7*DM,s:.24,tp:1,up:1.2});return}
   if(tipo===2){const H=7+R()*3.5,LF=R()<.55?FOL.faia:FOL.carvalho,top=[(R()-.5)*.4,H*.56,(R()-.5)*.4];ramo(g,[0,-.15,0],[top[0]/H,1,top[2]/H],H*.58,.3,.18,9,R,bk,4,.06);
     for(let i=0;i<3;i++){const a=i*2.1+R(),e=ramo(g,[top[0],top[1]-.5,top[2]],[Math.cos(a),1.1+R()*.5,Math.sin(a)],1.6+R()*.6,.12,.05,7,R,bk,3,.2);folhas(g,add(e.p,[0,.5,0]),[1.15+R()*.4,.85+R()*.25,1.15+R()*.4],LF,seed*5+i+1,{d:5.5*DM,s:.36})}
     const r0=1.9+R()*.7;folhas(g,[top[0],H*.82+R()*.4,top[2]],[r0,r0*.68,r0],LF,seed*5,{d:5*DM,s:.38});return}
@@ -196,11 +218,11 @@ function arvoreLeve(g,seed,tipo,o){o=o||{};const R=rng(seed+3),bk=R()<.5?BARK:BA
   const r0=1.2+R()*.45;folhas(g,[top[0],H*.66+R()*.3,top[2]],[r0,r0*.8,r0],LF,seed*3,{d:6.5*DM,s:.32});for(let i=0;i<2;i++){const a=R()*6.28,d=.75+R()*.4,r=.68+R()*.35;folhas(g,[top[0]+Math.cos(a)*d,H*.55+R()*.5,top[2]+Math.sin(a)*d],[r,r*.78,r],LF,seed*3+i+1,{d:6.5*DM,s:.3,core:0})}}
 // arbustos: três a seis massas baixas de folhas miúdas; o sabugueiro tem as umbelas brancas de junho
 function arbusto(g,seed,o){o=o||{};const R=rng(seed),s=o.s||1,n=3+Math.floor(R()*3),sab=R()<.25,LF=sab?FOL.sabugueiro:R()<.5?FOL.espinheiro:FOL.olmo;
-  for(let i=0;i<n;i++){const r=(.45+R()*.4)*s,c=[(R()-.5)*1.1*s,r*.5,(R()-.5)*1.1*s];folhas(g,c,[r,r*.85,r],LF,seed*13+i,{d:9*DET_F,s:.25,core:i===0?1:0});
+  for(let i=0;i<n;i++){const r=(.45+R()*.4)*s,c=[(R()-.5)*1.1*s,r*.5,(R()-.5)*1.1*s];folhas(g,c,[r,r*.85,r],LF,seed*13+i,{d:9*DET_F,s:.25,core:i===0?1:0,tp:3,up:.55});
     if(sab)for(let k=0;k<5;k++){const a=R()*6.28,b=R()*.9,p=[c[0]+Math.cos(a)*Math.cos(b)*r*.95,c[1]+Math.sin(b)*r*.85,c[2]+Math.sin(a)*Math.cos(b)*r*.95];blob(g,p,[.09,.035,.09],HEX(0xd9d3bd),seed+i*9+k,.2,.05)}}}
 // sebe viva (espinheiro e aveleira): um muro de folhas miúdas com o miolo escuro, o topo irregular e um ou outro ramo a sair
 function sebe(g,len,seed,o){const DS=(o&&o.d)||6.5;const R=rng(seed),n=Math.max(2,Math.round(len/1.1)),LF=FOL.espinheiro;box(g,[0,.55,0],[len/2,.5,.38],{top:K(LF[2],.45),side:K(LF[2],.42),bot:K(LF[2],.4)});
-  for(let i=0;i<n;i++){const x=-len/2+(i+.5)*len/n,r=.6+R()*.18;folhas(g,[x,.62+R()*.12,(R()-.5)*.1],[len/n*.75,r,.55+R()*.1],LF,seed*7+i,{d:DS,s:.24,core:0});if(R()<.45)folhas(g,[x+(R()-.5)*.4,1.05+R()*.2,(R()-.5)*.15],[.4,.32,.36],LF,seed*11+i,{d:DS,s:.22,core:0})}}
+  for(let i=0;i<n;i++){const x=-len/2+(i+.5)*len/n,r=.6+R()*.18;folhas(g,[x,.62+R()*.12,(R()-.5)*.1],[len/n*.75,r,.55+R()*.1],LF,seed*7+i,{d:DS,s:.24,core:0,tp:3,up:.7});if(R()<.45)folhas(g,[x+(R()-.5)*.4,1.05+R()*.2,(R()-.5)*.15],[.4,.32,.36],LF,seed*11+i,{d:DS,s:.22,core:0,tp:3,up:.7})}}
 // ---------- ÁRVORES --------------------------------------------------------------------------------------------------
 // galho: uma sequência de troncos de cone que vai afinando, com uma curva leve
 // copa: uma esfera de 80 faces amassada (mais chata embaixo) com os vértices deslocados; cada face clareia para cima e
@@ -1382,7 +1404,7 @@ function mundoPrep(W){const B=250,key=(i,j)=>(i+512)*4096+(j+512),
 function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,CX=REAL?REAL.cx:0,CZ=REAL?REAL.cz:0,HALF=o.half||150,EXT=HALF+50,TEXT=REAL?EXT:HALF+22,CH=50,NC=Math.ceil(2*EXT/CH),CG=25,NG=Math.ceil(2*EXT/CG),E=Math.PI/2,
     roadX=z=>14*Math.sin(z*.017+.4)+4*Math.sin(z*.041+1),rx=roadX,th=z=>Math.atan(roadX(z+.5)-roadX(z-.5)),
     obst=[],G=[],hordes=[],feasts=[],occ=[],fields=[],yards=[],paths=[],stains=[],erros=[],lugares=[],depois=[],casas=[],aguas=[],sinos=[],wagons=[];
-  for(let i=0;i<NG*NG;i++)G.push(Geo());const gc=(x,z)=>G[Math.min(NG-1,Math.max(0,Math.floor((z+EXT)/CG)))*NG+Math.min(NG-1,Math.max(0,Math.floor((x+EXT)/CG)))];
+  for(let i=0;i<NG*NG;i++){const q=Geo();q.cart=o.cart===0?0:1;G.push(q)}const gc=(x,z)=>G[Math.min(NG-1,Math.max(0,Math.floor((z+EXT)/CG)))*NG+Math.min(NG-1,Math.max(0,Math.floor((x+EXT)/CG)))];
   // v65: o relevo da janela, numa grade de 4 m presa às coordenadas do mundo (duas janelas vizinhas dão a mesma altura no
   // mesmo lugar). HG(x, z) lê a grade; a página recebe a grade e monta o chão e põe os bonecos com ela
   let HG=null,HGR=null;
@@ -1403,12 +1425,12 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
   // paredes ficarem a prumo e o telhado reto (o pé das paredes desce meio metro abaixo do chão, e cobre o declive); as
   // grandes e tudo o mais (árvores soltas, capim, plantações) seguem o chão vértice a vértice no fim (ver 'assenta')
   let putD=0;
-  const put=(x,z,ry,fn,ob)=>{ob=ob||{};const g=gc(x,z);let m;const p0=g.P.length,w0=g.W.length;putD++;try{g.at(x,0,z,ry,()=>{if(ob.gr&&ob.gp)ob.gr.at(x,0,z,ry,()=>{ob.gp.at(x,0,z,ry,()=>{m=fn(g,ob.gr)})});else if(ob.gr)ob.gr.at(x,0,z,ry,()=>{m=fn(g,ob.gr)});else m=fn(g)})}finally{putD--}let alt=0;for(let i=p0+1;i<g.P.length;i+=3)if(g.P[i]>alt)alt=g.P[i];let hx=ob.hx,hz=ob.hz;if(ob.r)hx=hz=ob.r;else if(hx===undefined&&m&&m.L){hx=m.L/2+.15;hz=m.D/2+.15}
+  const put=(x,z,ry,fn,ob)=>{ob=ob||{};const g=gc(x,z);let m;const p0=g.P.length,w0=g.W.length,f0=g.F.length;putD++;try{g.at(x,0,z,ry,()=>{if(ob.gr&&ob.gp)ob.gr.at(x,0,z,ry,()=>{ob.gp.at(x,0,z,ry,()=>{m=fn(g,ob.gr)})});else if(ob.gr)ob.gr.at(x,0,z,ry,()=>{m=fn(g,ob.gr)});else m=fn(g)})}finally{putD--}let alt=0;for(let i=p0+1;i<g.P.length;i+=3)if(g.P[i]>alt)alt=g.P[i];let hx=ob.hx,hz=ob.hz;if(ob.r)hx=hz=ob.r;else if(hx===undefined&&m&&m.L){hx=m.L/2+.15;hz=m.D/2+.15}
     if(HG&&!putD){const h0=HG(x,z),r=hx===undefined?0:Math.max(hx,hz);let top=0;for(let i=p0+1;i<g.P.length;i+=3)if(g.P[i]>top)top=g.P[i];
       // inteira: as pequenas (até 2,5 m) e as construções altas (casas, celeiros, igrejas: as paredes têm pé); vértice a vértice: as
       // compridas e baixas (cercas, sebes, muros, plantações), que acompanham o chão
       const big=!(r<=2.5||(ob.casa||top>3.2)&&r<=9);if(ob.casa)ob.casa.h0=h0;if(o.dbgRig)o.dbgRig.push([ob.nome||'?',+r.toFixed(1),+top.toFixed(1),big?'chão':'inteira']);
-      if(!big){const P=g.P,W=g.W;for(let i=p0+1;i<P.length;i+=3)P[i]+=h0;for(let i=w0+1;i<W.length;i+=3)W[i]+=h0;(g.rg||(g.rg=[])).push(p0,P.length,w0,W.length)}
+      if(!big){const P=g.P,W=g.W;for(let i=p0+1;i<P.length;i+=3)P[i]+=h0;for(let i=w0+1;i<W.length;i+=3)W[i]+=h0;(g.rg||(g.rg=[])).push(p0,P.length,w0,W.length);const F=g.F;for(let i=f0+1;i<F.length;i+=3)F[i]+=h0;(g.rgF||(g.rgF=[])).push(f0,F.length)}
       if(ob.gr){const P=ob.gr.P;for(let i=0;i<P.length;i+=3)P[i+1]+=big?HG(P[i],P[i+2]):h0}if(ob.gp){const P=ob.gp.P;for(let i=0;i<P.length;i+=3)P[i+1]+=big?HG(P[i],P[i+2]):h0}}
     if(hx!==undefined){const f=frame(x,z,ry,hx,hz);f.nome=ob.nome||'?';if(!ob.naEstrada&&roadGap(f)<3.7)erros.push('na estrada: '+f.nome+' '+x.toFixed(0)+','+z.toFixed(0));
       const q=occHit(f,-.15);if(q&&!ob.junto)erros.push('sobreposto: '+f.nome+' '+x.toFixed(0)+','+z.toFixed(0)+' x '+q.nome);occ.push(f);
@@ -1764,7 +1786,7 @@ function mapaCampanha(o){o=o||{};let R=rng(o.seed||41);const REAL=o.real||null,C
   if(!REAL)for(let i=0;i<34;i++){const x=(R()-.5)*270,z=-130+R()*225;if(Math.abs(x-rx(z))<10&&z>100)continue;hordes.push([x,z,6+Math.floor(R()*16),4+R()*7,R()<.25?1:0])}
   const MP={text:TEXT,roadX:REAL?null:roadX,fields,yards,paths,stains,real:RL,aguas};
   // v65: assenta no chão, vértice a vértice, tudo o que não subiu inteiro com a sua peça
-  if(HG)G.forEach(g=>{const R=g.rg||[];for(const [L,o] of [[g.P,0],[g.W,2]]){let k=0;for(let i=0;i<L.length;i+=3){while(k<R.length&&i>=R[k+o+1])k+=4;if(k<R.length&&i>=R[k+o])continue;L[i+1]+=HG(L[i],L[i+2])}}});
+  if(HG)G.forEach(g=>{const R=g.rg||[];for(const [L,o] of [[g.P,0],[g.W,2]]){let k=0;for(let i=0;i<L.length;i+=3){while(k<R.length&&i>=R[k+o+1])k+=4;if(k<R.length&&i>=R[k+o])continue;L[i+1]+=HG(L[i],L[i+2])}}{const L=g.F,R=g.rgF||[];let k=0;for(let i=0;i<L.length;i+=3){while(k<R.length&&i>=R[k+1])k+=2;if(k<R.length&&i>=R[k])continue;L[i+1]+=HG(L[i],L[i+2])}}});
   return {relevo:HGR,cov:RL?RL.cov:null,covN:RL?RL.CN:0,chunks:G.map(g=>g.out()).filter(c=>c.n>0),obst,half:HALF,start:REAL?[REAL.wp.camp.rx-CX,REAL.wp.camp.rz-CZ,REAL.wp.camp.tx,REAL.wp.camp.tz]:[rx(126),126],goal:REAL?[REAL.wp.V.x+4.6*Math.cos(HG_RY)-78*Math.sin(HG_RY)-CX,REAL.wp.V.z-4.6*Math.sin(HG_RY)-78*Math.cos(HG_RY)-CZ,12]:[rx(-140),-140,7],real:REAL?{cx:CX,cz:CZ}:null,sinos,wagons,hordes,feasts,roadX:REAL?null:roadX,erros,lugares,casas,text:TEXT,fundo:K(mix(PAL.grass[0],PAL.grass[2],.5),GK),chao,pinta:function(N){N=N||2048;const D=pintaChao(MP,N);sombraChao(D,N,TEXT,this.chunks.concat(casas.map(h=>h.roof)),nrm([-7,11,3]),.42,HG);return D},fields,yards}}
 // ================= v54: mais cercas e muros, adereços de quintal e de estrada, mobília =================
 // cerca de mourões com duas varas roliças
